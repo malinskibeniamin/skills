@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.6
+
+- Fix the compact hooks' rejected output: post-compaction context now comes from SessionStart (source compact) with real newlines, and PreCompact prints nothing.
+
 ## 4.45.5
 
 - Run a bounded, model-attributed review council for owned pull requests.
