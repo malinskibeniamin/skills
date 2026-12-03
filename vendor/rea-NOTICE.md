@@ -1,13 +1,13 @@
 # REA skill snapshot
 
-The published `rea-agents@6.9.0` npm archive supplies the unchanged
+The published `rea-agents@7.0.0` npm archive supplies the unchanged
 `skills/reverse-engineer-anything/` tree, including all eight reference guides,
 plus its original LICENSE and package.json. Those 11 files
 are reference material, not an installed REA runtime. No executable runtime,
 native engine, upstream plugin manifest, root agent instruction or setup script
 is vendored. Copyright (c) 2026 morluto; [MIT license](rea/LICENSE).
 
-The [upstream runtime attribution](https://github.com/morluto/rea/blob/d74549e495c58eb4a560279fd9f05508401ea0a0/THIRD_PARTY_NOTICES.md)
+The [upstream runtime attribution](https://github.com/morluto/rea/blob/fc6867c5145d81031fe7637a56b75e4b720f20c9/THIRD_PARTY_NOTICES.md)
 describes dependencies, native engines and assets not shipped here. Keep it with
 the separately acquired runtime, not this skill-only snapshot: its relative
 links require the wider upstream tree. Future third-party skill helpers/assets
@@ -16,7 +16,7 @@ require their own reviewed license trail before import.
 [The lock](rea.lock.json) records the npm tarball URL and SHA-512 integrity,
 release version, Node requirements, complete selected file SHA-256 digests and
 modes. Source commit
-[`d74549e495c58eb4a560279fd9f05508401ea0a0`](https://github.com/morluto/rea/commit/d74549e495c58eb4a560279fd9f05508401ea0a0)
+[`fc6867c5145d81031fe7637a56b75e4b720f20c9`](https://github.com/morluto/rea/commit/fc6867c5145d81031fe7637a56b75e4b720f20c9)
 comes from the npm release's SLSA provenance. The registry metadata and provenance
 were inspected and the archive digest checked; the importer does not verify
 attestation signatures or prove that the source commit reproduces the tarball.
@@ -45,9 +45,9 @@ provenance. Do not compute a new trusted digest from an unreviewed download.
 
 ```bash
 python3 scripts/vendor-rea.py \
-  --archive /absolute/path/to/rea-agents-6.9.0.tgz \
-  --revision d74549e495c58eb4a560279fd9f05508401ea0a0 \
-  --integrity 'sha512-KqDn1UR5BMqHoQ3MGAnPuWiSKwgdFaz1L/uUNgrKt+1W8kPtgYP8AWEOXIF1lDIOBVyPuYIIst2iamo1Wf3r8g=='
+  --archive /absolute/path/to/rea-agents-7.0.0.tgz \
+  --revision fc6867c5145d81031fe7637a56b75e4b720f20c9 \
+  --integrity 'sha512-aIQx6EVG94lYF0B6CR9LZY0Su+rfhekljIgEdCrAvB/YwIeL9heJYgDDXvKn/2XIbuggNLAs512JmWmAodGMng=='
 bash scripts/generate-skill-catalog.sh
 bash evals/run.sh rea-vendored-skills
 bun run lint:fix
@@ -58,8 +58,8 @@ Repeat import must produce no diff. The importer reads only local archive bytes,
 checks integrity before parsing, preserves file modes, and refuses traversal,
 selected links/duplicates, unreviewed skills/policies, missing linked references,
 drifted or unmanaged outputs and symlinked managed paths before publication.
-The selected payload remains bounded to 4 MiB. The reviewed 6.9.0 runtime container
-is 41,851,672 bytes, so the compressed archive cap is 64 MiB; runtime files remain
+The selected payload remains bounded to 4 MiB. The reviewed 7.0.0 runtime container
+fits the 64 MiB compressed archive cap; runtime files remain
 excluded. Integrity, path, link, mode, inventory and selected-payload guards are unchanged.
 Validation failures preserve existing work; this is not an atomic transaction
 against concurrent editors or filesystem failures. Run with no concurrent writer.
@@ -71,6 +71,6 @@ new config pin. Run the fixture smoke with that runtime and exercise MCP in an
 isolated client before claiming connection coverage. Offline checks prove bytes,
 packaging and importer behavior, not model compliance or all REA capabilities.
 
-Primary sources: [release metadata](https://registry.npmjs.org/rea-agents/6.9.0),
-[npm provenance](https://registry.npmjs.org/-/npm/v1/attestations/rea-agents@6.9.0),
-[upstream installation](https://github.com/morluto/rea/blob/d74549e495c58eb4a560279fd9f05508401ea0a0/docs/installation.md).
+Primary sources: [release metadata](https://registry.npmjs.org/rea-agents/7.0.0),
+[npm provenance](https://registry.npmjs.org/-/npm/v1/attestations/rea-agents@7.0.0),
+[upstream installation](https://github.com/morluto/rea/blob/fc6867c5145d81031fe7637a56b75e4b720f20c9/docs/installation.md).

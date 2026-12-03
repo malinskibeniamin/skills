@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 4.45.3
+
+- Refresh vendored skill sources and preserve local workflow ownership.
+- Provision pinned Lean for installed skills and route eligible consumer features to checked proofs.
+
 ## 4.45.2
 
 - Vendor Google Chrome's Modern Web Guidance skill and guides behind the existing browser-verification workflow.

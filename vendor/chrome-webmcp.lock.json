@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/GoogleChromeLabs/webmcp-tools",
-  "revision": "a9d4cf1d34e94afc703a8988ace35cfb8904c4ee",
+  "revision": "8d62ef174bda09dad99f818cb8a3dca3f7e0217c",
   "license": "Apache-2.0",
   "paths": [
     "webmcp-skills/LICENSE",
@@ -22,8 +22,8 @@
       "mode": "100644"
     },
     "webmcp-skills/skills/build-webmcp-tools/SKILL.md": {
-      "blob_sha": "17613fb4eb8288c73eeaa0a7b9c96f2be09c9e63",
-      "sha256": "2ef4db0bd1b3b8b319f8e042d03fa2e957eacd98f8b2d004aabb65921a3b3784",
+      "blob_sha": "d8dd66deba2dab14842a5a65dbfb84bd58a31ca0",
+      "sha256": "40a1832abeef575044f28f18b7fed008d4d93812560fe0a9c7a1802da37caa7d",
       "mode": "100644"
     },
     "webmcp-skills/skills/build-webmcp-tools/references/agent-security.md": {
@@ -37,33 +37,33 @@
       "mode": "100644"
     },
     "webmcp-skills/skills/build-webmcp-tools/references/annotations.md": {
-      "blob_sha": "5bcec003a04771b2d1ebec05485f3a821630e4c8",
-      "sha256": "f0e767d52892e61b59fc495d53920ed4e2873ec97a66e7f4c25a7f97f303322b",
+      "blob_sha": "d9a15b96373fa46096379e6f39e73b29c8682100",
+      "sha256": "1d1a272a27224a52758bf5553bde83a3eed6e181040cd05c4f16c2ed081f2d87",
       "mode": "100644"
     },
     "webmcp-skills/skills/build-webmcp-tools/references/audit-checklist.md": {
-      "blob_sha": "364cb7a48c04fbd42ebd6ae189e734608c707bc6",
-      "sha256": "0ec81a4ed52036cd473c69a1b0c8dc5d259e472fafe3a392d32a44b2fe4db431",
+      "blob_sha": "65bf03d9d5a4dc2692956082956d8375af080414",
+      "sha256": "bf9e8f615f874e2f118db9784f6e8dfd853fb0ba7b25825a0779a3661d601e27",
       "mode": "100644"
     },
     "webmcp-skills/skills/build-webmcp-tools/references/conversational-design.md": {
-      "blob_sha": "c64229e0574ae6ea4aea408522c4cacc815f50c5",
-      "sha256": "6a8da88b8835ff7830535750ca2e7724eaac9252e61ed05031454b9edbc99dbe",
+      "blob_sha": "0a253e128542b59e7ce66b866be7f7ecd7f19dcb",
+      "sha256": "6f544e1b7019ac7efaeaf96382a784200429bf8c7551626a3147775454378ff1",
       "mode": "100644"
     },
     "webmcp-skills/skills/build-webmcp-tools/references/declarative-patterns.md": {
-      "blob_sha": "813ebacde4e43ac6d1cda0cfbf40803714552499",
-      "sha256": "35c3efa2063623049865967c83a207570e4a43c095b91ebfbd7cb4da4b13580b",
+      "blob_sha": "da51418dc7ddd1b07d278f37f89dc3b50aa60bca",
+      "sha256": "1630f1ae1bd76099b3c644a2116d785fcae31ad35001d12704dfa5cab8d3c7fe",
       "mode": "100644"
     },
     "webmcp-skills/skills/build-webmcp-tools/references/error-handling.md": {
-      "blob_sha": "7ac35c328f5c54adb6dbfc369b69d3e118807488",
-      "sha256": "085f3afb4e0f6cbffec5048a5d9dc2142a45e043fb553d66815c973dd1070715",
+      "blob_sha": "7d90815fe0b2afcc09186ecdb1144c351a93413a",
+      "sha256": "39bfd044e46b789e7fc9ce5787e436547845e4bbec112bdb6265cd1c62c21a7e",
       "mode": "100644"
     },
     "webmcp-skills/skills/build-webmcp-tools/references/evals-format.md": {
-      "blob_sha": "bce240fb1c1b841d482200ab6231b2a69c6d1b8c",
-      "sha256": "b348f416ba82db604c868fcfb43181dce49ec3524880ee53db26941693c11ef0",
+      "blob_sha": "cf5a110be855749bace689cea82b69053f5494c9",
+      "sha256": "d8f34b53655cb7a75d371390cae6ab60386033bc95eec446459971c5cf163330",
       "mode": "100644"
     },
     "webmcp-skills/skills/build-webmcp-tools/references/live-site-discovery.md": {
@@ -72,8 +72,8 @@
       "mode": "100644"
     },
     "webmcp-skills/skills/build-webmcp-tools/references/react-patterns.md": {
-      "blob_sha": "4ffb28804e953b543f01224b88081d4a23c50eae",
-      "sha256": "69f2ef12f9b7205e80140b6ec60b59479502336c5acfad332c6fb2b1cbaf6c78",
+      "blob_sha": "dcd94e90bd527b67ad784294893cae05a75d52cb",
+      "sha256": "0d56810cef83dac9811d264bcd6d3f42bb486f857d671d6e92cc01d8da01bc15",
       "mode": "100644"
     },
     "webmcp-skills/skills/build-webmcp-tools/references/sources.md": {
@@ -87,23 +87,23 @@
       "mode": "100644"
     },
     "webmcp-skills/skills/build-webmcp-tools/references/tool-design.md": {
-      "blob_sha": "a752fbdcca5f400a8c40f48785af139780b38bb2",
-      "sha256": "49830180731ccc625e6cf1093432cb47d0181f804d1ad34b50b10cd8407580f5",
+      "blob_sha": "352c2dbab66d87fe58f911a5c42685fc11783f0b",
+      "sha256": "def6a0ac875e23908707014083c3321f97407240f18289ed5e5b2ca89ced487c",
       "mode": "100644"
     },
     "webmcp-skills/skills/build-webmcp-tools/references/use-case-template.md": {
-      "blob_sha": "e460e0995c7bef46ddab19391563d548395409d8",
-      "sha256": "495a916dba89fecba9bfe15d91219affc09e362a1f0248248e773eaaa62793b0",
+      "blob_sha": "f451d52b27caeb3fcae901473c76af20efbf1016",
+      "sha256": "3b9c0eebf0968d94ef8e75e14c6c1995b305382efe17c22fddfb844140dc6920",
       "mode": "100644"
     },
     "webmcp-skills/skills/build-webmcp-tools/references/vanilla-patterns.md": {
-      "blob_sha": "1f2ac0c7b4051b9ccd43c3f1bf1eef0ca59990fb",
-      "sha256": "a9f644fd6082d5faa66735b84e2a57b157b58c0dcbf2cf6f83507d3df4164601",
+      "blob_sha": "9f251384b913411add6923d9730d1d32991cdd6f",
+      "sha256": "723b7f1f413fef8c3b7f2dfe7b8ca81a14ccde433fcb3c522a304bb554b09658",
       "mode": "100644"
     },
     "webmcp-skills/skills/evaluate-webmcp-tools-with-extension/SKILL.md": {
-      "blob_sha": "4b38c8d392fbd16eaed19b4f056df8d01eabd5d9",
-      "sha256": "825afe5e034fbb487e61b963277a8029d7837e086cfad5e4c9d7df92a6024bc4",
+      "blob_sha": "ee79501a8b39a926f5af5a0cdb954724ec222ef3",
+      "sha256": "f478d1eea4e67ed85036afb8ec9d5759086d565e89b0ebb37234a443169fdd3d",
       "mode": "100644"
     },
     "webmcp-skills/skills/evaluate-webmcp-tools-with-extension/references/extension-contract.md": {

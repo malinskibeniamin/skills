@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/vercel-labs/agent-browser",
-  "revision": "f85ed4d620c53ace7733a3b7eeef51e5f2532c83",
+  "revision": "6b86f23e8e453a7a4cc1a773824f32f628812881",
   "skills": [
     {
       "name": "agent-browser-agentcore",
@@ -93,15 +93,15 @@
       "mode": 420
     },
     "skill-data/core/SKILL.md": {
-      "sha256": "5c1ab70d399230750b746cfc4446d6dc1f1c5d5eba83769c8d2c076704e58fe8",
+      "sha256": "391e6d05e7d82b85e227a238d8e8dddc134f2640867c7008c939099246b175c7",
       "mode": 420
     },
     "skill-data/core/references/authentication.md": {
-      "sha256": "590d5b4b53e3088243cceca79ada5c4bebb36633d1e7b2f8baa3076269641a9f",
+      "sha256": "dae0692b370d557135a678c816aa78a0b8c39bc036a40c9452d2e8c3292aea1d",
       "mode": 420
     },
     "skill-data/core/references/commands.md": {
-      "sha256": "122b43b574013f2a1305604230af2269a4f87e24f551a54b3c4539abd6b813b9",
+      "sha256": "641bda4f2fe3b33065a86ad74cf135d08429cd73db8c52992cdc2fac71317330",
       "mode": 420
     },
     "skill-data/core/references/profiling.md": {
@@ -109,31 +109,31 @@
       "mode": 420
     },
     "skill-data/core/references/proxy-support.md": {
-      "sha256": "df8bf62b429debd5c05c37862af941226ecc37070946896b33549414fe4b5ca2",
+      "sha256": "71f6dd02c9e8d748f746e510ffe2eb431c6cf908c0c7b1fbc35559f34d9cc96e",
       "mode": 420
     },
     "skill-data/core/references/session-management.md": {
-      "sha256": "578cb84eb3ca10566b1c82d12c5b8d3cadf3b15bf63d1ccbabd47466283553ae",
+      "sha256": "91a59db7e0ca20c99f24033c30efe3ca21ccf7287ce75988c750a591b950a4bf",
       "mode": 420
     },
     "skill-data/core/references/snapshot-refs.md": {
-      "sha256": "f3e06f679ebab377c091f0509d0dd52958376b9c06cee3a55ac0be96be12ec65",
+      "sha256": "3b3869a921b9a7c69ed7c5c72e22daf8241cc7f9876fcfc20a3dce39f3dc13d5",
       "mode": 420
     },
     "skill-data/core/references/streaming.md": {
-      "sha256": "92d10ccffb1d15f2d00179b3f8ae28797e483d7efb9e980633d50cca54793efc",
+      "sha256": "18437a7df4199102fa9af8cffa571303875c096900c8cd9d4bca66b30a3c2034",
       "mode": 420
     },
     "skill-data/core/references/trust-boundaries.md": {
-      "sha256": "99046d95b7286c7eb27e7626272945eb7f1b04ee7d0f2f9d471e1ed22f235679",
+      "sha256": "e13f8b5d9c79ebce807774b49d962e660da012496704269a64f08db87778ae9e",
       "mode": 420
     },
     "skill-data/core/references/video-recording.md": {
-      "sha256": "ac9860e1bad6d9f96b4108c07ee03db75eb1ad179a9562016f39a8dfb8ed9429",
+      "sha256": "435672ee5059be827cdc48c6adf4fb5342b88daa06a64fd2a09fe0099f30ba4f",
       "mode": 420
     },
     "skill-data/core/references/webgpu.md": {
-      "sha256": "a712891500530fc852b902cb453177c34ead1a225715f6ed8261251d52706f3d",
+      "sha256": "2690c45cfc3c48ec275d59ee70f2ccb24eaaf23610926fa540bf6bcaf3908014",
       "mode": 420
     },
     "skill-data/core/templates/authenticated-session.sh": {

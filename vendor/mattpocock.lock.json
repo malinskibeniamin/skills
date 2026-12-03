@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mattpocock/skills",
-  "revision": "71009050da79506823464512ee76d71bbc014ce1",
+  "revision": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
   "skills": [
     {
       "name": "matt-animatic",
@@ -172,6 +172,15 @@
       "registration": "./matt-skills/matt-migrate-to-shoehorn/",
       "short_description": "Matt Pocock source: migrate to shoehorn guidance",
       "description": "Use the pinned Matt Pocock migrate-to-shoehorn skill with host compatibility rules."
+    },
+    {
+      "name": "matt-perfect-docs",
+      "upstream_name": "perfect-docs",
+      "source": "skills/in-progress/perfect-docs/SKILL.md",
+      "owner": null,
+      "registration": "./matt-skills/matt-perfect-docs/",
+      "short_description": "Matt Pocock source: perfect docs guidance",
+      "description": "Use the pinned Matt Pocock perfect-docs skill with host compatibility rules."
     },
     {
       "name": "matt-pr",
@@ -457,11 +466,11 @@
       "mode": 420
     },
     "skills/engineering/domain-modeling/ADR-FORMAT.md": {
-      "sha256": "944c92aa790e8fbdc9199640b170979abb8a34ba8d0fe18c2a01a63bce140ca0",
+      "sha256": "76f8be226ec34c6dbc298f6cdecade75f012b30001ff13cf0ca3a620761656b4",
       "mode": 420
     },
     "skills/engineering/domain-modeling/GLOSSARY-FORMAT.md": {
-      "sha256": "21dcc40cdec8e151a829b98ab1517c1867bc444e3665134a98c6983411996801",
+      "sha256": "479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6",
       "mode": 420
     },
     "skills/engineering/domain-modeling/SKILL.md": {
@@ -481,7 +490,7 @@
       "mode": 420
     },
     "skills/engineering/implement/SKILL.md": {
-      "sha256": "483bdc4ccf4ac31d86ac7beeaa0d0db80313e71e120bb8c59b3196ae5decd53d",
+      "sha256": "298fe87b7802b256604ee76339aa16bc4f3714acf7b0508d8f9de85eabfe5779",
       "mode": 420
     },
     "skills/engineering/implement/agents/openai.yaml": {
@@ -565,7 +574,7 @@
       "mode": 420
     },
     "skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md": {
-      "sha256": "6fdb3e9b00b7b0b115ecac3b1c00e3790f637f190abf598815368722c0a94692",
+      "sha256": "e1e8bb49fbc9db7b4d469e5b92bc8cdac9fff16829cbbd5c2f6b59b97792de54",
       "mode": 420
     },
     "skills/engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md": {
@@ -605,7 +614,7 @@
       "mode": 420
     },
     "skills/engineering/to-tickets/SKILL.md": {
-      "sha256": "56ec23c5b2782785d4e65bff9e315b6d3aeb4ef977c174a219e99489fada1995",
+      "sha256": "d952e2e773ace0bf72e06356d37e375f06e7e89c6071668699b3f6dffb3543c1",
       "mode": 420
     },
     "skills/engineering/to-tickets/agents/openai.yaml": {
@@ -649,7 +658,7 @@
       "mode": 420
     },
     "skills/in-progress/README.md": {
-      "sha256": "efd91909bfe816e0e16c24a77fabde91d4b9fe3eb1c453b556354c8e6af26c7a",
+      "sha256": "7a94032bdb61ea0811b26c9830bf7367cb74509967fe3df2c0e433850a503e19",
       "mode": 420
     },
     "skills/in-progress/animatic/FRAMES.md": {
@@ -717,11 +726,11 @@
       "mode": 420
     },
     "skills/in-progress/chief-of-staff/SKILL.md": {
-      "sha256": "f4c1d6533edece6b275155911cb627154a6b13e2bc19934f77330f3afdd07987",
+      "sha256": "1f508d8ebbdbad8704bb24c5016094897a4ebbfe5804e370434b5e5fbeb59c4a",
       "mode": 420
     },
     "skills/in-progress/chief-of-staff/agents/openai.yaml": {
-      "sha256": "c0f68ed9da6977adc97a791be3bb0830d301b2d27f9c635d92d6f325bffefb83",
+      "sha256": "711e33a57dfcf5fe5ea611f360e0b59a6b3aad4ef8bc5c229d566490d7303ab5",
       "mode": 420
     },
     "skills/in-progress/claude-handoff/SKILL.md": {
@@ -746,6 +755,38 @@
     },
     "skills/in-progress/loop-me/agents/openai.yaml": {
       "sha256": "b66fa10079957051be6a812f45e55b67ac394b71d5ba88349962b4c9205802c3",
+      "mode": 420
+    },
+    "skills/in-progress/perfect-docs/SKILL.md": {
+      "sha256": "77d954d095ec75db277ed4e5e90e619ec5951c4be85ab2acb063dc0406a8f2e2",
+      "mode": 420
+    },
+    "skills/in-progress/perfect-docs/agents/openai.yaml": {
+      "sha256": "74ca8cbf9638d07d8b88be028fb5e9435695402f24f6322d58a6fb3e7cb46221",
+      "mode": 420
+    },
+    "skills/in-progress/perfect-docs/examples.md": {
+      "sha256": "97da1794bd3fec31850570c818d5500849f2597ca2ca1aa61d811176b09d2e68",
+      "mode": 420
+    },
+    "skills/in-progress/perfect-docs/guides.md": {
+      "sha256": "e54d633cd0ff3121b221390e6000cd77f1d80eb315756a9c090cb55189ccc58c",
+      "mode": 420
+    },
+    "skills/in-progress/perfect-docs/learn.md": {
+      "sha256": "608a30158ee2fc69342f02939f277eec9cce53f6e4faf9e1dc72e06be76050c7",
+      "mode": 420
+    },
+    "skills/in-progress/perfect-docs/links.md": {
+      "sha256": "8832881e1bb4819351c9da37ba530c68a9b9f83649b5982cc1ac664a0bd6ea5f",
+      "mode": 420
+    },
+    "skills/in-progress/perfect-docs/reference.md": {
+      "sha256": "4b9521bc1ba3d82b004b6949eb1d95ce889c3044a50a8e8b74f93db2efae20ee",
+      "mode": 420
+    },
+    "skills/in-progress/perfect-docs/style.md": {
+      "sha256": "097f7f6b31f9593465f97ee313f9e602846a2e76f35db790b981c4d117fae472",
       "mode": 420
     },
     "skills/in-progress/setup-animatic/RENDERER.md": {
@@ -797,7 +838,7 @@
       "mode": 420
     },
     "skills/in-progress/software-factory/SKILL.md": {
-      "sha256": "8a3d04e2ebcf2f863a514784ee0307ef8fb53ac0892deb29b75a406c0c84de7b",
+      "sha256": "567326e926d5bab0548aad11effaa6aef3d4dfa1ed385af22413628f49a48285",
       "mode": 420
     },
     "skills/in-progress/software-factory/TICKET-TRACKERS.md": {
@@ -1015,11 +1056,11 @@
       "mode": 420
     },
     "skills/engineering/domain-modeling/ADR-FORMAT.md": {
-      "sha256": "944c92aa790e8fbdc9199640b170979abb8a34ba8d0fe18c2a01a63bce140ca0",
+      "sha256": "76f8be226ec34c6dbc298f6cdecade75f012b30001ff13cf0ca3a620761656b4",
       "mode": 420
     },
     "skills/engineering/domain-modeling/GLOSSARY-FORMAT.md": {
-      "sha256": "21dcc40cdec8e151a829b98ab1517c1867bc444e3665134a98c6983411996801",
+      "sha256": "479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6",
       "mode": 420
     },
     "skills/engineering/domain-modeling/SKILL.md": {
@@ -1039,7 +1080,7 @@
       "mode": 420
     },
     "skills/engineering/implement/SKILL.md": {
-      "sha256": "483bdc4ccf4ac31d86ac7beeaa0d0db80313e71e120bb8c59b3196ae5decd53d",
+      "sha256": "298fe87b7802b256604ee76339aa16bc4f3714acf7b0508d8f9de85eabfe5779",
       "mode": 420
     },
     "skills/engineering/implement/agents/openai.yaml": {
@@ -1123,7 +1164,7 @@
       "mode": 420
     },
     "skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md": {
-      "sha256": "6fdb3e9b00b7b0b115ecac3b1c00e3790f637f190abf598815368722c0a94692",
+      "sha256": "e1e8bb49fbc9db7b4d469e5b92bc8cdac9fff16829cbbd5c2f6b59b97792de54",
       "mode": 420
     },
     "skills/engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md": {
@@ -1163,7 +1204,7 @@
       "mode": 420
     },
     "skills/engineering/to-tickets/SKILL.md": {
-      "sha256": "56ec23c5b2782785d4e65bff9e315b6d3aeb4ef977c174a219e99489fada1995",
+      "sha256": "d952e2e773ace0bf72e06356d37e375f06e7e89c6071668699b3f6dffb3543c1",
       "mode": 420
     },
     "skills/engineering/to-tickets/agents/openai.yaml": {
@@ -1207,7 +1248,7 @@
       "mode": 420
     },
     "skills/in-progress/README.md": {
-      "sha256": "efd91909bfe816e0e16c24a77fabde91d4b9fe3eb1c453b556354c8e6af26c7a",
+      "sha256": "7a94032bdb61ea0811b26c9830bf7367cb74509967fe3df2c0e433850a503e19",
       "mode": 420
     },
     "skills/in-progress/animatic/FRAMES.md": {
@@ -1275,11 +1316,11 @@
       "mode": 420
     },
     "skills/in-progress/chief-of-staff/SKILL.md": {
-      "sha256": "f4c1d6533edece6b275155911cb627154a6b13e2bc19934f77330f3afdd07987",
+      "sha256": "1f508d8ebbdbad8704bb24c5016094897a4ebbfe5804e370434b5e5fbeb59c4a",
       "mode": 420
     },
     "skills/in-progress/chief-of-staff/agents/openai.yaml": {
-      "sha256": "c0f68ed9da6977adc97a791be3bb0830d301b2d27f9c635d92d6f325bffefb83",
+      "sha256": "711e33a57dfcf5fe5ea611f360e0b59a6b3aad4ef8bc5c229d566490d7303ab5",
       "mode": 420
     },
     "skills/in-progress/claude-handoff/SKILL.md": {
@@ -1304,6 +1345,38 @@
     },
     "skills/in-progress/loop-me/agents/openai.yaml": {
       "sha256": "b66fa10079957051be6a812f45e55b67ac394b71d5ba88349962b4c9205802c3",
+      "mode": 420
+    },
+    "skills/in-progress/perfect-docs/SKILL.md": {
+      "sha256": "77d954d095ec75db277ed4e5e90e619ec5951c4be85ab2acb063dc0406a8f2e2",
+      "mode": 420
+    },
+    "skills/in-progress/perfect-docs/agents/openai.yaml": {
+      "sha256": "74ca8cbf9638d07d8b88be028fb5e9435695402f24f6322d58a6fb3e7cb46221",
+      "mode": 420
+    },
+    "skills/in-progress/perfect-docs/examples.md": {
+      "sha256": "97da1794bd3fec31850570c818d5500849f2597ca2ca1aa61d811176b09d2e68",
+      "mode": 420
+    },
+    "skills/in-progress/perfect-docs/guides.md": {
+      "sha256": "e54d633cd0ff3121b221390e6000cd77f1d80eb315756a9c090cb55189ccc58c",
+      "mode": 420
+    },
+    "skills/in-progress/perfect-docs/learn.md": {
+      "sha256": "608a30158ee2fc69342f02939f277eec9cce53f6e4faf9e1dc72e06be76050c7",
+      "mode": 420
+    },
+    "skills/in-progress/perfect-docs/links.md": {
+      "sha256": "8832881e1bb4819351c9da37ba530c68a9b9f83649b5982cc1ac664a0bd6ea5f",
+      "mode": 420
+    },
+    "skills/in-progress/perfect-docs/reference.md": {
+      "sha256": "4b9521bc1ba3d82b004b6949eb1d95ce889c3044a50a8e8b74f93db2efae20ee",
+      "mode": 420
+    },
+    "skills/in-progress/perfect-docs/style.md": {
+      "sha256": "097f7f6b31f9593465f97ee313f9e602846a2e76f35db790b981c4d117fae472",
       "mode": 420
     },
     "skills/in-progress/setup-animatic/RENDERER.md": {
@@ -1355,7 +1428,7 @@
       "mode": 420
     },
     "skills/in-progress/software-factory/SKILL.md": {
-      "sha256": "8a3d04e2ebcf2f863a514784ee0307ef8fb53ac0892deb29b75a406c0c84de7b",
+      "sha256": "567326e926d5bab0548aad11effaa6aef3d4dfa1ed385af22413628f49a48285",
       "mode": 420
     },
     "skills/in-progress/software-factory/TICKET-TRACKERS.md": {
@@ -1511,6 +1584,16 @@
     {
       "revision": "f4413d9e642c3c1e274afdfad5d990ccf5552d10",
       "path": "skills/in-progress/constrain",
+      "license_sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+    },
+    {
+      "revision": "71009050da79506823464512ee76d71bbc014ce1",
+      "path": "skills/in-progress/animatic",
+      "license_sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+    },
+    {
+      "revision": "71009050da79506823464512ee76d71bbc014ce1",
+      "path": "skills/in-progress/setup-animatic",
       "license_sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
     }
   ]

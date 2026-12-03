@@ -98,6 +98,7 @@
 | `/matt-improve-codebase-architecture` | Matt Pocock source: improve codebase architecture guidance. |
 | `/matt-loop-me` | Matt Pocock source: loop me guidance. |
 | `/matt-migrate-to-shoehorn` | Matt Pocock source: migrate to shoehorn guidance. |
+| `/matt-perfect-docs` | Matt Pocock source: perfect docs guidance. |
 | `/matt-pr` | Matt Pocock source: pr guidance. |
 | `/matt-prototype` | Matt Pocock source: prototype guidance. |
 | `/matt-research` | Matt Pocock source: research guidance. |
@@ -230,10 +231,12 @@
 | `/dependency-maintenance` | Coordinate dependency roles and toolchain compatibility. |
 | `/effect-development` | Find version-matched Effect development guidance. |
 | `/jsdocs` | Document public APIs with checked runnable examples. |
+| `/launch-video` | Stage and render an explicitly requested T3 launch video. |
 | `/migration-guidance` | Maintain Effect's generated API migration reference. |
 | `/package-development` | Register and verify publishable workspace packages. |
 | `/performance-analysis` | Measure runtime and TypeScript compiler regressions. |
 | `/pull-requests` | Finalize a PR through the existing delivery owners. |
+| `/t3-workflows` | Work with explicitly requested durable T3 workflows. |
 | `/test-development` | Verify runtime behavior and public compiler contracts. |
 | `/test-t3-app` | Verify T3 Code web and desktop in isolated state. |
 | `/test-t3-mobile` | Verify T3 Code native clients through its Device panel. |

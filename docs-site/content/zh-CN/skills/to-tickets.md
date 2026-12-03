@@ -65,5 +65,5 @@ type: skill
 - [ ] <可观察标准>
 ```
 
-对于跟踪器中的工单，存在父工单时添加 `## Parent`，然后添加 `## What to build` 和 `## Acceptance criteria`。已设置原生阻塞关系时省略 `## Blocked by`；仅在回退方案中使用它，保证依赖关系只有一个事实来源。
+对于跟踪器中的工单，存在父工单时，在 `## Parent` 中写明其标题和跟踪器引用，然后添加 `## What to build` 和 `## Acceptance criteria`。已设置原生阻塞关系时省略 `## Blocked by`；仅在回退方案中使用它，保证依赖关系只有一个事实来源。
 不要内联实现细节。对于 `/prototype` 代码，添加指向其持久位置的上下文指针。

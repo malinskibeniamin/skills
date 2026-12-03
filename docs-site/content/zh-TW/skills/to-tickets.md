@@ -65,5 +65,5 @@ type: skill
 - [ ] <可觀察標準>
 ```
 
-追蹤器中的工單若有父工單，加入 `## Parent`，接著加入 `## What to build` 與 `## Acceptance criteria`。已設定原生阻塞關係時省略 `## Blocked by`；僅在替代方案中使用該區段，讓依賴關係只有一個事實來源。
+追蹤器中的工單若有父工單，在 `## Parent` 中寫明其標題及追蹤器參照，接著加入 `## What to build` 與 `## Acceptance criteria`。已設定原生阻塞關係時省略 `## Blocked by`；僅在替代方案中使用該區段，讓依賴關係只有一個事實來源。
 不要內聯實現細節。對於 `/prototype` 程式碼，新增指向其持久位置的上下文指標。

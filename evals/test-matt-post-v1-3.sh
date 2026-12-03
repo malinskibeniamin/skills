@@ -31,5 +31,5 @@ run_content_eval "$REPO_ROOT/teach/SKILL.md" 'position.*correct|correct.*positio
   "teaching avoids answer-position clues"
 run_content_eval "$REPO_ROOT/retro/SKILL.md" '[Tt]actical.*[Ss]trategic|[Ss]trategic.*[Tt]actical' \
   "retro separates task completion from future environment improvements"
-run_content_eval "$REPO_ROOT/README.md" '71009050da79506823464512ee76d71bbc014ce1' \
+run_content_eval "$REPO_ROOT/README.md" "$(jq -r .revision "$REPO_ROOT/vendor/mattpocock.lock.json")" \
   "README pins the reviewed upstream refresh"

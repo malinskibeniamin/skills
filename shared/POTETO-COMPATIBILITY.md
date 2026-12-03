@@ -52,9 +52,11 @@ keep their current behavior. [Inventory and source pin](../vendor/pstack.lock.js
 - Benny's source pack, templates, and setup flow are included. Only set up or
   enable live automation when requested, with its required integrations and
   upstream readiness checks. Vendoring does not install or enable automations.
-- Formal/statechart tools and video recaps remain explicit requests. Model results
-  need implementation replay and stated bounds; neither a chart nor a passing model
-  proves the real code. A source helper's automatic Java/TLC/mise installation,
+- Upstream formal-verifier setup, statecharts and video recaps remain explicit.
+  Ordinary feature proofs follow the [native Lean workflow](POTETO-NATIVE.md#lean-proofs).
+  For a requested Lean diagram, prefer the project's compatible toolchain or pass
+  the already-installed path from `harness-lean.sh path` as `LEAN_SYSROOT`.
+  A chart does not prove the shipped code. Upstream Java/TLC/mise installation,
   external rendering, Tailscale setup or webhook exposure needs its own authorization.
   Use exposed host tools and secret delivery instead of copying Cursor-only APIs.
 

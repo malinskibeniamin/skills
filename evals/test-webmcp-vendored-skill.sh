@@ -29,7 +29,8 @@ try:
 
     chrome_lock = json.loads((root / "vendor/chrome-webmcp.lock.json").read_text())
     assert chrome_lock["repository"] == "https://github.com/GoogleChromeLabs/webmcp-tools"
-    assert chrome_lock["revision"] == "a9d4cf1d34e94afc703a8988ace35cfb8904c4ee"
+    assert re.fullmatch(r"[0-9a-f]{40}", chrome_lock["revision"])
+    assert chrome_lock["revision"] in (root / "webmcp/CREDITS.md").read_text()
     assert chrome_lock["license"] == "Apache-2.0"
     chrome = root / "vendor/chrome-webmcp"
     actual = {p.relative_to(chrome).as_posix() for p in chrome.rglob("*") if p.is_file()}
@@ -50,7 +51,7 @@ try:
         mode = "100755" if path.stat().st_mode & 0o111 else "100644"
         assert mode == entry["mode"], f"Chrome Labs mode changed: {name}"
         inventory += f"{mode} blob {blob}\t{name}\n"
-    assert hashlib.sha256(inventory.encode()).hexdigest() == "263439588e0202ca75b14ef5af48ddaa38cbfa29d77a89e57e2f07c2e73d2eb4", "Chrome Labs inventory differs from pinned Git tree"
+    assert hashlib.sha256(inventory.encode()).hexdigest() == "dc2380fd453c2f15a2571ae77e443f797c73d726fae323ef869f550b01b281f9", "Chrome Labs inventory differs from pinned Git tree"
     assert "Apache License" in (chrome / "webmcp-skills/LICENSE").read_text()
 
     adapter = root / "webmcp/SKILL.md"

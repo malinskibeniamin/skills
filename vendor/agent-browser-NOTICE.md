@@ -1,7 +1,7 @@
 # Agent-browser skill suite
 
 Source: [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser),
-commit [`f85ed4d620c53ace7733a3b7eeef51e5f2532c83`](https://github.com/vercel-labs/agent-browser/tree/f85ed4d620c53ace7733a3b7eeef51e5f2532c83).
+commit [`6b86f23e8e453a7a4cc1a773824f32f628812881`](https://github.com/vercel-labs/agent-browser/tree/6b86f23e8e453a7a4cc1a773824f32f628812881).
 The snapshot retains all ten `skill-data/` skills, every skill-local reference and
 shell template, the `skills/agent-browser/` discovery stub, and the root
 [Apache-2.0 license](agent-browser/LICENSE). Upstream has no separate NOTICE file

@@ -15,6 +15,9 @@ from pathlib import Path, PurePosixPath
 
 REPOSITORY = "https://github.com/pingdotgg/t3code"
 ROOTS = (".agents/skills", ".repos/effect/.agents/skills", ".repos/effect-smol/.agents/skills")
+EXTRA_ROOT = "skills/t3-workflows"
+EXPLICIT_ONLY = {"launch-video", "t3-workflows"}
+INLINE_LINK = re.compile(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)|\]\((?P<target>[^)]+)\)")
 LICENSES = ("LICENSE", ".repos/effect/LICENSE", ".repos/effect-smol/LICENSE")
 METADATA = {
     "ai-docs": ("Maintain Effect's generated AI documentation", "Use when editing Effect's ai-docs/src or regenerating its LLMS.md. Not general documentation authoring."),
@@ -24,11 +27,13 @@ METADATA = {
     "contribution-triage": ("Assess contributions against trusted repository policy", "Use for contribution eligibility and authorized PR moderation against the target repository's policy. Not full code review or support diagnostics."),
     "dependency-maintenance": ("Coordinate dependency roles and toolchain compatibility", "Use when adding or moving dependencies or coordinating runtime, compiler, package-manager, image, patch, and native-build compatibility."),
     "effect-development": ("Find version-matched Effect development guidance", "Use when implementing or reviewing Effect compositions and patterns. For installation use effect-ts; for app migration use effect-v3-to-v4."),
+    "launch-video": ("Stage and render an explicitly requested T3 launch video", "Create launch videos from the real T3 Code app."),
     "jsdocs": ("Document public APIs with checked runnable examples", "Use when authoring or reviewing public TypeScript API JSDoc, examples, links, or documentation diagnostics."),
     "migration-guidance": ("Maintain Effect's generated API migration reference", "Use when maintaining Effect's v3-to-v4 migration annotations or generated reference. Not migrating an application."),
     "package-development": ("Register and verify publishable workspace packages", "Use when adding, renaming, moving, or publishing JavaScript workspace packages, including exports, dependencies, and packed contents."),
     "performance-analysis": ("Measure runtime and TypeScript compiler regressions", "Use for library runtime benchmarks or TypeScript compiler-cost measurements and regression thresholds. Not web interaction profiling."),
     "pull-requests": ("Finalize a PR through the existing delivery owners", "Use when finalizing a pull request or continuing an existing one; preserve the requested endpoint and draft state."),
+    "t3-workflows": ("Work with explicitly requested durable T3 workflows", "Author or operate durable T3 Code workflows."),
     "test-development": ("Verify runtime behavior and public compiler contracts", "Use when selecting runtime versus compiler-contract coverage, including inference, assignability, overloads, or displayed TypeScript types."),
     "test-t3-app": ("Verify T3 Code web and desktop in isolated state", "Use only in a T3 Code checkout for web or desktop verification through its built-in Browser panel, pairing recovery, and SQLite fixtures."),
     "test-t3-mobile": ("Verify T3 Code native clients through its Device panel", "Use only in a T3 Code checkout for native iOS or Android verification through its Device panel and returned AgentDevice command."),
@@ -72,7 +77,7 @@ def discover(payload):
         short, description = METADATA[name]
         skills.append({"name": name, "source": path, "description": description,
                        "short_description": short,
-                       "explicit_only": bool(re.search(r"^disable-model-invocation: true$", frontmatter[1], re.M))})
+                       "explicit_only": name in EXPLICIT_ONLY or bool(re.search(r"^disable-model-invocation: true$", frontmatter[1], re.M))})
     effect_roots = [root for root in ROOTS[1:] if any(path.startswith(root + "/") for path in payload)]
     if not skills or len(effect_roots) != 1:
         raise ValueError("Exactly one complete Effect skill root is required")
@@ -119,12 +124,13 @@ def linked_files(path, data):
             continue
         if fence:
             continue
-        for target in re.findall(r"\]\(([^)]+)\)", line):
-            if target.startswith("#") or re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target):
+        for match in INLINE_LINK.finditer(line):
+            target = match["target"]
+            if target is None or target.startswith("#") or re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target):
                 continue
             target = target.strip("<>").split("#", 1)[0].split(" ", 1)[0]
             resolved = posixpath.normpath(posixpath.join(posixpath.dirname(path), target))
-            if resolved.startswith(("../", "/")):
+            if resolved == ".." or resolved.startswith(("../", "/")):
                 raise ValueError(f"Support link escapes upstream repository: {path} -> {target}")
             targets.append(resolved)
     return targets
@@ -139,7 +145,7 @@ def read_snapshot(source, revision):
             if PurePosixPath(name).is_absolute() or ".." in PurePosixPath(name).parts:
                 raise ValueError(f"Unsafe upstream path: {name}")
             entries[name] = header.decode().split()
-    selected = {p for p in entries if p in LICENSES or any(p.startswith(root + "/") for root in ROOTS)}
+    selected = {p for p in entries if p in LICENSES or any(p.startswith(root + "/") for root in (*ROOTS, EXTRA_ROOT))}
     pending = list(selected)
     payload = {}
     while pending:
@@ -165,8 +171,8 @@ def read_snapshot(source, revision):
                     fence = marker[1][0] if fence is None else None if marker[1][0] == fence else fence
                 elif not fence:
                     def rebase_link(match):
-                        target = match[1]
-                        if target.startswith("#") or re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target):
+                        target = match["target"]
+                        if target is None or target.startswith("#") or re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target):
                             return match[0]
                         resolved = next(references)
                         is_file = resolved in entries
@@ -175,7 +181,7 @@ def read_snapshot(source, revision):
                         fragment = "#" + target.split("#", 1)[1] if "#" in target else ""
                         kind = "blob" if is_file else "tree"
                         return f"]({REPOSITORY}/{kind}/{revision}/{resolved}{fragment})"
-                    line = re.sub(r"\]\(([^)]+)\)", rebase_link, line)
+                    line = INLINE_LINK.sub(rebase_link, line)
                 lines.append(line)
             data = (f"<!-- Pinned policy reference; original bytes: {PurePosixPath(path).name}.upstream -->\n\n" + "".join(lines)).encode()
         payload[path] = (data, int(mode[-3:], 8))

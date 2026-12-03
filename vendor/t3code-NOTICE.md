@@ -1,7 +1,7 @@
 # T3 Code and Effect skill snapshot
 
-All 16 skills and every file inside their skill directories are copied unchanged
-from [pingdotgg/t3code at d899bdd](https://github.com/pingdotgg/t3code/tree/d899bddfa2a6f824411eaae10fb7a8fa0a37bbb7).
+All 18 skills and every file inside their skill directories are copied unchanged
+from [pingdotgg/t3code at e0661db](https://github.com/pingdotgg/t3code/tree/e0661db2c851d1c8c2f126d37c40dc3e665e5ec6).
 The [lock](t3code-skills.lock.json) records full revision, file digests, executable
 modes and the complete skill inventory. This is a skill snapshot, not a runnable
 T3 or Effect checkout. The local [compatibility contract](../shared/T3CODE-SKILLS.md)
@@ -9,14 +9,18 @@ adapts it without editing upstream bytes.
 
 ## Sources and licenses
 
-- Three project skills: `.agents/skills` in T3 Code. Retain the
+- Five T3 skills: four under `.agents/skills` and the host-facing
+  `skills/t3-workflows`. Retain the
   [T3 MIT license](t3code/LICENSE), copyright 2026 T3 Tools Inc.
 - Thirteen reference skills: `.repos/effect/.agents/skills` in the same T3
-  revision. T3's [reference configuration](https://github.com/pingdotgg/t3code/blob/d899bddfa2a6f824411eaae10fb7a8fa0a37bbb7/scripts/lib/reference-repos.ts)
+  revision. T3's [reference configuration](https://github.com/pingdotgg/t3code/blob/e0661db2c851d1c8c2f126d37c40dc3e665e5ec6/scripts/lib/reference-repos.ts)
   identifies [Effect-TS/effect](https://github.com/Effect-TS/effect) as their origin.
   Retain the [Effect MIT license](t3code/.repos/effect/LICENSE), copyright
   2023 Effectful Technologies Inc. The T3 commit pins these exact copied bytes;
   it is not a claim about Effect's current main branch.
+- Launch-video fonts retain their separate SIL OFL 1.1 terms:
+  [Inter](t3code-inter-OFL.txt) and
+  [JetBrains Mono](stack-diagram/skills/stack-diagram/assets/fonts/OFL-JetBrainsMono.txt).
 - The snapshot also carries the contribution skill's directly linked T3 policy/support
   documents. Markdown originals retain a `.upstream` suffix; the readable copies
   rebase relative links to that same commit rather than importing the full app.
@@ -30,7 +34,8 @@ does not install a Browser panel, Device panel, server, mobile client or automat
 
 Marginal usefulness for this harness, judged by portability, missing coverage and
 overlap with existing owners; not measured effectiveness or invocation frequency.
-All 16 ship as requested. Rank guides selection, not availability.
+Rank guides selection, not availability. Launch video and durable workflows
+are separate explicit-only capabilities.
 
 | Rank | Skill | Why |
 |---:|---|---|
@@ -63,7 +68,7 @@ explicit host metadata/compatibility review before import.
 ```sh
 python3 scripts/vendor-t3code-skills.py \
   --source /path/to/t3code \
-  --revision d899bddfa2a6f824411eaae10fb7a8fa0a37bbb7
+  --revision e0661db2c851d1c8c2f126d37c40dc3e665e5ec6
 bash scripts/generate-skill-catalog.sh
 python3 scripts/vendor-t3code-skills.py --check
 bash evals/run.sh t3code-vendored-skills

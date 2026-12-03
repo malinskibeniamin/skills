@@ -42,6 +42,8 @@ replacing it with source instructions. The lock records the complete mapping.
   `work-automation-kit`.
 - Other mapped skills keep their unprefixed owner, including `pr`, `implement-spec`,
   `tdd`, research, diagnosis, architecture, planning, handoff and writing workflows.
+- For `perfect-docs`, load [docs](../docs/SKILL.md) first. Its docs-site branch
+  selects upstream guidance without replacing the local authoring or audit endpoint.
 - A source skill without a local owner uses its explicit-only `/matt-...` adapter
   under these compatibility rules. This does not install its tools or automation.
 
@@ -72,7 +74,7 @@ them grants no provisioning, automated triggers or merge permission.
 
 ## Animatic video pipeline
 
-`animatic` and `setup-animatic` are draft sources with unprefixed
+`animatic` and `setup-animatic` are retained supplements with unprefixed
 [video](../animatic/SKILL.md) and [setup](../setup-animatic/SKILL.md) owners. Both
 namespaced adapters route through those owners. Load the complete upstream skill
 and its local references there; the renderer and voice helpers resolve from the
@@ -86,8 +88,7 @@ paid/network speech needs the applicable data-sharing and spending scope.
   user-confirmed allowlists for one tool, with inline Community/Usage research
   unless delegation is authorized. Preserve existing lint engines, suppression
   controls and stricter checks; baseline only the newly agreed rules. Vendoring
-  creates no restrictions. The draft is a supplemental pin so the existing
-  animatic source and its reviewed patches remain intact.
+  creates no restrictions. The draft is a separate supplemental pin.
 
 - `git-guardrails-claude-code`: enter only for an explicit hook-installation request.
   Scope project versus global settings, preserve existing hooks and verify behavior.

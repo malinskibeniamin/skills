@@ -2,6 +2,7 @@
 """Exercise the staged plugin and its command-hook protocol without credentials."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -64,6 +65,7 @@ class PluginTest(unittest.TestCase):
         self.assertIn("mainAgent: false", reviewer)
         self.assertNotIn("run_command", reviewer)
         self.assertTrue((self.bundle / "source/tdd/SKILL.md").is_file())
+        self.assertTrue(os.access(self.bundle / "source/scripts/harness-lean.sh", os.X_OK))
         self.assertFalse(any(path.is_symlink() for path in self.bundle.rglob("*")))
 
     def test_shell_denial_rewrite_and_allow(self):

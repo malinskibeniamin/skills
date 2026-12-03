@@ -28,6 +28,8 @@ type: skill
 3. 上游指导与兼容性规则不一致时，采用兼容性规则。阅读
    [沟通规则](https://github.com/malinskibeniamin/skills/blob/main/shared/communication.md)，了解首次阅读的结构和作者意图。
 
+编写库文档站点时，查阅固定版本的 [Perfect Docs](https://github.com/malinskibeniamin/skills/blob/main/vendor/mattpocock/upstream/skills/in-progress/perfect-docs/SKILL.md)，了解快速入门、概念顺序、指南和 API 覆盖。沿用现有章节名称和检查；验证改动的示例和重定向，不要把局部修改扩展为迁移整个站点。
+
 ## 撰写或审查 [#write-or-review]
 
 1. 明确读者、所需文档、来源证据和最终目标。沿用

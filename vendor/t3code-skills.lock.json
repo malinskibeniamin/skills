@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/pingdotgg/t3code",
-  "revision": "d899bddfa2a6f824411eaae10fb7a8fa0a37bbb7",
+  "revision": "e0661db2c851d1c8c2f126d37c40dc3e665e5ec6",
   "skills": [
     {
       "name": "contribution-triage",
@@ -8,6 +8,13 @@
       "description": "Use for contribution eligibility and authorized PR moderation against the target repository's policy. Not full code review or support diagnostics.",
       "short_description": "Assess contributions against trusted repository policy",
       "explicit_only": false
+    },
+    {
+      "name": "launch-video",
+      "source": ".agents/skills/launch-video/SKILL.md",
+      "description": "Create launch videos from the real T3 Code app.",
+      "short_description": "Stage and render an explicitly requested T3 launch video",
+      "explicit_only": true
     },
     {
       "name": "test-t3-app",
@@ -113,15 +120,118 @@
       "description": "Use when importing or updating checked-in third-party code, skills, assets, registries, schemas, or generated snapshots.",
       "short_description": "Update vendored assets with pinned provenance and licenses",
       "explicit_only": false
+    },
+    {
+      "name": "t3-workflows",
+      "source": "skills/t3-workflows/SKILL.md",
+      "description": "Author or operate durable T3 Code workflows.",
+      "short_description": "Work with explicitly requested durable T3 workflows",
+      "explicit_only": true
     }
   ],
   "files": {
     ".agents/skills/contribution-triage/SKILL.md": {
-      "sha256": "5ded101ea2aa6a32da0a73387e3c3ff117828508638f4a5c916d62419add526e",
+      "sha256": "7225e38f42bbad51ec91cbdffe2d0e53da2dea0717e11f9eb13528945d4db780",
+      "mode": 420
+    },
+    ".agents/skills/launch-video/SKILL.md": {
+      "sha256": "90f4ebc41c190c9652c02d144809fe31c67cf68a7a3f94da7d3f0c1650e20763",
+      "mode": 420
+    },
+    ".agents/skills/launch-video/assets/inter.woff2": {
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+      "mode": 420
+    },
+    ".agents/skills/launch-video/assets/jbmono.woff2": {
+      "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e",
+      "mode": 420
+    },
+    ".agents/skills/launch-video/assets/kit.js": {
+      "sha256": "5461d277f3efc36f9c3341ed6998053de722129436bae4b2982795a579645bfc",
+      "mode": 420
+    },
+    ".agents/skills/launch-video/assets/tablet-mask.png": {
+      "sha256": "80a3dd4ff0b334056dc24b420cba9fbafb2c62a74f88cdd490ff0298a881edbd",
+      "mode": 420
+    },
+    ".agents/skills/launch-video/scripts/capture.mjs": {
+      "sha256": "a8dfd486dee4a9628db469662862a56334a762d9f01bcd0dedde924526cd341f",
+      "mode": 493
+    },
+    ".agents/skills/launch-video/scripts/chrome.mjs": {
+      "sha256": "ed651e7f04b228b5c6b839b7893aa8c87615df36582b96c7f39e477434888692",
+      "mode": 420
+    },
+    ".agents/skills/launch-video/scripts/cut.mjs": {
+      "sha256": "a8038233f0dad896d279538f678bc5b6e2565b5a605d3587021e8fc2794331b8",
+      "mode": 420
+    },
+    ".agents/skills/launch-video/scripts/fake-claude.mjs": {
+      "sha256": "7f1244d2b1d472956ea675ae5cad3c529237cb07d53852966044af7a7064647e",
+      "mode": 493
+    },
+    ".agents/skills/launch-video/scripts/find.mjs": {
+      "sha256": "46092659e87bf5cf9dc11afd7079ccc6af7dd32aff1a22ea8abf32e699a404c0",
+      "mode": 420
+    },
+    ".agents/skills/launch-video/scripts/mobile-composite.sh": {
+      "sha256": "132e178321eef9d132c2779f2d5446ce93368b1e17eae7099eb0055b186838a4",
+      "mode": 493
+    },
+    ".agents/skills/launch-video/scripts/new.sh": {
+      "sha256": "0ac0efacfd5b11640cda54df0ccd0e54ef1e12e66c80ae700050a4fae91d5937",
+      "mode": 493
+    },
+    ".agents/skills/launch-video/scripts/phone-3d.mjs": {
+      "sha256": "a6a1bdc23e600fdc7df00bf0693c7ad45c0a88e0f72506411c5addb161c3904e",
+      "mode": 420
+    },
+    ".agents/skills/launch-video/scripts/render.sh": {
+      "sha256": "3f3e9e5cd7bd0f41b134afad47ae4955a08b2ccdbf3960e207c0cd1b74627c4e",
+      "mode": 493
+    },
+    ".agents/skills/launch-video/scripts/sheet.sh": {
+      "sha256": "1a5e44a10eac26c9e72860d131a9869936015fb3b99654e8a8dff45a225482b8",
+      "mode": 493
+    },
+    ".agents/skills/launch-video/scripts/snapshot.mjs": {
+      "sha256": "1f6defa244b46007abecf08b397c4aa4ebde1a2a8c54269cd88bd5fc25d27e35",
+      "mode": 420
+    },
+    ".agents/skills/launch-video/scripts/stage-env.mjs": {
+      "sha256": "f2077d78594de02c9da133202f4ecddea3f82048d953a99b715df05c6b51c3fc",
+      "mode": 420
+    },
+    ".agents/skills/launch-video/stagings/linked-environments/drive.mjs": {
+      "sha256": "f1ffd4248eaed5456235fac40bdb20e4368eb947ec9f52f97f35c6fa0f69c9dd",
+      "mode": 420
+    },
+    ".agents/skills/launch-video/stagings/linked-environments/serve.mjs": {
+      "sha256": "de3c7a8d933c82dfaf8399fbace705513c576f914a53aaa5d1dcc547e89708b8",
+      "mode": 420
+    },
+    ".agents/skills/launch-video/stagings/linked-environments/story.html": {
+      "sha256": "586da7445238e38a77a1fe881a115c03fd48d03e28692e60bacb2d97d5517410",
+      "mode": 420
+    },
+    ".agents/skills/launch-video/stagings/mobile-2.4/serve.mjs": {
+      "sha256": "97aab355590cec2507554699feba4568a22be0a3755c2aa4c57dcf0a4bddeacb",
+      "mode": 420
+    },
+    ".agents/skills/launch-video/stagings/mobile-2.4/story.html": {
+      "sha256": "b7fda664e1892268d8ee271c2c253e20c370774bfa483af748fc5e477e837780",
+      "mode": 420
+    },
+    ".agents/skills/launch-video/template/real.html": {
+      "sha256": "806647f58c7fab7bd9b0530c1d48b6e1cee31f709a3c4c23ab32234e7a3653f0",
+      "mode": 420
+    },
+    ".agents/skills/launch-video/template/story.html": {
+      "sha256": "0cf6b094b8b74566a890c8ed18660836b02ef595ff67272ae6e0c916c58fe38b",
       "mode": 420
     },
     ".agents/skills/test-t3-app/SKILL.md": {
-      "sha256": "d99d42723e430d0fc66e9e4429fd4e06e67535cf237abbc190588f945dbef966",
+      "sha256": "ea0530e4f423079766fd2da264d855ae88bf84b9475239ef26282f91935a76f0",
       "mode": 420
     },
     ".agents/skills/test-t3-app/agents/openai.yaml": {
@@ -133,7 +243,7 @@
       "mode": 420
     },
     ".agents/skills/test-t3-mobile/SKILL.md": {
-      "sha256": "71615107075b0b47358a449a85cc61c4c6093862b149c2d2d15138af3941c9f9",
+      "sha256": "d84ef352737f43303da0daf4a76a24ccc4cdf0e5c39bb7ee63f21bc86a8be12e",
       "mode": 420
     },
     ".agents/skills/test-t3-mobile/agents/openai.yaml": {
@@ -148,24 +258,28 @@
       "sha256": "9de7044cba1b2323ca27dbc1ab1d6cceca492efcdc6860a9a412b6b3f337545f",
       "mode": 420
     },
+    ".github/VOUCHED.td": {
+      "sha256": "447e4b3ba2de5e376d91fb5b4499f69bc01d143a8f2c1ce13f2a09007ed30d85",
+      "mode": 420
+    },
     ".github/triage/PLAYBOOK.md": {
-      "sha256": "c4ccf863d4a5edeec2cf57b7c3470af0155cac2657f9a78d83cccb969c35b89a",
+      "sha256": "b9a359ced9b3a8de444af77e389ad9586b7cd859bda07ed560141495b2ab8dfd",
       "mode": 420
     },
     ".github/triage/PLAYBOOK.md.upstream": {
-      "sha256": "abb8d314e8e7ea67b8c619bb045ecd3095b6114601f21cbb4625e1807f626ccf",
+      "sha256": "9c9d0b2fe98f392708fbf9ceffb9d691e2a6333540b790983397fbc7cd01a805",
       "mode": 420
     },
     ".github/workflows/pr-limits.yml": {
-      "sha256": "fbd9cab172470a31f199b3355dc03d34bda2f7fd983c64f541dc10d443e0fcd6",
+      "sha256": "03f2c6cf599c6501e34a9688cb6a3960f9abb40a7860b1ff3f75ab9038b2d37e",
       "mode": 420
     },
     ".repos/effect/.agents/AGENTS.md": {
-      "sha256": "5613edd4a86323782f7251d844d3a1ca0812aa5f4626445e2fd86bd2f9bb5290",
+      "sha256": "93e00f407756a382247cb6d9f9edb3e2e96a669db5e3475961c7c2f24027e757",
       "mode": 420
     },
     ".repos/effect/.agents/AGENTS.md.upstream": {
-      "sha256": "cb52fe0b982216b35c402013f5ed055de8414193a604a90554975179e46b464f",
+      "sha256": "bdb646db662635e39cfcafc8de3ff3d59326a0f14171b8459f71251526271466",
       "mode": 420
     },
     ".repos/effect/.agents/skills/ai-docs/SKILL.md": {
@@ -217,7 +331,7 @@
       "mode": 420
     },
     ".repos/effect/.agents/skills/jsdocs/declarations.md": {
-      "sha256": "6d05355682ddf19f977a6c48313a80b0fd625e50fd4784086c21f878508355d0",
+      "sha256": "d96a2bfaa684dad099146fc689272f1aed97d3ac0059a3763128385c205465f2",
       "mode": 420
     },
     ".repos/effect/.agents/skills/jsdocs/examples.md": {
@@ -297,15 +411,19 @@
       "mode": 420
     },
     "CONTRIBUTING.md": {
-      "sha256": "40dec54f0625803c0423d4dad97fd218c6c8fd8b1b7d003a0c5e5a70588ce32d",
+      "sha256": "764e6136eacc5431b501b36c3fbe075a346a688725618b5c182e5bb183a08a4f",
       "mode": 420
     },
     "CONTRIBUTING.md.upstream": {
-      "sha256": "4ee337571cb67cc5b3cdf052ecabbec8826a5e1e5f72f366e19b662e38ccb835",
+      "sha256": "f045651aaae5c57d1244f854952780442cd9d5ce2df02557d9f2bb3d6e32c3db",
       "mode": 420
     },
     "LICENSE": {
       "sha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43",
+      "mode": 420
+    },
+    "skills/t3-workflows/SKILL.md": {
+      "sha256": "441f8f016640cb563cd2697628d6337d24d1db2734df30de072f3ec1b5953cc5",
       "mode": 420
     }
   }

@@ -1,7 +1,7 @@
 # Stack-diagram source and refresh
 
 The complete skill from [caru-ini/stack-diagram](https://github.com/caru-ini/stack-diagram)
-is pinned to [commit `9175bde8449cc8f5390d6eb72ecc2e1f5bfe21f3`](https://github.com/caru-ini/stack-diagram/tree/9175bde8449cc8f5390d6eb72ecc2e1f5bfe21f3).
+is pinned to [commit `1b375941783ff0b1503b91afa079cdf59a966523`](https://github.com/caru-ini/stack-diagram/tree/1b375941783ff0b1503b91afa079cdf59a966523).
 All 19 skill-local files plus the root LICENSE are copied byte-for-byte: entrypoint,
 references, four Python helpers, HTML template, generic pictograms and bundled fonts.
 Upstream promotional screenshots, README, workflow and Git configuration are excluded;
@@ -43,7 +43,7 @@ and network sources before selecting a new full SHA. Then use a separate clone:
 git clone https://github.com/caru-ini/stack-diagram /tmp/stack-diagram-upstream
 python3 scripts/vendor-stack-diagram.py \
   --source /tmp/stack-diagram-upstream \
-  --revision 9175bde8449cc8f5390d6eb72ecc2e1f5bfe21f3
+  --revision 1b375941783ff0b1503b91afa079cdf59a966523
 bash scripts/generate-skill-catalog.sh
 bash evals/run.sh stack-diagram-vendored-skills
 ```

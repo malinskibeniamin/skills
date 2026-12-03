@@ -21,7 +21,7 @@ Run inside [Claude Code](https://docs.anthropic.com/en/docs/claude-code) session
 /reload-plugins
 ```
 
-Three commands. Skills, hooks, agents activate immediately. Done.
+Skills, hooks and agents become available after reload.
 
 **Recommended: rtk** (output-compression proxy, ~60-90% token savings on git/cargo/test/gh):
 
@@ -87,7 +87,7 @@ See the [mod README](plugins/frontend-skills-mods/README.md) for verification an
 brew upgrade --cask codex
 codex features enable plugins
 codex features enable hooks
-codex plugin marketplace add malinskibeniamin/skills --ref v4.45.2
+codex plugin marketplace add malinskibeniamin/skills --ref v4.45.3
 codex plugin marketplace upgrade skills
 codex plugin add frontend-skills@skills
 ```
@@ -98,6 +98,26 @@ Optional: [review/fix presets](docs/CODEX-PRESETS.md) for Codex CLI 0.164.0.
 Export reusable prompts and a review-model shortcut from this checkout without changing personal configuration or permissions.
 
 **Gemini 4 in T3 Code (Antigravity ACP)** - build the opt-in [Antigravity workspace plugin](docs/ANTIGRAVITY.md) for Neon, Carbon, or Hydrogen. See the guide for setup, coverage, and the live verification checklist.
+
+### Lean for feature verification
+
+The installed harness routes durable feature invariants to Lean when a proof adds
+coverage that tests alone cannot provide. Existing project toolchains and tests
+stay authoritative. No new CI gate, project dependency, shell-profile changes
+or startup download.
+
+On macOS/Linux (arm64 or x86_64), the release updater preloads the pinned
+[Lean 4 toolchain](https://github.com/leanprover/lean4/releases/tag/v4.34.1)
+when updating a selected host. For a fresh install, stage and preload with
+`bash scripts/update-released-skills.sh --lean`, then register the staged
+marketplace below. Direct marketplace installs carry the same provisioner
+and fetch Lean at the first eligible proof, not at session start. The default
+cache is `${XDG_CACHE_HOME:-$HOME/.cache}/frontend-skills/lean`; the first
+download is about 550 MiB. The installer needs HTTPS, a tar with zstd support, and a few GiB of disk space.
+Use `--without-lean` to skip the updater preload or `SKILLS_LEAN_AUTO_INSTALL=0`
+to disable first-use downloads. A cached toolchain still works offline.
+
+See the [consumer proof workflow](shared/POTETO-NATIVE.md#lean-proofs).
 
 ### Releases and automatic updates
 
@@ -119,7 +139,7 @@ the existing Ubuntu eval a required, current-base check in repository settings.
 No scheduled local client publishes tags, and release jobs do not write `main`.
 
 For unattended plugin updates, run the following first to stage the latest published tag
-in `~/.local/state/frontend-skills-release/source` (no installation):
+in `~/.local/state/frontend-skills-release/source` (no installation without an option):
 
 ```bash
 bash scripts/update-released-skills.sh
@@ -621,9 +641,9 @@ agent-evals/capability-probes/run.sh --dry
 
 **Automatic refresh:** [Daily priority skill updates](shared/priority-skill-updates.md) fetch pstack, Matt Pocock, T3 Code, tstack and Emil into one guarded draft PR. Local owners stay intact; compatibility blockers remain visible and nothing auto-merges.
 
-The complete [mattpocock/skills](https://github.com/mattpocock/skills) suite is vendored locally: **42 skills** (41 at the base plus the `/constrain` draft supplement), including engineering, productivity, misc and in-progress skills, plus every skill-local reference, helper and asset. The source snapshot is pinned to [upstream `71009050`](https://github.com/mattpocock/skills/tree/71009050da79506823464512ee76d71bbc014ce1) in [the inventory lock](vendor/mattpocock.lock.json), with SHA-256 digests, executable modes and the upstream MIT license. [Reviewed import-time helper patches](vendor/mattpocock-NOTICE.md#reviewed-helper-patches) isolate voice calibration, reject failed speech takes and refresh custom HTML assets; the lock retains both upstream and patched digests. Nothing needs installing from the upstream repository. This pin includes the draft `/animatic` and `/setup-animatic` pipeline; its runtime tooling is installed only during a separately authorized setup/build.
+The complete [mattpocock/skills](https://github.com/mattpocock/skills) suite is vendored locally: **43 skills** (40 at the main pin and three retained supplements), including engineering, productivity, misc and in-progress skills, plus every skill-local reference, helper and asset. The source snapshot is pinned to [upstream `fe3b143d`](https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643) in [the inventory lock](vendor/mattpocock.lock.json), with SHA-256 digests, executable modes and the upstream MIT license. [Reviewed import-time helper patches](vendor/mattpocock-NOTICE.md#reviewed-helper-patches) isolate voice calibration, reject failed speech takes and refresh custom HTML assets; the lock retains both upstream and patched digests. Nothing needs installing from the upstream repository. The upstream-removed `/animatic` and `/setup-animatic` remain pinned supplements for their existing local owners; its runtime tooling is installed only during a separately authorized setup/build.
 
-Every source skill is available through an explicit-only `/matt-<upstream-name>` adapter, including previously omitted experiments and misc tools. Existing unprefixed skills keep their local workflow owners and invocation policies; `pr` remains registered, with its full source and Dex Horthy's `show-me` credits included. Existing skills are reconciled with the refresh rather than overwritten. [Host compatibility](shared/MATT-POCOCK.md) preserves toolchains, delivery endpoints and explicit authorization; vendoring starts no agents, hooks or schedules. Skills removed upstream, such as `resolving-merge-conflicts`, remain retired.
+Every source skill is available through an explicit-only `/matt-<upstream-name>` adapter, including previously omitted experiments and misc tools. Existing unprefixed skills keep their local workflow owners and invocation policies; `pr` remains registered, with its full source and Dex Horthy's `show-me` credits included. Existing skills are reconciled with the refresh rather than overwritten. [Host compatibility](shared/MATT-POCOCK.md) preserves toolchains, delivery endpoints and explicit authorization; vendoring starts no agents, hooks or schedules. `/resolving-merge-conflicts` remains retired.
 
 `/animatic` produces narrated still-frame MP4s from a topic or PR; `/setup-animatic` chooses and tests its voice, renderer, style and stitcher. These remain upstream experiments. [Local video boundaries](animatic/SKILL.md) keep uploads explicit, dependency caches scoped, and secret values out of config; [setup](setup-animatic/SKILL.md) saves tested per-repo choices. This import does not configure the machine or automatically add videos to PRs.
 
@@ -686,11 +706,11 @@ host adapter is registered; no browser, runtime dependency or connector is insta
 
 `/cli-for-agents` adds Cursor's guidance for non-interactive, composable CLIs through a host-safe adapter. [Pinned sources, licenses, selection, and refresh](shared/CURSOR-SKILLS-CREDITS.md) cover the Cursor recheck; provider-specific integrations and duplicate workflows remain unregistered.
 
-The **complete [Poteto/pstack](https://github.com/cursor/plugins/tree/main/pstack) stack** is vendored: all **62 skills** from pstack **0.15.48**, including the 3 Benny skills, plus mode playbooks, references, agents, scripts, templates, guide assets, and the MIT license. The byte-exact source is pinned to [`005d8f6e8ec057b738adcd08a08b30db0478402d`](https://github.com/cursor/plugins/tree/005d8f6e8ec057b738adcd08a08b30db0478402d/pstack) in [`vendor/pstack.lock.json`](vendor/pstack.lock.json).
+The **complete [Poteto/pstack](https://github.com/cursor/plugins/tree/main/pstack) stack** is vendored: all **62 skills** from pstack **0.15.50**, including the 3 Benny skills, plus mode playbooks, references, agents, scripts, templates, guide assets, and the MIT license. The byte-exact source is pinned to [`ee0b0d82edfc0b352f78943a4703b7866d0f98e6`](https://github.com/cursor/plugins/tree/ee0b0d82edfc0b352f78943a4703b7866d0f98e6/pstack) in [`vendor/pstack.lock.json`](vendor/pstack.lock.json).
 
 Use `/poteto-in-your-own-words` to hear the agent's understanding of your goal and problem before work starts. Use `/poteto-reframe` to learn the terms experts use for your problem and get a rewritten description backed by real examples. Both are explicit-only in Claude Code and Codex.
 
-The packaged stack includes `/poteto-statechart` and `/poteto-ketchup-video`, including statechart scripts and fixtures. Both remain explicit-only; importing them runs no verifier, renderer, setup or installer.
+The packaged stack includes `/poteto-statechart` and `/poteto-ketchup-video`, including statechart scripts and fixtures. Both remain explicit-only; importing them runs nothing. The native Lean proof path above does not require invoking a Poteto skill.
 
 Existing lifecycle, design, domain, planning, testing, verification, review, diagnosis, impact, research, writing and setup skills load scoped [native Poteto adaptations](shared/POTETO-NATIVE.md). Every source skill has an owner path; no extra `/poteto-*` invocation is needed for the adapted guidance. Complete upstream workflows retain their explicit invocation policy, and delegation/setup remains opt-in. The routing check proves links and coverage, not agent adherence.
 
@@ -750,9 +770,9 @@ and explicitly invoked v3-to-v4 migrations. Upstream revision, refresh sources,
 local adaptations, and the MIT notice live in
 [shared/EFFECT-SKILLS-CREDITS.md](shared/EFFECT-SKILLS-CREDITS.md).
 
-All **16 skills from T3 Code's reviewed checkout** ship as local adapters with
+All **18 skills from T3 Code's reviewed checkout** ship as local adapters with
 unchanged upstream instructions, references, helpers and MIT licenses. The source
-is pinned at [`d899bdd`](https://github.com/pingdotgg/t3code/tree/d899bddfa2a6f824411eaae10fb7a8fa0a37bbb7)
+is pinned at [`e0661db`](https://github.com/pingdotgg/t3code/tree/e0661db2c851d1c8c2f126d37c40dc3e665e5ec6)
 in [the snapshot lock](vendor/t3code-skills.lock.json).
 
 - CI and imports: `/ci-maintenance`, `/vendored-assets`.
@@ -762,6 +782,7 @@ in [the snapshot lock](vendor/t3code-skills.lock.json).
 - Effect: `/effect-development`, `/migration-guidance`, `/ai-docs`. The latter two
   maintain Effect's own generated references, not application migrations or prose.
 - T3-specific work: `/contribution-triage`, `/test-t3-app`, `/test-t3-mobile`.
+- Explicit only: `/launch-video` and `/t3-workflows`; importing them runs nothing.
 
 The [host contract](shared/T3CODE-SKILLS.md) keeps existing TDD, upgrade, performance,
 release and review owners. Browser/Device tools remain T3-only, and moderation requires

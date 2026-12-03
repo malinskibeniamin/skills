@@ -209,6 +209,16 @@ class T3CodeSyncTest(unittest.TestCase):
         self.assertEqual(list(outside.iterdir()), [])
         self.assertEqual(self.snapshot(), before)
 
+    def test_inline_markdown_examples_are_not_support_links(self):
+        import runpy
+
+        linked_files = runpy.run_path(str(SCRIPT))["linked_files"]
+        prose = b"`![...](/abs/path.mp4)` and ``[x](../../example) with `ticks` `` plus [real](guide.md)"
+        self.assertEqual(linked_files("skills/example/SKILL.md", prose), ["skills/example/guide.md"])
+        for target in ("/abs/path.mp4", "../../../outside", "../../.."):
+            with self.subTest(target=target), self.assertRaisesRegex(ValueError, "escapes"):
+                linked_files("skills/example/SKILL.md", f"[real]({target})".encode())
+
     def test_unadapted_new_skill_does_not_partially_refresh(self):
         self.assertEqual(self.install().returncode, 0)
         self.write(self.source, ".agents/skills/unreviewed/SKILL.md", "---\nname: unreviewed\ndescription: New upstream capability.\n---\nBody\n")
