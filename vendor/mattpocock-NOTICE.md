@@ -78,6 +78,9 @@ inputs. Fetch into a temporary source checkout without changing the host's remot
 ```bash
 source_dir=$(mktemp -d)
 git clone https://github.com/mattpocock/skills.git "$source_dir/upstream"
+git -C "$source_dir/upstream" fetch origin \
+  f4413d9e642c3c1e274afdfad5d990ccf5552d10 \
+  71009050da79506823464512ee76d71bbc014ce1
 git -C "$source_dir/upstream" rev-parse HEAD # review this immutable revision before importing
 python3 scripts/vendor-mattpocock.py --source "$source_dir/upstream" --revision <full-reviewed-sha>
 bash scripts/generate-skill-catalog.sh
@@ -102,7 +105,6 @@ into the same source Git store first; the priority updater does this automatical
 To reproduce the explicit supplement list, keeping the base above:
 
 ```bash
-git -C "$source_dir/upstream" fetch origin f4413d9e642c3c1e274afdfad5d990ccf5552d10 71009050da79506823464512ee76d71bbc014ce1
 python3 scripts/vendor-mattpocock.py --source "$source_dir/upstream" \
   --revision fe3b143d813e0d9f0b22531e4e4c5f239745d643 \
   --supplement f4413d9e642c3c1e274afdfad5d990ccf5552d10:skills/in-progress/constrain \
