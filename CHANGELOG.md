@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.4
+
+- Reconcile Matt Pocock glossary and host guidance, validate the documented source pin, and make the import recipe fetch retained drafts.
+
 ## 4.45.3
 
 - Refresh vendored skill sources and preserve local workflow ownership.

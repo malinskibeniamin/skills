@@ -31,5 +31,7 @@ run_content_eval "$REPO_ROOT/teach/SKILL.md" 'position.*correct|correct.*positio
   "teaching avoids answer-position clues"
 run_content_eval "$REPO_ROOT/retro/SKILL.md" '[Tt]actical.*[Ss]trategic|[Ss]trategic.*[Tt]actical' \
   "retro separates task completion from future environment improvements"
-run_content_eval "$REPO_ROOT/README.md" "$(jq -r .revision "$REPO_ROOT/vendor/mattpocock.lock.json")" \
+matt_revision=$(jq -er '.revision | select(type == "string" and test("^[0-9a-f]{40}$"))' \
+  "$REPO_ROOT/vendor/mattpocock.lock.json") || matt_revision=INVALID-PIN
+run_content_eval "$REPO_ROOT/README.md" "mattpocock/skills/tree/$matt_revision" \
   "README pins the reviewed upstream refresh"

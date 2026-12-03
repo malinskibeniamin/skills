@@ -44,6 +44,7 @@ replacing it with source instructions. The lock records the complete mapping.
   `tdd`, research, diagnosis, architecture, planning, handoff and writing workflows.
 - For `perfect-docs`, load [docs](../docs/SKILL.md) first. Its docs-site branch
   selects upstream guidance without replacing the local authoring or audit endpoint.
+- Upstream ADR deletion guidance does not override the project's retention policy.
 - A source skill without a local owner uses its explicit-only `/matt-...` adapter
   under these compatibility rules. This does not install its tools or automation.
 
@@ -64,6 +65,8 @@ commit-cited knowledge only in that project location, keep secrets out, and corr
 contradictions instead of treating memory as authority. Its retro and large-work
 procedures use the existing owners; automatic sampling, pursuing retro candidates,
 tracker publication and implementation require the corresponding user scope.
+Relay results in the current session; offer recurring jobs and friction-driven
+setup changes before acting on them.
 `claude-handoff` cannot launch another
 session without explicit authorization; ordinary handoff remains a document.
 
@@ -118,7 +121,7 @@ Claude/Codex discovery and run the import and prompt contract tests before deliv
 ## Integration coverage
 
 Use this family map when reconciling lessons, not as another skill catalog. The lock owns
-the complete 42-source inventory and exact owner mappings. Existing registered workflow
+the complete source inventory and exact owner mappings. Existing registered workflow
 families retain their scope; source-only experiments do not become automatic dependencies.
 
 | Family | Local owners / disposition | Load-bearing lesson |
