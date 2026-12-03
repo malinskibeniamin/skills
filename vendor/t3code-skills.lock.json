@@ -12,7 +12,7 @@
     {
       "name": "launch-video",
       "source": ".agents/skills/launch-video/SKILL.md",
-      "description": "Use for explicitly requested T3 Code launch videos in a T3 Code checkout.",
+      "description": "Create launch videos from the real T3 Code app.",
       "short_description": "Stage and render an explicitly requested T3 launch video",
       "explicit_only": true
     },
@@ -124,7 +124,7 @@
     {
       "name": "t3-workflows",
       "source": "skills/t3-workflows/SKILL.md",
-      "description": "Use when explicitly asked to author, inspect or operate a durable T3 workflow. No implicit registration, runs or schedules.",
+      "description": "Author or operate durable T3 Code workflows.",
       "short_description": "Work with explicitly requested durable T3 workflows",
       "explicit_only": true
     }

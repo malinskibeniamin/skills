@@ -1,6 +1,6 @@
 ---
 name: launch-video
-description: "Use for explicitly requested T3 Code launch videos in a T3 Code checkout."
+description: "Create launch videos from the real T3 Code app."
 disable-model-invocation: true
 ---
 
