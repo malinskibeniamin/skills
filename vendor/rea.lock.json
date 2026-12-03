@@ -1,29 +1,29 @@
 {
   "repository": "https://github.com/morluto/rea",
-  "revision": "d74549e495c58eb4a560279fd9f05508401ea0a0",
-  "version": "6.9.0",
+  "revision": "fc6867c5145d81031fe7637a56b75e4b720f20c9",
+  "version": "7.0.0",
   "node": "^22.23.4 || ^24.22.1 || >=26.12.1",
-  "tarball": "https://registry.npmjs.org/rea-agents/-/rea-agents-6.9.0.tgz",
-  "integrity": "sha512-KqDn1UR5BMqHoQ3MGAnPuWiSKwgdFaz1L/uUNgrKt+1W8kPtgYP8AWEOXIF1lDIOBVyPuYIIst2iamo1Wf3r8g==",
+  "tarball": "https://registry.npmjs.org/rea-agents/-/rea-agents-7.0.0.tgz",
+  "integrity": "sha512-aIQx6EVG94lYF0B6CR9LZY0Su+rfhekljIgEdCrAvB/YwIeL9heJYgDDXvKn/2XIbuggNLAs512JmWmAodGMng==",
   "files": {
     "LICENSE": {
       "sha256": "798f9e4d18e49b30bf2f12696c8ced73dc4e1413da375a333d01281543a1ea8b",
       "mode": 420
     },
     "package.json": {
-      "sha256": "16b2c987c7701f393f32db363f8d340a607873d22384cdbd1e40b0ed5fc1827a",
+      "sha256": "ba1f9440e3f1b4e4fa8b8ba3b88725e7e7bc512cf825026ead9e244c9259abaf",
       "mode": 420
     },
     "skills/reverse-engineer-anything/SKILL.md": {
-      "sha256": "9312fa145b251ea428809634f039fb4ac15f18d59a32d6004a638b2de7d22016",
+      "sha256": "94e66a27516f1633a7d99cb961471e536c2cae2cf81b8ad8a9346946bc7ddee0",
       "mode": 420
     },
     "skills/reverse-engineer-anything/references/android-applications.md": {
-      "sha256": "4fe894d463daaf9175192633186160fc50fb6718b5cc8186bf853377a9f72e7f",
+      "sha256": "986822805d66ef34a90bf31dcc8d5767e5580469d1e4bb4606141eb292c7127a",
       "mode": 420
     },
     "skills/reverse-engineer-anything/references/connection-and-recovery.md": {
-      "sha256": "2d78f50f4bad6e50127647256ae89865ad6cc046d1fe460e53a13b830ce814aa",
+      "sha256": "3c5e392e8dc1d306622b170219af54fd006f0041083babc011343dd53173c919",
       "mode": 420
     },
     "skills/reverse-engineer-anything/references/desktop-build.md": {
@@ -35,19 +35,19 @@
       "mode": 420
     },
     "skills/reverse-engineer-anything/references/evidence-workflows.md": {
-      "sha256": "401e588eec730d26452a3b3ab9bb975a5153424b64643e72151f944cb290cf6f",
+      "sha256": "ea6eaf1d11bb6d663503017aabc18e4c82b9f1f0277c35fc41ca63dda26ae602",
       "mode": 420
     },
     "skills/reverse-engineer-anything/references/javascript-applications.md": {
-      "sha256": "4d1671a90634320724eb61b53e828c7faaadca77721798cef40e420357f5ff18",
+      "sha256": "2e264fbbb39030affa692553e603f6a28bee0cc822456ebfded836936615fb0c",
       "mode": 420
     },
     "skills/reverse-engineer-anything/references/native-and-artifacts.md": {
-      "sha256": "0943da927abb6f0b231ac609e8f333eaf50a05a0c889dcba41e58a3ba0472a1d",
+      "sha256": "06c308eb93f1fd152515aa78b6f6d5e659e3361e16e089dbad131dc0c8eab0aa",
       "mode": 420
     },
     "skills/reverse-engineer-anything/references/runtime-observation.md": {
-      "sha256": "7f9263b9caea58864da3bc1980037ea399735b8f165d3b96e48e49503a6a1a70",
+      "sha256": "b194179c7fc8d5128b6c77046190a21dbf8c003365e11ad540224f1ddab33a94",
       "mode": 420
     }
   }

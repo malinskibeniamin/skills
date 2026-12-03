@@ -1,0 +1,5 @@
+interface:
+  display_name: "T3 Workflows"
+  short_description: "Work with explicitly requested durable T3 workflows"
+policy:
+  allow_implicit_invocation: false

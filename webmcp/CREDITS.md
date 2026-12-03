@@ -33,7 +33,7 @@ change the pinned upstream snapshot. Recheck the evolving API during refresh.
 All current skills under `webmcp-skills/skills` from
 [GoogleChromeLabs/webmcp-tools](https://github.com/GoogleChromeLabs/webmcp-tools)
 are vendored unchanged at
-[`a9d4cf1d34e94afc703a8988ace35cfb8904c4ee`](https://github.com/GoogleChromeLabs/webmcp-tools/tree/a9d4cf1d34e94afc703a8988ace35cfb8904c4ee/webmcp-skills).
+[`8d62ef174bda09dad99f818cb8a3dca3f7e0217c`](https://github.com/GoogleChromeLabs/webmcp-tools/tree/8d62ef174bda09dad99f818cb8a3dca3f7e0217c/webmcp-skills).
 This includes [build-webmcp-tools](../vendor/chrome-webmcp/webmcp-skills/skills/build-webmcp-tools/SKILL.md)
 and [evaluate-webmcp-tools-with-extension](../vendor/chrome-webmcp/webmcp-skills/skills/evaluate-webmcp-tools-with-extension/SKILL.md),
 with their complete reference documentation. Only skill entrypoints, references

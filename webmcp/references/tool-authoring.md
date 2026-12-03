@@ -8,6 +8,11 @@ Read this before the internal Chrome Labs build/audit workflow. Local host,
 authorization, installed-version and type-safety rules override source examples.
 The [source notes](sources.md) distinguish checked implementations from proposals.
 
+
+Use `outputSchema` only when the installed API supports it and a caller needs
+the result shape before invocation, such as for chained reads. Match the actual
+success and error payloads. A schema or page hint never proves provenance,
+authorization, or that a mutation succeeded.
 ## Surface boundaries
 
 MCP connects agents to services; WebMCP exposes tools from an open page's JS

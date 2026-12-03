@@ -124,6 +124,7 @@ Aby celowo zawęzić dostępne API lub graf importów, poleć `/constrain`; uruc
 | `/matt-improve-codebase-architecture` | Wskazówki źródłowe Matta Pococka: `improve-codebase-architecture`. |
 | `/matt-loop-me` | Wskazówki źródłowe Matta Pococka: `loop-me`. |
 | `/matt-migrate-to-shoehorn` | Wskazówki źródłowe Matta Pococka: `migrate-to-shoehorn`. |
+| `/matt-perfect-docs` | Wskazówki źródłowe Matta Pococka: `perfect-docs`. |
 | `/matt-pr` | Wskazówki źródłowe Matta Pococka: `pr`. |
 | `/matt-prototype` | Wskazówki źródłowe Matta Pococka: `prototype`. |
 | `/matt-research` | Wskazówki źródłowe Matta Pococka: `research`. |
@@ -255,10 +256,12 @@ Aby celowo zawęzić dostępne API lub graf importów, poleć `/constrain`; uruc
 | `/dependency-maintenance` | Koordynuj role zależności i zgodność narzędzi. |
 | `/effect-development` | Znajduj wskazówki programowania w Effect zgodne z wersją. |
 | `/jsdocs` | Dokumentuj publiczne API sprawdzonymi, wykonywalnymi przykładami. |
+| `/launch-video` | Przygotuj i wyrenderuj film premierowy T3 na wyraźne żądanie. |
 | `/migration-guidance` | Utrzymuj generowaną dokumentację migracji API Effect. |
 | `/package-development` | Rejestruj i weryfikuj publikowalne pakiety workspace. |
 | `/performance-analysis` | Mierz regresje wykonania i kompilatora TypeScript. |
 | `/pull-requests` | Sfinalizuj PR przez istniejące procesy dostarczania. |
+| `/t3-workflows` | Obsługuj trwałe przepływy T3 na wyraźne żądanie. |
 | `/test-development` | Weryfikuj zachowanie wykonania i publiczne kontrakty kompilatora. |
 | `/test-t3-app` | Weryfikuj web i desktop T3 Code w odizolowanym stanie. |
 | `/test-t3-mobile` | Weryfikuj natywnych klientów T3 Code przez panel Device. |

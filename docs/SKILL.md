@@ -14,6 +14,11 @@ Write documents that readers can understand, verify, and use.
 3. Apply the compatibility rules wherever upstream differs. Read
    [communication](../shared/communication.md) for first-read structure and author intent.
 
+For a library docs site, read the pinned [Perfect Docs](../vendor/mattpocock/upstream/skills/in-progress/perfect-docs/SKILL.md)
+for quick starts, concept order, guides and API coverage. Use existing section
+names and checks; validate changed examples and redirects without broadening
+a scoped edit into a site migration.
+
 ## Write or review
 
 1. Identify the audience, requested artifact, source evidence, and endpoint. Reuse the

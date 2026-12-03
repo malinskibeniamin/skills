@@ -70,7 +70,7 @@ else
   FAIL=$((FAIL + 1)); ERRORS="$ERRORS\n  FAIL: Codex plugin skill index drift"
 fi
 
-# Ignore fenced code: generic signatures such as Foo[T any](data) are not links.
+# Ignore examples in fenced and inline code; only prose links resolve in the package.
 _pi_bad=$(python3 - "$REPO_ROOT" <<'PY'
 import os
 import pathlib
@@ -79,7 +79,7 @@ import sys
 
 repo = pathlib.Path(sys.argv[1])
 excluded_dirs = {"node_modules", ".git", ".context", "dist", "deprecated"}
-link_pattern = re.compile(r"\]\(([^)]+)\)")
+link_pattern = re.compile(r"(?<!\x60)(\x60+)(?!\x60).*?(?<!\x60)\1(?!\x60)|\]\((?P<target>[^)]+)\)")
 fence_pattern = re.compile(r"^[ \t]{0,3}((?:\x60){3,}|~{3,})")
 bad = []
 
@@ -109,8 +109,9 @@ for path in markdown_paths:
             fence = (marker[0], len(marker))
             continue
 
-        for target in link_pattern.findall(line):
-            if target.startswith(("http", "#", "mailto:", "<")) or target in {"link", "url"}:
+        for link in link_pattern.finditer(line):
+            target = link["target"]
+            if target is None or target.startswith(("http", "#", "mailto:", "<")) or target in {"link", "url"}:
                 continue
             clean = target.split("#", 1)[0].split(" ", 1)[0]
             # Pinned upstream example describes a consumer's layout, not a bundled resource.

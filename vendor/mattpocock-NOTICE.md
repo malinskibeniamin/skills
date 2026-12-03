@@ -1,11 +1,11 @@
 # Matt Pocock skills
 
 Source: [mattpocock/skills](https://github.com/mattpocock/skills), reviewed at
-[`71009050da79506823464512ee76d71bbc014ce1`](https://github.com/mattpocock/skills/tree/71009050da79506823464512ee76d71bbc014ce1)
-(the `animatic-skill` draft branch, [PR #1422](https://github.com/mattpocock/skills/pull/1422)).
+[`fe3b143d813e0d9f0b22531e4e4c5f239745d643`](https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643)
+on upstream main.
 
-All **41 skills** under `skills/` at that base, plus the supplemental `constrain`
-draft below (**42 total**), every skill-local reference/helper/asset, the
+All **40 skills** under `skills/` at that base, plus three retained supplements
+(**43 total**), every corresponding skill-local reference/helper/asset, the
 upstream README and [MIT license](mattpocock/upstream/LICENSE) are retained
 in `mattpocock/upstream/`, with the narrowly scoped helper patches below. All other
 source files are byte-exact. [The lock](mattpocock.lock.json) records the immutable
@@ -23,17 +23,20 @@ now shares this pin and its existing planning owner. It supersedes the separate 
 snapshot; [compatibility and refresh](software-factory-NOTICE.md) retain local safety controls.
 Non-skill upstream infrastructure, docs site and repository automation are not imported.
 
-## Constrain draft supplement
+## Retained supplements
+
+`animatic` and `setup-animatic` were removed from upstream main. Their existing
+local owners and reviewed helper patches still use the complete directories from
+[`71009050`](https://github.com/mattpocock/skills/tree/71009050da79506823464512ee76d71bbc014ce1).
+These two pins preserve compatibility; they are not claimed as current upstream drafts.
 
 The complete `skills/in-progress/constrain/` directory (entrypoint and OpenAI
 invocation metadata) is pinned byte-exact to
 [`f4413d9e642c3c1e274afdfad5d990ccf5552d10`](https://github.com/mattpocock/skills/tree/f4413d9e642c3c1e274afdfad5d990ccf5552d10/skills/in-progress/constrain)
 from Matt's draft [PR #1441](https://github.com/mattpocock/skills/pull/1441).
 Its license is byte-identical to the retained MIT license. The lock's `supplements`
-records this independent source revision, selected directory and license digest;
-`upstream_files` and `files` include both inputs. Existing base bytes and reviewed
-animatic patches are unchanged. Replacing the base with this sibling draft would
-remove animatic, so the supplement adds only the requested skill, not its whole branch.
+records each independent source revision, directory and license digest.
+`upstream_files` and `files` include the main pin and all supplements.
 
 Both `/constrain` and `/matt-constrain` load the [local owner](../constrain/SKILL.md).
 It preserves user confirmation, inline research without delegation consent, existing
@@ -96,13 +99,15 @@ read-only and network-free. Remove the disposable source checkout after verifica
 
 Supplemental pins are preserved on ordinary refreshes. Fetch their locked commits
 into the same source Git store first; the priority updater does this automatically.
-To reproduce this supplement explicitly, keeping the base above:
+To reproduce the explicit supplement list, keeping the base above:
 
 ```bash
-git -C "$source_dir/upstream" fetch origin f4413d9e642c3c1e274afdfad5d990ccf5552d10
+git -C "$source_dir/upstream" fetch origin f4413d9e642c3c1e274afdfad5d990ccf5552d10 71009050da79506823464512ee76d71bbc014ce1
 python3 scripts/vendor-mattpocock.py --source "$source_dir/upstream" \
-  --revision 71009050da79506823464512ee76d71bbc014ce1 \
-  --supplement f4413d9e642c3c1e274afdfad5d990ccf5552d10:skills/in-progress/constrain
+  --revision fe3b143d813e0d9f0b22531e4e4c5f239745d643 \
+  --supplement f4413d9e642c3c1e274afdfad5d990ccf5552d10:skills/in-progress/constrain \
+  --supplement 71009050da79506823464512ee76d71bbc014ce1:skills/in-progress/animatic \
+  --supplement 71009050da79506823464512ee76d71bbc014ce1:skills/in-progress/setup-animatic
 ```
 
 Repeat `--supplement <full-sha>:skills/<category>/<skill>` for multiple drafts;
@@ -113,14 +118,11 @@ merges into the reviewed base, retire that supplement explicitly (use
 
 ## Reconciliation at this pin
 
-The animatic draft adds `animatic` and `setup-animatic`, with their complete frame
-kit, scripts and voice recipes. The unprefixed host owners preserve setup,
-remote-target, secret, generated-guidance and publication boundaries. Importing
-the source installs no runtime tools. Runtime dependencies are fetched only when
-a separately authorized setup/build runs; those packages are not vendored or
-pinned by this source lock. The only other skill changes from the prior pin are
-two software-factory clarifications: CI jobs are not factory tasks, and exploration
-leaves evidenced findings without pushing. The planning owner retains that scope.
+The docs-site audit guidance now reaches the existing docs owner. Ticket output
+uses parent title and reference. Implement still honors the host review and
+requested endpoint: upstream's new commit-before-review order does not override them.
+The chief-of-staff update remains explicit-only, with no implicit wiki writes,
+delegation or automation. The animatic runtime is unchanged.
 
 The prior main-branch refresh added the merged software-factory design language and surveys,
 routes its adapter through the existing planning owner, and reuses shared wikis for

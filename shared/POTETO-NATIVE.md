@@ -100,9 +100,11 @@ before adding another test, warning or instruction.
 When the task explicitly asks for formal verification or a checked statechart, select the
 tool for the property and stated bounds, then replay model counterexamples against real
 code. A model proof does not prove implementation equivalence. Report unchecked rules,
-state bounds and abstractions. Do not automatically run the vendored `statechart` wrapper:
-its first run installs Java/TLC through mise and its rendering path has external tooling.
-Use the host's authorized rendering/media tools; missing tools remain a named gap.
+state bounds and abstractions. Use TLC for temporal state exploration or the target's
+pinned Lean toolchain for a named theorem. For Lean, report admitted gaps and custom
+axioms from the audit separately from the chart. Run Lake in a scratch copy; it can
+write package state. Use the target's existing checker and authorized rendering tools.
+The vendored wrapper may install toolchains; a missing tool is a gap, not setup consent.
 
 Sources: [TDD](../vendor/pstack/skills/tdd/SKILL.md),
 [blast radius](../vendor/pstack/skills/blast-radius/SKILL.md),

@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/caru-ini/stack-diagram",
-  "revision": "9175bde8449cc8f5390d6eb72ecc2e1f5bfe21f3",
+  "revision": "1b375941783ff0b1503b91afa079cdf59a966523",
   "files": {
     "LICENSE": {
       "sha256": "7b153fc3f5f1ccce2b9ac98a35301c666c025db85d6c44565e13304774d144a9",
@@ -11,7 +11,7 @@
       "mode": 420
     },
     "skills/stack-diagram/SKILL.md": {
-      "sha256": "e78d88f663b76d20ce6bef862e9ea9088ffb19b409320dbff8c25c73020f14b6",
+      "sha256": "4fe9f5fbec77877229ef73aee1dc1376253ab49d21daa6e30e98e3528ee50bd4",
       "mode": 420
     },
     "skills/stack-diagram/assets/fonts/Geist.woff2": {
@@ -71,7 +71,7 @@
       "mode": 420
     },
     "skills/stack-diagram/scripts/fetch_icons.py": {
-      "sha256": "51b8318892ad1ba5f2895a44858f363dd76fb81001d49fc4d46a935c769a26fa",
+      "sha256": "b8f5468704b40c5efc58b721d43a5fc55b7be76b056a9d37b4f6649b5c7e4027",
       "mode": 420
     },
     "skills/stack-diagram/scripts/render_png.py": {
@@ -79,7 +79,7 @@
       "mode": 420
     },
     "skills/stack-diagram/scripts/share.py": {
-      "sha256": "a363482a18f6c0b2aab0b690cdb5bc02d6213c54fca158e1814082c5ba0bf4cc",
+      "sha256": "69be73b20c4fa56bad5f79466ff75a199821dfb78304de61f7f5bd074c34e5d9",
       "mode": 420
     }
   }

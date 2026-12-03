@@ -67,5 +67,5 @@ Granica obejmuje każde zgłoszenie, którego blokery są zakończone.
 - [ ] <obserwowalne kryterium>
 ```
 
-Dla zgłoszeń trackera dodaj `## Parent`, gdy istnieje rodzic, następnie `## What to build` i `## Acceptance criteria`. Pomiń `## Blocked by`, jeśli ustawiono natywne krawędzie blokujące; używaj tej sekcji tylko w wariancie zastępczym, aby zależności miały jedno źródło prawdy.
+Dla zgłoszeń trackera dodaj `## Parent`, z tytułem i odnośnikiem do zgłoszenia nadrzędnego, jeśli istnieje, następnie `## What to build` i `## Acceptance criteria`. Pomiń `## Blocked by`, jeśli ustawiono natywne krawędzie blokujące; używaj tej sekcji tylko w wariancie zastępczym, aby zależności miały jedno źródło prawdy.
 Nie wklejaj szczegółów implementacji. Dla kodu `/prototype` dodaj wskaźnik kontekstu do trwałej lokalizacji.

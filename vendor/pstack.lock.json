@@ -1,8 +1,8 @@
 {
   "repository": "https://github.com/cursor/plugins",
   "subdirectory": "pstack",
-  "revision": "005d8f6e8ec057b738adcd08a08b30db0478402d",
-  "version": "0.15.48",
+  "revision": "ee0b0d82edfc0b352f78943a4703b7866d0f98e6",
+  "version": "0.15.50",
   "skills": [
     {
       "name": "poteto-reproduce-and-fix-issues",
@@ -385,7 +385,7 @@
     {
       "name": "poteto-statechart",
       "source": "skills/statechart/SKILL.md",
-      "description": "Poteto: Check a TLA+ model of a system that moves between states, such as a product flow, a protocol, or a service, and draw it as a Mermaid statechart. The report gives the shortest path to each state that breaks a rule. Use for /statechart, or to show a bug as a path through states.",
+      "description": "Poteto: Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. Report shortest bug paths for TLA+, and plain-English lemma graphs, proof trees, gaps, failing steps, native code, and custom axioms for Lean 4. Use for /statechart.",
       "short_description": "Poteto: Check state transitions and draw counterexample paths",
       "explicit_only": true
     },
@@ -441,7 +441,7 @@
   ],
   "files": {
     ".cursor-plugin/plugin.json": {
-      "sha256": "cc4f2ba19580f50d111231dac77298ed9307e31af4dfd5d9d5fd3e4982256689",
+      "sha256": "9cff45b1773845aaf2d087eac709f288417c0697bce26c12e2db5a6bd9048e07",
       "mode": 420
     },
     ".gitignore": {
@@ -453,7 +453,7 @@
       "mode": 420
     },
     "README.md": {
-      "sha256": "3b21e8b4c6f894b4f3c44fbfd85ab49ad4aed6c329b27933b3134ee039083dd2",
+      "sha256": "c35f543c96e970360a7a57ef08af7dc4d123b02b93d91cb94b5f463052ba9b38",
       "mode": 420
     },
     "agents/comment-sicko.md": {
@@ -537,7 +537,7 @@
       "mode": 420
     },
     "docs/guide/06-verify-and-ship.md": {
-      "sha256": "31ab46936950c78989a51cffaebf2e321858580d286a83d92a504528fce24d2d",
+      "sha256": "994366cec9bd2ad73e32ab3bcea516d0f063f848602efb32c51ebf801e526a8b",
       "mode": 420
     },
     "docs/guide/07-overnight.md": {
@@ -589,7 +589,7 @@
       "mode": 420
     },
     "plugin.json": {
-      "sha256": "889ac708a47d28a16edd2ce39367968a359c990f9a79abe2e747be3028d333f2",
+      "sha256": "b53226222400b16ef71dca15a01549dc6f7f5e8c3b21e3e23c41d954f0735c57",
       "mode": 420
     },
     "skills/architect/SKILL.md": {
@@ -681,7 +681,7 @@
       "mode": 420
     },
     "skills/poteto-help/SKILL.md": {
-      "sha256": "ea4b36ba83fa7027b9637ad7d926d9a62b4b630a4525304245ae66e1d44c8713",
+      "sha256": "44de18df5fd7ff21673e9ea83cd00f20059c0c0248a0cfbdcbd8f469a50e145b",
       "mode": 420
     },
     "skills/poteto-help/references/prompting.md": {
@@ -985,11 +985,11 @@
       "mode": 493
     },
     "skills/statechart/SKILL.md": {
-      "sha256": "ca7b3e43b1ddc4fb2425a33960f9390357323a869e1d921b6e2aff4f3004d55e",
+      "sha256": "2797da48cd8378b4667fca315d535f21340872763934db950b120ebb578f9e47",
       "mode": 420
     },
     "skills/statechart/references/render.md": {
-      "sha256": "8cca446eb0c8f87f2ef7b97c4b149f59aacdc153134b4217c4bcde09b10ac3c4",
+      "sha256": "bc96fbf39d013fd8f580fba0a3a4edd49e939bf7e9c03f4f045cb6d13d897f84",
       "mode": 420
     },
     "skills/statechart/scripts/backends/cfg.ts": {
@@ -1056,6 +1056,94 @@
       "sha256": "058df69d1184029e55d7e81b4fd37a6dc8557c9208979fb7032482d5ab0db448",
       "mode": 420
     },
+    "skills/statechart/scripts/lean/Extract.lean": {
+      "sha256": "61facbc8670af16694ce8ebdf46d1952f2cc17ccb21fcbdda7bb913f638a973e",
+      "mode": 420
+    },
+    "skills/statechart/scripts/lean/backends/lemma-chart.ts": {
+      "sha256": "c90c125007747336a47c49c5c07fdbb414fd77773d7f58f1d526fd92a05472e4",
+      "mode": 420
+    },
+    "skills/statechart/scripts/lean/backends/mermaid.ts": {
+      "sha256": "d199fc34b2d7fe880ccccdfb19c2a27808d9cbbaf9300b5ae84034f369d70e7d",
+      "mode": 420
+    },
+    "skills/statechart/scripts/lean/backends/proof-chart.ts": {
+      "sha256": "e6655614a47d6319579588899daa59ebb45806721e0d04504b26e12d276de9f3",
+      "mode": 420
+    },
+    "skills/statechart/scripts/lean/backends/report.ts": {
+      "sha256": "794fc1df2b7321d6d8f3c3e3879f84b50c29fffbdc7018c91a611d7508fa05c2",
+      "mode": 420
+    },
+    "skills/statechart/scripts/lean/frontends/facts.ts": {
+      "sha256": "cbeff21342242e5ed0f714e5c3c930ca3dcf40513bdf89bd1b0fa9f5eb505759",
+      "mode": 420
+    },
+    "skills/statechart/scripts/lean/frontends/view.ts": {
+      "sha256": "deaaf238594b757b95ecf1632411b4b61bf6a34e78421535e839a9fe718e8260",
+      "mode": 420
+    },
+    "skills/statechart/scripts/lean/ir.ts": {
+      "sha256": "98cd1b1ee803e6ff91610e630dd371330571664ae2053c64cf932b6dd84a0503",
+      "mode": 420
+    },
+    "skills/statechart/scripts/lean/passes/attribute.ts": {
+      "sha256": "dbe3315db2d3dcb32998dbed0cfeec6bc5360b55dbc3e4fee4c5f12e079176ab",
+      "mode": 420
+    },
+    "skills/statechart/scripts/lean/passes/blocks.ts": {
+      "sha256": "109a3e45ee6f27f986e55ac327a47939615c67b55f8ee4ff9ab7850b58ebfe99",
+      "mode": 420
+    },
+    "skills/statechart/scripts/lean/passes/budget.ts": {
+      "sha256": "49869391e08720abb1e75e5dc8ebf1fe83ed83f80d8810d8b6628d10f27cfae9",
+      "mode": 420
+    },
+    "skills/statechart/scripts/lean/passes/check.ts": {
+      "sha256": "89cae883e2e5592abfff145ad1286c12953d7a5476eb68da747c7fc4d7fc0ace",
+      "mode": 420
+    },
+    "skills/statechart/scripts/lean/passes/contract.ts": {
+      "sha256": "f5ff285e501409e3e7f9b2e36d6ff275e2e2bc2b9f856a9367adf684e0c27911",
+      "mode": 420
+    },
+    "skills/statechart/scripts/lean/passes/fold.ts": {
+      "sha256": "02ad1e9839a7b8cd531311ff4354a63b47537682d9ab142aa010bcc4579ca907",
+      "mode": 420
+    },
+    "skills/statechart/scripts/lean/passes/inline.ts": {
+      "sha256": "bbf380d3d6808c8cb728c4f42cfbd8418514903f656916d8ad7a2f01d53d6ba0",
+      "mode": 420
+    },
+    "skills/statechart/scripts/lean/passes/mark.ts": {
+      "sha256": "4516f74b77b0881d1c835daa1d963d8524d270e38c00da0741479d9b0e991a45",
+      "mode": 420
+    },
+    "skills/statechart/scripts/lean/passes/reduce.ts": {
+      "sha256": "ad0c7405e9362ddc32d609fcefbc290270046bcf693f022ab9e419221de16151",
+      "mode": 420
+    },
+    "skills/statechart/scripts/lean/passes/trust.ts": {
+      "sha256": "ca1796c6b94d6ab25025d0b27ea4944973ec24ad4a594fb80a20e507097d848c",
+      "mode": 420
+    },
+    "skills/statechart/scripts/lean/passes/view-lemmas.ts": {
+      "sha256": "c119f8fcc76dfcf8e0fae348abd44772dd37fdbab710d86725b6eec9a49310f8",
+      "mode": 420
+    },
+    "skills/statechart/scripts/lean/pipeline.ts": {
+      "sha256": "d52436adf46a06c01d14e587a5ef1b2067647927415f82726fb4e6ad44791a2e",
+      "mode": 420
+    },
+    "skills/statechart/scripts/lean/run.ts": {
+      "sha256": "ae42db5267daf109f64c73908bcec379908582862091a34273324303cf148257",
+      "mode": 420
+    },
+    "skills/statechart/scripts/lean/toolchain.ts": {
+      "sha256": "765eb8738cd597b8b07618d121677e96729ccfdb7b9b8e182f0caacfc9add65d",
+      "mode": 420
+    },
     "skills/statechart/scripts/package.json": {
       "sha256": "2c36842f391275b0f343a38947560adee155fab4a744eacef1e595e9f07c4e3d",
       "mode": 420
@@ -1105,7 +1193,7 @@
       "mode": 493
     },
     "skills/statechart/scripts/statechart.ts": {
-      "sha256": "5d5feff7d78204c828a8e30d531d23419234a81a7149dc3e48efb08dd770d6c1",
+      "sha256": "52c00116bfb1a956882f00923c14c88c560a0fb6989953da746447cae25649a6",
       "mode": 420
     },
     "skills/statechart/scripts/test/ConfigOracle.java": {
@@ -2592,12 +2680,276 @@
       "sha256": "12c8403517b423ea7af0ed5c5d788ff872f9ba127ca11555ae128076a27a83ca",
       "mode": 420
     },
+    "skills/statechart/scripts/test/lean-attribute.test.ts": {
+      "sha256": "1d47b3c4e09f66a98548466b91dfda90540b278d65ed2563943e6fef0969b74c",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-cli.test.ts": {
+      "sha256": "e5b12c3cbb50cf60f8dc2cc90060d3623922ee39b0599062d63443228391b067",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/BranchFold/BranchFold.lean": {
+      "sha256": "f75965305bf0eae6b2cf25bce77a2cf56a8b2f795a867f051bcdb189ccdb5703",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/BranchFold/expected.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/BranchFold/facts.json": {
+      "sha256": "a82340e6f704788191288fd3427e64d72f80ad4402ececfed8c9587fcefb1a52",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/BranchFold/lemmas.mmd": {
+      "sha256": "23a26d6f947480d8408932343c091af24158f3ed80f9321ff1483fcb148a0edb",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/BranchFold/proof.mmd": {
+      "sha256": "66bc702eb4116daf4333edcf721c8a22d20a552c112edaad0f23a95d55d8b643",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/BranchFold/report.md": {
+      "sha256": "b7b3813baaa966bffe900382ca8a0c19a61166eae798f7a0b0862d152dbc4caa",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/Clean/Clean.lean": {
+      "sha256": "53aae0d03209c54a3d221cb237061f10a0471db462c08714cad9b24039925086",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/Clean/expected.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/Clean/facts.json": {
+      "sha256": "6dc559d07add0d4703001a00825c58301d104ca5e4ea22ff8f33956fde3fa518",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/Clean/lemmas.mmd": {
+      "sha256": "0d62d7ad9d629502ba7754986389338cd33628a6d1600cece882ec7ab3cd6ad1",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/Clean/proof.mmd": {
+      "sha256": "0452d60b29b8392e2b38cf6afbd10654289db3ebb787b8079c1465fa5645c6c8",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/Clean/report.md": {
+      "sha256": "549810aa2bbdfd4ac72ff3b8f549e485e6466fb658a71336e52bd093f5502103",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/CustomAxiom/CustomAxiom.lean": {
+      "sha256": "dadaea4efce31360a86c6b286bbb93056699441441849549ff9d58c1aeb8858b",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/CustomAxiom/expected.exit": {
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/CustomAxiom/facts.json": {
+      "sha256": "a4406ac1604aec18728995821d7e5bea5f6604f819bb8a31d3531a9f2178e709",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/CustomAxiom/lemmas.mmd": {
+      "sha256": "21b4f82bd00ccfff8ed7732d4ad34b3dc952d105085fc193c43592197e375a90",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/CustomAxiom/proof.mmd": {
+      "sha256": "64c2568b90949e5a503a228cf747a1684bb2b1b0e00008280b472eefd4ef8c01",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/CustomAxiom/report.md": {
+      "sha256": "250e861134f2c08c1bf69c1c0e3bb69002ac71c90a1c771d46fed38da0db63f3",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/EquationArms/EquationArms.lean": {
+      "sha256": "269f41e897aead427f85a963b51d745c660ac2a9820233d60fd2151f563a4919",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/EquationArms/expected.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/EquationArms/facts.json": {
+      "sha256": "94b51a4730c819a22ec856b43cc2dbd8dac06c7165b23ead0a1d38b2305a6de7",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/EquationArms/lemmas.mmd": {
+      "sha256": "23a26d6f947480d8408932343c091af24158f3ed80f9321ff1483fcb148a0edb",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/EquationArms/proof.mmd": {
+      "sha256": "24606913213762943b3f1389da34d84f86a032aeaf452ec0797bcca9aa971d04",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/EquationArms/report.md": {
+      "sha256": "efdf8f59e2de22c6a099f82deeca86e8a5c553011361115b343c2d81e672301d",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/ErrorTactic/ErrorTactic.lean": {
+      "sha256": "d61491532c67098e4034a3c617c6595d0866a61ddd3a6e358ac61eab2170393c",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/ErrorTactic/expected.exit": {
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/ErrorTactic/facts.json": {
+      "sha256": "eea7b072dce25abb07d9123ddf50baed523da2e8c7a1b2f6fb691d6447dd070c",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/ErrorTactic/lemmas.mmd": {
+      "sha256": "5f0374849709cb115bbf10d3a07f168eefb8a01536c37e2d1c614c281e193e05",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/ErrorTactic/proof.mmd": {
+      "sha256": "11f365ed65a15db04fe476df46f2916bd4706714e3c58b26382f6a95e4ee9d5c",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/ErrorTactic/report.md": {
+      "sha256": "7158dfb17ecf56712e4413f950f79911b0cf931fdaa89830de15db54b42d2b91",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/InlineSubproof/InlineSubproof.lean": {
+      "sha256": "f6ea3ac328fc2878a9a9d5faf06ece1efde91cf4f80104d99df6974002e96c59",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/InlineSubproof/expected.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/InlineSubproof/facts.json": {
+      "sha256": "468fed97e7a0c5227a5f4a0eaf9193d42130033e5bca1b34423354708a6c1ab6",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/InlineSubproof/lemmas.mmd": {
+      "sha256": "23a26d6f947480d8408932343c091af24158f3ed80f9321ff1483fcb148a0edb",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/InlineSubproof/proof.mmd": {
+      "sha256": "edbb3aeffbf4ac61006a0185cdd1d957b4e57afdc1174f8cc7d642f6f52fa967",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/InlineSubproof/report.md": {
+      "sha256": "9af8f3004d42413eecbda96e2637a3eef3ad415c5327d666c3edad8e31f08afd",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/Mutual/Mutual.lean": {
+      "sha256": "1af31b0a53e7ac75b8cf363cf27ad18818c1ce4e870bd76a1ee2cfe71f01ee2e",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/Mutual/expected.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/Mutual/facts.json": {
+      "sha256": "344a485cf2c17282c61fed675db0b4b417ba90682755919583ce9be942913a6e",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/Mutual/lemmas.mmd": {
+      "sha256": "2f4f33fe078c581a11d0665a5d97c92b324e99356aabdedc2ea0c6c1439af6bf",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/Mutual/proof.mmd": {
+      "sha256": "2bf12895f873e729a699b32e31da8352e2575842c7716c4d8f53514976cf461a",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/Mutual/report.md": {
+      "sha256": "b67d7a57f4809add4d8e33c1e89d76959af42922afcc77a8d3039d33c0c21d09",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/NativeDecide/NativeDecide.lean": {
+      "sha256": "54f4b7144282b9a07cd2d789a07b2d3d73219460a03010c5bfbb4920a599665c",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/NativeDecide/expected.exit": {
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/NativeDecide/facts.json": {
+      "sha256": "3a78309d07368054e08ee9f975cf9f97e089f85cfe8c963d89232f94ec7ea916",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/NativeDecide/lemmas.mmd": {
+      "sha256": "8db6b8334ec1b07b0be9f4c71e0e88cb341a8241f7e7af6538ef1ccd595a8370",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/NativeDecide/proof.mmd": {
+      "sha256": "29a5b6c8065a45016cd31746b3ef78b4f07be0e09c2ec7e53b77786664194c98",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/NativeDecide/report.md": {
+      "sha256": "a6a5ca2ebb11dd2be54cb411b73eb8c3b355c930a4fc1736e788c54b96d89939",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/TermMode/TermMode.lean": {
+      "sha256": "755cd2fba4d7c25fba68e83b75273cc84207c11302bb0016b8696adf20163164",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/TermMode/expected.exit": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/TermMode/facts.json": {
+      "sha256": "1dcdf0d00cb9da6cd2a0e01e4e43a2b1548c83f9d89acf1ed94ed7ab1269b8ff",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/TermMode/lemmas.mmd": {
+      "sha256": "8d1d4942fe8908637c9baa8974b1f7b69be1adb20660738f9394f7584639b747",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/TermMode/report.md": {
+      "sha256": "87b39fc5472c2b9dffca1ab99d63291bf2d89bfe1d18d86d3146d2c977ae4143",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/WithSorry/WithSorry.lean": {
+      "sha256": "badd9631cbeb1444946630c24f55b10427714e7c3068a3714001982d3b9ca499",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/WithSorry/expected.exit": {
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/WithSorry/facts.json": {
+      "sha256": "60eab0c02c3ef3b40bfa5c9150bdd3b884319f1cf40078ba237e8c83586d1690",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/WithSorry/lemmas.mmd": {
+      "sha256": "d3bc8088575f93962e55d28c66e0936f4048566e1d855267b635270965a13fd4",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/WithSorry/proof.mmd": {
+      "sha256": "d80609eefe9918bbbdbcde8f2d184c6b599c1ff45d4734e190a1a6d93a1a4fd8",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-corpus/WithSorry/report.md": {
+      "sha256": "fcc0e88539c33834c4db59c54851fd92e930f6cf54fe48c3ed4fc62341e4adfe",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-deps.test.ts": {
+      "sha256": "9cd77c18d07ef598642835e45542ade78988b206ecdad5520ffda0bc8e78527f",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-live.test.ts": {
+      "sha256": "22dbeea6bbfb9c1c14e077d6c41af0e978ac61526157725472fb037c304b0121",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-render.test.ts": {
+      "sha256": "7dc81448fcf93cd6d73b65158813f7e964cd0ddb54faa684572ffd6dfe0a8576",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-steps.test.ts": {
+      "sha256": "0b69522214bef8a7fc7c40f3db13d8e3764498d0aef2ce85ae11056f29766497",
+      "mode": 420
+    },
+    "skills/statechart/scripts/test/lean-view.test.ts": {
+      "sha256": "a61ac178d51a68ba70cd1d81e7a8c09416f539c04767df6759037b2d72594443",
+      "mode": 420
+    },
     "skills/statechart/scripts/test/messages.test.ts": {
       "sha256": "70dc23d0a9c76e9949f052c8f426d35463a1416aca2457d09de544654d0f5721",
       "mode": 420
     },
     "skills/statechart/scripts/test/pipeline.test.ts": {
-      "sha256": "0f091c3e6e104fd545e113ad437df8d4856618a775073a37d41050ebf663e479",
+      "sha256": "e2f6bc9809abad6036bf9993ab423150e04a4f6e57d0c9d02bddc6099a316803",
       "mode": 420
     },
     "skills/statechart/scripts/test/plain-tlc.test.ts": {
@@ -2621,7 +2973,7 @@
       "mode": 420
     },
     "skills/statechart/scripts/worker.ts": {
-      "sha256": "1f18ed5ef806982e05e8a40fc217e88257700b28b63cb4acbd647872f85f782b",
+      "sha256": "9a2ef071a41d68a93d67b4723558307d09bfbf9ff7c17591d5d797710a589f58",
       "mode": 420
     },
     "skills/swarm/SKILL.md": {

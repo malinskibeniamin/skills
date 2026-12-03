@@ -1,7 +1,7 @@
 # T3 Code skill compatibility
 
-All 16 skills from the reviewed T3 Code checkout are available through local
-adapters. Three belong to T3; thirteen come from its Effect reference checkout.
+All 18 skills from the reviewed T3 Code checkout are available through local
+adapters. Five belong to T3; thirteen come from its Effect reference checkout.
 [Provenance and refresh](../vendor/t3code-NOTICE.md) own the source pin and licenses.
 
 [Native composition](T3CODE-NATIVE.md) connects existing workflow entrypoints to target
@@ -223,3 +223,20 @@ Enter only when editing Effect's AI-documentation pipeline. Read that checkout's
 Review ordering, examples, typechecks and unrelated output drift. The full Effect build
 and documentation tooling are not part of this plugin. General prose stays with
 [docs](../docs/SKILL.md); other generated-doc systems keep their own source/generator.
+
+## launch-video
+
+Use only for an explicit T3 Code launch video in a T3 checkout. Stage fictional
+data with task-owned app state and a replay provider. Audit any staged shell/tool
+step before execution; use local fixtures for PRs, integrations and machines.
+The [packaging owner](../package-my-work/SKILL.md) still owns PR recordings.
+Rendering does not authorize paid providers, real tracker writes, posting or uploads.
+
+## t3-workflows
+
+Use only for requested durable T3 Code automation or workflow operations.
+Read the live host tool/API contract first; a single scheduled prompt and
+ordinary PR maintenance keep their existing schedule/watch transports.
+Author-only work stops outside watched directories. Registering a definition
+with triggers is activation, not a file-only edit. Require authorization for the
+exact target before activating it, enabling Labs, starting runs or changing triggers.

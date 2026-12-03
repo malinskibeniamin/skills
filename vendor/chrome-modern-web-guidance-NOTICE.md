@@ -1,10 +1,10 @@
 # Google Chrome Modern Web Guidance
 
-Source: [GoogleChrome/modern-web-guidance v1.0.2](https://github.com/GoogleChrome/modern-web-guidance/tree/v1.0.2),
-commit [`2b4aa13a72dd47cd135b06ce5abfccd92e19b24f`](https://github.com/GoogleChrome/modern-web-guidance/tree/2b4aa13a72dd47cd135b06ce5abfccd92e19b24f).
+Source: [GoogleChrome/modern-web-guidance v1.0.3](https://github.com/GoogleChrome/modern-web-guidance/tree/v1.0.3),
+commit [`9eb7c2884b645e85d6da1731fcaa96f5146f01a6`](https://github.com/GoogleChrome/modern-web-guidance/tree/9eb7c2884b645e85d6da1731fcaa96f5146f01a6).
 The snapshot contains the complete `skills/modern-web-guidance/` directory and
 the upstream [Apache-2.0 license](chrome-modern-web-guidance/LICENSE), unchanged.
-Per the [pinned upstream license notice](https://github.com/GoogleChrome/modern-web-guidance/blob/2b4aa13a72dd47cd135b06ce5abfccd92e19b24f/README.md#L661-L667),
+Per the [pinned upstream license notice](https://github.com/GoogleChrome/modern-web-guidance/blob/9eb7c2884b645e85d6da1731fcaa96f5146f01a6/README.md#L661-L667),
 the guides are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Credit to the GoogleChrome Modern Web Guidance contributors; portions derive from
 [MDN Web Docs](https://developer.mozilla.org/) by Mozilla contributors and from
@@ -24,7 +24,7 @@ new file types or changed modes need review.
 ```bash
 set -euo pipefail
 upstream=/path/to/modern-web-guidance
-revision=2b4aa13a72dd47cd135b06ce5abfccd92e19b24f
+revision=9eb7c2884b645e85d6da1731fcaa96f5146f01a6
 stage=$(mktemp -d)
 mkdir "$stage/source"
 git -C "$upstream" ls-tree -r "$revision" -- LICENSE skills/modern-web-guidance

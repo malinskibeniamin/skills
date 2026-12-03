@@ -1,13 +1,13 @@
 {
   "repository": "https://github.com/emilkowalski/skills",
-  "revision": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b",
+  "revision": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
   "files": {
     "LICENSE": {
       "sha256": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
       "mode": 420
     },
     "README.md": {
-      "sha256": "76cd144b4af09ae7df883d21747d0bc4d1baacf18cd1ae52ece91fc7657169aa",
+      "sha256": "85f5f3e1f259ddb1c70b285e19d37f5d484dcc97c14881b07772bdc8dcf16abc",
       "mode": 420
     },
     "performance-cheatsheet.md": {
@@ -42,6 +42,10 @@
       "sha256": "7fbacf928637e136da6d475358d0639667a3637ba772f03f8e815bb4c0b86946",
       "mode": 420
     },
+    "skills/ask-emil/SKILL.md": {
+      "sha256": "28d6d7977c5c493d2ff4ac0f8d3f99eff49e3f40ccef9ee7fa053b8bf1e6df9c",
+      "mode": 420
+    },
     "skills/ask-sonner/API.md": {
       "sha256": "0e0c44a4a28c5f2ceaefc5fb215bf75febe29166066dd502fc7a47ef390c0593",
       "mode": 420
@@ -74,8 +78,24 @@
       "sha256": "331479e0d867f90d637ef3ef1bdbbd38498d144ab493442afdfbc138abc751b4",
       "mode": 420
     },
+    "skills/fix-layout-shift/CATALOG.md": {
+      "sha256": "f283431a0660940023155c79b1d09257567083a3ad64cc8be68e98d2972ffd05",
+      "mode": 420
+    },
+    "skills/fix-layout-shift/SKILL.md": {
+      "sha256": "939dfd9f3e2d125a86b4f299f645efd1440354c9dc589eaa48d98e898ceb24ad",
+      "mode": 420
+    },
+    "skills/fix-layout-shift/Untitled": {
+      "sha256": "3bd7fd80e776ddeffda3bac5d13e5ccb5299903160db170d194fd1f91b334bbb",
+      "mode": 420
+    },
+    "skills/fix-layout-shift/scripts/shifts.cjs": {
+      "sha256": "f5a383124a130185b79d686b4bb478921a7a60e1b443696b23fa836ec488d187",
+      "mode": 420
+    },
     "skills/gestures/SKILL.md": {
-      "sha256": "1928c86cce924a2a178ddd156ba5ed0f184665a1f95b549724ffb5ae703e994f",
+      "sha256": "a5eed4d371a44e9e1f530dd266d8ba047dafb6f1a5a4b17b1e4bd842a6c5ed9f",
       "mode": 420
     },
     "skills/improve-animations/AUDIT.md": {
@@ -99,7 +119,7 @@
       "mode": 420
     },
     "skills/pick-ui-library/SKILL.md": {
-      "sha256": "db10dc6b2a0c340d873f69e35140ceb3c929e15664b33fcacd1ecb25c5574df3",
+      "sha256": "23dbdc242132eda133f2fc960267010b326de32351f2b571b8d7de98e396a60d",
       "mode": 420
     },
     "skills/prototype/PICKER.md": {

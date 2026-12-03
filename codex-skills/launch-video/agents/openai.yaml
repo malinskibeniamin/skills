@@ -1,0 +1,5 @@
+interface:
+  display_name: "Launch Video"
+  short_description: "Stage and render an explicitly requested T3 launch video"
+policy:
+  allow_implicit_invocation: false

@@ -124,6 +124,7 @@ type: skill
 | `/matt-improve-codebase-architecture` | Matt Pocock 原始技能指南：`improve-codebase-architecture`。 |
 | `/matt-loop-me` | Matt Pocock 原始技能指南：`loop-me`。 |
 | `/matt-migrate-to-shoehorn` | Matt Pocock 原始技能指南：`migrate-to-shoehorn`。 |
+| `/matt-perfect-docs` | Matt Pocock 原始技能指南：`perfect-docs`。 |
 | `/matt-pr` | Matt Pocock 原始技能指南：`pr`。 |
 | `/matt-prototype` | Matt Pocock 原始技能指南：`prototype`。 |
 | `/matt-research` | Matt Pocock 原始技能指南：`research`。 |
@@ -255,10 +256,12 @@ type: skill
 | `/dependency-maintenance` | 協調相依套件角色與工具鏈相容性. |
 | `/effect-development` | 查找符合版本的 Effect 開發指南. |
 | `/jsdocs` | 以經過驗證的可執行範例記錄公開 API. |
+| `/launch-video` | 按明確要求製作並渲染 T3 發布影片。 |
 | `/migration-guidance` | 維護 Effect 產生的 API 遷移參考. |
 | `/package-development` | 註冊並驗證可發布的工作區套件. |
 | `/performance-analysis` | 測量執行階段與 TypeScript 編譯器的效能回歸. |
 | `/pull-requests` | 透過既有交付流程完成 PR。 |
+| `/t3-workflows` | 按明確要求操作 T3 持久工作流程。 |
 | `/test-development` | 驗證執行階段行為與公開編譯器契約. |
 | `/test-t3-app` | 在隔離狀態下驗證 T3 Code Web 與桌面端. |
 | `/test-t3-mobile` | 透過 Device 面板驗證 T3 Code 原生用戶端. |

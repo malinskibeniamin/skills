@@ -1,0 +1,5 @@
+interface:
+  display_name: "Matt Perfect Docs"
+  short_description: "Matt Pocock source: perfect docs guidance"
+policy:
+  allow_implicit_invocation: false
