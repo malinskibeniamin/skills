@@ -97,14 +97,11 @@ coverage gaps, not passing evidence. Prefer the existing project verifier.
 When verification exposes an agent mistake, apply the [correction tree](#harness-improvement)
 before adding another test, warning or instruction.
 
-When the task explicitly asks for formal verification or a checked statechart, select the
-tool for the property and stated bounds, then replay model counterexamples against real
-code. A model proof does not prove implementation equivalence. Report unchecked rules,
-state bounds and abstractions. Use TLC for temporal state exploration or the target's
-pinned Lean toolchain for a named theorem. For Lean, report admitted gaps and custom
-axioms from the audit separately from the chart. Run Lake in a scratch copy; it can
-write package state. Use the target's existing checker and authorized rendering tools.
-The vendored wrapper may install toolchains; a missing tool is a gap, not setup consent.
+On feature work, check whether an important invariant spans more inputs than the
+existing tests can cover. If it does and the rule can be modeled faithfully,
+apply [Lean proofs](#lean-proofs) without a separate skill invocation. Keep a
+project's existing verification strategy. Use TLC for bounded event ordering,
+Bend for existing Bend laws, and tests for behavior best observed at runtime.
 
 Sources: [TDD](../vendor/pstack/skills/tdd/SKILL.md),
 [blast radius](../vendor/pstack/skills/blast-radius/SKILL.md),
@@ -116,10 +113,41 @@ Sources: [TDD](../vendor/pstack/skills/tdd/SKILL.md),
 [prove it works](../vendor/pstack/skills/principle-prove-it-works/SKILL.md),
 [behavior tests](../vendor/pstack/skills/principle-test-behavior-not-implementation/SKILL.md).
 
+### Lean proofs
+
+Use for stable invariants with material consequences: valid state transitions,
+idempotency, permission decisions, resource conservation, or boundaries in
+integer rules. Pick one invariant and state it independently of implementation.
+Routine UI, wiring and I/O work keep normal verification.
+
+1. **Choose the checker.** Follow the target project's existing pin and check command.
+   For a standalone theorem, write a scratch `.lean` file and run
+   `bash <harness-root>/scripts/harness-lean.sh check <scratch-file.lean>`.
+   Resolve the [bundled helper](../scripts/harness-lean.sh) from this guide, not from the target.
+   It uses a verified per-user cache and fetches the pinned toolchain if absent.
+   It does not create a toolchain file, run Lake, or change the target's setup.
+   Respect host install/network policy. If unavailable, keep the decisive
+   executable test and report the proof gap rather than claiming verification.
+2. **Audit the statement.** Prove the invariant under named assumptions; use
+   `#print axioms` on the theorem and review its output. No admitted proofs or
+   unreviewed axioms. Run an intentionally broken model against the same claim
+   and confirm it fails, then restore and recheck. Execute only trusted proof
+   sources and imports; treat Lean macros and Lake configuration as executable.
+3. **Check the shipped behavior.** Reuse or add a focused conformance/regression
+   test at a real entrypoint; replay a counterexample or mutation. Report the
+   theorem, assumptions, checker result and implementation evidence separately.
+   Keep scratch work temporary unless the project wants a maintained verifier.
+
+A model proof does not prove implementation equivalence. For an explicitly
+requested proof diagram, use `/poteto-statechart` with an already available
+compatible toolchain and authorized rendering tools.
+
 ## Review and diagnosis
 
 Owners: [review](../review/SKILL.md), [diagnosis](../diagnosing-bugs/SKILL.md).
 
+For a changed invariant with a proof, verify that the theorem matches the intended
+behavior and that the conformance test reaches shipped code. See [Lean proofs](#lean-proofs).
 For a suspected defect, state the intended result and construct a counterexample through
 the real interface. Execute the check when safe and available; distinguish source-grounded
 findings from unexecuted hypotheses under the review owner's evidence rules. Deduplicate

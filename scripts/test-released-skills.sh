@@ -5,7 +5,7 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/bin" "$tmp/repo/scripts" "$tmp/workspace"
 export SKILLS_RELEASE_HOME="$tmp/state"
-export TEST_RELEASE_TAG="$tmp/latest" TEST_CALLS="$tmp/calls"
+export TEST_RELEASE_TAG="$tmp/latest" TEST_CALLS="$tmp/calls" TEST_LEAN="$tmp/lean-calls"
 export GIT_CONFIG_COUNT=1
 export GIT_CONFIG_KEY_0="url.file://$tmp/repo.insteadOf"
 export GIT_CONFIG_VALUE_0=https://github.com/malinskibeniamin/skills.git
@@ -48,8 +48,21 @@ new_release 4.45.1
 update
 update
 test "$(cat "$TEST_CALLS")" = "4.45.1"
+cat >"$tmp/repo/scripts/harness-lean.sh" <<'EOF'
+#!/bin/bash
+set -eu
+test "$1" = install
+printf 'install\n' >> "$TEST_LEAN"
+EOF
 new_release 4.45.2
+bash "$root/scripts/update-released-skills.sh"
+test ! -e "$TEST_LEAN"
+bash "$root/scripts/update-released-skills.sh" --lean
+test "$(cat "$TEST_LEAN")" = install
+bash "$root/scripts/update-released-skills.sh" --antigravity --without-lean
+test "$(cat "$TEST_LEAN")" = install
 update
+test "$(wc -l <"$TEST_LEAN" | tr -d ' ')" = 2
 test "$(tail -1 "$TEST_CALLS")" = "4.45.2"
 test "$(jq -r .version "$tmp/workspace/.agents/plugins/frontend-skills/plugin.json")" = "4.45.2"
 test "$(wc -l <"$TEST_CALLS" | tr -d ' ')" = 2
@@ -65,4 +78,5 @@ if update; then echo "Accepted a moved tag" >&2; exit 1; fi
 printf 'v4.45.1\n' >"$TEST_RELEASE_TAG"
 if update; then echo "Accepted a downgrade" >&2; exit 1; fi
 test "$(wc -l <"$TEST_CALLS" | tr -d ' ')" = 2
-echo "PASS: released updates, repeat no-op, moved-tag rejection and downgrade rejection"
+echo "PASS: released updates, Lean preload/opt-out, repeat no-op, moved-tag rejection and downgrade rejection"
+bash "$root/scripts/test-lean-toolchain.sh"

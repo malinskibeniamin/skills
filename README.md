@@ -21,7 +21,7 @@ Run inside [Claude Code](https://docs.anthropic.com/en/docs/claude-code) session
 /reload-plugins
 ```
 
-Three commands. Skills, hooks, agents activate immediately. Done.
+Skills, hooks and agents become available after reload.
 
 **Recommended: rtk** (output-compression proxy, ~60-90% token savings on git/cargo/test/gh):
 
@@ -99,6 +99,26 @@ Export reusable prompts and a review-model shortcut from this checkout without c
 
 **Gemini 4 in T3 Code (Antigravity ACP)** - build the opt-in [Antigravity workspace plugin](docs/ANTIGRAVITY.md) for Neon, Carbon, or Hydrogen. See the guide for setup, coverage, and the live verification checklist.
 
+### Lean for feature verification
+
+The installed harness routes durable feature invariants to Lean when a proof adds
+coverage that tests alone cannot provide. Existing project toolchains and tests
+stay authoritative. No new CI gate, project dependency, shell-profile changes
+or startup download.
+
+On macOS/Linux (arm64 or x86_64), the release updater preloads the pinned
+[Lean 4 toolchain](https://github.com/leanprover/lean4/releases/tag/v4.34.1)
+when updating a selected host. For a fresh install, stage and preload with
+`bash scripts/update-released-skills.sh --lean`, then register the staged
+marketplace below. Direct marketplace installs carry the same provisioner
+and fetch Lean at the first eligible proof, not at session start. The default
+cache is `${XDG_CACHE_HOME:-$HOME/.cache}/frontend-skills/lean`; the first
+download is about 550 MiB. The installer needs HTTPS, a tar with zstd support, and a few GiB of disk space.
+Use `--without-lean` to skip the updater preload or `SKILLS_LEAN_AUTO_INSTALL=0`
+to disable first-use downloads. A cached toolchain still works offline.
+
+See the [consumer proof workflow](shared/POTETO-NATIVE.md#lean-proofs).
+
 ### Releases and automatic updates
 
 Every merge must advance the stable version. After installing repository dependencies,
@@ -119,7 +139,7 @@ the existing Ubuntu eval a required, current-base check in repository settings.
 No scheduled local client publishes tags, and release jobs do not write `main`.
 
 For unattended plugin updates, run the following first to stage the latest published tag
-in `~/.local/state/frontend-skills-release/source` (no installation):
+in `~/.local/state/frontend-skills-release/source` (no installation without an option):
 
 ```bash
 bash scripts/update-released-skills.sh
@@ -690,7 +710,7 @@ The **complete [Poteto/pstack](https://github.com/cursor/plugins/tree/main/pstac
 
 Use `/poteto-in-your-own-words` to hear the agent's understanding of your goal and problem before work starts. Use `/poteto-reframe` to learn the terms experts use for your problem and get a rewritten description backed by real examples. Both are explicit-only in Claude Code and Codex.
 
-The packaged stack includes `/poteto-statechart` and `/poteto-ketchup-video`, including statechart scripts and fixtures. Both remain explicit-only; importing them runs no verifier, renderer, setup or installer.
+The packaged stack includes `/poteto-statechart` and `/poteto-ketchup-video`, including statechart scripts and fixtures. Both remain explicit-only; importing them runs nothing. The native Lean proof path above does not require invoking a Poteto skill.
 
 Existing lifecycle, design, domain, planning, testing, verification, review, diagnosis, impact, research, writing and setup skills load scoped [native Poteto adaptations](shared/POTETO-NATIVE.md). Every source skill has an owner path; no extra `/poteto-*` invocation is needed for the adapted guidance. Complete upstream workflows retain their explicit invocation policy, and delegation/setup remains opt-in. The routing check proves links and coverage, not agent adherence.
 

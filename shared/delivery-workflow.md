@@ -49,8 +49,10 @@ Inspect -> verify -> repair -> repeat until current evidence passes.
    Preserve feature branch names and unrelated work. On an owned feature, routine repairs,
    rebases, commits, pushes and `--force-with-lease` need no extra prompt. Preserve default/shared/foreign/concurrent branches unless explicitly authorized.
 2. Select [proportionate verification](verifiability.md#proportionate-verification),
-   using [TDD](../tdd/SKILL.md) for uncovered regressions and [check loops](check-loop.md). Run repository-native focused
-   tests, lint, types, build/integration checks; retain warnings, skips and limits.
+   using [TDD](../tdd/SKILL.md) for uncovered regressions and [check loops](check-loop.md).
+   For a feature invariant, apply the [Lean fit check](POTETO-NATIVE.md#verification).
+   Run repository-native focused tests, lint, types, build/integration checks;
+   retain warnings, skips and limits.
    Resolve commands and scope from the target's current instructions and scripts using
    [repo navigation](repo-navigation.md). Its package manager, checker and test
    runner outrank harness defaults; preserve documented changed-files gates rather than

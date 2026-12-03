@@ -5,7 +5,7 @@ umask 077
 repo=malinskibeniamin/skills
 remote="https://github.com/$repo.git"
 state="${SKILLS_RELEASE_HOME:-$HOME/.local/state/frontend-skills-release}"
-codex=false claude=false agy=false
+codex=false claude=false agy=false lean=false without_lean=false
 workspaces=()
 case "$state" in /*) ;; *) echo "SKILLS_RELEASE_HOME must be absolute" >&2; exit 2;; esac
 while [ "$#" -gt 0 ]; do
@@ -13,16 +13,21 @@ while [ "$#" -gt 0 ]; do
     --codex) codex=true ;;
     --claude) claude=true ;;
     --antigravity) agy=true ;;
+    --lean) lean=true ;;
+    --without-lean) without_lean=true ;;
     --antigravity-workspace)
       [ "$#" -ge 2 ] && [[ "$2" = /* ]] && [ -d "$2" ] ||
         { echo "An existing absolute Antigravity workspace is required" >&2; exit 2; }
       workspaces+=("$(cd "$2" && pwd -P)")
       shift ;;
 
-    *) echo "Usage: $0 [--codex] [--claude] [--antigravity] [--antigravity-workspace /project]" >&2; exit 2 ;;
+    *) echo "Usage: $0 [--codex] [--claude] [--antigravity] [--antigravity-workspace /project] [--lean | --without-lean]" >&2; exit 2 ;;
   esac
   shift
 done
+if "$lean" && "$without_lean"; then
+  echo "Use either --lean or --without-lean, not both" >&2; exit 2
+fi
 mkdir -p "$state"
 state="$(cd "$state" && pwd -P)"
 checkout="$state/source"
@@ -144,10 +149,22 @@ update_workspace() (
 )
 
 failed=0
-if "$codex"; then update_codex || failed=1; fi
-if "$claude"; then update_claude || failed=1; fi
-if "$agy"; then update_antigravity || failed=1; fi
+provision_lean="$lean"
+update_client() {
+  if "$@"; then provision_lean=true; else failed=1; fi
+}
+if "$codex"; then update_client update_codex; fi
+if "$claude"; then update_client update_claude; fi
+if "$agy"; then update_client update_antigravity; fi
 for workspace in "${workspaces[@]+${workspaces[@]}}"; do
-  update_workspace "$workspace" || failed=1
+  update_client update_workspace "$workspace"
 done
+if "$provision_lean" && ! "$without_lean"; then
+  if [ -f "$checkout/scripts/harness-lean.sh" ]; then
+    bash "$checkout/scripts/harness-lean.sh" install || failed=1
+  elif "$lean"; then
+    echo "Lean: $tag predates the managed toolchain" >&2
+    failed=1
+  fi
+fi
 exit "$failed"
