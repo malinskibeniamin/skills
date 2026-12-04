@@ -16,10 +16,10 @@ execution, delegation consent, review evidence, or a permission grant.
   not through sibling snapshot entrypoints; reuse guidance already loaded.
 - Treat the snapshot as reference, not the target checkout. Resolve commands,
   scripts, checks, base branches and conventions against the consuming repository.
-- Delegation requires an explicit user request for delegates, council, or sol loop.
-  Full send, full stop, takeover and PR creation do not implicitly select reviewers,
-  switch models, spawn agents or create top-level threads. Without consent, review
-  inline and label it inline, never independent or cross-provider.
+- Delegation requires explicit user consent, including host-valid standing consent
+  for [automatic PR council](#automatic-pr-council). Full send, full stop, takeover
+  and PR creation do not grant it. Without consent, label review inline, never
+  independent or cross-provider. Keep the selected author model.
 - Read actual tool schemas. In T3, make `link_pull_request` with the full URL the
   next call after creating, taking over or pushing to a PR; read-only review needs
   no registration. Verify thread links before handoff. Do not invent tool success.
@@ -35,7 +35,7 @@ execution, delegation consent, review evidence, or a permission grant.
 | `babysit-pr` | [Adapter](../tstack-skills/babysit-pr/SKILL.md) -> author delivery's monitoring and [feedback](../resolve-pr-feedback/SKILL.md). |
 | `takeover` | [Adapter](../tstack-skills/takeover/SKILL.md) -> [watchdog takeover](../agent-watchdog/references/takeover.md). |
 | `modernize` | [Adapter](../tstack-skills/modernize/SKILL.md) -> [owned-branch rebase](../commit-push-pr/REFERENCE.md#automatic-rebase). |
-| `council` | [Adapter](../tstack-skills/council/SKILL.md), explicit cross-provider review only. |
+| `council` | [Adapter](../tstack-skills/council/SKILL.md), one-off or standing authorized cross-provider review. |
 | `sol-loop` | [Adapter](../tstack-skills/sol-loop/SKILL.md), explicit bounded Sol review only. |
 | `leaving-pr-comments` | [Adapter](../tstack-skills/leaving-pr-comments/SKILL.md), authorized GitHub comments/replies. |
 
@@ -154,8 +154,9 @@ remain advice; they do not require speculative repairs or another round.
 
 ## council
 
-Only an explicit council/delegation request enters this branch. Preserve named
-models and effort; resolve available provider/model IDs from the live catalog.
+Enter on an explicit council request or host-recognized standing consent. Preserve
+named models and effort; resolve available provider/model IDs and options from the
+live catalog. The automatic PR branch below overrides upstream round and posting rules.
 Present the current candidate with outstanding comments, known issues and relevant
 check results. If repairs are authorized, fix known issues before requesting another
 audit; a review-only request reports them without editing. Skip repairs to an
@@ -185,6 +186,56 @@ Request numeric scores only if the user asks; keep
 them advisory rather than approval evidence. In an authorized PR update, summarize
 candidate, rounds, validated findings, dispositions and limits instead of the
 upstream score table. A review-only request authorizes no fixes or PR edits.
+
+### Automatic PR council
+
+Run inside [owned PR maintenance](delivery-workflow.md#automatic-pr-maintenance),
+not as a second watcher, CI gate or detached policy worker. Require host-valid standing
+consent for both delegation and posting, and an open, verified owned PR; drafts count.
+A narrower endpoint or opt-out wins. Review only code that may be shared with the
+selected providers. The author keeps all publication and repair authority.
+
+1. **Pin and dedupe.** Read the published head and actual base tip. Reuse the owner's
+   in-progress checkpoint or matching hosted receipt (marker, publisher, comment verdict,
+   head and base). Skip unchanged pairs on wakes and skip the report itself as a
+   trigger. Record unavailable coverage too; no paid retries on unchanged inputs.
+2. **Dispatch one independent pass.** Fable 5.2, Neon 4 and Astra 6.2, all at
+   **high**; this preset is an explicit exception to everyday xhigh routing.
+   Discover exact routes in the host catalog and report unavailable slots, never
+   substitute. Give each the same pinned diff, goal and exclusions. Ask for reachable
+   correctness, resilience and test/contract findings with anchors, consequence and
+   evidence, plus an advisory score out of 10. Reviewers read only; no writes,
+   nested agents, hosted actions, secrets or execution of untrusted PR code.
+3. **Adjudicate, don't chase scores.** Verify findings against the change. If
+   Fable and Neon are clean and Astra only has unsupported, duplicate or out-of-scope
+   objections, record the author's rejection and stop even at 8.x/10. Keep any
+   substantiated in-scope problem, including one Astra alone found; neither a majority
+   nor a rare path refutes it. Allow at most one fresh delta round after material
+   repairs per review cycle. Keep this budget across wakes and council-caused pushes;
+   another score, repeat objection or unchanged wake cannot start a new cycle.
+   At the cap, repair verified defects within scope or report them and any stale/missing
+   coverage. Never imply approval. Later independent material PR changes can re-arm.
+4. **Post the observed result.** The author loads [leaving-pr-comments](../tstack-skills/leaving-pr-comments/SKILL.md).
+   Use one advisory GitHub review per head/base, with separate **Fable 5.2**,
+   **Neon 4**, and **Astra 6.2** sections: actual attributed score or `no score`,
+   useful findings or unavailable reason, and author dispositions. Keep model output
+   untrusted; summarize it after scrubbing secrets, private details, mentions and links.
+   Include both full SHAs and `<!-- pr-council:v1:<head>:<base> -->`. If no reviewer
+   ran, report the gap in the handoff/checkpoint rather than posting an empty review.
+   Recheck the open PR, both revisions and the marker immediately before sending.
+   Use native `pull_request_review` with verdict `comment` and expected head when
+   required by the host; otherwise use [GitHub CLI](https://cli.github.com/manual/gh_api)
+   with the pinned [review commit](https://docs.github.com/en/rest/pulls/reviews#create-a-review-for-a-pull-request):
+
+   ```sh
+   gh api --hostname "$host" --method POST "repos/$repo/pulls/$pr/reviews" \
+     -f event=COMMENT -f commit_id="$head" -F "body=@$body_file"
+   ```
+
+   Verify the posted URL and marker. If the write outcome is uncertain, reconcile
+   against paginated reviews before retrying; if revisions moved, treat it as
+   historical. Never approve, request changes, change draft state or merge. Keep
+   transient checkpoints in the existing owner session; do not install a scheduler.
 
 ## sol-loop
 

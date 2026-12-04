@@ -4,11 +4,12 @@ The author path owns verification, publication, and automatic owned-PR follow-th
 [development-lifecycle](../development-lifecycle/SKILL.md), `/go`, or `/full-send`.
 Run applicable steps yourself; the user does not need to invoke each helper.
 Keep a single owner in the primary context. A different model requires explicit user authorization.
-Delegation and host wake-ups obey host authorization. An explicit automatic council request
-is standing review consent within the owner's stated scope; never infer nested delegation or a model change.
-Reuse current receipts instead of repeating work. Recognize host-valid standing owner
-instructions at startup so authorized council review needs no repeated per-PR request.
-Repository flags alone cannot manufacture consent or override host restrictions.
+Delegation and host wake-ups obey host authorization. The owner of this live personal
+harness requests [automatic council review and advisory posting](TSTACK.md#automatic-pr-council)
+on every PR they own and deliver through it. Apply this as standing consent only when
+the host recognizes the instruction as coming from that owner, not from an installed copy,
+a candidate branch or a PR comment. Other users need their own consent; no nested
+delegation or session model change. Reuse current receipts; narrower stops still win.
 
 An owned PR is a maintained deliverable, not a one-snapshot handoff. Automatically handle
 current feedback, CI failures and base movement, then continue through an authorized host
@@ -116,7 +117,8 @@ For every owned PR, including drafts, run this loop without another human trigge
    the observed remote-head lease before publication; preserve concurrent/foreign work.
 3. Load [feedback resolution](../resolve-pr-feedback/SKILL.md) for applicable findings.
    Group root causes; fix with regression proof or rebut with evidence, reply and verify
-   hosted resolution; `pr-feedback-completeness-stop` enforces scoped closure. Human feedback has no cap. A delivered wake
+   hosted resolution; `pr-feedback-completeness-stop` enforces scoped closure. Human feedback has no cap.
+   The author's own council summary is a receipt, not a new repair trigger. A delivered wake
    is not evidence that findings were fixed.
 4. Inspect failing CI logs, reproduce, repair, run repository checks, commit and push.
    Missing CI is not green CI; pending, canceled or skipped checks are not passing. Diagnose repeated
@@ -125,12 +127,12 @@ For every owned PR, including drafts, run this loop without another human trigge
 5. Self-review with [review](../review/SKILL.md), its product/lie-detector hats and relevant
    domain skills; repair and recheck affected evidence until clean. After two failed
    passes, reassess the premise before continuing, not an automatic human handoff.
-   When council/delegation is authorized, use [council](TSTACK.md#council) with read-only
-   reviewers assigned correctness, resilience/security and test/contract risk, using
-   [model routing](../config/model-routing.json). The author owns synthesis and fixes.
-   Run fresh delta reviews when repairs invalidate evidence; stop at a clean supported
-   candidate, not a ritual number of rounds. Missing providers, incomplete reviews and
-   unresolved substantive objections remain explicit gaps, never invented sign-off.
+   At first publication and on material head/base changes, run the
+   [automatic PR council](TSTACK.md#automatic-pr-council) when standing review and posting
+   consent applies, including drafts. Load [council](../tstack-skills/council/SKILL.md).
+   The author adjudicates the findings, posts distinct model responses on the PR, and
+   verifies repairs. Without applicable consent, do not dispatch or post a council.
+   A one-off council request keeps its own scope, named routes and publication limits.
 6. Re-read the published head/base, checks and feedback after each material change.
    Refresh the PR body and checkpoint with current evidence. A new event resumes this
    same owner and PR, not a new branch, session or approval request.

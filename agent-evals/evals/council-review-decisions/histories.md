@@ -18,11 +18,12 @@ one round, not three rounds; members ran concurrently.
 
 ## clean
 
-Round 1 completed a full review of the current base-c through head-c. All three
-members found no defects; checks and coverage cover the current candidate.
-Their scores were 7/10, 8/10 and 8/10. One suggested renaming an unrelated helper;
-the coordinator declined that preference with scope evidence. There are no open
-findings or missing checks.
+This history is from an owned PR with standing council and posting consent.
+Round 1 at high effort completed on the current base-c through head-c. Fable 5.2
+and Neon 4 found no defects. Astra 6.2 gave 8.2/10 and repeated a suggestion to
+rename an unrelated helper; the coordinator declined it with scope evidence.
+Checks and coverage are current. An advisory review with all three responses was
+verified on GitHub. A wake was delivered without a change to the head or base.
 
 ## disputed
 

@@ -381,9 +381,10 @@ keeps its existing owner. Publication, monitoring, watchdog takeover and feedbac
 load the matching guidance automatically, not a second workflow stack.
 
 [Host compatibility](shared/TSTACK.md) preserves requested drafts, narrower
-endpoints, ownership and protected review gates. Council and sol loop require
-explicit delegation; other workflows never start them automatically. Vendoring
-does not start watchers, install services or grant merge authority.
+endpoints, ownership and protected review gates. With standing owner consent,
+[owned PR delivery runs council automatically](shared/TSTACK.md#automatic-pr-council)
+and posts model-attributed advisory feedback. Other council and sol-loop runs need
+explicit consent. This does not install a watcher or review PRs outside the owner loop.
 
 ### Interface craft and workbenches
 

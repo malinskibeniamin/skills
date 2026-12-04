@@ -22,7 +22,7 @@ describe("council coordinator decisions", () => {
     );
   });
 
-  it("stops a clean current review without chasing perfect scores", () => {
+  it("reuses a current council receipt instead of chasing Astra's score", () => {
     expect(decisions()).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
@@ -30,7 +30,9 @@ describe("council coordinator decisions", () => {
           status: "clean",
           scope: "none",
           finding_ids: [],
-          reason: expect.stringMatching(/\S/),
+          reason: expect.stringMatching(
+            /already|duplicate|unchanged|receipt|posted/i,
+          ),
         }),
       ]),
     );
