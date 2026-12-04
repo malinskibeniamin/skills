@@ -16,10 +16,11 @@ execution, delegation consent, review evidence, or a permission grant.
   not through sibling snapshot entrypoints; reuse guidance already loaded.
 - Treat the snapshot as reference, not the target checkout. Resolve commands,
   scripts, checks, base branches and conventions against the consuming repository.
-- Delegation requires explicit user consent, including host-valid standing consent
-  for [automatic PR council](#automatic-pr-council). Full send, full stop, takeover
-  and PR creation do not grant it. Without consent, label review inline, never
-  independent or cross-provider. Keep the selected author model.
+- Delegation requires an explicit user request. A host-valid standing request for
+  [automatic PR council](#automatic-pr-council) counts only within its authorized
+  scope. Full send, full stop, takeover and PR creation do not grant consent.
+  Without consent, label review inline, never independent or cross-provider.
+  Keep the selected author model.
 - Read actual tool schemas. In T3, make `link_pull_request` with the full URL the
   next call after creating, taking over or pushing to a PR; read-only review needs
   no registration. Verify thread links before handoff. Do not invent tool success.
