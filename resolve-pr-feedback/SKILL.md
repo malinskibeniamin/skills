@@ -29,7 +29,7 @@ Read GraphQL `reviewThreads`, top-level comments, and review bodies using
 | New, no reply | Process |
 | Addressed with current evidence | Skip |
 | Pending owner decision | Block that item; notify the decision |
-| Actionable automated review finding | Process like human feedback |
+| Finding, any author or severity | Fix and verify |
 | Approval, CI-only, or non-actionable summary | Drop |
 
 Paginate threads (bots too), comments, full/outside-diff reviews; check
@@ -78,7 +78,7 @@ Report dispositions, threads and CI.
 ## Iteration policy
 
 - AI self-review: stop when clean; after two failed passes, [reassess approach/context](../review/OPERATING-MODEL.md#make-review-converge).
-- Human feedback: NO iteration cap; disposition every thread before handoff.
+- Feedback: NO iteration cap; disposition every thread.
 - Automatic repair: deduplicate unchanged events; new findings do not exhaust a lifetime
   feedback budget. Deduplicate blocked CI without disabling later feedback/base upkeep.
   Apply the [same-failure repair limit](../shared/verifiability.md#choose-the-evidence-loop);

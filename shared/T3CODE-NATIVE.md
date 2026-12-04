@@ -58,18 +58,19 @@ For `pr_watch: native`, save repository/PR, verified head/base, evidence and pen
 to the session checkpoint. If the local dispatcher is configured, first select this owner
 with `bun <plugin-root>/scripts/pr-review-auto.ts bind --agent <codex|claude> --session <original-uuid> --transport native`.
 This excludes local dispatch, survives PR-creation hooks, and refuses an active local runner.
-Then call the exposed `watch_pull_request` using its actual
-schema. Confirm registration before ending the turn for the host to wake it. Do not also
-poll or sleep. A failed or uncertain registration requires readback/recovery from the tool
+Then call the exposed `watch_pull_request` using its actual schema and the
+[maintenance lifetime](delivery-workflow.md#automatic-pr-maintenance) so approval and
+review events can wake the owner after CI. Confirm registration before ending the turn.
+Do not also poll or sleep. A failed or uncertain registration requires readback/recovery from the tool
 contract; never report it as successful or register duplicate watchers blindly.
 
 On wake, refresh head/base, checks and all feedback, then run the
 [maintenance loop](delivery-workflow.md#automatic-pr-maintenance): fix, verify and push
 without another human trigger. The watch survives wakes; do not register it again.
 Registration or pending CI is not completion, approval or merge permission. Unwatch on
-terminal handoff according to the host tool contract, not merely after a push. If native
-watch is unavailable, reuse an already configured local dispatcher or authorized foreground
-loop; report missing continuation rather than silently installing a daemon or changing hosts.
+terminal handoff according to the host tool contract, not merely after a push. If T3
+watch is unavailable, report the continuation gap and follow native recovery; do not
+silently start a second watcher or change hosts.
 
 [Upstream guidance reviewed at 96f09c65](https://github.com/pingdotgg/t3code/blob/96f09c6558b098f05ad0c027afa3846209c03d4f/AGENTS.md).
 The current target and exposed tool contracts remain authoritative, not this review date.

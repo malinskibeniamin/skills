@@ -35,15 +35,17 @@ bun <plugin-root>/scripts/pr-review-auto.ts enable \
 
 The user-local launchd job polls every five minutes, while the Mac is awake and online.
 It reads inline comments, review bodies, and issue comments with `gh api --paginate
---slurp`. New/edited trusted feedback triggers one repair; unchanged feedback and
-the repair's own push do not. It also compares immutable PR base/head SHAs using
+--slurp`. New/edited trusted feedback and current-head review verdicts (even with
+no body) wake the owner; unchanged events and the repair's own push do not. It also compares immutable PR base/head SHAs using
 [GitHub's commit comparison](https://docs.github.com/en/rest/commits/commits#compare-two-commits).
 Missing base commits wake the original session without comments or another approval,
 including conflict resolution and drafts, independent of strict branch protection.
-Paginated check runs and commit statuses on the exact PR head also trigger CI repair;
-pending/successful checks do not. Failed checks are deduplicated by their identity and
-outcome on that head, so unchanged polls do not spend another agent turn. New attempts
-or failures on a new head remain eligible.
+Paginated check runs and commit statuses on the exact PR head trigger CI repair or,
+once all observed checks finish without failure and at least one succeeds, a readiness
+recheck. Pending, skipped-only and absent CI do not trigger a readiness wake. Events
+are deduplicated by candidate and evidence; a wake never certifies required checks or
+approval. Add the verified Claude review sender and approving reviewers to the existing
+allowlist if you want their events to wake this transport.
 `configure` writes consent/settings without installing
 the job; `tick` runs one sweep, useful with another scheduler.
 

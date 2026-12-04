@@ -63,13 +63,13 @@ Use one priority label on every finding:
 | P0 Blocker | Security/privacy exposure, data loss, outage, impossible core flow, or entirely missing required behavior | Block |
 | P1 Major | Normal-user defect, regression, broken contract/spec, false success, or major accessibility failure | Block unless owner overrides |
 | P2 Minor | Clear contained lower-impact defect or test gap | Fix or track |
-| P3 Future | Optional polish or later cleanup | Summary only by default |
+| P3 Minor | Evidenced minor defect, not preference or future work | Fix in owned PR upkeep |
 
 A reproduced normal-user bug is at least P1. Do not lower priority because the correction
 is small. Place a comment on the tightest changed line that introduces the defect; when no
 accurate inline location exists, return a top-level comment-ready item and explain why.
 
-Post only when explicitly requested. Resolve the target in this order: explicit PR URL or
+Post only with posting authority, including [owned PR self-review](../shared/delivery-workflow.md#automatic-pr-maintenance). Resolve the target in this order: explicit PR URL or
 number, open PR for the current branch, then comment-ready output. Never post while still
 investigating or dump the entire review into a PR.
 
@@ -109,7 +109,7 @@ standard always wins; skip anything deterministic tooling already owns.
 
 ```md
 ## Findings
-- [P0|P1|P2] <file:line> <title>
+- [P0|P1|P2|P3] <file:line> <title>
   Evidence: <reproduction or concrete path>
   Consequence: <user or contract impact>
   Correction: <smallest safe fix>
@@ -119,7 +119,7 @@ standard always wins; skip anything deterministic tooling already owns.
 Fixed point: <commit> | Mode: standard | deep
 Risk: <routine | standard | sensitive> -- <impact/reversibility and checks that could miss it>
 Verification: <commands and real-entrypoint replay>
-Counts: <P0/P1/P2>
+Counts: <P0/P1/P2/P3>
 Value: product: <ktlo|qol|feature|taste> -- <justified|thin|unjustified> -- <beneficiary, trigger, evidence>
 Truth: lie-detector: <truthful|suspect|lying> -- merge <ready|not proven> -- <evidence>
 Judgment: scope <aligned|concern + evidence>; direction <aligned|trade-off + evidence>; owner <decision or none>

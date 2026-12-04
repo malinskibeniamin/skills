@@ -28,15 +28,15 @@ run_content_eval "$SKILL" "Completeness Verification" \
 run_content_eval "$SKILL" "pr-feedback-completeness-stop" \
   "resolve-pr-feedback SKILL.md references the hook by name"
 run_content_eval "$SKILL" "NO iteration cap" \
-  "resolve-pr-feedback SKILL.md states no cap for human feedback"
+  "resolve-pr-feedback SKILL.md states no cap for review feedback"
 run_content_eval "$REF" "PR_FEEDBACK_ENFORCEMENT=off" \
   "REFERENCE.md documents enforcement escape hatch"
 
 # Go + lifecycle skills reflect the distinction
-run_content_eval "$GO_SKILL" "pr-feedback-completeness-stop" \
-  "go/SKILL.md references the hook"
-run_content_eval "$GO_SKILL" "Human feedback has no cap" \
-  "go/SKILL.md states human review has no cap"
+run_content_eval "$REPO_ROOT/go/SKILL.md" "shared/delivery-workflow.md" \
+  "go/SKILL.md routes to shared PR maintenance"
+run_content_eval "$REPO_ROOT/shared/delivery-workflow.md" "every author" \
+  "shared maintenance includes feedback from every author"
 run_content_eval "$GO_SKILL" "Stop self-review as soon as it is clean" \
   "go/SKILL.md exits review based on evidence"
 run_content_eval "$GO_SKILL" "Repeated noisy findings.*hand off" \
@@ -143,6 +143,11 @@ if [ -x "$HOOK" ] && command -v jq &>/dev/null; then
   cr='{"reviews":[{"author":{"login":"alice"},"state":"CHANGES_REQUESTED","submittedAt":"2026-04-17T10:00:00Z"}]}'
   _run_hook_with_env "$HOOK" "PR_FEEDBACK_MOCK_PR=42" "PR_FEEDBACK_MOCK_THREADS=$clean_threads" "PR_FEEDBACK_MOCK_REVIEWS=$cr"
   _assert "blocks when reviewer state is CHANGES_REQUESTED" 2 "CHANGES_REQUESTED"
+
+  # A comment-only review does not withdraw a request for changes.
+  cr_comment='{"reviews":[{"author":{"login":"alice"},"state":"CHANGES_REQUESTED","submittedAt":"2026-04-17T10:00:00Z"},{"author":{"login":"alice"},"state":"COMMENTED","submittedAt":"2026-04-17T11:00:00Z"}]}'
+  _run_hook_with_env "$HOOK" "PR_FEEDBACK_MOCK_PR=42" "PR_FEEDBACK_MOCK_THREADS=$clean_threads" "PR_FEEDBACK_MOCK_REVIEWS=$cr_comment"
+  _assert "keeps CHANGES_REQUESTED after a comment-only review" 2 "CHANGES_REQUESTED"
 
   # CHANGES_REQUESTED superseded by APPROVED → pass
   cr_ok='{"reviews":[{"author":{"login":"alice"},"state":"CHANGES_REQUESTED","submittedAt":"2026-04-17T10:00:00Z"},{"author":{"login":"alice"},"state":"APPROVED","submittedAt":"2026-04-17T11:00:00Z"}]}'

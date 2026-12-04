@@ -5,8 +5,7 @@ description: Use for evidence-backed review of diff-introduced defects in branch
 
 Read [Poteto](../shared/POTETO-NATIVE.md#review-and-diagnosis).
 
-Keep one owner; explicit delegation. Do not edit, commit, push or post without intent.
-Fixes: [delivery](../shared/delivery-workflow.md). Posting comments need intent.
+One owner; explicit delegation. Read-only unless [delivery](../shared/delivery-workflow.md) or posting is authorized.
 
 Read [depth/rules](OPERATING-MODEL.md); [auto](POLICIES.md).
 ## Review contract
@@ -76,7 +75,7 @@ Findings: tightest changed line, impact and smallest safe fix.
 - **P0**: exposure, data loss, outage, or impossible core flow.
 - **P1**: user regression, broken contract, false success, or major a11y defect.
 - **P2**: useful bounded correction with lower impact.
-- Omit future work/polish from inline comments.
+- **P3**: evidenced minor defect, not taste or future work.
 
 No performance finding without measurement or a structural bound. No edge-case finding
 without credible risk.

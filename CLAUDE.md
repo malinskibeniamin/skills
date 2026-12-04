@@ -26,8 +26,8 @@ secrets/types/generated files; use `exemplars/`.
 uncertainty. Above 200 words: <=120-word brief, then detail.
 Tool-count word limits; never invent human endorsement.
 
-Substantial artifacts: `shared/intent-map.md` maps objective, assumptions, references,
-risks, implementation, verification and superseded choices. Trivial/single-path output stays linear.
+Substantial artifacts: map decisions and evidence with `shared/intent-map.md`.
+Trivial output stays linear.
 
 ## Execution contract
 
@@ -37,13 +37,12 @@ Endpoint owns scope:
 - Build, fix, implement: plan, continue, verify, commit, push the user-owned
   feature branch unless explicitly told to stop earlier.
 - Commit: commit only. Push: commit, push. PR: verify, commit, push, open via `/commit-push-pr`.
-  PR/draft: automatic upkeep via `shared/delivery-workflow.md`; publication is not readiness.
+  PR publication is not readiness.
 
 Earlier stop wins. Ask for reserved/irreversible production, legal/privacy, destructive
 or high-security decisions; otherwise proceed reversibly.
 Commit/push/rebase owned features without another permission prompt.
-Owned PRs/drafts: fix CI/feedback, consolidate owned commits before rebase, resolve conflicts,
-verify and lease-push automatically.
+Owned PRs/drafts: [request Claude, post self-review, and repair until ready and approved](shared/delivery-workflow.md#automatic-pr-maintenance).
 Push CI fix or rebase now (`--force-with-lease`).
 Never merge, use plain `--force`, or rewrite default/shared/foreign/concurrent branches
 without explicit permission.

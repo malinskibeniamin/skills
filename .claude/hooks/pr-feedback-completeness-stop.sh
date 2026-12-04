@@ -18,7 +18,7 @@ fi
 #
 # Checks (in order):
 #   1. Every unresolved review thread, including bots and outdated lines, blocks.
-#   2. Reviews in CHANGES_REQUESTED state newer than the last push →
+#   2. Outstanding CHANGES_REQUESTED reviews →
 #      block with remediation prompt.
 #
 # Escape hatches:
@@ -123,6 +123,7 @@ if [ -n "$reviews_json" ]; then
   # CHANGES_REQUESTED reviews with no later APPROVED or DISMISSED from same author.
   pending_changes_count=$(echo "$reviews_json" | jq -r '
     [.reviews
+     | map(select(.state | IN("APPROVED", "CHANGES_REQUESTED", "DISMISSED")))
      | group_by(.author.login // "?")
      | map(sort_by(.submittedAt) | last)
      | .[]?

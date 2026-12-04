@@ -136,7 +136,7 @@ Values: `P0 | P1 | P2 | P3`.
 | `P0` | Blocks merge: breakage, exploitable vuln, data loss | Fix immediately |
 | `P1` | Should fix: defects in normal usage, breaking contracts | Fix before review |
 | `P2` | Fix if easy: edge cases, perf regression, maintainability | Fix or acknowledge |
-| `P3` | Discretionary: minor improvements, style nits | Skip or log |
+| `P3` | Evidenced minor defect, not taste or future work | Fix in owned PR upkeep |
 
 ### autofix_class
 

@@ -7,8 +7,9 @@ actual base branch. Never copy this harness's CI names or overwrite a stricter p
 ## Generic delivery policy
 
 Owned PR delivery includes [automatic maintenance](delivery-workflow.md#automatic-pr-maintenance):
-verify, publish, repair current CI/feedback/base issues and continue using an authorized
-host wake. Apply uniformly without repository-name exceptions or copied protection payloads.
+request Claude and post self-review, repair current CI/feedback/base issues, then continue
+using an authorized host wake until [ready and approved](delivery-workflow.md#pr-readiness).
+Apply uniformly without repository-name exceptions or copied protection payloads.
 Explicit narrower stops and publication/ownership checks remain binding. Merging always
 needs explicit permission. Advisory, pending, absent or skipped checks are not passing
 evidence; publication and watcher registration are not production readiness.

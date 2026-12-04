@@ -34,6 +34,9 @@ interface FixtureEvent {
   user: { login: string };
   body: string;
   updated_at: string;
+  submitted_at?: string;
+  state?: string;
+  commit_id?: string;
 }
 
 afterEach(() => {
@@ -1097,6 +1100,72 @@ test("head-scoped failed Checks and commit statuses wake an idle session without
   expect(resumes[0].input).toContain("failed CI");
   expect(f.run(["tick"]).code).toBe(0);
   expect(f.recorded().filter((call) => call.tool === "codex")).toHaveLength(1);
+});
+
+test("readiness wake accepts a bodyless trusted current-head approval only once", () => {
+  const f = fixture();
+  f.snapshot.comments.length = 0;
+  const approval = {
+    id: 21,
+    user: { login: "reviewer[bot]" },
+    body: "",
+    updated_at: "2026-10-01T10:00:00Z",
+    submitted_at: "2026-10-01T10:00:00Z",
+    state: "APPROVED",
+    commit_id: "a".repeat(40),
+  };
+  f.snapshot.reviews.push(
+    approval,
+    {
+      ...approval,
+      id: 22,
+      user: { login: "stranger" },
+      commit_id: f.snapshot.pr.headRefOid,
+    },
+    {
+      ...approval,
+      id: 23,
+      user: { login: "owner" },
+      commit_id: f.snapshot.pr.headRefOid,
+    },
+  );
+  f.save();
+  f.bind();
+  expect(f.run(["tick", "--dry-run"]).out).not.toContain("Would resume");
+  approval.commit_id = f.snapshot.pr.headRefOid;
+  f.save();
+  expect(f.run(["tick"]).code).toBe(0);
+  expect(f.run(["tick"]).code).toBe(0);
+  const wakes = f.recorded().filter((call) => call.tool === "codex");
+  expect(wakes).toHaveLength(1);
+  expect(wakes[0].input).toContain("review:21");
+  expect(wakes[0].input).not.toMatch(/review:2[23]/);
+});
+
+test("readiness wake follows pending checks turning green without repeat dispatch", () => {
+  const f = fixture();
+  f.snapshot.comments.length = 0;
+  const check: FixtureCheck = {
+    id: 42,
+    head_sha: f.snapshot.pr.headRefOid,
+    status: "in_progress",
+    conclusion: null,
+    completed_at: null,
+  };
+  f.snapshot.checks.push(check);
+  f.save();
+  f.bind();
+  expect(f.run(["tick", "--dry-run"]).out).not.toContain("Would resume");
+  check.status = "completed";
+  check.conclusion = "success";
+  check.completed_at = "2026-10-01T10:00:00Z";
+  f.save();
+  expect(f.run(["tick"]).code).toBe(0);
+  expect(f.run(["tick"]).code).toBe(0);
+  const wakes = f.recorded().filter((call) => call.tool === "codex");
+  expect(wakes).toHaveLength(1);
+  expect(wakes[0].input).toContain("Check-completion wake: yes");
+  expect(wakes[0].input).not.toContain("Repair failed CI");
 });
 
 test("pending, successful, superseded statuses and other-head checks do not dispatch", () => {
