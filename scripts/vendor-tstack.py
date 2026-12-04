@@ -16,7 +16,7 @@ from pathlib import Path, PurePosixPath
 REPOSITORY = "https://github.com/t3dotgg/tstack"
 METADATA = {
     "babysit-pr": ("Monitor a PR through current CI and review feedback", "Monitor, watch, or babysit a PR through CI and review. Only when monitoring is requested."),
-    "council": ("Review with explicitly requested cross-provider delegates", "Use for an explicit council request: three read-only reviewers from different providers. Never automatic delegation."),
+    "council": ("Review with explicitly requested cross-provider delegates", "Run three read-only cross-provider reviewers for an explicit council request or standing authorized PR review."),
     "file-pr": ("File a problem-first PR at the requested endpoint", "File or update a concise, problem-first PR through the existing publication workflow. Preserve requested draft state."),
     "full-send": ("Author delivery preset through an authorized merge", "Use the existing full-send owner; retain its endpoint and permission rules."),
     "full-stop": ("Deliver verified PR readiness without merging", "Use when the user requests full stop: delivery through verified readiness, never merge. Earlier narrower stops win."),

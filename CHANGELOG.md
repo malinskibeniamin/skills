@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.5
+
+- Run a bounded, model-attributed review council for owned pull requests.
+
 ## 4.45.4
 
 - Reconcile Matt Pocock glossary and host guidance, validate the documented source pin, and make the import recipe fetch retained drafts.
