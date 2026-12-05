@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/pingdotgg/t3code",
-  "revision": "e0661db2c851d1c8c2f126d37c40dc3e665e5ec6",
+  "revision": "f6c4ee5e39181f11af4b1154c89312e40b581d75",
   "skills": [
     {
       "name": "contribution-triage",
@@ -243,7 +243,7 @@
       "mode": 420
     },
     ".agents/skills/test-t3-mobile/SKILL.md": {
-      "sha256": "d84ef352737f43303da0daf4a76a24ccc4cdf0e5c39bb7ee63f21bc86a8be12e",
+      "sha256": "aacb9b0720f298391dcf3463ed15bbff72a920431543002f9bd504cc2a66dc69",
       "mode": 420
     },
     ".agents/skills/test-t3-mobile/agents/openai.yaml": {
@@ -411,7 +411,7 @@
       "mode": 420
     },
     "CONTRIBUTING.md": {
-      "sha256": "764e6136eacc5431b501b36c3fbe075a346a688725618b5c182e5bb183a08a4f",
+      "sha256": "a2a99620ddc4487883f932332b58f9c1f77a3eb156aeb0a3489da3c18bbda3ba",
       "mode": 420
     },
     "CONTRIBUTING.md.upstream": {
@@ -423,7 +423,7 @@
       "mode": 420
     },
     "skills/t3-workflows/SKILL.md": {
-      "sha256": "441f8f016640cb563cd2697628d6337d24d1db2734df30de072f3ec1b5953cc5",
+      "sha256": "90d4b733c92561b290aa0e308f4a379ca07c2d9e56d86a2c970c2946c5c0bd41",
       "mode": 420
     }
   }

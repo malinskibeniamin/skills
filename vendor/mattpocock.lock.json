@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mattpocock/skills",
-  "revision": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+  "revision": "f72828b1963140a33111a18bb3c4c64ebac305bc",
   "skills": [
     {
       "name": "matt-animatic",
@@ -422,7 +422,7 @@
       "mode": 420
     },
     "skills/engineering/ask-matt/SKILL.md": {
-      "sha256": "1371f5ce005de0992a44b137748bfb960a56948aa9871b405fe9d90b24332e3c",
+      "sha256": "7ad2ba121e1778e1901dbeb7da76daed2c640c8c6d08800243a0bd2abe071110",
       "mode": 420
     },
     "skills/engineering/ask-matt/agents/openai.yaml": {
@@ -430,7 +430,7 @@
       "mode": 420
     },
     "skills/engineering/code-review/SKILL.md": {
-      "sha256": "9c921a8d88138a41401d8897ca1bb852088ab1b7b605cdd04edc13e3e8aab6dd",
+      "sha256": "034f9ad06a221478f76139f907727782a4f30514142838136761c7b5446bb06d",
       "mode": 420
     },
     "skills/engineering/code-review/agents/openai.yaml": {
@@ -474,7 +474,7 @@
       "mode": 420
     },
     "skills/engineering/domain-modeling/SKILL.md": {
-      "sha256": "7b925d7b1e341a2eeae33ad68a8a8c0ab889a38ddd22a7598e4c240e5a7556a3",
+      "sha256": "d0ad21ef16c6d77ef309b24916c4a0fa38f54fed61b9ec07d31e6f26ac967092",
       "mode": 420
     },
     "skills/engineering/domain-modeling/agents/openai.yaml": {
@@ -490,7 +490,7 @@
       "mode": 420
     },
     "skills/engineering/implement/SKILL.md": {
-      "sha256": "298fe87b7802b256604ee76339aa16bc4f3714acf7b0508d8f9de85eabfe5779",
+      "sha256": "2012221c05eab3e98073ef075d67e1e9b34c2319082c79f9048fac519925727c",
       "mode": 420
     },
     "skills/engineering/implement/agents/openai.yaml": {
@@ -498,7 +498,7 @@
       "mode": 420
     },
     "skills/engineering/implement-spec/SKILL.md": {
-      "sha256": "1993a473cec40ac85d081c112cdffdc63ec3267c2e412055ad09e013a2f623d1",
+      "sha256": "345e208863ad4a5404e0a323b2db3b1d974993e1e9f1c49b3044e835a75d3db0",
       "mode": 420
     },
     "skills/engineering/implement-spec/agents/openai.yaml": {
@@ -510,7 +510,7 @@
       "mode": 420
     },
     "skills/engineering/improve-codebase-architecture/SKILL.md": {
-      "sha256": "35b03a3db61e0f5aa333ea59b54963e45a3d2ace6649b2ef4f9576603e2582a6",
+      "sha256": "94c7082a62baa44c612e007c2f33d5a2b71a450ee80fe5d137c2bc69ef95fa26",
       "mode": 420
     },
     "skills/engineering/improve-codebase-architecture/agents/openai.yaml": {
@@ -534,7 +534,7 @@
       "mode": 420
     },
     "skills/engineering/prototype/SKILL.md": {
-      "sha256": "714de632d116bb73f65cdb5a882db15b9369a6713b9a47c0fad827848f0bfbe3",
+      "sha256": "04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a",
       "mode": 420
     },
     "skills/engineering/prototype/UI.md": {
@@ -554,7 +554,7 @@
       "mode": 420
     },
     "skills/engineering/retro/SKILL.md": {
-      "sha256": "33fbc28568e3146f20fd908b12998bc0ab30aa4f4c87288199a40793efa94696",
+      "sha256": "627dbb53d8d985bac9c0b13013e0f343ae975edd8ab0a213f6a18c649f2ff0e1",
       "mode": 420
     },
     "skills/engineering/retro/agents/openai.yaml": {
@@ -562,7 +562,7 @@
       "mode": 420
     },
     "skills/engineering/setup-matt-pocock-skills/SKILL.md": {
-      "sha256": "b01e05bfe8c323171275c6ceec78b12f1bd4c62dfd26c2cfe8be806d3883f1ed",
+      "sha256": "3c44c6133cdf6cbb087d3d52c2e29856adfbbecc844e29ec07014fdfc6412ad6",
       "mode": 420
     },
     "skills/engineering/setup-matt-pocock-skills/agents/openai.yaml": {
@@ -638,7 +638,7 @@
       "mode": 420
     },
     "skills/engineering/wayfinder/SKILL.md": {
-      "sha256": "0c9fa96791aebf3b7d654cf35c6aadde97d81f57c17b07d13b27c14d9c46561f",
+      "sha256": "5faf3fc7b4beb2db8cf1f9d1e2610225f2d8d3e8fd0a7d47cf5818590ed15827",
       "mode": 420
     },
     "skills/engineering/wayfinder/agents/openai.yaml": {
@@ -654,7 +654,7 @@
       "mode": 420
     },
     "skills/engineering/wizard/template.sh": {
-      "sha256": "6566f147299bc6f1d941e64591ed04385416d543e11f96f564c7228f5018d0ed",
+      "sha256": "d7f7010abe1d2b55b014025aab9fec00a02a09d305dfdd61adce89ceb174fea1",
       "mode": 420
     },
     "skills/in-progress/README.md": {
@@ -922,7 +922,7 @@
       "mode": 420
     },
     "skills/productivity/grilling/SKILL.md": {
-      "sha256": "a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2",
+      "sha256": "14aa5e1d1e8c7b39d2e6a035a330b704c509304130a9f512c15b64a1b016c8fd",
       "mode": 420
     },
     "skills/productivity/grilling/agents/openai.yaml": {
@@ -930,7 +930,7 @@
       "mode": 420
     },
     "skills/productivity/handoff/SKILL.md": {
-      "sha256": "4cbb043950dad2ffd3662ff1a5a0b51ae676004b5cae10e3787e8ee7a4ee69d3",
+      "sha256": "b6976f8159ee2d55c4810f955bbf6e16183c80ffcaff6f9627c0d7b6fa96fb05",
       "mode": 420
     },
     "skills/productivity/handoff/agents/openai.yaml": {
@@ -1012,7 +1012,7 @@
       "mode": 420
     },
     "skills/engineering/ask-matt/SKILL.md": {
-      "sha256": "1371f5ce005de0992a44b137748bfb960a56948aa9871b405fe9d90b24332e3c",
+      "sha256": "7ad2ba121e1778e1901dbeb7da76daed2c640c8c6d08800243a0bd2abe071110",
       "mode": 420
     },
     "skills/engineering/ask-matt/agents/openai.yaml": {
@@ -1020,7 +1020,7 @@
       "mode": 420
     },
     "skills/engineering/code-review/SKILL.md": {
-      "sha256": "9c921a8d88138a41401d8897ca1bb852088ab1b7b605cdd04edc13e3e8aab6dd",
+      "sha256": "034f9ad06a221478f76139f907727782a4f30514142838136761c7b5446bb06d",
       "mode": 420
     },
     "skills/engineering/code-review/agents/openai.yaml": {
@@ -1064,7 +1064,7 @@
       "mode": 420
     },
     "skills/engineering/domain-modeling/SKILL.md": {
-      "sha256": "7b925d7b1e341a2eeae33ad68a8a8c0ab889a38ddd22a7598e4c240e5a7556a3",
+      "sha256": "d0ad21ef16c6d77ef309b24916c4a0fa38f54fed61b9ec07d31e6f26ac967092",
       "mode": 420
     },
     "skills/engineering/domain-modeling/agents/openai.yaml": {
@@ -1080,7 +1080,7 @@
       "mode": 420
     },
     "skills/engineering/implement/SKILL.md": {
-      "sha256": "298fe87b7802b256604ee76339aa16bc4f3714acf7b0508d8f9de85eabfe5779",
+      "sha256": "2012221c05eab3e98073ef075d67e1e9b34c2319082c79f9048fac519925727c",
       "mode": 420
     },
     "skills/engineering/implement/agents/openai.yaml": {
@@ -1088,7 +1088,7 @@
       "mode": 420
     },
     "skills/engineering/implement-spec/SKILL.md": {
-      "sha256": "1993a473cec40ac85d081c112cdffdc63ec3267c2e412055ad09e013a2f623d1",
+      "sha256": "345e208863ad4a5404e0a323b2db3b1d974993e1e9f1c49b3044e835a75d3db0",
       "mode": 420
     },
     "skills/engineering/implement-spec/agents/openai.yaml": {
@@ -1100,7 +1100,7 @@
       "mode": 420
     },
     "skills/engineering/improve-codebase-architecture/SKILL.md": {
-      "sha256": "35b03a3db61e0f5aa333ea59b54963e45a3d2ace6649b2ef4f9576603e2582a6",
+      "sha256": "94c7082a62baa44c612e007c2f33d5a2b71a450ee80fe5d137c2bc69ef95fa26",
       "mode": 420
     },
     "skills/engineering/improve-codebase-architecture/agents/openai.yaml": {
@@ -1124,7 +1124,7 @@
       "mode": 420
     },
     "skills/engineering/prototype/SKILL.md": {
-      "sha256": "714de632d116bb73f65cdb5a882db15b9369a6713b9a47c0fad827848f0bfbe3",
+      "sha256": "04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a",
       "mode": 420
     },
     "skills/engineering/prototype/UI.md": {
@@ -1144,7 +1144,7 @@
       "mode": 420
     },
     "skills/engineering/retro/SKILL.md": {
-      "sha256": "33fbc28568e3146f20fd908b12998bc0ab30aa4f4c87288199a40793efa94696",
+      "sha256": "627dbb53d8d985bac9c0b13013e0f343ae975edd8ab0a213f6a18c649f2ff0e1",
       "mode": 420
     },
     "skills/engineering/retro/agents/openai.yaml": {
@@ -1152,7 +1152,7 @@
       "mode": 420
     },
     "skills/engineering/setup-matt-pocock-skills/SKILL.md": {
-      "sha256": "b01e05bfe8c323171275c6ceec78b12f1bd4c62dfd26c2cfe8be806d3883f1ed",
+      "sha256": "3c44c6133cdf6cbb087d3d52c2e29856adfbbecc844e29ec07014fdfc6412ad6",
       "mode": 420
     },
     "skills/engineering/setup-matt-pocock-skills/agents/openai.yaml": {
@@ -1228,7 +1228,7 @@
       "mode": 420
     },
     "skills/engineering/wayfinder/SKILL.md": {
-      "sha256": "0c9fa96791aebf3b7d654cf35c6aadde97d81f57c17b07d13b27c14d9c46561f",
+      "sha256": "5faf3fc7b4beb2db8cf1f9d1e2610225f2d8d3e8fd0a7d47cf5818590ed15827",
       "mode": 420
     },
     "skills/engineering/wayfinder/agents/openai.yaml": {
@@ -1244,7 +1244,7 @@
       "mode": 420
     },
     "skills/engineering/wizard/template.sh": {
-      "sha256": "6566f147299bc6f1d941e64591ed04385416d543e11f96f564c7228f5018d0ed",
+      "sha256": "d7f7010abe1d2b55b014025aab9fec00a02a09d305dfdd61adce89ceb174fea1",
       "mode": 420
     },
     "skills/in-progress/README.md": {
@@ -1512,7 +1512,7 @@
       "mode": 420
     },
     "skills/productivity/grilling/SKILL.md": {
-      "sha256": "a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2",
+      "sha256": "14aa5e1d1e8c7b39d2e6a035a330b704c509304130a9f512c15b64a1b016c8fd",
       "mode": 420
     },
     "skills/productivity/grilling/agents/openai.yaml": {
@@ -1520,7 +1520,7 @@
       "mode": 420
     },
     "skills/productivity/handoff/SKILL.md": {
-      "sha256": "4cbb043950dad2ffd3662ff1a5a0b51ae676004b5cae10e3787e8ee7a4ee69d3",
+      "sha256": "b6976f8159ee2d55c4810f955bbf6e16183c80ffcaff6f9627c0d7b6fa96fb05",
       "mode": 420
     },
     "skills/productivity/handoff/agents/openai.yaml": {
