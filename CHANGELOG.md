@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.12
+
+- Sync the released Antigravity harness across all projects of an opted-in T3 provider instance.
+
 ## 4.45.11
 
 - Add lintmax with strict rule ownership, package-update coverage sweeps, and review-feedback automation.

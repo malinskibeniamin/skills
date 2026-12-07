@@ -8,7 +8,24 @@ not legacy Gemini CLI. Claude Code and Codex installations and routing in
 `config/antigravity-model-routing.json` and root host guidance lives in
 `GEMINI.md`.
 
-## Set up a workspace
+## Install once per T3 provider instance
+
+Enable Antigravity in T3 Code and start a session to create its profile on the
+environment that runs your projects. Select the instance's existing directory
+under `~/.t3/userdata/providers/antigravity/<instance-hash>` (or the equivalent in
+your custom T3 data directory). Pass that directory, not the `config` subfolder:
+
+```sh
+bash scripts/update-released-skills.sh --antigravity-t3-profile /absolute/path/to/profile
+```
+
+This installs the published bundle in `config/plugins/frontend-skills` for all
+projects on that instance. Reuse the same command to update it. The updater leaves
+credentials, provider settings, other plugins and unmanaged bundles alone. Start
+a fresh agent session and check for the `tdd` skill. Do not also install the
+workspace bundle unless you need it for a different instance.
+
+## Set up a single workspace instead
 
 1. In T3 Code, open **Settings > Providers > Antigravity** on the environment
    that runs the project. Enable it, install its runtime there, and sign in.
