@@ -37,6 +37,7 @@
     "./bazel/",
     "./bend-laws/",
     "./blast-radius/",
+    "./bloat-detector/",
     "./brain-dump/",
     "./break-ui/",
     "./ci-fixes/",

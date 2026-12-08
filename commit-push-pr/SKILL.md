@@ -18,7 +18,9 @@ Explicit merge only: [contract](references/merge.md).
 4. For PR, run `gh stack view --json`. Own one layer; never implicit `gh stack submit`.
 5. Review with owning skills; authorized council preserves coverage; do not block merely over skill invocation.
 6. Load [dogfood](../dogfood/SKILL.md) for runnable PR work; require current PASS. BLOCKED needs user waiver.
-7. Stage by purpose; ask on unclear ownership.
+7. For a new PR, load [bloat-detector](../bloat-detector/SKILL.md) separately and run its
+   author pass in this session before committing (or before creation if already committed).
+8. Stage by purpose; ask on unclear ownership.
 
 ## Commit
 

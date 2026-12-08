@@ -64,6 +64,9 @@ Skip:
 
 Confirmed simple drift (renamed export, changed parameter name, updated path):
 
+Before creating the PR, run `/bloat-detector` in this authoring session if installed.
+Otherwise, inspect the complete proposed diff and keep only confirmed corrections.
+
 ```bash
 git checkout -b claude/docs-drift-$(date +%Y%m%d)
 # ... make fixes ...
