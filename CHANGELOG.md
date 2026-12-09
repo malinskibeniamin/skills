@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.8
+
+- Teach /animate to reproduce and verify mid-flight animation interruptions.
+
 ## 4.45.7
 
 - Add an advisory, same-session bloat check before opening pull requests.

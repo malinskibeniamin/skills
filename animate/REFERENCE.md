@@ -54,6 +54,36 @@ Never replace a dialog, drawer, or toast primitive with a visual-only recipe.
 For direct manipulation, load [gestures](../gestures/SKILL.md) for track/release physics,
 scroll arbitration, cancellation and re-grab continuity. Keep those rules with that owner.
 
+## Interruption
+
+Treat a change of mind as normal input. Use the real interaction with safe local/test data:
+
+1. At normal speed, reverse while opening and while closing. Try early and late in
+   the motion (about 30% and 70% if controllable), repeat rapidly, and try a third
+   target before the second settles if the control has multiple destinations.
+   Confirm the interruption landed during motion; in an automated replay, synchronize
+   to active animation or measured progress instead of waiting for a settled screenshot.
+2. Check separate outcomes: the latest valid input changes logical state without
+   waiting, motion retargets without a snap, and stale completion cannot undo
+   the final state. If a jump is unclear, slow playback or compare the animated
+   property (such as computed transform or opacity) on adjacent frames around input.
+   Use the same interruption at normal speed before and after the fix.
+3. For dismissible overlays, use Escape mid-enter and check focus return. During exit,
+   verify hit testing against the intended modality: background actions stay blocked
+   while the modal is active and work again when the closed state should allow them.
+   Keep focus and dismissal with the existing primitive.
+
+| Symptom | Check and fix |
+|---|---|
+| Snaps to an endpoint or restarts from the beginning | Look for restarted keyframes, changing keys, or reapplied initial styles. Keep the visual identity stable across reversal; use a state transition or retarget with the installed driver. |
+| Ignores or queues valid input | Remove gates that exist only to wait for visuals. Keep real operation and permission guards and the component's activation rules. |
+| Reopened content disappears or remains stuck after exit | Invalidate the old timer, event callback, or async continuation on retarget and unmount. Only the current exit may clean up presence; no-animation exits must settle too. |
+| Fading overlay blocks input after the background should reactivate | Use the primitive's closed lifecycle to release blocking. Pointer pass-through alone does not handle keyboard focus or modal semantics. |
+
+Replay the failing sequence with reduced motion as well, including no completion
+event. For review-only work, report input/phase, observed effect and proposed fix.
+If no real replay was possible, label the assessment code-only.
+
 ## Choreography
 
 When several elements respond to one event, first reduce the moving parts. Assign the

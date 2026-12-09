@@ -1,8 +1,8 @@
 ---
 description: >-
-  Twórz, oceniaj lub planuj celowy ruch w interfejsie WWW: przejścia, krzywe,
-  sprężyny, choreografię, kaskady, zmiany widoków i audyty ruchu. Bezpośrednią
-  manipulację obsługuje gestures; nie dotyczy wideo ani aplikacji natywnych.
+  Twórz, oceniaj lub planuj animacje interfejsów WWW: przejścia, krzywe tempa, sprężyny,
+  choreografię, kaskady i zmiany widoków. Naprawiaj przeskoki, ponowne uruchamianie animacji i
+  ignorowanie interakcji podczas ruchu. Bezpośrednią manipulację obsługuje gestures.
 related:
   - /skills/development-lifecycle
   - /skills/tdd
@@ -43,6 +43,7 @@ zanim zalecisz usunięcie ruchu, skrócenie czasu lub poprawkę wydajności.
 |---|---|
 | „Aplikacja działa wolno”, bo animacje każą czekać | [remove-animations](https://github.com/malinskibeniamin/skills/blob/main/remove-animations/SKILL.md) do usuwania; ten skill do dostrajania czasu zachowanych animacji |
 | „Panel boczny się zacina” / widoczne zacięcia klatek | [animation-performance](https://github.com/malinskibeniamin/skills/blob/main/animation-performance/SKILL.md): zarejestruj ślad przed optymalizacją |
+| „Menu przeskakuje, gdy zamykam je w trakcie otwierania” / kliknięcia są ignorowane do końca animacji | [Sprawdź przerwanie animacji](https://github.com/malinskibeniamin/skills/blob/main/animate/REFERENCE.md#interruption) według procedury zaadaptowanej z `interrupt-ui` |
 | „Panel podskakuje po puszczeniu” / szybkie przesunięcie ignoruje kierunek | [gestures](https://github.com/malinskibeniamin/skills/blob/main/gestures/SKILL.md): śledzenie, puszczenie i przerwanie |
 | „Dwa widoki kolidują podczas zmiany rozmiaru karty” | [Choreografia](https://github.com/malinskibeniamin/skills/blob/main/animate/REFERENCE.md#choreography) tego skilla, nie dodatkowa komenda |
 | „Przejrzyj aplikację i zaplanuj poprawki ruchu” | [improve-animations](https://github.com/malinskibeniamin/skills/blob/main/improve-animations/SKILL.md); audyt/plan pozostaje tylko do odczytu |
@@ -65,16 +66,19 @@ Przy ograniczaniu ruchu lub pracy z warstwą najwyższą wczytaj [modern web gui
    Przed użyciem API biblioteki przeczytaj zainstalowane typy i aktualną oficjalną dokumentację.
    Dla fizyki przeciągania, przesuwania i arkuszy wczytaj [gestures](https://github.com/malinskibeniamin/skills/blob/main/gestures/SKILL.md); ten skill odpowiada za śledzenie,
    prędkość puszczenia, opór, rozstrzyganie przewijania i ciągłość ponownego chwytania.
-4. Preferuj jawne przejścia `transform`/`opacity`. Zmieniaj cel od bieżącej wartości;
-   utrzymuj stan wyjścia do zakończenia i sprzątaj po przerwaniu lub odmontowaniu.
+4. Preferuj jawne przejścia `transform`/`opacity`. Reaguj od razu na prawidłową interakcję,
+   a po zmianie celu zaczynaj od wartości aktualnie widocznej na ekranie. Oddziel obecność
+   elementu podczas animacji wyjścia od jego stanu logicznego. Gdy ruch zmienia kierunek,
+   unieważnij poprzednie operacje wyjścia, a przy odmontowaniu anuluj oczekujące operacje.
    Skaluj zakotwiczone powierzchnie względem ich wyzwalacza; wyśrodkowane dialogi pozostają wyśrodkowane.
 5. Wykorzystuj tokeny ponownie. Dla nowych tokenów i punktów wyjścia właściwych komponentom przeczytaj
    [REFERENCE.md](https://github.com/malinskibeniamin/skills/blob/main/animate/REFERENCE.md); profiluj zamiast zakładać akcelerację sprzętową.
 6. Od początku uwzględniaj ograniczony ruch, obsługę hover, fokus i anulowanie.
    Usuń nieistotny ruch; natychmiastowa zmiana stanu jest poprawnym rozwiązaniem. Zachowaj istotne
    znaczenie bez animacji. Ogranicz hover przez `(hover: hover) and (pointer: fine)`.
-7. W rzeczywistym punkcie wejścia sprawdź wejście/wyjście, szybkie odwrócenie, wielokrotne uruchomienie,
-   klawiaturę, ograniczony ruch i dotyk. Zapisz obserwacje i to, co wymaga urządzenia.
+7. Przy odwracalnym ruchu [sprawdź przerwanie animacji](https://github.com/malinskibeniamin/skills/blob/main/animate/REFERENCE.md#interruption).
+   W rzeczywistym punkcie wejścia sprawdź animacje wejścia i wyjścia, klawiaturę,
+   ograniczenie ruchu i dotyk. Zapisz obserwacje i to, co wymaga urządzenia.
 
 Gdy wiele elementów reaguje na jedno zdarzenie, przeczytaj
 [choreografię](https://github.com/malinskibeniamin/skills/blob/main/animate/REFERENCE.md#choreography): wybierz, co pozostaje nieruchome, uruchamiaj powiązane części razem

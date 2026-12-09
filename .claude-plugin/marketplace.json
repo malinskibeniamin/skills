@@ -11,7 +11,7 @@
     {
       "name": "frontend-skills",
       "description": "React/TypeScript + Go enforcement harness. Hooks enforce accessibility, React/TypeScript correctness, styling, env/data rules, warning-free tests and CI, security, PR feedback completeness, worktree safety, and lockfile parity. Skills cover planning, TDD, review, dependency upgrades, resilience, PR reviewability, visual planning, status summaries, CI-green shipping, and handoff. Includes Builder.io and Cursor Team Kit workflows. POSIX-friendly.",
-      "version": "4.45.7",
+      "version": "4.45.8",
       "source": "./",
       "x-updatedAt": "2026-12-09",
       "x-includes": {
@@ -71,7 +71,8 @@
         "4.45.4": "Reconcile Matt Pocock glossary and host guidance, validate the documented source pin, and make the import recipe fetch retained drafts.",
         "4.45.5": "Run a bounded, model-attributed review council for owned pull requests.",
         "4.45.6": "Fix the compact hooks' rejected output: post-compaction context now comes from SessionStart (source compact) with real newlines, and PreCompact prints nothing.",
-        "4.45.7": "Add an advisory, same-session bloat check before opening pull requests."
+        "4.45.7": "Add an advisory, same-session bloat check before opening pull requests.",
+        "4.45.8": "Teach /animate to reproduce and verify mid-flight animation interruptions."
       }
     },
     {

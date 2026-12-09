@@ -1,5 +1,6 @@
 ---
-description: 构建、审查或规划有明确目的的网页 UI 动效：过渡、缓动、弹簧、编排、错峰、视图切换与动效审计。直接操控使用 gestures；不用于视频或原生应用。
+description: >-
+  构建、审查或规划网页 UI 动效：过渡、缓动、弹簧、编排、错峰和视图切换。修复动画途中的跳变、意外重播或输入无响应。直接操控由 gestures 负责。
 related:
   - /skills/development-lifecycle
   - /skills/tdd
@@ -40,6 +41,7 @@ type: skill
 |---|---|
 | “应用感觉很慢”，因为动效让人等待 | [remove-animations](https://github.com/malinskibeniamin/skills/blob/main/remove-animations/SKILL.md) 负责移除；本技能负责保留动效的时序 |
 | “侧边栏卡顿” / 画面明显不连贯 | [animation-performance](https://github.com/malinskibeniamin/skills/blob/main/animation-performance/SKILL.md)：优化前先记录性能轨迹 |
+| “菜单还在打开时关闭，画面突然跳变” / 动画结束前点击无效 | 使用本技能的[打断重放](https://github.com/malinskibeniamin/skills/blob/main/animate/REFERENCE.md#interruption)，改编自 `interrupt-ui` |
 | “抽屉松手时跳动” / 轻甩不遵循方向 | [gestures](https://github.com/malinskibeniamin/skills/blob/main/gestures/SKILL.md)：跟踪、释放和打断 |
 | “卡片调整大小时，两个视图互相干扰” | 本技能的[编排](https://github.com/malinskibeniamin/skills/blob/main/animate/REFERENCE.md#choreography)，不是另一条命令 |
 | “检查整个应用并规划动效修复” | [improve-animations](https://github.com/malinskibeniamin/skills/blob/main/improve-animations/SKILL.md)；审计/规划保持只读 |
@@ -61,15 +63,16 @@ type: skill
    使用库专有 API 前，先阅读已安装的类型和最新官方文档。
    拖拽、滑动和抽屉物理效果加载 [gestures](https://github.com/malinskibeniamin/skills/blob/main/gestures/SKILL.md)；它负责跟踪、
    松手速度、阻力、滚动协调与重新抓取的连续性。
-4. 优先显式指定 `transform`/`opacity` 过渡。从当前值重新设定目标；
-   退场完成前保留状态，并处理打断和卸载清理。锚定界面从触发点缩放；居中对话框保持居中。
+4. 优先显式指定 `transform`/`opacity` 过渡。立即响应有效输入，并从当前渲染值改向新目标。
+   将退场期间的可见状态与逻辑状态分开；反转时使旧的退场任务失效，卸载时取消待处理的任务。
+   锚定界面从触发点缩放；居中对话框保持居中。
 5. 复用令牌。新增令牌及组件起始值参见 [REFERENCE.md](https://github.com/malinskibeniamin/skills/blob/main/animate/REFERENCE.md)；
    应进行性能分析，而不是假定存在硬件加速。
 6. 从一开始就考虑减少动态效果、悬停能力、焦点和取消。
    移除非必要运动；即时状态变化也是有效方案。没有动画时也要保留关键含义。
    用 `(hover: hover) and (pointer: fine)` 限定悬停效果。
-7. 在真实入口测试进入/退出、快速反转、重复触发、键盘、减少动态效果和触摸路径。
-   记录实际观察，以及仍需设备验证的部分。
+7. 对可反转的动效使用[打断重放](https://github.com/malinskibeniamin/skills/blob/main/animate/REFERENCE.md#interruption)。
+   在真实入口测试进入和退出、键盘、减少动态效果和触摸路径；记录实际观察，以及仍需实机验证的部分。
 
 多个元素响应同一事件时，阅读[编排](https://github.com/malinskibeniamin/skills/blob/main/animate/REFERENCE.md#choreography)：
 决定哪些保持静止，让关联部分同时执行，只为有意义的依赖排序。保持交互即时可用；
