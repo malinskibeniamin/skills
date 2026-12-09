@@ -1,0 +1,3 @@
+interface:
+  display_name: "Bloat Detector"
+  short_description: "Find safe PR cuts that preserve value and performance"

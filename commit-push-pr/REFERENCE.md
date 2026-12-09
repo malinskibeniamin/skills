@@ -51,6 +51,13 @@ bound session for base advances and failed CI. Prefer the host-authorized native
 ordinary delivery does not silently install or enable a persistent local job.
 Stack descendants remain outside the current branch's authorization.
 
+## New PR author pass
+
+For a new PR, including a draft, load [bloat-detector](../bloat-detector/SKILL.md)
+separately. Run its author pass in the publishing session before committing or, if
+already committed, before opening the PR. For stacks, apply it to each layer that
+will open a new PR, against its parent. Skip existing-PR updates and narrower stops.
+
 ## Review evidence (Phase 0 pre-flight)
 
 For an existing review-gate plan or opted-in consumer, refresh [gate evidence and its

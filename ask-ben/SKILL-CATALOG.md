@@ -21,6 +21,7 @@
 | `/bazel` | Build, test, and diagnose Bazel monorepo changes. |
 | `/bend-laws` | Prove business rules with Bend laws and check shipped code. |
 | `/blast-radius` | Prove non-local change safety with executable evidence. |
+| `/bloat-detector` | Find safe PR cuts that preserve value and performance. |
 | `/brain-dump` | Turn raw thoughts into actionable opportunity maps. |
 | `/break-ui` | Stress-test UI with realistic worst-case data. |
 | `/ci-fixes` | Make CI faster and reliable without weakening test signal. |

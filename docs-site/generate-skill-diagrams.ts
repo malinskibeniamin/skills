@@ -300,6 +300,15 @@ const SKILL_DIAGRAMS: Record<string, DiagramSpec> = {
       "Executable proof",
     ],
   },
+  "bloat-detector": {
+    kind: "pipeline",
+    nodes: [
+      "Pin request + PR diff",
+      "Name the smaller option",
+      "Verify value + guardrails",
+      "Recheck, then open PR",
+    ],
+  },
   "brain-dump": {
     kind: "user-flow",
     nodes: [
