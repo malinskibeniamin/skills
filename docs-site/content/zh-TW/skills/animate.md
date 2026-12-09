@@ -1,7 +1,6 @@
 ---
 description: >-
-  建立、審查或規劃有明確目的的網頁 UI 動效：轉場、緩動、彈簧、編排、錯開時序、檢視切換與動效稽核。直接操作使用
-  gestures；不適用於影片或原生應用程式。
+  建立、審查或規劃網頁 UI 動效：轉場、緩動、彈簧、編排、錯開時序和檢視切換。修正動畫途中的跳變、意外重播或輸入無回應。直接操作由 gestures 負責。
 related:
   - /skills/development-lifecycle
   - /skills/tdd
@@ -42,6 +41,7 @@ type: skill
 |---|---|
 | 「應用程式感覺很慢」，因為動效讓人等待 | [remove-animations](https://github.com/malinskibeniamin/skills/blob/main/remove-animations/SKILL.md) 負責移除；本技能負責保留動效的時序 |
 | 「側邊欄卡頓」 / 畫面明顯不連貫 | [animation-performance](https://github.com/malinskibeniamin/skills/blob/main/animation-performance/SKILL.md)：最佳化前先記錄效能軌跡 |
+| 「選單還在開啟時關閉，畫面突然跳變」 / 動畫結束前點擊無效 | 使用本技能的[中斷重播](https://github.com/malinskibeniamin/skills/blob/main/animate/REFERENCE.md#interruption)，改編自 `interrupt-ui` |
 | 「抽屜鬆手時跳動」 / 輕甩不遵循方向 | [gestures](https://github.com/malinskibeniamin/skills/blob/main/gestures/SKILL.md)：追蹤、釋放和打斷 |
 | 「卡片調整大小時，兩個檢視互相干擾」 | 本技能的[編排](https://github.com/malinskibeniamin/skills/blob/main/animate/REFERENCE.md#choreography)，不是另一個指令 |
 | 「檢查整個應用程式並規劃動效修正」 | [improve-animations](https://github.com/malinskibeniamin/skills/blob/main/improve-animations/SKILL.md)；稽核/規劃保持唯讀 |
@@ -63,15 +63,16 @@ type: skill
    使用函式庫專有 API 前，先閱讀已安裝的型別和最新官方文件。
    拖曳、滑動與抽屜物理效果請載入 [gestures](https://github.com/malinskibeniamin/skills/blob/main/gestures/SKILL.md)；它負責追蹤、
    放開速度、阻力、捲動協調與重新抓取的連續性。
-4. 優先顯式指定 `transform`/`opacity` 過渡。從當前值重新設定目標；
-   退場完成前保留狀態，並處理打斷和解除安裝清理。錨定介面從觸發點縮放；居中對話方塊保持居中。
+4. 優先明確指定 `transform`/`opacity` 轉場。立即回應有效輸入，並從目前的畫面值轉向新目標。
+   將退場期間的可見狀態與邏輯狀態分開；反轉時讓舊的退場工作失效，卸載時取消待處理的工作。
+   錨定介面從觸發點縮放；置中對話框保持置中。
 5. 複用token。新增token及元件起始值參見 [REFERENCE.md](https://github.com/malinskibeniamin/skills/blob/main/animate/REFERENCE.md)；
    應進行效能分析，而不是假定存在硬體加速。
 6. 從一開始就考慮減少動態效果、懸停能力、焦點和取消。
    移除非必要運動；即時狀態變化也是有效方案。沒有動畫時也要保留關鍵含義。
    用 `(hover: hover) and (pointer: fine)` 限定懸停效果。
-7. 在真實入口測試進入/退出、快速反轉、重複觸發、鍵盤、減少動態效果和觸控路徑。
-   記錄實際觀察，以及仍需裝置驗證的部分。
+7. 對可反轉的動效使用[中斷重播](https://github.com/malinskibeniamin/skills/blob/main/animate/REFERENCE.md#interruption)。
+   在實際入口測試進場與退場、鍵盤、減少動態效果和觸控路徑；記錄實際觀察，以及仍需實機驗證的部分。
 
 多個元素回應同一事件時，閱讀[編排](https://github.com/malinskibeniamin/skills/blob/main/animate/REFERENCE.md#choreography)：
 決定哪些保持靜止，讓關聯部分一起執行，只為有意義的相依關係排序。保持互動立即可用；

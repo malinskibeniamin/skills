@@ -31,13 +31,14 @@ behavior, frame rate or physical-device feel.
 
 ## Selection
 
-All rows refer to `skills/<name>/SKILL.md` at the revision above.
+Rows refer to `skills/<name>/SKILL.md` at the snapshot revision above, unless a separate revision is linked.
 
 | Upstream skill | Decision | Reason/local owner |
 |---|---|---|
 | [`gestures`](https://aiforui.dev/skills/gestures) | Add | Direct tracking, rubber banding, signed release velocity, momentum, snap points and catch/cancel behavior |
 | [`choreograph`](https://aiforui.dev/skills/choreograph) | Consolidate | Multi-element timing lives in `animate/REFERENCE.md`; no separate choreography router |
 | [`animate`](https://aiforui.dev/skills/animate) | Add | Purpose-first implementation; also owns scoped motion review, audit, and opportunities |
+| [`interrupt-ui`](https://github.com/emilkowalski/skills/blob/fba220cc17cf5699e925e6b7eac006c36eed0d00/skills/interrupt-ui/SKILL.md) | Consolidate | [Mid-flight reproduction and replay](../animate/REFERENCE.md#interruption) extend `animate`; `gestures` still owns drag/re-grab physics |
 | [`animation-performance`](https://aiforui.dev/skills/animation-performance) | Add | Frame-driver/rendering diagnosis is narrower than general `ux-performance` |
 | [`animation-vocabulary`](https://aiforui.dev/skills/animation-vocabulary) | Add | Reverse lookup of motion terms; answer-only, no implementation |
 | [`mobile-native`](https://aiforui.dev/skills/mobile-native) | Add | Mobile **web** viewport/touch/keyboard/PWA behavior, not native development |
@@ -81,7 +82,9 @@ review-only requests stay read-only and publication retains its original scope.
   front door. Upstream `choreograph` and its recipes add Together/Overlap/Sequence/Carry
   relationships, bounded timelines and cancellation-safe sequencing here rather than
   another command. Exact timing/curve candidates retained without turning every upstream
-  preference into a blocking rule.
+  preference into a blocking rule. The separately pinned `interrupt-ui` guidance adds
+  a reversal replay and stale-exit checks without copying upstream instructions,
+  refreshing the vendor snapshot, or changing modal/focus ownership.
 - `animation-performance/SKILL.md`: upstream same-name entrypoint, with measured
   diagnosis and browser/version-dependent acceleration instead of blanket GPU claims.
 - `animation-vocabulary/SKILL.md` and `GLOSSARY.md`: upstream same-name entrypoint;
