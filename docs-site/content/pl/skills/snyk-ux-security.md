@@ -70,8 +70,8 @@ zażądano PR-a.
 8. **Przegląd i żądane dostarczenie:** uruchom `/resilience-review` oraz `/review`; użyj
    `/to-tickets` dla długu bezpieczeństwa tylko wtedy, gdy zażądano publikacji zgłoszeń.
    Jeśli żądany punkt końcowy obejmuje zatwierdzenie lub PR, utwórz zatwierdzenie `fix(deps): ...`;
-   Otwórz PR tylko na żądanie. Przed otwarciem każdego nowego PR-a wykonaj [kontrolę autora bloat-detector](https://github.com/malinskibeniamin/skills/blob/main/bloat-detector/SKILL.md#pr-author-pass) w tej samej sesji.
-   Użyj `gh pr create --assignee <triggerer> --reviewer <team-group> --label security,...`.
+   otwórz PR tylko na żądanie za pomocą
+   `gh pr create --assignee <triggerer> --reviewer <team-group> --label security,...`.
    Ustal użytkownika inicjującego za pomocą `gh api user --jq .login`; wymagaj co najmniej jednej grupy zespołowej CODEOWNERS
    i automatycznie dodaj zespół ds. bezpieczeństwa w przypadku odrzuceń lub nadpisań.
    Dodaj etykiety `team/`, `dismissals`, `overrides-added`, `react19-blocked` oraz `cleaned-up`,

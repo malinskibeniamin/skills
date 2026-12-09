@@ -41,9 +41,7 @@ git diff "$BASE"...HEAD
 git log "$BASE"..HEAD --oneline
 ```
 
-Verify and dogfood every layer before publication. Load [bloat-detector](../bloat-detector/SKILL.md)
-and run its author pass inline against the parent of each layer that will open a new PR.
-Whole-stack submission defaults to drafts: `gh stack submit --auto --remote origin`; add `--open` only when requested. A single-PR request never publishes other layers.
+Verify and dogfood every layer before publication. Whole-stack submission defaults to drafts: `gh stack submit --auto --remote origin`; add `--open` only when requested. A single-PR request never publishes other layers.
 
 Apply [PR evidence](../commit-push-pr/REFERENCE.md) and [repo metadata](../commit-push-pr/references/metadata.md) per layer, including drafts: `/quantify-impact` and visual gates against its parent. Prepare bodies pre-submit; reconcile pushes. Cascades void evidence.
 

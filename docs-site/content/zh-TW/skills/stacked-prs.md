@@ -56,7 +56,7 @@ git diff "$BASE"...HEAD
 git log "$BASE"..HEAD --oneline
 ```
 
-發布前，請驗證並實際試用每一層。 載入 [bloat-detector](https://github.com/malinskibeniamin/skills/blob/main/bloat-detector/SKILL.md)，在同一工作階段對每個會建立新 PR 的層級執行作者檢查，並以該層的上層為比較基準。提交整個堆疊時預設會建立草稿：`gh stack submit --auto --remote origin`；只有在使用者要求時才加入 `--open`。要求單一 PR 絕不代表發布其他層。
+發布前，請驗證並實際試用每一層。提交整個堆疊時預設會建立草稿：`gh stack submit --auto --remote origin`；只有在使用者要求時才加入 `--open`。要求單一 PR 絕不代表發布其他層。
 
 針對每一層套用 [PR 證據](https://github.com/malinskibeniamin/skills/blob/main/commit-push-pr/REFERENCE.md)及[儲存庫中繼資料規範](https://github.com/malinskibeniamin/skills/blob/main/commit-push-pr/references/metadata.md)，包括草稿：以父分支為基準執行 `/quantify-impact` 與視覺證據檢查。提交前準備內文，之後核對推送結果。連鎖變更會使證據失效。
 

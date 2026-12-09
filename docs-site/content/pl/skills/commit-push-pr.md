@@ -34,8 +34,7 @@ Scalaj tylko na wyraźne żądanie: [kontrakt scalania](https://github.com/malin
 4. Dla PR-a uruchom `gh stack view --json`. Obsługuj jedną warstwę; nigdy nie uruchamiaj `gh stack submit` bez odpowiedniego zakresu.
 5. Przeprowadź przegląd zgodnie z właściwymi umiejętnościami; autoryzowana rada recenzentów zachowuje wymagany zakres oceny. Samo wywołanie umiejętności nie jest bramką zatwierdzania.
 6. Dla uruchamialnych zmian w PR-ze załaduj [dogfood](https://github.com/malinskibeniamin/skills/blob/main/dogfood/SKILL.md); wymagaj aktualnego wyniku PASS. BLOCKED wymaga zgody użytkownika na odstępstwo.
-7. Przed utworzeniem nowego PR-a załaduj osobno [bloat-detector](https://github.com/malinskibeniamin/skills/blob/main/bloat-detector/SKILL.md) i przeprowadź kontrolę w tej samej sesji: przed commitem lub przed otwarciem PR-a, jeśli commit już istnieje.
-8. Dodawaj zmiany do poczekalni według celu; zapytaj, jeśli ich własność jest niejasna.
+7. Dodawaj zmiany do poczekalni według celu; zapytaj, jeśli ich własność jest niejasna.
 
 ## Commit
 

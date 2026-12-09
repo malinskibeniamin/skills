@@ -66,8 +66,8 @@ sidebar:
 8. **审阅和请求的交付：** 运行 `/resilience-review` 和 `/review`；仅当用户请求发布工单时，
    才对安全债务使用 `/to-tickets`。
    如果请求的终点包含提交或 PR，则提交 `fix(deps): ...`；
-   仅在用户请求时创建 PR。每次创建新 PR 前，在当前会话中执行 [bloat-detector 作者检查](https://github.com/malinskibeniamin/skills/blob/main/bloat-detector/SKILL.md#pr-author-pass)。
-   使用 `gh pr create --assignee <triggerer> --reviewer <team-group> --label security,...`
+   仅在用户请求时使用
+   `gh pr create --assignee <triggerer> --reviewer <team-group> --label security,...`
    创建 PR。
    使用 `gh api user --jq .login` 解析触发者；至少需要一个 CODEOWNERS
    团队组，并在涉及忽略项或覆盖项时自动添加安全团队。

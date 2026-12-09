@@ -31,8 +31,7 @@ type: skill
 4. 对于 PR，运行 `gh stack view --json`。仅负责一层；绝不隐式运行 `gh stack submit`。
 5. 使用负责该项工作的技能进行审查；已授权的评审委员会保留实际覆盖范围，不得仅因技能调用形式而阻止交付。
 6. 对可运行的 PR 工作，加载 [dogfood](https://github.com/malinskibeniamin/skills/blob/main/dogfood/SKILL.md)；要求当前的 PASS。BLOCKED 需要用户豁免。
-7. 对于新 PR，单独加载 [bloat-detector](https://github.com/malinskibeniamin/skills/blob/main/bloat-detector/SKILL.md)，在当前会话中完成作者检查：提交前检查；如果已提交，则在创建 PR 前检查。
-8. 按用途暂存；如果归属不明确，请询问。
+7. 按用途暂存；如果归属不明确，请询问。
 
 ## 提交 [#commit]
 
