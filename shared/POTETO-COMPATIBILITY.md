@@ -36,7 +36,7 @@ keep their current behavior. [Inventory and source pin](../vendor/pstack.lock.js
   role assignments, not upstream defaults.
   This read-only command rejects unsupported models and reasoning budgets.
 - Only **Opus 5.5** (`claude-opus-5-5`), **Fable 5.2** (`claude-fable-5-2`)
-  and **GPT-6.1 Sol** (`gpt-6.1-sol`), at
+  and **GPT-6.2 Sol** (`gpt-6.2-sol`), at
   `xhigh`, may execute work. Grok and every other model are forbidden across defaults,
   panels, fallbacks, automation workers, and bots. Ignore incompatible upstream or
   existing Cursor role rules; `auto` and `inherit-parent` cannot bypass this limit.

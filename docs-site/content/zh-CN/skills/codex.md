@@ -1,5 +1,5 @@
 ---
-description: 通过 Codex CLI 将任务委派给 GPT-6.1 Sol。适用于规格明确的实现、独立审查、计算机操作、调查、数据分析或大量消耗令牌的机械性工作。
+description: 通过 Codex CLI 将任务委派给 GPT-6.2 Sol。适用于规格明确的实现、独立审查、计算机操作、调查、数据分析或大量消耗令牌的机械性工作。
 related:
   - /skills/development-lifecycle
   - /skills/tdd
@@ -19,13 +19,13 @@ type: skill
 
 **宿主环境门控：**此路径由 Claude 托管。在原生 Codex 中，除非用户明确要求委派或使用并行智能体，否则应直接在当前上下文中工作。不要递归启动 `codex exec`；保留所选模型和推理强度；不要重写 Codex 配置。
 
-仅在委派获授权后检测能力：`codex exec -m gpt-6.1-sol -c 'model_reasoning_effort="xhigh"' "reply OK"`。如果不可用，使用明确标注、采用干净上下文的 Opus 5.5 `xhigh` 审查，并说明缺少跨模型家族覆盖。仅按配置的角色使用 Opus 5.5、Fable 5.2 和 GPT-6.1 Sol；报告不可用的路径。
+仅在委派获授权后检测能力：`codex exec -m gpt-6.2-sol -c 'model_reasoning_effort="xhigh"' "reply OK"`。如果不可用，使用明确标注、采用干净上下文的 Opus 5.5 `xhigh` 审查，并说明缺少跨模型家族覆盖。仅按配置的角色使用 Opus 5.5、Fable 5.2 和 GPT-6.2 Sol；报告不可用的路径。
 
 ## 路由 [#route]
 
 | 变体 | 用途 |
 |---|---|
-| Sol，`xhigh`（`gpt-6.1-sol`；绝不使用 `max`） | 首选 PR 审查者；明确选用时执行任务、操作计算机或调查 |
+| Sol，`xhigh`（`gpt-6.2-sol`；绝不使用 `max`） | 首选 PR 审查者；明确选用时执行任务、操作计算机或调查 |
 | Opus 5.5，`xhigh`（`claude-opus-5-5`） | 日常工作、UI、计划、代码、琐碎任务；明确标注的干净上下文审查后备 |
 
 阅读 `config/model-routing.json`；不要根据名称或价格推断质量。[REFERENCE.md](https://github.com/malinskibeniamin/skills/blob/main/codex/REFERENCE.md) 规定提供商门控和 CLI 机制。
@@ -38,8 +38,8 @@ Codex 看不到本次对话的任何内容。每个提示词都应注明仓库�
 
 ## 模式 [#modes]
 
-- **实现：**`codex exec -m gpt-6.1-sol -c 'model_reasoning_effort="xhigh"'`；在工作树中隔离并发写入。
-- **审查：** Sol `xhigh`：`codex exec -s read-only -m gpt-6.1-sol -c 'model_reasoning_effort="xhigh"'`；提供 P0–P3 证据。不要用猜测的用量阈值改变所有者选定的推理等级。
+- **实现：**`codex exec -m gpt-6.2-sol -c 'model_reasoning_effort="xhigh"'`；在工作树中隔离并发写入。
+- **审查：** Sol `xhigh`：`codex exec -s read-only -m gpt-6.2-sol -c 'model_reasoning_effort="xhigh"'`；提供 P0–P3 证据。不要用猜测的用量阈值改变所有者选定的推理等级。
 - **对抗审查：** 仅限 Claude 宿主且已获授权；只是一条审查路径，不是最终结论。
 - **计算机操作：**注明 URL/应用、状态和证据。
 - **调查/分析：**使用 `-s read-only` 并提供精简报告。

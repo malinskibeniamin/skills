@@ -17,7 +17,7 @@ for (const locale of ["en", "pl", "zh-CN", "zh-TW"]) {
       page.getByRole("heading", { name: "/codex", exact: true }).first(),
     ).toBeVisible();
     const routes = page.getByRole("table");
-    await expect(routes).toContainText("gpt-6.1-sol");
+    await expect(routes).toContainText("gpt-6.2-sol");
     await expect(routes).toContainText("claude-opus-5-5");
     await expect(routes.getByRole("row")).toHaveCount(3);
     await expect(routes).not.toContainText(/Astra|Luna|Fable|gpt-6-sol/);
@@ -31,19 +31,19 @@ for (const locale of ["en", "pl", "zh-CN", "zh-TW"]) {
     await page.goto(prefix || "/");
     await page.getByRole("searchbox").fill("codex");
     const codex = page.getByRole("link", { name: /^\/codex\s/ }).last();
-    await expect(codex).toContainText("GPT-6.1 Sol");
+    await expect(codex).toContainText("GPT-6.2 Sol");
     await stabilizeScreenshotDate(page);
     await expect(page).toHaveScreenshot(`model-search-${locale}.png`);
     await codex.click();
     await expect(page).toHaveURL(new RegExp(`${prefix}/skills/codex$`));
-    await expect(page.getByRole("table")).toContainText("gpt-6.1-sol");
+    await expect(page.getByRole("table")).toContainText("gpt-6.2-sol");
   });
 }
 
 test("model routes: mobile codex and dark search", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/skills/codex");
-  await expect(page.getByRole("table")).toContainText("gpt-6.1-sol");
+  await expect(page.getByRole("table")).toContainText("gpt-6.2-sol");
   await stabilizeScreenshotDate(page);
   await expect(page).toHaveScreenshot("model-codex-mobile.png", {
     fullPage: true,
@@ -53,7 +53,7 @@ test("model routes: mobile codex and dark search", async ({ page }) => {
   await page.getByRole("searchbox").fill("codex");
   await expect(
     page.getByRole("link", { name: /^\/codex\s/ }).last(),
-  ).toContainText("GPT-6.1 Sol");
+  ).toContainText("GPT-6.2 Sol");
   await stabilizeScreenshotDate(page);
   await expect(page).toHaveScreenshot("model-search-dark-mobile.png");
 });

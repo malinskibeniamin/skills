@@ -33,7 +33,7 @@
     "codex": {
       "models": [
         {
-          "id": "gpt-6.1-sol",
+          "id": "gpt-6.2-sol",
           "efforts": ["xhigh"]
         }
       ]

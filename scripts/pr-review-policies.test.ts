@@ -234,7 +234,7 @@ if(args[0]==='api') {
     paths: ["ui/**"],
     publish: ["P0", "P1"],
     autoApprove: true,
-    model: "gpt-6.1-sol",
+    model: "gpt-6.2-sol",
     effort: "xhigh",
     enabled: true,
   };
@@ -376,7 +376,7 @@ test("five-minute sweeps review an eligible PR once and re-review every new cand
   expect(state.runs).toHaveLength(2);
   expect(state.runs[1]).toMatchObject({
     status: "published",
-    requestedModel: "gpt-6.1-sol",
+    requestedModel: "gpt-6.2-sol",
     actualModel: null,
     nextCheckSeconds: 300,
   });
@@ -793,7 +793,7 @@ test("explanation and dry-run expose eligibility without modifying policy state 
   expect(JSON.parse(explained.out)).toMatchObject({
     eligible: true,
     pollSeconds: 300,
-    model: "gpt-6.1-sol",
+    model: "gpt-6.2-sol",
   });
   expect(f.run("tick", "--dry-run").code).toBe(0);
   expect(readFileSync(join(f.home, "policies.json"), "utf8")).toBe(before);

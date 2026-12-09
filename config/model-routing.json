@@ -7,9 +7,9 @@
       "effort": "xhigh"
     },
     "secondary": {
-      "model": "gpt-6.1-sol",
+      "model": "gpt-6.2-sol",
       "effort": "xhigh",
-      "use": "GPT-6.1 Sol xhigh for reviews; clear-spec execution, computer use, and investigation only when the user chooses the Codex lane."
+      "use": "GPT-6.2 Sol xhigh for reviews; clear-spec execution, computer use, and investigation only when the user chooses the Codex lane."
     },
     "hard": {
       "model": "claude-fable-5-2",
@@ -42,7 +42,7 @@
     },
     "review": {
       "primary": {
-        "model": "gpt-6.1-sol",
+        "model": "gpt-6.2-sol",
         "effort": "xhigh"
       },
       "secondary": {
@@ -105,7 +105,7 @@
         "allowance": null
       }
     },
-    "gpt-6.1-sol": {
+    "gpt-6.2-sol": {
       "status": "secondary",
       "work": ["review", "implementation", "computer-use", "investigation"],
       "starting_effort": "xhigh",
@@ -113,29 +113,11 @@
       "unavailable": "Use claude-opus-5-5 at xhigh for a labeled clean-context review; disclose unavailable different-family coverage. If neither review model is available, report the lane blocked.",
       "scores": {
         "cost": null,
-        "intelligence": 8,
+        "intelligence": null,
         "speed": null,
         "taste": null,
         "review": null,
         "allowance": null
-      },
-      "score_evidence": {
-        "measured": "2026-10-01",
-        "source": "https://artificialanalysis.ai/models/releases/gpt-6-1-sol",
-        "cost": {
-          "effort": "medium",
-          "usd_per_task": 0.21,
-          "min_usd_per_task": 0.03,
-          "max_usd_per_task": 3.91,
-          "score": 6,
-          "status": "Historical medium-effort measurement; xhigh task cost is unmeasured."
-        },
-        "intelligence": {
-          "effort": "max",
-          "index": 52
-        },
-        "taste": "Owner prefers Opus 5.5 for UI; no numeric GPT-6.1 Sol taste rating supplied.",
-        "review": "Owner prefers GPT-6.1 Sol xhigh for reviews; no numeric GPT-6.1 Sol audit rating supplied."
       }
     }
   },
@@ -144,8 +126,8 @@
     "cross_family_review_for_non_trivial_pr": false,
     "fallback": "Keep one owner on the configured role. Sol reviews fall back to a labeled clean-context Opus xhigh pass; unavailable Opus UI or Fable hard-task lanes are reported, not silently substituted. Any agent pass still requires explicit delegation.",
     "promotion_rule": "These three xhigh routes are explicit owner choices, not benchmark promotions. Promote unrequested model, effort, or context changes only after the versioned ablation gate.",
-    "preferred_models": ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.1-sol"],
-    "owner_preference": "Opus 5.5 xhigh is the daily/UI driver; Fable 5.2 xhigh handles the most demanding technical work; GPT-6.1 Sol xhigh is preferred for reviews and user-selected Codex execution. These are the only catalog models; preserve the explicitly selected session model."
+    "preferred_models": ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-sol"],
+    "owner_preference": "Opus 5.5 xhigh is the daily/UI driver; Fable 5.2 xhigh handles the most demanding technical work; GPT-6.2 Sol xhigh is preferred for reviews and user-selected Codex execution. These are the only catalog models; preserve the explicitly selected session model."
   },
   "api_only": {
     "pro_mode": "Available through the API; do not imply that a local CLI session uses it.",
@@ -153,9 +135,7 @@
     "explicit_prompt_cache": "Use only in API integrations that expose cache controls."
   },
   "sources": [
-    "https://artificialanalysis.ai/models/releases/gpt-6-1-sol",
     "https://platform.claude.com/docs/en/about-claude/pricing",
-    "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
     "https://developers.openai.com/api/docs/guides/latest-model",
     "https://learn.chatgpt.com/docs/pricing",
     "https://claude.dev/blog/which-claude-model-should-you-build-with/",
@@ -170,7 +150,7 @@
     "taste": "Owner judgment for UI/UX, code quality, API design, and copy.",
     "measured": "2026-09-25",
     "order": "First satisfy the requested outcome, guardrails, endpoint, and verified completion. Among intent-equivalent choices, weigh intelligence, then taste, then observed cost; cost only breaks ties. Use the context-ablation scorecard's manual review, not subjective model rankings, for unrequested promotions.",
-    "review": "Historical audit rating for Opus 5.5; GPT-6.1 Sol has no numeric audit rating. Current review routing follows the explicit owner preference, not historical rankings.",
-    "allowance": "How long the $200 plan lasts before a limit hits (Claude Max 20x, ChatGPT Pro 20x). GPT-6.1 Sol allowance is unmeasured. Claude publishes no counts: the Opus 5.5 rating is owner-observed, not inferred from tokens."
+    "review": "Historical audit rating for Opus 5.5; GPT-6.2 Sol has no numeric audit rating. Current review routing follows the explicit owner preference, not historical rankings.",
+    "allowance": "How long the $200 plan lasts before a limit hits (Claude Max 20x, ChatGPT Pro 20x). GPT-6.2 Sol allowance is unmeasured. Claude publishes no counts: the Opus 5.5 rating is owner-observed, not inferred from tokens."
   }
 }

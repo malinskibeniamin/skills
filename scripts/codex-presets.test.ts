@@ -55,7 +55,7 @@ test("exports native review, local fix, and model presets without modifying user
         },
         "9": {
           label: "Review model",
-          input: "/model gpt-6.1-sol --reasoning=xhigh",
+          input: "/model gpt-6.2-sol --reasoning=xhigh",
         },
       },
     },

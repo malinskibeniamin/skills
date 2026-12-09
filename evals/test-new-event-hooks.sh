@@ -259,11 +259,11 @@ JSON
   fi
 
   _routing_fixture=$(mktemp)
-  jq 'del(.efforts.allowed) | .models["gpt-6.1-sol"].status = "eval-gated"' \
+  jq 'del(.efforts.allowed) | .models["gpt-6.2-sol"].status = "eval-gated"' \
     "$REPO_ROOT/config/model-routing.json" > "$_routing_fixture"
   _out=$(HOOK_METRICS_DISABLED=1 MODEL_ROUTING_FILE="$_routing_fixture" \
     "$HOOKS_DIR/model-switch-router.sh" <<'JSON'
-{"hook_event_name":"PostModelSwitch","from_model":"claude-fable-5-1","to_model":"gpt-6.1-sol","effort":{"level":"xhigh"},"requested_model":"gpt-6.1-sol","source":"picker"}
+{"hook_event_name":"PostModelSwitch","from_model":"claude-fable-5-1","to_model":"gpt-6.2-sol","effort":{"level":"xhigh"},"requested_model":"gpt-6.2-sol","source":"picker"}
 JSON
   )
   if printf '%s' "$_out" | jq -e '
@@ -356,7 +356,7 @@ JSON
     fi
   done
 
-  for _model in claude-opus-5-5 claude-fable-5-2 gpt-6.1-sol; do
+  for _model in claude-opus-5-5 claude-fable-5-2 gpt-6.2-sol; do
     _out=$(jq -cn --arg model "$_model" \
       '{hook_event_name:"PreModelSwitch",to_model:$model,source:"picker",effort:{level:"xhigh"}}' \
       | HOOK_METRICS_DISABLED=1 MODEL_ROUTING_FILE="$REPO_ROOT/config/model-routing.json" \
@@ -371,7 +371,7 @@ JSON
     fi
   done
 
-  for _model in claude-opus-5-5 claude-fable-5-2 gpt-6.1-sol; do
+  for _model in claude-opus-5-5 claude-fable-5-2 gpt-6.2-sol; do
     for _effort in low medium high max ultra ''; do
       _out=$(jq -cn --arg model "$_model" --arg effort "$_effort" \
         '{hook_event_name:"PreModelSwitch",to_model:$model,source:"sdk",effort:{level:$effort}}' \

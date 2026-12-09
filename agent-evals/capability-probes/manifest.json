@@ -9,7 +9,7 @@
   "models": [
     {
       "agent": "codex",
-      "id": "gpt-6.1-sol",
+      "id": "gpt-6.2-sol",
       "effort": "xhigh",
       "role": "current-codex-baseline"
     },

@@ -125,15 +125,15 @@ def discover(source, files):
 
 def model_rule(repo):
     config = json.loads((repo / "config/model-routing.json").read_text())
-    allowed = {"claude-opus-5-5", "claude-fable-5-2", "gpt-6.1-sol"}
+    allowed = {"claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-sol"}
     preferred = config["selection"]["preferred_models"]
     if set(config["models"]) != allowed or set(preferred) != allowed or len(preferred) != 3:
-        raise ValueError("Only Opus 5.5, Fable 5.2 and GPT-6.1 Sol are allowed in pstack routing")
+        raise ValueError("Only Opus 5.5, Fable 5.2 and GPT-6.2 Sol are allowed in pstack routing")
     policy = config["quality_first"]
 
     def route(value):
         if not isinstance(value, dict) or value.get("model") not in allowed or value.get("effort") != "xhigh":
-            raise ValueError("Unsupported pstack model route; use the host's Opus 5.5 / Fable 5.2 / GPT-6.1 Sol xhigh routes")
+            raise ValueError("Unsupported pstack model route; use the host's Opus 5.5 / Fable 5.2 / GPT-6.2 Sol xhigh routes")
         return f'{value["model"]}-{value["effort"]}'
 
     default = route(policy["default"])

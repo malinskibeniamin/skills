@@ -59,7 +59,7 @@ Unrequested planning or review promotions must clear the recorded gate. The curr
 is owner-selected, not benchmark-promoted. Handoffs to a different model remain explicit
 owner-approved delegation, not automatic routing.
 
-The manifest pins Claude Opus 5.5, Claude Fable 5.2 and GPT-6.1 Sol at `xhigh`.
+The manifest pins Claude Opus 5.5, Claude Fable 5.2 and GPT-6.2 Sol at `xhigh`.
 The owner allows no other models or effort levels, including benchmarks.
 Experiment constructors reject disallowed overrides before any inference runs.
 Claude Code 2.1.321 or newer is

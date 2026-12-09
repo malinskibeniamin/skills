@@ -29,7 +29,7 @@ needs structured results:
 2. Run `codex exec`.
 3. Map the report into the requested schema.
 
-Label wrappers `gpt-6.1-sol: <task>`; label unavailable-family review fallbacks
+Label wrappers `gpt-6.2-sol: <task>`; label unavailable-family review fallbacks
 `claude-opus-5-5: <task>`. Parallel implementation requires
 `isolation: "worktree"`. Workflow budgets count Claude wrapper tokens; Codex work is
 invisible to them.

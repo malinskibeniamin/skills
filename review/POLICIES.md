@@ -46,7 +46,7 @@ Policy input (replace example identity, repository, checkout and paths):
   "publish": ["P0", "P1"],
   "autoApprove": true,
   "enabled": true,
-  "model": "gpt-6.1-sol",
+  "model": "gpt-6.2-sol",
   "effort": "xhigh"
 }
 ```
@@ -56,6 +56,8 @@ Use one explicit policy per matching candidate; overlapping active policies fail
 visibly rather than apply an undocumented precedence. Separate author/area rules
 allow different reporting, approval and model settings. Models must be explicit
 GPT routes in `config/model-routing.json`; unsupported providers fail without silent fallback.
+Re-save policies pinned to a removed route with `policy set`; omit `model` to use
+the current default. Dispatch does not silently switch an existing policy.
 Cadence is five minutes, with no model call for an unchanged candidate/rubric.
 
 ## What runs

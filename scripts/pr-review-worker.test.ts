@@ -31,7 +31,7 @@ function fixture() {
   writeFileSync(join(root, "guidance/SKILL.md"), "Review source only.\n");
   writeFileSync(join(root, "review.diff"), "diff fixture\n");
   return {
-    model: "gpt-6.1-sol",
+    model: "gpt-6.2-sol",
     effort: "xhigh",
     prompt: "Review the source.",
     checkout: join(root, "checkout"),

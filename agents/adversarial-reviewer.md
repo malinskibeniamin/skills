@@ -18,7 +18,7 @@ This agent is expensive. Run only when at least one trigger fires.
    trust boundaries regardless of filenames: permissions, secret flow, untrusted
    commands/URLs, tenant scope, or irreversible writes.
 3. Decision:
-   - If the orchestrator marked this dispatch `cross_model: true` (the diff was authored by a codex/GPT executor, so this Claude agent IS the cross-model reviewer) -- PROCEED. Authorized adversarial coverage for Claude-authored diffs is the `GPT-6.1 Sol xhigh: adversarial` codex lane, not this agent.
+   - If the orchestrator marked this dispatch `cross_model: true` (the diff was authored by a codex/GPT executor, so this Claude agent IS the cross-model reviewer) -- PROCEED. Authorized adversarial coverage for Claude-authored diffs is the `GPT-6.2 Sol xhigh: adversarial` codex lane, not this agent.
    - If `diff_lines > 200` -- PROCEED.
    - If any prior reviewer returned an introduced `P0` or `P1` finding -- PROCEED.
    - If the diff changes a trust boundary, or the owner assigns an evidenced high-impact

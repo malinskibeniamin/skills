@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.8
+
+- Use GPT-6.2 Sol at xhigh for Codex reviews and the explicitly selected Codex lane.
+
 ## 4.45.7
 
 - Add an advisory, same-session bloat check before opening pull requests.

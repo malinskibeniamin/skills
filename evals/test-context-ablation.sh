@@ -53,7 +53,7 @@ _expected_cells="$_ablation_tmp/expected.log"
 : > "$_expected_cells"
 for _variant in bare guardrails lean current; do
   for _effort in xhigh; do
-    printf 'codex|gpt-6.1-sol|%s|@vercel/agent-eval@1.4.0 --dry agent-evals/context-ablation/%s.ts\n' \
+    printf 'codex|gpt-6.2-sol|%s|@vercel/agent-eval@1.4.0 --dry agent-evals/context-ablation/%s.ts\n' \
       "$_effort" "$_variant" >> "$_expected_cells"
   done
   for _model in claude-opus-5-5 claude-fable-5-2; do
@@ -100,31 +100,31 @@ else
   ERRORS="$ERRORS\n  FAIL: context-ablation experiment model propagation"
 fi
 
-if ABLATION_AGENT=codex ABLATION_MODEL=gpt-6.1-sol \
+if ABLATION_AGENT=codex ABLATION_MODEL=gpt-6.2-sol \
   ABLATION_EFFORT=xhigh bun -e '
     const { createExperiment } = await import("./agent-evals/context-ablation/create-experiment.ts");
     const config = createExperiment(null);
-    if (config.model !== "gpt-6.1-sol?reasoningEffort=xhigh") process.exit(1);
+    if (config.model !== "gpt-6.2-sol?reasoningEffort=xhigh") process.exit(1);
   ' >/dev/null 2>&1; then
-  echo "  PASS  experiment preserves the exact GPT-6.1 Sol model and effort"
+  echo "  PASS  experiment preserves the exact GPT-6.2 Sol model and effort"
   PASS=$((PASS + 1))
 else
-  echo "  FAIL  experiment drops the GPT-6.1 Sol model or effort"
+  echo "  FAIL  experiment drops the GPT-6.2 Sol model or effort"
   FAIL=$((FAIL + 1))
-  ERRORS="$ERRORS\n  FAIL: GPT-6.1 Sol experiment model propagation"
+  ERRORS="$ERRORS\n  FAIL: GPT-6.2 Sol experiment model propagation"
 fi
 
 if env -u ABLATION_MODEL -u ABLATION_EFFORT ABLATION_AGENT=codex bun -e '
     const { createExperiment: ablation } = await import("./agent-evals/context-ablation/create-experiment.ts");
     const { createExperiment: retrieval } = await import("./agent-evals/retrieval-policy/create-experiment.ts");
     const { strict: assert } = await import("node:assert");
-    assert.equal(ablation(null).model, "gpt-6.1-sol?reasoningEffort=xhigh");
+    assert.equal(ablation(null).model, "gpt-6.2-sol?reasoningEffort=xhigh");
     process.env.ABLATION_AGENT = "claude-code";
     const owner = ablation(null);
     assert.equal(owner.model, "claude-opus-5-5");
     assert.equal(owner.agentOptions?.effort, "xhigh");
     for (const variant of ["baseline", "selective"]) {
-      assert.equal(retrieval(variant).model, "gpt-6.1-sol?reasoningEffort=xhigh");
+      assert.equal(retrieval(variant).model, "gpt-6.2-sol?reasoningEffort=xhigh");
     }
   ' >/dev/null 2>&1; then
   echo "  PASS  experiment defaults preserve the owner's Opus/Sol xhigh choices"
@@ -152,7 +152,7 @@ else
 fi
 
 # Reject overrides before creating a model-backed experiment; no inference runs here.
-for _case in 'codex|gpt-6-astra|xhigh' 'codex|gpt-6.1-sol|high' 'codex|gpt-6.1-sol|max' 'claude-code|claude-sonnet-5-5|xhigh' 'claude-code|claude-opus-5-5|high' 'claude-code|claude-fable-5-2|high' 'claude-code|claude-fable-5-2|max' 'codex|claude-fable-5-2|xhigh' 'claude-code|gpt-6.1-sol|xhigh'; do
+for _case in 'codex|gpt-6-astra|xhigh' 'codex|gpt-6.2-sol|high' 'codex|gpt-6.2-sol|max' 'claude-code|claude-sonnet-5-5|xhigh' 'claude-code|claude-opus-5-5|high' 'claude-code|claude-fable-5-2|high' 'claude-code|claude-fable-5-2|max' 'codex|claude-fable-5-2|xhigh' 'claude-code|gpt-6.2-sol|xhigh'; do
   IFS='|' read -r _agent _model _effort <<< "$_case"
   if ABLATION_AGENT="$_agent" ABLATION_MODEL="$_model" ABLATION_EFFORT="$_effort" bun -e '
     try { const {createExperiment}=await import("./agent-evals/context-ablation/create-experiment.ts"); createExperiment(null); process.exit(1); }
