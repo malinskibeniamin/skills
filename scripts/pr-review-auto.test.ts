@@ -736,8 +736,9 @@ test("unbinding while feedback is fetched revokes queued ownership", () => {
   expect(JSON.parse(f.run(["status"]).out).bindings).toEqual([]);
 });
 
-test("revocation during the final GitHub guard prevents launch and retains feedback", () => {
-  for (const action of ["unbind", "disable", "busy", "reviewers"]) {
+test.each(["unbind", "disable", "busy", "reviewers"])(
+  "revocation during the final GitHub guard prevents launch and retains feedback (%s)",
+  (action) => {
     const f = fixture();
     f.bind();
     f.snapshot.revokeDuringFinalGuard = action;
@@ -771,8 +772,9 @@ test("revocation during the final GitHub guard prevents launch and retains feedb
     expect(f.recorded().filter((call) => call.tool === "codex")).toHaveLength(
       1,
     );
-  }
-}, 20_000);
+  },
+  20_000,
+);
 
 test("API errors retain pending feedback; later inline/review pages wake the agent", () => {
   const f = fixture();
