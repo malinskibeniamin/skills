@@ -56,7 +56,7 @@ git diff "$BASE"...HEAD
 git log "$BASE"..HEAD --oneline
 ```
 
-发布前验证并实际试用每一层。提交整个堆栈时默认创建草稿：`gh stack submit --auto --remote origin`；仅在用户要求时添加 `--open`。提交单个 PR 的请求绝不授权发布其他层。
+发布前验证并实际试用每一层。 加载 [bloat-detector](https://github.com/malinskibeniamin/skills/blob/main/bloat-detector/SKILL.md)，在当前会话中对每个将创建新 PR 的层级执行作者检查，并以该层的父层级为基准。提交整个堆栈时默认创建草稿：`gh stack submit --auto --remote origin`；仅在用户要求时添加 `--open`。提交单个 PR 的请求绝不授权发布其他层。
 
 对每一层应用 [PR 证据](https://github.com/malinskibeniamin/skills/blob/main/commit-push-pr/REFERENCE.md)和[仓库元数据规则](https://github.com/malinskibeniamin/skills/blob/main/commit-push-pr/references/metadata.md)，包括草稿：相对于父分支执行 `/quantify-impact` 和视觉证据检查。提交前准备正文，之后核对推送结果。级联操作会使证据失效。
 

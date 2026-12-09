@@ -46,6 +46,7 @@ Aby celowo zawęzić dostępne API lub graf importów, poleć `/constrain`; uruc
 | `/bazel` | Budowanie, testowanie i diagnozowanie zmian w monorepo Bazel. |
 | `/bend-laws` | Udowadnianie reguł biznesowych prawami Bend i sprawdzanie wdrożonego kodu. |
 | `/blast-radius` | Wykazywanie bezpieczeństwa nielokalnych zmian za pomocą wykonywalnych dowodów. |
+| `/bloat-detector` | Wskazywanie bezpiecznych uproszczeń PR-a, które zachowują wartość i wydajność. |
 | `/brain-dump` | Przekształcanie surowych myśli w praktyczne mapy możliwości. |
 | `/break-ui` | Testowanie UI na realistycznych danych najgorszego przypadku. |
 | `/ci-fixes` | Przyspieszanie CI i poprawa niezawodności bez osłabiania sygnału testów. |

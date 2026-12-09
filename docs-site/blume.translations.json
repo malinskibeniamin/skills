@@ -16,9 +16,9 @@
       "zh-TW": "8185f820f83a1b8d"
     },
     "content/index.mdx": {
-      "pl": "abb0f2adadebd3df",
-      "zh-CN": "abb0f2adadebd3df",
-      "zh-TW": "abb0f2adadebd3df"
+      "pl": "cf73d996045ffed8",
+      "zh-CN": "cf73d996045ffed8",
+      "zh-TW": "cf73d996045ffed8"
     },
     "content/skills/accessibility.md": {
       "pl": "834a3f0bad573f6a",
@@ -61,9 +61,9 @@
       "zh-TW": "a0a86f307c61715f"
     },
     "content/skills/ask-ben.md": {
-      "pl": "730d808539513288",
-      "zh-CN": "730d808539513288",
-      "zh-TW": "730d808539513288"
+      "pl": "a61f42f56dd4f0ff",
+      "zh-CN": "a61f42f56dd4f0ff",
+      "zh-TW": "a61f42f56dd4f0ff"
     },
     "content/skills/ask-sonner.md": {
       "pl": "9241334c08338154",
@@ -84,6 +84,11 @@
       "pl": "3b2293db0661346b",
       "zh-CN": "3b2293db0661346b",
       "zh-TW": "3b2293db0661346b"
+    },
+    "content/skills/bloat-detector.md": {
+      "pl": "0c25727d539c0488",
+      "zh-CN": "0c25727d539c0488",
+      "zh-TW": "0c25727d539c0488"
     },
     "content/skills/brain-dump.md": {
       "pl": "2c53edd285bfa731",
@@ -116,9 +121,9 @@
       "zh-TW": "60e25e315a5d71ad"
     },
     "content/skills/commit-push-pr.md": {
-      "pl": "0fbfa5d8602f44ec",
-      "zh-CN": "0fbfa5d8602f44ec",
-      "zh-TW": "0fbfa5d8602f44ec"
+      "pl": "dccbb35239ebbdd9",
+      "zh-CN": "dccbb35239ebbdd9",
+      "zh-TW": "dccbb35239ebbdd9"
     },
     "content/skills/connect-query.md": {
       "pl": "ce8fd6f9b505ef68",
@@ -466,9 +471,9 @@
       "zh-TW": "d446783455f9902a"
     },
     "content/skills/snyk-ux-security.md": {
-      "pl": "54031f842082270e",
-      "zh-CN": "54031f842082270e",
-      "zh-TW": "54031f842082270e"
+      "pl": "b59a08ea6eb92dc6",
+      "zh-CN": "b59a08ea6eb92dc6",
+      "zh-TW": "b59a08ea6eb92dc6"
     },
     "content/skills/software-factory.md": {
       "pl": "d62c29ab056cb9b0",
@@ -486,9 +491,9 @@
       "zh-TW": "6acfe0c8a546022f"
     },
     "content/skills/stacked-prs.md": {
-      "pl": "3f15abcc5d80c1b6",
-      "zh-CN": "3f15abcc5d80c1b6",
-      "zh-TW": "3f15abcc5d80c1b6"
+      "pl": "7cd47e24e8c0743f",
+      "zh-CN": "7cd47e24e8c0743f",
+      "zh-TW": "7cd47e24e8c0743f"
     },
     "content/skills/stay-within-limits.md": {
       "pl": "9696579b43e29af5",

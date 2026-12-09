@@ -46,6 +46,7 @@ type: skill
 | `/bazel` | 构建、测试和诊断 Bazel 单体仓库的变更。 |
 | `/bend-laws` | 用 Bend 定律证明业务规则并检查已发布的代码。 |
 | `/blast-radius` | 使用可执行证据证明非局部变更的安全性。 |
+| `/bloat-detector` | 找出安全的 PR 删减，保留价值和性能。 |
 | `/brain-dump` | 将原始想法转化为可执行的机会地图。 |
 | `/break-ui` | 使用真实可信的最坏情况数据压力测试 UI。 |
 | `/ci-fixes` | 在不削弱测试信号的前提下加快 CI 并提高可靠性。 |

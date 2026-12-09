@@ -60,7 +60,7 @@ git diff "$BASE"...HEAD
 git log "$BASE"..HEAD --oneline
 ```
 
-Przed publikacją zweryfikuj i przetestuj praktycznie każdą warstwę. Przesłanie całego stosu domyślnie tworzy wersje robocze: `gh stack submit --auto --remote origin`; dodaj `--open` tylko na żądanie. Prośba dotycząca pojedynczego PR-a nigdy nie publikuje innych warstw.
+Przed publikacją zweryfikuj i przetestuj praktycznie każdą warstwę. Załaduj [bloat-detector](https://github.com/malinskibeniamin/skills/blob/main/bloat-detector/SKILL.md) i przeprowadź kontrolę w tej samej sesji dla każdej warstwy, dla której powstanie nowy PR. Porównaj ją z warstwą nadrzędną. Przesłanie całego stosu domyślnie tworzy wersje robocze: `gh stack submit --auto --remote origin`; dodaj `--open` tylko na żądanie. Prośba dotycząca pojedynczego PR-a nigdy nie publikuje innych warstw.
 
 Zastosuj [materiał dowodowy PR-a](https://github.com/malinskibeniamin/skills/blob/main/commit-push-pr/REFERENCE.md) i [metadane repozytorium](https://github.com/malinskibeniamin/skills/blob/main/commit-push-pr/references/metadata.md) do każdej warstwy, także wersji roboczych: `/quantify-impact` i wymogi dowodów wizualnych względem rodzica. Przygotuj treści przed przesłaniem; sprawdź wynik wypchnięcia. Kaskady unieważniają materiał dowodowy.
 

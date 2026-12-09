@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.7
+
+- Add an advisory, same-session bloat check before opening pull requests.
+
 ## 4.45.6
 
 - Fix the compact hooks' rejected output: post-compaction context now comes from SessionStart (source compact) with real newlines, and PreCompact prints nothing.

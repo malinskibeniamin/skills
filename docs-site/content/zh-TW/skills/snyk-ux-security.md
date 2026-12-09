@@ -67,7 +67,8 @@ sidebar:
 8. **審查與要求的交付：**執行 `/resilience-review` 與 `/review`；只有在要求發布工單時，
    才對安全性技術債使用 `/to-tickets`。
    如果要求的端點包含提交或 PR，請以 `fix(deps): ...` 提交；
-   只有在要求時才使用下列指令建立 PR：
+   只有在要求時才建立 PR。每次建立新的 PR 前，在同一工作階段執行 [bloat-detector 作者檢查](https://github.com/malinskibeniamin/skills/blob/main/bloat-detector/SKILL.md#pr-author-pass)。
+   使用下列指令建立 PR：
    `gh pr create --assignee <triggerer> --reviewer <team-group> --label security,...`。
    使用 `gh api user --jq .login` 解析觸發者；至少需要一個 CODEOWNERS
    團隊群組，且對於忽略或 override 的情況，自動加入安全團隊。
