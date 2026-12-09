@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.9
+
+- Support Antigravity ACP and IDE hooks with Gemini 4 guidance and safe workspace bundle updates.
+
 ## 4.45.8
 
 - Teach /animate to reproduce and verify mid-flight animation interruptions.

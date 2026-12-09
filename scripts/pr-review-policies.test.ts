@@ -978,22 +978,25 @@ test("consumer-specific gates are never silently bypassed by automatic approval"
 
 test("a copied recovery marker from another publisher cannot acknowledge our approval", () => {
   const f = fixture();
+  const receipt = () =>
+    JSON.parse(readFileSync(join(f.home, "policies.json"), "utf8")).runs[0];
   f.data.failPublish = true;
   f.save();
   expect(f.set().code).toBe(0);
-  f.run("configure", "--reviewer", "reviewer[bot]");
+  expect(f.run("configure", "--reviewer", "reviewer[bot]").code).toBe(0);
   expect(f.run("tick").code).toBe(1);
+  expect(receipt().status).toBe("publication-unknown");
   f.data.spoofRecovery = true;
   f.save();
-  expect(f.run("tick").code).toBe(1);
-  expect(JSON.parse(f.run("policy", "list").out).runs[0].status).toBe(
-    "publication-unknown",
-  );
+  const rejected = f.run("tick");
+  expect(rejected.code).toBe(1);
+  expect(rejected.err).toContain("publication unknown; inspect marker");
+  expect(receipt().status).toBe("publication-unknown");
   f.data.spoofRecovery = false;
   f.save();
   expect(f.run("tick").code).toBe(0);
   expect(f.posted()).toHaveLength(1);
-  expect(JSON.parse(f.run("policy", "list").out).runs[0]).toMatchObject({
+  expect(receipt()).toMatchObject({
     status: "published",
     publisherId: 999,
   });

@@ -18,6 +18,33 @@ else
   ERRORS="$ERRORS\n  FAIL: comprehensive gate conditions"
 fi
 
+# Both platform checks must execute the same typed suite; the independent macOS
+# job must use the same checkout and full-coverage selector as the matrix.
+if CI_WORKFLOW="$_ci_workflow" CI_LINUX_ONLY="runner.os == 'Linux'" \
+  CI_MACOS_FULL="steps.macos-scope.outputs.full == 'true'" bun -e '
+  const { jobs } = Bun.YAML.parse(await Bun.file(process.env.CI_WORKFLOW).text());
+  const { evals, "macos-typed": mac } = jobs;
+  const typed = (job) => job?.steps.filter((step) => step.run === "bun run test") ?? [];
+  const scope = (job) => job?.steps.find((step) => step.id === "macos-scope");
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const [linuxTest] = typed(evals);
+  const [macTest] = typed(mac);
+  const ok = typed(evals).length === 1 && typed(mac).length === 1
+    && linuxTest.if === process.env.CI_LINUX_ONLY
+    && macTest.if === process.env.CI_MACOS_FULL
+    && !mac.if && !mac["continue-on-error"] && !macTest["continue-on-error"]
+    && same(evals.steps[0], mac.steps[0]) && mac.steps[0].with["persist-credentials"] === false
+    && scope(mac) && same(scope(evals), scope(mac));
+  if (!ok) process.exit(1);
+'; then
+  echo "  PASS  full typed tests run on Linux and independently on macOS"
+  PASS=$((PASS + 1))
+else
+  echo "  FAIL  typed protocol workflow lost Linux or full macOS coverage"
+  FAIL=$((FAIL + 1))
+  ERRORS="$ERRORS\n  FAIL: split typed protocol coverage"
+fi
+
 run_content_eval "$_ci_workflow" "runner\.os == 'macOS'.*steps\.macos-scope\.outputs\.full != 'true'" \
   "pull requests run a focused macOS portability gate"
 run_content_eval "$_ci_workflow" "id: macos-scope" \
