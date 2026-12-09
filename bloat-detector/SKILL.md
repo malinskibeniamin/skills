@@ -12,13 +12,12 @@ avoidable cost, not a large diff or evidence of who wrote it.
    against its actual merge base (stack parent for a layer). Include staged, unstaged
    and relevant untracked work intended for publication. Name the beneficiary, reachable
    outcome and contracts that must hold. Reuse current product, review and test evidence.
-2. **Try taking something away.** For costly or unrelated hunks, name what breaks if
-   they are removed. Trace consumers and compare the best credible smaller option:
-   delete, defer, use an existing owner, or change the real call site directly.
-   Look for speculative abstractions, duplicate state or fetches, new dependencies,
-   redundant tests or docs, and unrelated churn. Compare ongoing ownership and runtime
-   cost, not lines changed. Preserve required tests, compatibility, rollout, safety and
-   generated changes that are necessary to deliver or verify the outcome.
+2. **Name the exact cut.** Cite the changed `file:line` and spell out the edit:
+   delete an unused option, inline a wrapper that adds no behavior, or point to the
+   existing query that replaces a duplicate fetch. Trace callers and name what would
+   change and what runtime or maintenance cost disappears. Keep changes required
+   for tests, compatibility, rollout, safety, or generated outputs. Existing checks
+   own rule violations.
 3. **Test the trade-off.** Use the cheapest decisive check for the alternative: a trace
    to the relevant contract or a focused behavioral check. If performance justifies
    added complexity or is at risk from a cut, compare the same representative workload
@@ -26,8 +25,7 @@ avoidable cost, not a large diff or evidence of who wrote it.
    bound. Keep complexity that demonstrably earns its cost. Unmeasured claims are
    unverified, not proof of either value or bloat. Avoid optimization unrelated to the goal.
 
-Report only material cuts: changed location, smaller alternative, cost removed and
-evidence that the outcome and guardrails hold. If the evidence is incomplete, name
+Report only material cuts with evidence that the outcome and guardrails hold. If the evidence is incomplete, name
 the gap instead of recommending removal. If nothing earns a finding, say
 `no supported cut`, not `optimal`. Keep results inline; fold material trade-offs into
 existing PR evidence rather than adding a report.
