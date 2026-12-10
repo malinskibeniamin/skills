@@ -1,6 +1,6 @@
 {
   "name": "frontend-skills",
-  "version": "4.45.15",
+  "version": "4.45.16",
   "description": "React/TypeScript + Go enforcement harness. Hooks enforce accessibility, React/TypeScript correctness, styling, env/data rules, warning-free tests and CI, security, PR feedback completeness, worktree safety, and lockfile parity. Skills cover planning, TDD, review, dependency upgrades, resilience, PR reviewability, visual planning, status summaries, CI-green shipping, and handoff. Includes Builder.io and Cursor Team Kit workflows. POSIX-friendly.",
   "author": {
     "name": "Beniamin Malinski",
@@ -40,7 +40,7 @@
       "Review this PR and fix all findings"
     ]
   },
-  "x-updatedAt": "2026-12-13",
+  "x-updatedAt": "2026-12-17",
   "x-includes": {
     "instructions": ["CLAUDE.md", "AGENTS.md"],
     "settings": "settings.json"
@@ -106,6 +106,7 @@
     "4.45.12": "Sync the released Antigravity harness across all projects of an opted-in T3 provider instance.",
     "4.45.13": "Lead PRs and review handoffs with a verified deep link to the changed screen and give reviewers a clear fallback when needed.",
     "4.45.14": "Report silent test failures and recheck failed tests before marking a task complete.",
-    "4.45.15": "Refresh five priority skill packs, connect their native workflows, and reject updates that break packaged links."
+    "4.45.15": "Refresh five priority skill packs, connect their native workflows, and reject updates that break packaged links.",
+    "4.45.16": "Add an Obsidian vault context skill that works with the official connector."
   }
 }

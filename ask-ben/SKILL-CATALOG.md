@@ -61,6 +61,7 @@
 | `/improve-animations` | Audit retained motion and plan prioritized improvements. |
 | `/improve-codebase-architecture` | Redesign architecture to eliminate classes of errors. |
 | `/improve` | Audit codebases or write requested implementation plans. |
+| `/obsidian` | Share Obsidian vault knowledge across harness workflows. |
 | `/better-accessibility` | Extend existing accessibility verification with WCAG. |
 | `/better-colors` | Build and measure semantic interface color systems. |
 | `/better-interface` | Review interfaces through existing visual review. |
