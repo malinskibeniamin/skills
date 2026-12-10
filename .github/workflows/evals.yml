@@ -31,10 +31,12 @@ jobs:
     # Keep check names and all steps; push, scheduled and manual runs retain arm64.
     runs-on: ${{ matrix.os == 'macos-latest' && github.event_name == 'pull_request' && 'macos-26-intel' || matrix.os }}
     # Full Intel macOS verification hit 30m during shell evals (run 41913328167).
-    # Keep every step and Linux's budget; allow one bounded 45m verification.
+    # Keep the shell eval budget unchanged. Full macOS typed tests run alongside
+    # this job so they cannot use up the shell eval's time.
     timeout-minutes: ${{ matrix.os == 'macos-latest' && 45 || 20 }}
     steps:
-      - uses: actions/checkout@v7
+      - &checkout
+        uses: actions/checkout@v7
         with:
           # Git-derived page dates need the complete history.
           fetch-depth: 0
@@ -44,7 +46,8 @@ jobs:
         if: runner.os == 'Linux' && github.event_name == 'pull_request'
         run: python3 scripts/release-version.py check --base HEAD^1
 
-      - name: Select macOS coverage
+      - &macos-scope
+        name: Select macOS coverage
         if: runner.os == 'macOS'
         id: macos-scope
         env:
@@ -103,8 +106,8 @@ jobs:
           bash scripts/generate-agents-md.sh --check
 
       - name: Setup bun
-        uses: oven-sh/setup-bun@v2
-        with:
+        uses: &bun-setup oven-sh/setup-bun@v2
+        with: &bun-inputs
           bun-version: 1.3.14
 
       - name: Install repository dependencies
@@ -118,17 +121,19 @@ jobs:
         if: runner.os == 'Linux'
         run: bash scripts/test-released-skills.sh
 
-      - name: Antigravity bundle and hook smoke tests
-        if: runner.os == 'Linux'
-        run: python3 scripts/test-antigravity-plugin.py
-
       - name: Translation freshness
         if: runner.os == 'Linux' || steps.macos-scope.outputs.full == 'true'
         run: bun run docs:translate:check
 
       - name: Typed protocol tests
-        if: runner.os == 'Linux' || steps.macos-scope.outputs.full == 'true'
+        if: runner.os == 'Linux'
         run: bun run test
+
+      - name: Antigravity plugin and harness health gates
+        if: runner.os == 'Linux' || steps.macos-scope.outputs.full == 'true'
+        run: |
+          bun run test:antigravity
+          bun run harness:health --check
 
       - name: Install Codex CLI for plugin integration
         run: |
@@ -171,3 +176,27 @@ jobs:
       - name: macOS portability suite
         if: runner.os == 'macOS' && steps.macos-scope.outputs.full != 'true'
         run: /bin/bash scripts/run-macos-portability-ci.sh
+
+  macos-typed:
+    name: evals (macos-typed)
+    # Same runner and candidate as macOS shell evals, but a separate time budget.
+    runs-on: ${{ github.event_name == 'pull_request' && 'macos-26-intel' || 'macos-latest' }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - *checkout
+      - *macos-scope
+
+      - name: Setup bun
+        if: steps.macos-scope.outputs.full == 'true'
+        uses: *bun-setup
+        with: *bun-inputs
+
+      - name: Install repository dependencies
+        if: steps.macos-scope.outputs.full == 'true'
+        run: bun install --frozen-lockfile
+
+      - name: Typed protocol tests
+        if: steps.macos-scope.outputs.full == 'true'
+        run: bun run test
