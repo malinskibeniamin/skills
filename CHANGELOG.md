@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.10
+
+- Add the opt-in viewport audit with annotated before-and-after evidence for Claude and Codex.
+
 ## 4.45.9
 
 - Support Antigravity ACP and IDE hooks with Gemini 4 guidance and safe workspace bundle updates.

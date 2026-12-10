@@ -1,0 +1,5 @@
+interface:
+  display_name: "Viewport Audit"
+  short_description: "Audit responsive layouts with annotated screenshots"
+policy:
+  allow_implicit_invocation: false

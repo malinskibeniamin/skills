@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/vendor-jakubkrehel.py"
 NAMES = {"better-interface", "better-ui", "better-typography", "better-colors",
          "better-accessibility", "better-layout", "better-writing", "interface-review",
-         "explain-interface", "break", "build-design", "teardown", "state-machine", "variant"}
-EXPLICIT = {"interface-review", "explain-interface", "break", "state-machine", "variant"}
+         "explain-interface", "break", "build-design", "teardown", "state-machine", "variant", "viewport-audit"}
+EXPLICIT = {"interface-review", "explain-interface", "break", "state-machine", "variant", "viewport-audit"}
 
 
 class JakubkrehelSyncTest(unittest.TestCase):
@@ -29,7 +29,7 @@ class JakubkrehelSyncTest(unittest.TestCase):
         self.write(self.repo, "tdd/SKILL.md", "Existing TDD owner\n")
         self.write(self.source, "LICENSE", "MIT License\nCopyright jakubkrehel fixture\n")
         self.write(self.source, "README.md", "Fixture source\n")
-        for name in sorted(NAMES):
+        for name in sorted(NAMES - {"viewport-audit"}):
             self.write(self.source, f"skills/{name}/SKILL.md",
                        f"---\nname: {name}\ndescription: Fixture.\n"
                        + ("disable-model-invocation: true\n" if name in EXPLICIT else "")
@@ -39,6 +39,12 @@ class JakubkrehelSyncTest(unittest.TestCase):
         helper.chmod(0o755)
         self.git("init", "-q")
         self.revision = self.commit()
+        self.write(self.source, "skills/viewport-audit/SKILL.md",
+                   "---\nname: viewport-audit\ndescription: Audit fixtures.\n"
+                   "disable-model-invocation: true\n---\n[Capture](browsers.md)\n")
+        self.write(self.source, "skills/viewport-audit/browsers.md", "Fixture capture reference.\n")
+        self.audit_revision = self.commit()
+        self.git("reset", "--hard", self.revision)
 
     def write(self, root, name, content):
         path = root / name
@@ -58,8 +64,9 @@ class JakubkrehelSyncTest(unittest.TestCase):
         return subprocess.run(["python3", str(SCRIPT), "--repo-root", str(self.repo), *args],
                               capture_output=True, text=True, check=False)
 
-    def install(self, revision=None):
-        return self.cli("--source", str(self.source), "--revision", revision or self.revision)
+    def install(self, revision=None, *, audit_revision=None):
+        return self.cli("--source", str(self.source), "--revision", revision or self.revision,
+                        "--viewport-audit-revision", audit_revision or self.audit_revision)
 
     def snapshot(self):
         return {p.relative_to(self.repo).as_posix(): (p.read_bytes(), p.stat().st_mode & 0o777)
@@ -71,18 +78,21 @@ class JakubkrehelSyncTest(unittest.TestCase):
         lock = json.loads((self.repo / "vendor/jakubkrehel.lock.json").read_text())
         self.assertEqual(lock["repository"], "https://github.com/jakubkrehel/skills")
         self.assertEqual(lock["revision"], self.revision)
+        self.assertEqual(lock["viewport_audit_revision"], self.audit_revision)
         self.assertEqual({s["name"] for s in lock["skills"]}, NAMES)
         for relative, record in lock["files"].items():
-            original = self.source / relative
+            pin = self.audit_revision if relative.startswith("skills/viewport-audit/") else self.revision
+            original = subprocess.check_output(["git", "-C", str(self.source), "show", f"{pin}:{relative}"])
             copied = self.repo / "vendor/jakubkrehel" / relative
-            self.assertEqual(copied.read_bytes(), original.read_bytes())
-            self.assertEqual(record["sha256"], hashlib.sha256(original.read_bytes()).hexdigest())
-            self.assertEqual(copied.stat().st_mode & 0o777, original.stat().st_mode & 0o777)
+            self.assertEqual(copied.read_bytes(), original)
+            self.assertEqual(record["sha256"], hashlib.sha256(original).hexdigest())
+            expected_mode = 0o755 if relative == "skills/teardown/scripts/fixture-helper" else 0o644
+            self.assertEqual(copied.stat().st_mode & 0o777, expected_mode)
         self.assertEqual((self.repo / "accessibility/SKILL.md").read_text(), "Existing accessibility owner\n")
         manifest = json.loads((self.repo / ".claude-plugin/plugin.json").read_text())["skills"]
         self.assertEqual(set(manifest), {"./accessibility/", "./tdd/"} |
                          {f"./jakubkrehel-skills/{name}/" for name in NAMES})
-        self.assertEqual(len(manifest), 16)
+        self.assertEqual(len(manifest), len(NAMES) + 2)
         self.assertEqual({p.name for p in (self.repo / "jakubkrehel-skills").iterdir()}, NAMES)
         helper = self.repo / "vendor/jakubkrehel/skills/teardown/scripts/fixture-helper"
         self.assertEqual(subprocess.check_output([str(helper)], text=True), "fixture-event\n")
@@ -93,6 +103,40 @@ class JakubkrehelSyncTest(unittest.TestCase):
             self.assertIn(f"../../vendor/jakubkrehel/skills/{name}/SKILL.md", adapter)
             self.assertIn("../../shared/INTERFACES.md", adapter)
         self.assertEqual(self.cli("--check").returncode, 0)
+
+    def test_viewport_audit_pin_imports_only_its_directory(self):
+        self.git("reset", "--hard", self.audit_revision)
+        (self.source / "skills/teardown/SKILL.md").unlink()
+        self.write(self.source, "skills/other/SKILL.md",
+                   "---\nname: other\ndescription: Out of scope.\n---\n")
+        audit_reference = "skills/viewport-audit/browsers.md"
+        self.write(self.source, audit_reference, "New audit reference.\n")
+        pin = self.commit()
+
+        result = self.install(audit_revision=pin)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        snapshot = self.repo / "vendor/jakubkrehel"
+        self.assertEqual((snapshot / audit_reference).read_text(), "New audit reference.\n")
+        self.assertTrue((snapshot / "skills/teardown/SKILL.md").is_file())
+        self.assertFalse((snapshot / "skills/other").exists())
+        before = self.snapshot()
+        self.assertEqual(self.install(audit_revision=pin).returncode, 0)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_bad_viewport_audit_pin_does_not_replace_the_snapshot(self):
+        result = self.install()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        before = self.snapshot()
+        for pin in ("HEAD", self.revision):
+            with self.subTest(pin=pin):
+                self.assertNotEqual(self.install(audit_revision=pin).returncode, 0)
+                self.assertEqual(self.snapshot(), before)
+        self.git("reset", "--hard", self.audit_revision)
+        self.write(self.source, "LICENSE", "Different license.\n")
+        result = self.install(audit_revision=self.commit())
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("same LICENSE", result.stderr)
+        self.assertEqual(self.snapshot(), before)
 
     def test_reviewed_afk_source_is_retained_without_installing_an_autonomous_workflow(self):
         self.write(self.source, "skills/afk/SKILL.md",
@@ -332,7 +376,9 @@ class InstalledGuidanceTest(unittest.TestCase):
                 self.assertEqual("allow_implicit_invocation: false" in policy, name in EXPLICIT)
         for path in [ROOT / "shared/INTERFACES.md", *
                      (ROOT / "vendor/jakubkrehel/skills").rglob("*.md")]:
-            for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", path.read_text()):
+            # Fenced examples can link to artifacts produced by a future run.
+            prose = re.sub(r"^```[^\n]*\n.*?^```[ \t]*$", "", path.read_text(), flags=re.M | re.S)
+            for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", prose):
                 if ":" in target or target.startswith("#"):
                     continue
                 resource = (path.parent / target.split("#")[0]).resolve()

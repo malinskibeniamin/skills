@@ -1,7 +1,7 @@
 {
   "name": "frontend-skills",
   "description": "React/TypeScript + Go enforcement harness. Hooks enforce accessibility, React/TypeScript correctness, styling, env/data rules, warning-free tests and CI, PR feedback completeness, worktree safety, and lockfile parity. Skills cover planning, TDD, review, dependency upgrades, resilience, PR reviewability, visual planning, status summaries, CI-green shipping, and handoff. Includes Builder.io and Cursor Team Kit workflows. POSIX-friendly.",
-  "version": "4.45.9",
+  "version": "4.45.10",
   "author": {
     "name": "Beniamin Malinski"
   },
@@ -303,7 +303,8 @@
     "./t3code-skills/pull-requests/",
     "./t3code-skills/test-development/",
     "./t3code-skills/vendored-assets/",
-    "./t3code-skills/t3-workflows/"
+    "./t3code-skills/t3-workflows/",
+    "./jakubkrehel-skills/viewport-audit/"
   ],
   "agents": [
     "./agents/adversarial-reviewer.md",
@@ -319,7 +320,7 @@
     "./agents/self-reviewer.md",
     "./agents/verifier.md"
   ],
-  "x-updatedAt": "2026-12-09",
+  "x-updatedAt": "2026-12-10",
   "x-includes": {
     "instructions": ["CLAUDE.md", "AGENTS.md"],
     "settings": "settings.json",
@@ -380,7 +381,8 @@
     "4.45.6": "Fix the compact hooks' rejected output: post-compaction context now comes from SessionStart (source compact) with real newlines, and PreCompact prints nothing.",
     "4.45.7": "Add an advisory, same-session bloat check before opening pull requests.",
     "4.45.8": "Teach /animate to reproduce and verify mid-flight animation interruptions.",
-    "4.45.9": "Support Antigravity ACP and IDE hooks with Gemini 4 guidance and safe workspace bundle updates."
+    "4.45.9": "Support Antigravity ACP and IDE hooks with Gemini 4 guidance and safe workspace bundle updates.",
+    "4.45.10": "Add the opt-in viewport audit with annotated before-and-after evidence for Claude and Codex."
   },
   "outputStyles": "./output-styles/"
 }

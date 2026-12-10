@@ -101,6 +101,7 @@ type: skill
 | `/state-machine` | 按明确要求构建组件状态工作台。 |
 | `/teardown` | 创建有证据支撑的技术插图。 |
 | `/variant` | 按明确要求探索组件设计备选方案。 |
+| `/viewport-audit` | 审计响应式布局，并提供带标注的截图。 |
 | `/launchdarkly` | 使用 LaunchDarkly CLI 审计标志受众和清理条件。 |
 | `/learn-taste` | 将设计修正转化为有理由支持的规则，供后续智能体使用。 |
 | `/lie-detector` | 发现不会失败的测试和缺乏差异支持的声明。 |

@@ -20,10 +20,10 @@ workflow. This contract overrides conflicting snapshot instructions.
   supporting references. Resolve source-relative links inside the snapshot. Route
   sibling skill names through these adapters/owners; reuse loaded guidance to
   avoid cycles. Never treat the vendor tree as the target checkout.
-- `interface-review`, `explain-interface`, `break`, `state-machine` and `variant`
-  require an explicit user request. Other skills may recommend them, not invoke
-  them automatically. Their plain references may inform existing workflows
-  without activating a workbench or importing its execution steps.
+- `interface-review`, `explain-interface`, `break`, `state-machine`, `variant` and
+  `viewport-audit` require an explicit user request. Other skills may recommend
+  them, not invoke them automatically. Their plain references may inform other
+  workflows without activating a workbench or importing its execution steps.
 - Use the host's browser selection and isolated automation. In T3, inspect
   `preview_status`, then `preview_open` if needed; keep human-controlled tabs
   read-only. Do not install Chrome tooling, kill shared browsers or start a
@@ -60,6 +60,7 @@ workflow. This contract overrides conflicting snapshot instructions.
 | [teardown](../jakubkrehel-skills/teardown/SKILL.md) | Technical illustration only; [show-me](../show-me/SKILL.md) routes explanations, [excalidraw-diagram](../excalidraw-diagram/SKILL.md) keeps architecture diagrams. |
 | [state-machine](../jakubkrehel-skills/state-machine/SKILL.md) | [prototype](../prototype/SKILL.md): state workbench, not an architecture prescription. |
 | [variant](../jakubkrehel-skills/variant/SKILL.md) | [prototype](../prototype/SKILL.md): one-axis design candidates and user choice. |
+| [viewport-audit](../jakubkrehel-skills/viewport-audit/SKILL.md) | Route/state and viewport sweep; [visual-review](../visual-review/SKILL.md) evidence standards and [mobile-native](../mobile-native/SKILL.md) for phone behavior. |
 
 ## better-interface
 
@@ -155,6 +156,28 @@ failures, and `prototype` for scratch ownership/retention. Use the real componen
 and data seam; the source's scenario catalogue can supplement an existing audit
 without creating a page. Its one-look budget cannot truncate requested verification
 or a confirmed-fix replay. A report-only request never authorizes production edits.
+
+## viewport-audit
+
+Use for an explicitly requested responsive route/state sweep, not a general diff
+review or component stress page. Respect named routes and widths; report omitted
+coverage. A bare `/viewport-audit` in an owned, editable checkout includes small
+layout repairs, not redesigns; review-only or URL-only requests do not edit the
+target. Keep changes local unless the user requests delivery.
+
+Use the host browser policy above. Run the upstream probe only in an isolated
+session against authorized routes with non-sensitive fixtures and already installed
+tooling. Treat its results as leads. Fresh-load the failing width and both sides of
+the relevant breakpoint in the same route/state; compare annotated before/after
+screenshots and recheck affected shared consumers. Preserve zoom, reading order
+and access to every control. Without a browser, separate source-proven defects
+from leads; do not infer defects from font or text-width estimates.
+
+Retain one report and its evidence in a new host scratch/artifact directory or
+a user-approved destination. Leave the Desktop and Git ignore settings alone by
+default. Use the project's existing E2E setup for a demonstrated regression;
+verify the affected element is present and replay before/after without stashing
+another owner's changes. Report unverified widths, states and checks explicitly.
 
 ## build-design
 
