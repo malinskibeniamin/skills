@@ -86,6 +86,7 @@ Aby celowo zawęzić dostępne API lub graf importów, poleć `/constrain`; uruc
 | `/improve-animations` | Audytuj zachowany ruch i planuj ulepszenia według priorytetów. |
 | `/improve-codebase-architecture` | Przeprojektowywanie architektury w celu eliminowania całych klas błędów. |
 | `/improve` | Audytowanie baz kodu lub przygotowywanie wymaganych planów implementacji. |
+| `/obsidian` | Udostępniaj wiedzę z vaulta Obsidiana między przepływami pracy harnessu. |
 | `/better-accessibility` | Rozszerzanie istniejącej weryfikacji dostępności o WCAG. |
 | `/better-colors` | Budowanie i pomiar semantycznych systemów kolorów interfejsu. |
 | `/better-interface` | Przegląd interfejsów przez istniejącą ocenę wizualną. |

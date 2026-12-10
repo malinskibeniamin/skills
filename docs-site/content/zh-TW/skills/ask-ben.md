@@ -86,6 +86,7 @@ type: skill
 | `/improve-animations` | 稽核保留的動效，按優先順序規劃改善。 |
 | `/improve-codebase-architecture` | 重新設計架構，以消除整類錯誤。 |
 | `/improve` | 稽核程式碼庫或撰寫所要求的實作計畫。 |
+| `/obsidian` | 在 harness 工作流程之間共用 Obsidian 筆記庫中的知識。 |
 | `/better-accessibility` | 以 WCAG 擴充現有無障礙驗證。 |
 | `/better-colors` | 建立並量測語意化介面色彩系統。 |
 | `/better-interface` | 透過現有視覺審查流程檢查介面。 |

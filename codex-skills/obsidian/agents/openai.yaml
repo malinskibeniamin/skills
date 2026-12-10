@@ -1,0 +1,5 @@
+interface:
+  display_name: "Obsidian"
+  short_description: "Share Obsidian vault knowledge across harness workflows"
+policy:
+  allow_implicit_invocation: false

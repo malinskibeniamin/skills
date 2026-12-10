@@ -86,6 +86,7 @@ type: skill
 | `/improve-animations` | 审计保留的动效，按优先级规划改进。 |
 | `/improve-codebase-architecture` | 重新设计架构，以消除整类错误。 |
 | `/improve` | 审计代码库或编写请求的实施计划。 |
+| `/obsidian` | 在 harness 工作流之间共享 Obsidian 笔记库中的知识。 |
 | `/better-accessibility` | 用 WCAG 扩展现有无障碍验证。 |
 | `/better-colors` | 构建并测量语义化界面颜色系统。 |
 | `/better-interface` | 通过现有视觉审查流程检查界面。 |
