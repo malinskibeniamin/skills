@@ -14,7 +14,9 @@ from pathlib import Path, PurePosixPath
 
 REPOSITORY = "https://github.com/jakubkrehel/skills"
 # Changes to this inventory or invocation policy require a compatibility review.
-EXPLICIT = {"interface-review", "explain-interface", "break", "state-machine", "variant"}
+EXPLICIT = {"interface-review", "explain-interface", "break", "state-machine", "variant", "viewport-audit"}
+VIEWPORT_AUDIT = "skills/viewport-audit/"
+COMMIT_SHA = re.compile(r"[0-9a-f]{40}")
 # Retain reviewed upstream data without installing another unattended-work owner.
 SOURCE_ONLY = {"afk"}
 METADATA = {
@@ -32,6 +34,7 @@ METADATA = {
     "teardown": ("Create evidence-grounded technical illustrations", "Use for technical object or layered-concept illustrations with editable geometry and SVG, PNG or PDF export; not manufacturing drawings."),
     "state-machine": ("Build an explicitly requested component state workbench", "Build a real-component state switcher with isolated fixtures; not state-machine architecture."),
     "variant": ("Explore explicitly requested component design variants", "Explore component design directions on explicit request through the existing prototype owner."),
+    "viewport-audit": ("Audit responsive layouts with annotated screenshots", "Audit responsive routes, fix layout issues, and capture annotated before-and-after screenshots."),
 }
 
 
@@ -54,13 +57,14 @@ def inventory(root):
     return files
 
 
-def discover(payload):
+def discover(payload, *, legacy=False):
+    expected = METADATA.keys() - ({"viewport-audit"} if legacy else set())
     names = set()
     for path, (data, _) in payload.items():
         if PurePosixPath(path).name != "SKILL.md":
             continue
         name = PurePosixPath(path).parent.name
-        if name not in METADATA.keys() | SOURCE_ONLY or path != f"skills/{name}/SKILL.md":
+        if name not in expected | SOURCE_ONLY or path != f"skills/{name}/SKILL.md":
             raise ValueError(f"Unadapted upstream skill: {path}")
         if not re.match(rf"---\nname: {re.escape(name)}\n", data.decode("utf-8")):
             raise ValueError(f"Invalid upstream frontmatter: {path}")
@@ -71,8 +75,8 @@ def discover(payload):
         if explicit != (name in EXPLICIT | SOURCE_ONLY):
             raise ValueError(f"Unreviewed invocation policy: {name}")
         names.add(name)
-    if names - SOURCE_ONLY != set(METADATA) or not {"LICENSE", "README.md"} <= payload.keys():
-        raise ValueError("All 14 reviewed skills, LICENSE and README.md are required")
+    if names - SOURCE_ONLY != expected or not {"LICENSE", "README.md"} <= payload.keys():
+        raise ValueError("All reviewed skills, LICENSE and README.md are required")
     return [{"name": name, "source": f"skills/{name}/SKILL.md",
              "registration": f"./jakubkrehel-skills/{name}/",
              "explicit_only": name in EXPLICIT,
@@ -110,15 +114,19 @@ def patch_inventory(repo):
 def check(repo, *, check_patch_inputs=True, refresh_descriptions=False):
     managed_paths(repo)
     lock = json.loads((repo / "vendor/jakubkrehel.lock.json").read_text())
-    if lock["repository"] != REPOSITORY or not re.fullmatch(r"[0-9a-f]{40}", lock["revision"]):
+    if lock["repository"] != REPOSITORY or not COMMIT_SHA.fullmatch(lock["revision"]):
         raise ValueError("Invalid upstream provenance")
+    # Refresh alone may migrate the previous, single-pin snapshot.
+    legacy = refresh_descriptions and "viewport_audit_revision" not in lock
+    if not legacy and not COMMIT_SHA.fullmatch(lock.get("viewport_audit_revision", "")):
+        raise ValueError("Invalid viewport-audit provenance")
     if check_patch_inputs and patch_inventory(repo) != lock.get("patches", {}):
         raise ValueError("Security patch inputs drifted; review and rerun the importer")
     source = repo / "vendor/jakubkrehel"
     files = inventory(source)
     if files != lock["files"]:
         raise ValueError("Snapshot bytes, executable modes or inventory drifted")
-    skills = discover({p: ((source / p).read_bytes(), r["mode"]) for p, r in files.items()})
+    skills = discover({p: ((source / p).read_bytes(), r["mode"]) for p, r in files.items()}, legacy=legacy)
     comparable = lambda rows: [{k: v for k, v in row.items() if k not in ("description", "short_description")} for row in rows]
     if (comparable(skills) != comparable(lock["skills"]) if refresh_descriptions else skills != lock["skills"]):
         raise ValueError("Skill metadata drifted")
@@ -133,28 +141,37 @@ def check(repo, *, check_patch_inputs=True, refresh_descriptions=False):
     registered = [p for p in entries if p.startswith("./jakubkrehel-skills/") or Path(p).name in METADATA]
     if sorted(registered) != sorted(s["registration"] for s in skills):
         raise ValueError("Each jakubkrehel skill must have exactly one host owner")
-    print(f'OK: 14 skills, 14 adapters; {len(files)} files verified (pin {lock["revision"]})')
+    print(f"OK: {len(skills)} skills and adapters; {len(files)} files verified")
     return lock
 
 
-def install(repo, source, revision):
-    managed_paths(repo)
-    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+def read_payload(source, revision, *paths):
+    if not COMMIT_SHA.fullmatch(revision):
         raise ValueError("Revision must be a full lowercase commit SHA")
     if git(source, "rev-parse", f"{revision}^{{commit}}").decode().strip() != revision:
         raise ValueError("Revision must identify a commit")
     payload = {}
-    for entry in git(source, "ls-tree", "-rz", revision).split(b"\0"):
+    for entry in git(source, "ls-tree", "-rz", revision, "--", *paths).split(b"\0"):
         if not entry:
             continue
         header, raw_path = entry.split(b"\t", 1)
         path = raw_path.decode("utf-8")
-        if not (path.startswith("skills/") or path in ("LICENSE", "README.md")):
-            continue
         mode, kind, oid = header.decode().split()
         if PurePosixPath(path).is_absolute() or ".." in PurePosixPath(path).parts or kind != "blob" or mode not in ("100644", "100755"):
             raise ValueError(f"Unsafe upstream entry: {path}")
         payload[path] = (git(source, "cat-file", "blob", oid), int(mode[-3:], 8))
+    return payload
+
+
+def install(repo, source, revision, viewport_audit_revision):
+    managed_paths(repo)
+    payload = read_payload(source, revision, "skills/", "LICENSE", "README.md")
+    audit = read_payload(source, viewport_audit_revision, VIEWPORT_AUDIT, "LICENSE")
+    if "LICENSE" not in payload or audit.pop("LICENSE", None) != payload["LICENSE"]:
+        raise ValueError("The suite and viewport-audit revisions must have the same LICENSE")
+    if any(path.startswith(VIEWPORT_AUDIT) for path in payload):
+        raise ValueError("The suite pin must not include the separately pinned viewport-audit")
+    payload.update(audit)
     skills = discover(payload)
     destination = repo / "vendor/jakubkrehel"
     adapters = repo / "jakubkrehel-skills"
@@ -189,7 +206,8 @@ def install(repo, source, revision):
         for name, record in files.items():
             if record != upstream_files[name] and not name.startswith(("skills/teardown/assets/", "skills/teardown/scripts/")):
                 raise ValueError(f"Security patch outside teardown helpers: {name}")
-        lock = {"repository": REPOSITORY, "revision": revision, "skills": skills,
+        lock = {"repository": REPOSITORY, "revision": revision,
+                "viewport_audit_revision": viewport_audit_revision, "skills": skills,
                 "patches": patches, "upstream_files": upstream_files, "files": files}
         if destination.exists():
             shutil.rmtree(destination)
@@ -216,17 +234,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--source", type=Path, help="separate upstream Git checkout")
-    parser.add_argument("--revision", help="reviewed immutable commit SHA")
+    parser.add_argument("--revision", help="reviewed immutable commit SHA for the base suite")
+    parser.add_argument("--viewport-audit-revision", help="reviewed commit SHA for the viewport-audit directory")
     parser.add_argument("--check", action="store_true", help="verify local snapshot without writing or networking")
     args = parser.parse_args()
     if args.check:
-        if args.source or args.revision:
-            parser.error("--check reads local state; omit --source and --revision")
+        if args.source or args.revision or args.viewport_audit_revision:
+            parser.error("--check reads local state; omit --source and both revisions")
         check(args.repo_root.resolve())
     else:
-        if not args.source or not args.revision:
-            parser.error("refresh requires --source and --revision")
-        install(args.repo_root.resolve(), args.source.resolve(), args.revision)
+        if not args.source or not args.revision or not args.viewport_audit_revision:
+            parser.error("refresh requires --source, --revision and --viewport-audit-revision")
+        install(args.repo_root.resolve(), args.source.resolve(), args.revision, args.viewport_audit_revision)
 
 
 if __name__ == "__main__":

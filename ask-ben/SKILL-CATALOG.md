@@ -75,6 +75,7 @@
 | `/state-machine` | Build an explicitly requested component state workbench. |
 | `/teardown` | Create evidence-grounded technical illustrations. |
 | `/variant` | Explore explicitly requested component design variants. |
+| `/viewport-audit` | Audit responsive layouts with annotated screenshots. |
 | `/launchdarkly` | Audit flag audiences and retirement with LaunchDarkly CLI. |
 | `/learn-taste` | Turn design corrections into reasoned rules for future agents. |
 | `/lie-detector` | Catch tests that cannot fail and claims the diff does not back. |

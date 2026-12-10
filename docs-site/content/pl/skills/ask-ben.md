@@ -101,6 +101,7 @@ Aby celowo zawęzić dostępne API lub graf importów, poleć `/constrain`; uruc
 | `/state-machine` | Budowanie wyraźnie zamówionego warsztatu stanów komponentu. |
 | `/teardown` | Tworzenie ilustracji technicznych opartych na dowodach. |
 | `/variant` | Eksplorowanie wyraźnie zamówionych wariantów projektu komponentu. |
+| `/viewport-audit` | Audytowanie układów responsywnych ze zrzutami ekranu z adnotacjami. |
 | `/launchdarkly` | Audyt odbiorców i gotowości do usunięcia flag przez LaunchDarkly CLI. |
 | `/learn-taste` | Zamiana uwag do projektu interfejsu w uzasadnione reguły dla przyszłych agentów. |
 | `/lie-detector` | Wykrywanie testów, które nie mogą zakończyć się niepowodzeniem, i twierdzeń niepopartych zmianami w kodzie. |

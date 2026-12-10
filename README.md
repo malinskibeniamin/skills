@@ -87,7 +87,7 @@ See the [mod README](plugins/frontend-skills-mods/README.md) for verification an
 brew upgrade --cask codex
 codex features enable plugins
 codex features enable hooks
-codex plugin marketplace add malinskibeniamin/skills --ref v4.45.9
+codex plugin marketplace add malinskibeniamin/skills --ref v4.45.10
 codex plugin marketplace upgrade skills
 codex plugin add frontend-skills@skills
 ```
@@ -388,8 +388,8 @@ explicit consent. This does not install a watcher or review PRs outside the owne
 
 ### Interface craft and workbenches
 
-All 14 [Jakub Krehel interface skills](https://github.com/jakubkrehel/skills)
-ship as a [pinned MIT snapshot](vendor/jakubkrehel-NOTICE.md), with all references
+15 [Jakub Krehel interface skills](https://github.com/jakubkrehel/skills)
+ship as [pinned MIT sources](vendor/jakubkrehel-NOTICE.md), with all references
 and reproducibly security-patched teardown helpers. [Host composition](shared/INTERFACES.md)
 connects them to visual review, accessibility, UI copy, motion, mobile, stress
 checks, prototypes and design implementation. Existing owners keep their workflows;
@@ -398,9 +398,11 @@ project tokens, safety requirements and requested delivery endpoints take preced
 `/better-interface`, `/better-ui`, `/better-typography`, `/better-colors`,
 `/better-accessibility`, `/better-layout`, `/better-writing`, `/build-design` and
 `/teardown` are discoverable specialists. `/interface-review`, `/explain-interface`,
-`/break`, `/state-machine` and `/variant` retain explicit-only invocation on both
-hosts. Workbench routes/fixtures stay out of production PRs. Vendoring installs
-no dependencies and starts no browser, process or agent.
+`/break`, `/state-machine`, `/variant` and `/viewport-audit` require explicit
+invocation on both hosts. Run `/viewport-audit` for a responsive route sweep, small
+layout repairs and annotated before/after screenshots. Workbench routes/fixtures
+stay out of production PRs. Vendoring installs no dependencies and starts no
+browser, process or agent.
 
 ### Outcome contract
 

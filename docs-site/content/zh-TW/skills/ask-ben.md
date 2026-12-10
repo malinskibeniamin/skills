@@ -101,6 +101,7 @@ type: skill
 | `/state-machine` | 依明確要求建立元件狀態工作台。 |
 | `/teardown` | 建立以證據為依據的技術插圖。 |
 | `/variant` | 依明確要求探索元件設計方案。 |
+| `/viewport-audit` | 稽核響應式版面配置，並提供加上標註的螢幕截圖。 |
 | `/launchdarkly` | 使用 LaunchDarkly CLI 稽核旗標受眾與清理條件。 |
 | `/learn-taste` | 將設計修正轉化為有理由支持的規則，供後續代理程式使用。 |
 | `/lie-detector` | 找出不可能失敗的測試，以及差異內容無法支持的主張。 |

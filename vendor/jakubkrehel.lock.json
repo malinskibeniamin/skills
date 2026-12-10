@@ -1,6 +1,7 @@
 {
   "repository": "https://github.com/jakubkrehel/skills",
   "revision": "031c5bf20429b1ae73e0994bed107bdb259a13fb",
+  "viewport_audit_revision": "185cb53a3035d48212cb9b553770400c89e249f3",
   "skills": [
     {
       "name": "better-accessibility",
@@ -113,6 +114,14 @@
       "explicit_only": true,
       "short_description": "Explore explicitly requested component design variants",
       "description": "Explore component design directions on explicit request through the existing prototype owner."
+    },
+    {
+      "name": "viewport-audit",
+      "source": "skills/viewport-audit/SKILL.md",
+      "registration": "./jakubkrehel-skills/viewport-audit/",
+      "explicit_only": true,
+      "short_description": "Audit responsive layouts with annotated screenshots",
+      "description": "Audit responsive routes, fix layout issues, and capture annotated before-and-after screenshots."
     }
   ],
   "patches": {
@@ -513,6 +522,42 @@
     "skills/variant/picker.md": {
       "sha256": "fe2e8564fd52df1699abc81d986b007df451791a32bfb0249c66f1904a6e0a34",
       "mode": 420
+    },
+    "skills/viewport-audit/SKILL.md": {
+      "sha256": "27f49c47bf0e6520ab5b9476c01e1d3f67524629aa8589f1732ce99372f17e77",
+      "mode": 420
+    },
+    "skills/viewport-audit/agents/openai.yaml": {
+      "sha256": "edc3db6a37ec333f68c1147b0c3956bcaf54d448adbfeddf185878323106af29",
+      "mode": 420
+    },
+    "skills/viewport-audit/browsers.md": {
+      "sha256": "6d2291cd5c4c038af476c2e98b81b73e3fcea358367130768b84f0f89a85a85f",
+      "mode": 420
+    },
+    "skills/viewport-audit/checks.md": {
+      "sha256": "d750e5cd916e0baba5bbd789588f01374803fe364f9e05c1b33356ffcd367c97",
+      "mode": 420
+    },
+    "skills/viewport-audit/measure.js": {
+      "sha256": "54f993de446ecc761424b8cab14699ad9f9b51f42e52a45ba778ad21cb157618",
+      "mode": 420
+    },
+    "skills/viewport-audit/no-browser.md": {
+      "sha256": "b21f2969e0fb4c4aec19c03d702087429330f4543b87ec847e9048d271b777c9",
+      "mode": 420
+    },
+    "skills/viewport-audit/regression-test.md": {
+      "sha256": "20daf599c574ef02f43e23c86b51faf3f0d268f8ace715993994a63815b5575b",
+      "mode": 420
+    },
+    "skills/viewport-audit/reporting.md": {
+      "sha256": "0255d6272507a6335cdce6d078a75b35e478bcca36f842932337cc14a64c141c",
+      "mode": 420
+    },
+    "skills/viewport-audit/sweep.mjs": {
+      "sha256": "3208c7ae4a0deb9281d8d56fe1cd46caff442b139fa73d9d42049bdf6ea63c42",
+      "mode": 420
     }
   },
   "files": {
@@ -906,6 +951,42 @@
     },
     "skills/variant/picker.md": {
       "sha256": "fe2e8564fd52df1699abc81d986b007df451791a32bfb0249c66f1904a6e0a34",
+      "mode": 420
+    },
+    "skills/viewport-audit/SKILL.md": {
+      "sha256": "27f49c47bf0e6520ab5b9476c01e1d3f67524629aa8589f1732ce99372f17e77",
+      "mode": 420
+    },
+    "skills/viewport-audit/agents/openai.yaml": {
+      "sha256": "edc3db6a37ec333f68c1147b0c3956bcaf54d448adbfeddf185878323106af29",
+      "mode": 420
+    },
+    "skills/viewport-audit/browsers.md": {
+      "sha256": "6d2291cd5c4c038af476c2e98b81b73e3fcea358367130768b84f0f89a85a85f",
+      "mode": 420
+    },
+    "skills/viewport-audit/checks.md": {
+      "sha256": "d750e5cd916e0baba5bbd789588f01374803fe364f9e05c1b33356ffcd367c97",
+      "mode": 420
+    },
+    "skills/viewport-audit/measure.js": {
+      "sha256": "54f993de446ecc761424b8cab14699ad9f9b51f42e52a45ba778ad21cb157618",
+      "mode": 420
+    },
+    "skills/viewport-audit/no-browser.md": {
+      "sha256": "b21f2969e0fb4c4aec19c03d702087429330f4543b87ec847e9048d271b777c9",
+      "mode": 420
+    },
+    "skills/viewport-audit/regression-test.md": {
+      "sha256": "20daf599c574ef02f43e23c86b51faf3f0d268f8ace715993994a63815b5575b",
+      "mode": 420
+    },
+    "skills/viewport-audit/reporting.md": {
+      "sha256": "0255d6272507a6335cdce6d078a75b35e478bcca36f842932337cc14a64c141c",
+      "mode": 420
+    },
+    "skills/viewport-audit/sweep.mjs": {
+      "sha256": "3208c7ae4a0deb9281d8d56fe1cd46caff442b139fa73d9d42049bdf6ea63c42",
       "mode": 420
     }
   }

@@ -1,6 +1,6 @@
 # Jakub Krehel interface skills
 
-All 15 upstream skill entrypoints and references come from
+The 15 upstream skill entrypoints and references in the base suite come from
 [jakubkrehel/skills](https://github.com/jakubkrehel/skills/tree/031c5bf20429b1ae73e0994bed107bdb259a13fb),
 commit `031c5bf20429b1ae73e0994bed107bdb259a13fb` (reviewed compatible revision).
 The snapshot contains all 96 skill-local files, including references, OpenAI
@@ -21,13 +21,19 @@ cross-project workflow is not registered or adopted. The importer explicitly all
 that reviewed source-only skill while still rejecting unknown skills, missing
 installed skills and changed invocation policies. All 14 existing adapters remain.
 
+The complete [viewport-audit directory](https://github.com/jakubkrehel/skills/tree/185cb53a3035d48212cb9b553770400c89e249f3/skills/viewport-audit)
+is pinned separately at `185cb53a3035d48212cb9b553770400c89e249f3` under the same
+MIT license. Its nine files include the browser and reporting references and the
+overflow probe. Import only that directory from the newer commit: a whole-suite
+refresh would remove teardown and pull in unrelated workflows.
+
 Copyright (c) 2026 Jakub Krehel. The original [MIT license](jakubkrehel/LICENSE)
 remains beside the source. The import excludes upstream root agent instructions,
 plugin manifests and host configuration; these must not replace this harness.
 
 [Compatibility and owners](../shared/INTERFACES.md) adapt the source outside the
-snapshot. Fourteen generated adapters expose the source names on Claude and
-Codex. Five upstream explicit-only policies are preserved. Existing skills load
+snapshot. Fifteen generated adapters expose the source names on Claude and
+Codex. Six upstream explicit-only policies are preserved. Existing skills load
 relevant domain guidance or plain references rather than starting another stack.
 Importing activates no hooks, agents, browsers, viewers, installs or background jobs.
 
@@ -41,13 +47,14 @@ Update the importer's reviewed inventory and compatibility only when required.
 git clone https://github.com/jakubkrehel/skills /tmp/jakubkrehel-skills
 python3 scripts/vendor-jakubkrehel.py \
   --source /tmp/jakubkrehel-skills \
-  --revision 031c5bf20429b1ae73e0994bed107bdb259a13fb
+  --revision 031c5bf20429b1ae73e0994bed107bdb259a13fb \
+  --viewport-audit-revision 185cb53a3035d48212cb9b553770400c89e249f3
 bash scripts/generate-skill-catalog.sh
 bash evals/run.sh jakubkrehel-vendored-skills
 ```
 
 The importer reads committed Git blobs, never dirty source files. The lock records
-repository, full SHA, reviewed registrations/invocation policies, original upstream
+repository, both commit SHAs, reviewed registrations/invocation policies, original upstream
 and patched SHA-256 digests/modes, and patch input digests. Patches apply to a
 disposable tree and must preserve the inventory and change only teardown helpers. Repeating the import produces no diff. `--check` is offline/read-only
 and rejects missing/extra files, altered bytes/modes, adapter drift and duplicate
