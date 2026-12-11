@@ -61,6 +61,15 @@ const PALETTES: Palette[] = [
   { fill: "#6b3232", stroke: "#ff8787" },
 ];
 const SKILL_DIAGRAMS: Record<string, DiagramSpec> = {
+  lintmax: {
+    kind: "hierarchy",
+    nodes: [
+      "Task contract + package update",
+      "Compiler / framework checks",
+      "Primary lint + gap coverage",
+      "Format and judgment owners",
+    ],
+  },
   "agent-browser": {
     kind: "pipeline",
     nodes: [

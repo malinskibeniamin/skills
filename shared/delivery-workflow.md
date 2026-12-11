@@ -43,6 +43,10 @@ this workspace, route other owners, never merge or install background polling.
 
 Inspect -> verify -> repair -> repeat until current evidence passes.
 
+For implementation and PR-feedback repairs, load [lintmax](../lintmax/SKILL.md) before
+material edits. Reuse effective checks; proactively turn validated feedback into strict
+automation within the active task. Read-only work proposes changes instead.
+
 1. Inspect the original request, complete diff, branch/worktree ownership, real PR base,
    and existing PR/stack. Keep follow-ups in that PR; whole-stack delivery uses [stacked-prs](../stacked-prs/SKILL.md) only when explicitly requested.
    On a default branch, use `scripts/mux-worktree.sh` for isolation before edits, following

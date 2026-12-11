@@ -16,9 +16,9 @@
       "zh-TW": "8185f820f83a1b8d"
     },
     "content/index.mdx": {
-      "pl": "3e20213011393e27",
-      "zh-CN": "3e20213011393e27",
-      "zh-TW": "3e20213011393e27"
+      "pl": "e2d9dbb336bd1bb7",
+      "zh-CN": "e2d9dbb336bd1bb7",
+      "zh-TW": "e2d9dbb336bd1bb7"
     },
     "content/skills/accessibility.md": {
       "pl": "834a3f0bad573f6a",
@@ -61,9 +61,9 @@
       "zh-TW": "a0a86f307c61715f"
     },
     "content/skills/ask-ben.md": {
-      "pl": "329a7e53b2bff8f0",
-      "zh-CN": "329a7e53b2bff8f0",
-      "zh-TW": "329a7e53b2bff8f0"
+      "pl": "37c9f73e7f0c0028",
+      "zh-CN": "37c9f73e7f0c0028",
+      "zh-TW": "37c9f73e7f0c0028"
     },
     "content/skills/ask-sonner.md": {
       "pl": "9241334c08338154",
@@ -300,6 +300,11 @@
       "zh-CN": "37a0fbc056d7f230",
       "zh-TW": "37a0fbc056d7f230"
     },
+    "content/skills/lintmax.md": {
+      "pl": "765de03811a95342",
+      "zh-CN": "765de03811a95342",
+      "zh-TW": "765de03811a95342"
+    },
     "content/skills/maintain-verification-skill.md": {
       "pl": "17d8c36c47e3575d",
       "zh-CN": "17d8c36c47e3575d",
@@ -416,9 +421,9 @@
       "zh-TW": "a68adc1db3e669ef"
     },
     "content/skills/resolve-pr-feedback.md": {
-      "pl": "7c8d7a2ab1325e2f",
-      "zh-CN": "7c8d7a2ab1325e2f",
-      "zh-TW": "7c8d7a2ab1325e2f"
+      "pl": "5d1de9cd6d8812f8",
+      "zh-CN": "5d1de9cd6d8812f8",
+      "zh-TW": "5d1de9cd6d8812f8"
     },
     "content/skills/retro.md": {
       "pl": "d067e5c063877092",
@@ -566,9 +571,9 @@
       "zh-TW": "2eed45b84c139154"
     },
     "content/skills/upgrade-dependency.md": {
-      "pl": "846e30b76575eda8",
-      "zh-CN": "846e30b76575eda8",
-      "zh-TW": "846e30b76575eda8"
+      "pl": "2282796c109e44fb",
+      "zh-CN": "2282796c109e44fb",
+      "zh-TW": "2282796c109e44fb"
     },
     "content/skills/ux-copy.md": {
       "pl": "e4c8cb223d48fba9",

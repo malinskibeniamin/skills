@@ -1,0 +1,3 @@
+interface:
+  display_name: "Lintmax"
+  short_description: "Turn review feedback into strict automated checks"

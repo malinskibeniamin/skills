@@ -56,9 +56,9 @@ Odpowiadaj z dowodami.
 ### 3. Napraw klastry [#3-repair-clusters]
 
 Grupuj przyczyny: naprawione (regresja), odrzucone (kontrdowody), zablokowane (brak dowodu/decyzji).
+Przy pierwszej korekcie wczytaj [lintmax](https://github.com/malinskibeniamin/skills/blob/main/lintmax/SKILL.md) oraz [drzewo korekt](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#harness-improvement).
 Na gałęzi autora: najpierw test regresyjny wykazujący błąd -> naprawa -> ponowne sprawdzenie hipotezy -> nowy przegląd.
-Przy pierwszym błędzie agenta zastosuj [drzewo korekt](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#harness-improvement): sprawdź właściciela API lub kontroli, zanim poprzestaniesz na kolejnym teście lub instrukcji. W istniejącej odpowiedzi podaj wybraną warstwę i dowód; rozstrzygnięcia tylko do odczytu pozostają bez zmian w kodzie.
-
+W odpowiedzi podaj warstwę zapobiegania i dowód; rozstrzygnięcia tylko do odczytu pozostają tylko do odczytu.
 Utwórz commit `fix(review): <cluster summary>`.
 
 ### 4. Odpowiedz i rozwiąż [#4-reply-and-resolve]

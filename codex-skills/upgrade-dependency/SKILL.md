@@ -1,6 +1,6 @@
 ---
 name: upgrade-dependency
-description: Upgrade a dependency and adapt every affected call site. Use for package or module upgrades, vulnerability remediation, breaking changes, codemods, and new API adoption.
+description: Upgrade packages and migrate callers. Use for dependency updates, security fixes or API migrations.
 ---
 
 Read and follow the complete [canonical skill instructions](../../upgrade-dependency/SKILL.md) before acting.

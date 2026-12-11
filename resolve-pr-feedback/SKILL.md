@@ -38,9 +38,9 @@ Paginate threads (bots too), comments, full/outside-diff reviews; check
 ### 3. Repair clusters
 
 Cluster: fixed (regression), rejected (counterevidence), blocked (proof/decision).
+Load [lintmax](../lintmax/SKILL.md) and the [tree](../shared/POTETO-NATIVE.md#harness-improvement) on the first correction.
 On the owning branch: failing regression -> repair -> replay challenge -> fresh review.
-First agent mistake: use the [correction tree](../shared/POTETO-NATIVE.md#harness-improvement).
-Inspect the API/check owner first. Reply with the layer and proof; read-only dispositions stay read-only.
+Reply with prevention layer/proof; read-only dispositions stay read-only.
 Commit `fix(review): <cluster summary>`.
 
 ### 4. Reply and resolve
