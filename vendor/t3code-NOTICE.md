@@ -1,7 +1,7 @@
 # T3 Code and Effect skill snapshot
 
 All 18 skills and every file inside their skill directories are copied unchanged
-from [pingdotgg/t3code at e0661db](https://github.com/pingdotgg/t3code/tree/e0661db2c851d1c8c2f126d37c40dc3e665e5ec6).
+from [pingdotgg/t3code at cfd39ab](https://github.com/pingdotgg/t3code/tree/cfd39ab7a62cbb4fac6a7daa531af73b0b6a5030).
 The [lock](t3code-skills.lock.json) records full revision, file digests, executable
 modes and the complete skill inventory. This is a skill snapshot, not a runnable
 T3 or Effect checkout. The local [compatibility contract](../shared/T3CODE-SKILLS.md)
@@ -13,7 +13,7 @@ adapts it without editing upstream bytes.
   `skills/t3-workflows`. Retain the
   [T3 MIT license](t3code/LICENSE), copyright 2026 T3 Tools Inc.
 - Thirteen reference skills: `.repos/effect/.agents/skills` in the same T3
-  revision. T3's [reference configuration](https://github.com/pingdotgg/t3code/blob/e0661db2c851d1c8c2f126d37c40dc3e665e5ec6/scripts/lib/reference-repos.ts)
+  revision. T3's [reference configuration](https://github.com/pingdotgg/t3code/blob/cfd39ab7a62cbb4fac6a7daa531af73b0b6a5030/scripts/lib/reference-repos.ts)
   identifies [Effect-TS/effect](https://github.com/Effect-TS/effect) as their origin.
   Retain the [Effect MIT license](t3code/.repos/effect/LICENSE), copyright
   2023 Effectful Technologies Inc. The T3 commit pins these exact copied bytes;
@@ -68,7 +68,7 @@ explicit host metadata/compatibility review before import.
 ```sh
 python3 scripts/vendor-t3code-skills.py \
   --source /path/to/t3code \
-  --revision e0661db2c851d1c8c2f126d37c40dc3e665e5ec6
+  --revision cfd39ab7a62cbb4fac6a7daa531af73b0b6a5030
 bash scripts/generate-skill-catalog.sh
 python3 scripts/vendor-t3code-skills.py --check
 bash evals/run.sh t3code-vendored-skills

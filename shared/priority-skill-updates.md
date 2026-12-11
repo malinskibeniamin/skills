@@ -40,8 +40,11 @@ a draft pin or replaces local policy to obtain a green run.
   a changed candidate may propose a new draft. No unrelated branches are rewritten.
 - The draft includes immutable comparisons and exact compatibility failures.
   Successful sources can refresh independently; blocked sources keep their old pins.
-  Unknown catalogs, changed licenses and integrity drift are not bypassed. The run
-  stays failed until those blockers are reconciled through the owning importer.
+  Unknown catalogs, changed licenses and integrity drift are not bypassed.
+  Each source retains its old pin if a shipped workflow would point to a missing
+  adapter or reference. Rewire or retire that link deliberately before retrying.
+  pstack also verifies complete native owner coverage. The draft names Matt
+  entrypoints to recheck when the importer reports source changes.
 - Catalog generation runs in an isolated candidate; only managed snapshots, adapters,
   licenses, registrations and catalog outputs can be applied. Root policy, scripts
   and workflows are protected. Importing source data does not adopt new local policy
@@ -68,6 +71,7 @@ snapshots. Neither automatically merges.
 ## Local verification and rollback
 
 ```sh
+python3 scripts/refresh-skill-upstreams.py --check-routes # offline packaged workflow links
 python3 scripts/refresh-skill-upstreams.py             # read-only live dry run; JSON
 python3 scripts/refresh-skill-upstreams.py --apply     # managed patch; clean checkout only
 bash evals/run.sh refresh-skill-upstreams             # offline CLI/Git/transport contracts

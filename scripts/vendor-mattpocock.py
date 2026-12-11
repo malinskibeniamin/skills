@@ -22,6 +22,7 @@ OWNERS = {
     "ask-matt": "ask-ben", "code-review": "review",
     "grill-me": "grilling", "grill-with-docs": "grilling",
     "implement": "development-lifecycle",
+    "perfect-docs": "docs",
     "setup-matt-pocock-skills": "work-automation-kit",
     **{name: name for name in (
         "codebase-design", "diagnosing-bugs", "domain-modeling", "implement-spec",
@@ -166,7 +167,7 @@ def validate_patch_scope(upstream_files, files):
             raise ValueError(f"Patch outside approved animatic helper: {name}")
 
 
-def check(repo, *, refresh_descriptions=False, check_patch_inputs=True):
+def check(repo, *, refresh_adapters=False, check_patch_inputs=True):
     managed_paths(repo)
     lock = json.loads((repo / LOCK).read_text())
     if lock["repository"] != REPOSITORY or not re.fullmatch(r"[0-9a-f]{40}", lock["revision"]):
@@ -182,22 +183,26 @@ def check(repo, *, refresh_descriptions=False, check_patch_inputs=True):
     validate_supplements(lock.get("supplements", []), lock.get("upstream_files", files))
     validate_patch_scope(lock.get("upstream_files", files), files)
     skills = discover({p: ((source / p).read_bytes(), record["mode"]) for p, record in files.items()})
-    comparable = lambda rows: [{k: v for k, v in row.items() if k not in ("description", "short_description")} for row in rows]
-    if (comparable(skills) != comparable(lock["skills"]) if refresh_descriptions else skills != lock["skills"]):
+    # A refresh may change local discovery text or ownership, not the previously
+    # installed source identity. Verify old adapters against their recorded inputs.
+    fields = {"description", "short_description", "owner"} if refresh_adapters else set()
+    def source_identity(rows):
+        return [{key: value for key, value in row.items() if key not in fields} for row in rows]
+    if source_identity(skills) != source_identity(lock["skills"]):
         raise ValueError("Skill inventory or owner mapping drifted")
-    published_skills = lock["skills"] if refresh_descriptions else skills
+    published_skills = lock["skills"] if refresh_adapters else skills
     expected = {f'{s["name"]}/SKILL.md': {"sha256": hashlib.sha256(adapter(s).encode()).hexdigest(), "mode": 0o644}
                 for s in published_skills}
     if inventory(repo / ADAPTERS) != expected:
         raise ValueError("Adapter bytes, modes or inventory drifted")
-    validate_registration(repo, skills, json.loads((repo / ".claude-plugin/plugin.json").read_text())["skills"])
+    validate_registration(repo, published_skills, json.loads((repo / ".claude-plugin/plugin.json").read_text())["skills"])
     print(f'OK: {len(skills)} skills and adapters; {len(files)} source files verified (pin {lock["revision"]})')
     return lock
 
 
 def install(repo, source, revision, supplement_specs=None):
     managed_paths(repo)
-    previous = check(repo, refresh_descriptions=True, check_patch_inputs=False) if (repo / LOCK).exists() else None
+    previous = check(repo, refresh_adapters=True, check_patch_inputs=False) if (repo / LOCK).exists() else None
     if not previous and ((repo / SNAPSHOT).exists() or (repo / ADAPTERS).exists()):
         raise ValueError("Import would overwrite unmanaged files")
     payload = read_source(source, revision)

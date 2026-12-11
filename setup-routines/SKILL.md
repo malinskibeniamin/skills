@@ -6,6 +6,11 @@ description: "Configure Claude Code routines for PR review, codebase health, iss
 
 For explicitly requested pstack, Benny or webhook setup/triage, read the [Poteto adaptation](../shared/POTETO-NATIVE.md#setup-and-automation).
 
+For explicitly requested durable T3 Code automation, recommend
+[/t3-workflows](../t3code-skills/t3-workflows/SKILL.md) instead of setting up a
+Claude routine; stop this setup path. Keep a one-time schedule and existing PR
+monitoring on their own transports. Authoring does not authorize activation.
+
 Configure [Claude Code routines](https://claude.ai/code/routines): cloud sessions triggered by schedule, GitHub event, or API. **Enforcement model:** hooks and CLAUDE.md own standards; the prompt owns the task. Add `/agent-watchdog` for outputs; `/visual-recap` only when requested.
 
 ## Templates

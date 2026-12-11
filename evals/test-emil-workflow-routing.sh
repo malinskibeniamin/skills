@@ -39,3 +39,8 @@ else
   FAIL=$((FAIL + 1))
   ERRORS="$ERRORS\n  FAIL: existing workflows cannot load their scoped Emil owners"
 fi
+
+run_content_eval "$REPO_ROOT/shared/change-evidence.md" 'AGENT-BROWSER.md#layout-shift-replay' \
+  'author and review workflows use the same layout-shift replay'
+run_content_eval "$REPO_ROOT/shared/AGENT-BROWSER.md" 'vendor/emil/skills/fix-layout-shift/CATALOG.md' \
+  'layout-shift replay reaches the pinned cause catalog'

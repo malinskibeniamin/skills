@@ -2,7 +2,7 @@
 
 The local `/software-factory` is a planning adapter over Matt Pocock's merged,
 in-progress [PR #1316](https://github.com/mattpocock/skills/pull/1316), reviewed at
-[`fe3b143d813e0d9f0b22531e4e4c5f239745d643`](https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/in-progress/software-factory).
+[`de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e`](https://github.com/mattpocock/skills/tree/de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e/skills/in-progress/software-factory).
 The source remains in `skills/in-progress/`; merging it is not a stable-release
 endorsement. It supersedes the previously separate draft pin `b59cab42bf1206e1363eafc37f71b21c3bcaa12f`.
 

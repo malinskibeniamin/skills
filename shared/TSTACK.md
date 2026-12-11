@@ -30,6 +30,7 @@ execution, delegation consent, review evidence, or a permission grant.
 
 | Upstream skill | Host owner / composition |
 |---|---|
+| `catch-up` | [Adapter](../tstack-skills/catch-up/SKILL.md) -> read-only thread status and next step. |
 | `full-send` | Existing [full-send](../full-send/SKILL.md), no duplicate adapter. |
 | `full-stop` | [Adapter](../tstack-skills/full-stop/SKILL.md) -> [author delivery](delivery-workflow.md), readiness only. |
 | `file-pr` | [Adapter](../tstack-skills/file-pr/SKILL.md) -> [publication](../commit-push-pr/SKILL.md) and [PR body](../pr/SKILL.md). |
@@ -39,6 +40,15 @@ execution, delegation consent, review evidence, or a permission grant.
 | `council` | [Adapter](../tstack-skills/council/SKILL.md), one-off or standing authorized cross-provider review. |
 | `sol-loop` | [Adapter](../tstack-skills/sol-loop/SKILL.md), explicit bounded Sol review only. |
 | `leaving-pr-comments` | [Adapter](../tstack-skills/leaving-pr-comments/SKILL.md), authorized GitHub comments/replies. |
+
+## catch-up
+
+Verify the named thread, its actual branch/base and linked PR or issue. Read live
+state before recommending continue, rework or drop; when evidence is missing,
+say so. Return the problem, current state, blocker and one next step. This is
+the read-only branch of [prime](../prime/SKILL.md), not a handoff file.
+A catch-up is read-only: get a separate request to close, comment, rebase, push,
+clean up or settle.
 
 ## full-send
 

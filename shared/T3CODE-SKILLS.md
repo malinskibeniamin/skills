@@ -146,7 +146,10 @@ of subagents is not consent. Keep the requested endpoint and draft state: finali
 an explicitly requested draft means a verified draft, not marking it ready for review.
 Load Changesets only where the target uses it, Effect guidance only for Effect code,
 and validation from the target's actual instructions, not the copied Effect table.
-The local concise PR body and verified model/harness attribution remain authoritative.
+Check the merge-base diff for task-only scaffolding, comments that restate the
+implementation, and missing or duplicate checks for changed public behavior.
+After repairs, rerun affected target gates. The local PR body and verified attribution
+remain authoritative.
 
 ## Native verification
 

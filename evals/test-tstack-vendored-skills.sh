@@ -24,3 +24,5 @@ run_content_eval "$REPO_ROOT/commit-push-pr/SKILL.md" 'tstack-skills/file-pr/SKI
 run_content_eval "$REPO_ROOT/shared/delivery-workflow.md" 'tstack-skills/babysit-pr/SKILL.md' 'delivery reaches tstack monitoring guidance'
 run_content_eval "$REPO_ROOT/agent-watchdog/references/takeover.md" 'tstack-skills/takeover/SKILL.md' 'watchdog reaches contributor-credit guidance'
 run_content_eval "$REPO_ROOT/resolve-pr-feedback/SKILL.md" 'tstack-skills/leaving-pr-comments/SKILL.md' 'feedback reaches attributed-comment guidance'
+run_content_eval "$REPO_ROOT/shared/TSTACK.md" 'A catch-up is read-only' 'catch-up does not authorize delivery or cleanup'
+run_content_eval "$REPO_ROOT/prime/SKILL.md" 'TSTACK.md#catch-up' 'normal catch-up reaches the read-only branch'

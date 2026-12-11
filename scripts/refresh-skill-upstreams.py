@@ -3,14 +3,19 @@
 import argparse
 import html
 import hashlib
-import os
 import json
+import os
+import posixpath
 import re
 import subprocess
 import sys
 import tempfile
 from pathlib import Path, PurePosixPath
-from urllib.parse import quote
+from urllib.parse import quote, unquote
+
+# Even the offline check must leave a checkout or installed cache untouched.
+sys.dont_write_bytecode = True
+from markdown_links import inline_targets
 
 
 # No workflow inputs can substitute a repository, executable, or upstream ref.
@@ -24,6 +29,14 @@ SOURCES = (
     ('emil', 'emilkowalski/skills', 'emil', 'emil',
      ('skills/', 'LICENSE', 'README.md', 'performance-cheatsheet.md', 'ui-cheatsheet.md')),
 )
+PRIORITY_TREES = {
+    'pstack': ('vendor/pstack/', 'poteto-skills/'),
+    'mattpocock': ('vendor/mattpocock/', 'matt-skills/'),
+    't3code': ('vendor/t3code/', 't3code-skills/'),
+    'tstack': ('vendor/tstack/', 'tstack-skills/'),
+    'emil': ('vendor/emil/',),
+}
+PRIORITY_PATHS = tuple(tree for trees in PRIORITY_TREES.values() for tree in trees)
 EMIL = ('animate', 'remove-animations', 'improve-animations', 'animation-performance',
         'animation-vocabulary', 'mobile-native', 'break-ui', 'ask-sonner', 'gestures')
 REPORT = 'reports/skill-updates.md'
@@ -92,8 +105,7 @@ def changed_paths(candidate, base):
 
 
 def guard(candidate, base):
-    prefixes = ('vendor/pstack/', 'vendor/mattpocock/', 'vendor/t3code/', 'vendor/tstack/', 'vendor/emil/',
-                'poteto-skills/', 'matt-skills/', 't3code-skills/', 'tstack-skills/', 'codex-skills/')
+    prefixes = (*PRIORITY_PATHS, 'codex-skills/')
     files = {REPORT, '.claude-plugin/plugin.json', 'ask-ben/SKILL-CATALOG.md',
              *(f'vendor/{s[3]}.lock.json' for s in SOURCES), *(f'{name}/LICENSE' for name in EMIL)}
     for path in changed_paths(candidate, base):
@@ -106,11 +118,60 @@ def guard(candidate, base):
     if (candidate / manifest).exists():
         before = json.loads(git(candidate, 'show', f'{base}:{manifest}'))
         after = json.loads((candidate / manifest).read_bytes())
-        managed = ('./poteto-skills/', './matt-skills/', './t3code-skills/', './tstack-skills/')
+        managed = tuple(f'./{path}' for path in PRIORITY_PATHS if not path.startswith('vendor/'))
         for data in (before, after):
             data['skills'] = [s for s in data['skills'] if not s.startswith(managed)]
         if before != after:
             raise ValueError('Importer changed non-managed plugin policy or registrations')
+
+
+def relative_workflow_links(page):
+    for number, destination in inline_targets(page.read_text()):
+        if not (dest := destination.strip()):
+            continue
+        raw = dest[1:].partition('>')[0] if dest.startswith('<') else dest.split()[0]
+        if raw and not re.match(r'^([A-Za-z][\w+.-]*:|/|#)', raw):
+            relative = unquote(re.split(r'[#?]', raw, maxsplit=1)[0])
+            if relative and not relative.startswith('/'):
+                yield number, relative
+
+
+def check_native_routes(root, source=None):
+    """Check local Markdown handoffs from shipped instructions; never read upstream targets."""
+    root = root.resolve()
+    plugins = json.loads((root / '.claude-plugin/plugin.json').read_text())
+    roots = [root / 'shared', *(root / directory for directory in plugins['skills'])]
+    pages = {root / 'AGENTS.md', root / 'CLAUDE.md'}
+    for directory in roots:
+        if not directory.resolve().is_relative_to(root):
+            raise ValueError(f'Instruction directory escapes the package: {directory}')
+        pages.update(directory.rglob('*.md'))
+    trees = PRIORITY_TREES[source] if source else PRIORITY_PATHS
+    checked = 0
+    broken = []
+    for path in sorted(pages):
+        if not path.is_file() or not path.resolve().is_relative_to(root):
+            continue
+        page = path.relative_to(root)
+        for number, link in relative_workflow_links(path):
+            target = posixpath.normpath((page.parent / link).as_posix())
+            if not any(target == tree.rstrip('/') or target.startswith(tree) for tree in trees):
+                continue
+            checked += 1
+            destination = root / target
+            if not destination.exists() or not destination.resolve().is_relative_to(root):
+                broken.append(f'{page}:{number} -> {target}')
+    if broken:
+        more = f'; {len(broken) - 5} more' if len(broken) > 5 else ''
+        raise ValueError('Broken native skill routes: ' + '; '.join(broken[:5]) + more)
+    return checked
+
+
+def check_snapshot(root, candidate, name, importer):
+    mode = '--check-routing' if importer == 'poteto' else '--check'
+    run([sys.executable, str(root / f'scripts/vendor-{importer}.py'),
+         '--repo-root', str(candidate), mode])
+    check_native_routes(candidate, name)
 
 
 def refresh(root, sources, apply):
@@ -134,7 +195,7 @@ def refresh(root, sources, apply):
                 before = sha(lock['revision'])
                 record['before'] = before
                 helper = root / f'scripts/vendor-{importer}.py'
-                run([sys.executable, str(helper), '--repo-root', str(candidate), '--check'])
+                check_snapshot(root, candidate, name, importer)
                 record['checked'] = True
                 if sources:
                     source = sources / name
@@ -158,14 +219,19 @@ def refresh(root, sources, apply):
                     record['status'] = 'unchanged'
                     continue
                 materialized = materialize_pstack(source, revision, temporary / 'pstack') if name == 'pstack' else source
-                run([sys.executable, str(helper), '--repo-root', str(candidate),
-                     '--source', str(materialized), '--revision', revision])
-                run([sys.executable, str(helper), '--repo-root', str(candidate), '--check'])
+                importer_output = run([sys.executable, str(helper), '--repo-root', str(candidate),
+                                       '--source', str(materialized), '--revision', revision])
+                check_snapshot(root, candidate, name, importer)
                 git(candidate, 'add', '--force', '-A')
                 guard(candidate, base)
                 git(candidate, '-c', 'user.name=Skill updater', '-c', 'user.email=skill-updater@localhost',
                     'commit', '--quiet', '-m', f'chore(upstreams): refresh {name}')
                 record['status'] = 'updated'
+                if name == 'mattpocock':
+                    record['owner_checks'] = re.findall(
+                        r'^Reconcile ([a-z0-9-]+ -> [a-z0-9-]+ \((?:added|changed|removed)\))$',
+                        importer_output.decode(errors='replace'), re.M,
+                    )
             except (ValueError, OSError, KeyError, TypeError, subprocess.TimeoutExpired) as error:
                 git(candidate, 'reset', '--hard', '--quiet', checkpoint)
                 git(candidate, 'clean', '-fdqx')
@@ -180,6 +246,11 @@ def refresh(root, sources, apply):
             comparison = (f"[compare]({r['repository']}/compare/{r['before']}...{proposed})"
                           if proposed else 'Fetch/integrity check blocked')
             lines.append(f"| {r['name']} | {r['status']} | {comparison} | `{proposed or 'unavailable'}` |")
+        owner_checks = [check for r in results for check in r.get('owner_checks', ())]
+        if owner_checks:
+            lines += ['', '## Matt Pocock owner checks', '',
+                      'Compare the changed upstream guidance with these local entrypoints before adopting it.',
+                      '', *(f'- `{check}`' for check in owner_checks)]
         if blocked:
             lines += ['', '## Compatibility blockers', '', 'Do not merge as fully refreshed. Keep guards intact; reconcile these sources, then rerun.']
             for r in results:
@@ -203,8 +274,7 @@ def refresh(root, sources, apply):
             run(['git', '-c', 'core.hooksPath=/dev/null', 'clone', '--quiet', '--shared', str(candidate), str(verified)])
             for source_record, spec in zip(results, SOURCES):
                 if source_record.get('checked'):
-                    run([sys.executable, str(root / f'scripts/vendor-{spec[2]}.py'),
-                         '--repo-root', str(verified), '--check'])
+                    check_snapshot(root, verified, spec[0], spec[2])
         fingerprint = hashlib.sha256(patch).hexdigest()
         if apply and paths:
             if git(root, 'status', '--porcelain') or git(root, 'rev-parse', 'HEAD').decode().strip() != base:
@@ -212,7 +282,8 @@ def refresh(root, sources, apply):
             git(root, 'apply', '--check', '--binary', '-', input=patch)
             git(root, 'apply', '--binary', '-', input=patch)
     recipe = hashlib.sha256(b''.join((root / f'scripts/vendor-{s[2]}.py').read_bytes() for s in SOURCES) +
-                            (root / 'scripts/generate-skill-catalog.sh').read_bytes() + Path(__file__).read_bytes()).hexdigest()
+                            (root / 'scripts/generate-skill-catalog.sh').read_bytes() +
+                            Path(__file__).with_name('markdown_links.py').read_bytes() + Path(__file__).read_bytes()).hexdigest()
     inputs = hashlib.sha256(json.dumps([recipe, [{k: r.get(k) for k in ('name', 'status', 'inputs')} for r in results]], sort_keys=True).encode()).hexdigest()
     return {'input_fingerprint': inputs, 'status': 'blocked' if blocked else 'changed' if paths else 'unchanged',
             'sources': results, 'paths': paths, 'report': report, 'base': base, 'fingerprint': fingerprint}
@@ -351,12 +422,18 @@ def main():
     parser.add_argument('--sources', type=Path, help='Offline Git stores, one directory per source name; never used by the workflow')
     parser.add_argument('--apply', action='store_true', help='Apply managed output to a clean checkout; default is read-only')
     parser.add_argument('--publish', action='store_true', help='Apply and publish one bot-owned draft; dispatch its existing evals workflow')
+    parser.add_argument('--check-routes', action='store_true', help='Verify packaged native links offline without importing or applying')
     parser.add_argument('--repository', help='Destination owner/repository (publication only)')
     parser.add_argument('--base', default='main')
     args = parser.parse_args()
     if args.publish and args.sources:
         parser.error('Offline source overrides cannot publish')
     root = args.repo_root.resolve()
+    if args.check_routes:
+        if args.sources or args.repository or args.apply or args.publish:
+            parser.error('--check-routes checks the local package only')
+        print(f'OK: {check_native_routes(root)} native priority-skill links resolve')
+        return
     result = refresh(root, args.sources.resolve() if args.sources else None, args.apply or args.publish)
     if args.publish:
         try:

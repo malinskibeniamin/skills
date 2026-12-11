@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/pingdotgg/t3code",
-  "revision": "e0661db2c851d1c8c2f126d37c40dc3e665e5ec6",
+  "revision": "cfd39ab7a62cbb4fac6a7daa531af73b0b6a5030",
   "skills": [
     {
       "name": "contribution-triage",
@@ -135,7 +135,7 @@
       "mode": 420
     },
     ".agents/skills/launch-video/SKILL.md": {
-      "sha256": "90f4ebc41c190c9652c02d144809fe31c67cf68a7a3f94da7d3f0c1650e20763",
+      "sha256": "be2e300f566dc89c6e52ec84858d38f80e5ac77b2a0935e97621e28546c02061",
       "mode": 420
     },
     ".agents/skills/launch-video/assets/inter.woff2": {
@@ -159,7 +159,7 @@
       "mode": 493
     },
     ".agents/skills/launch-video/scripts/chrome.mjs": {
-      "sha256": "ed651e7f04b228b5c6b839b7893aa8c87615df36582b96c7f39e477434888692",
+      "sha256": "0b8bd76c9cc4b40fd7d63cec8f67c570cfce26e20d74dd6ea42fd31036884664",
       "mode": 420
     },
     ".agents/skills/launch-video/scripts/cut.mjs": {
@@ -243,7 +243,7 @@
       "mode": 420
     },
     ".agents/skills/test-t3-mobile/SKILL.md": {
-      "sha256": "d84ef352737f43303da0daf4a76a24ccc4cdf0e5c39bb7ee63f21bc86a8be12e",
+      "sha256": "aacb9b0720f298391dcf3463ed15bbff72a920431543002f9bd504cc2a66dc69",
       "mode": 420
     },
     ".agents/skills/test-t3-mobile/agents/openai.yaml": {
@@ -411,7 +411,7 @@
       "mode": 420
     },
     "CONTRIBUTING.md": {
-      "sha256": "764e6136eacc5431b501b36c3fbe075a346a688725618b5c182e5bb183a08a4f",
+      "sha256": "d7c38a8f944944dd7d1415cd0711e0e5214d68b40bc3f957d37d71daab0c0ca7",
       "mode": 420
     },
     "CONTRIBUTING.md.upstream": {
@@ -423,7 +423,7 @@
       "mode": 420
     },
     "skills/t3-workflows/SKILL.md": {
-      "sha256": "441f8f016640cb563cd2697628d6337d24d1db2734df30de072f3ec1b5953cc5",
+      "sha256": "18cecfd72e2c19df5f082d4b7900a07c13bd33b41b090d8d505b0fa3e27b909b",
       "mode": 420
     }
   }
