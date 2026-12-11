@@ -28,7 +28,7 @@ type: skill
 3. 上游指引與相容性規則不同時，套用相容性規則。閱讀
    [溝通規則](https://github.com/malinskibeniamin/skills/blob/main/shared/communication.md)，了解首次閱讀的結構與作者意圖。
 
-撰寫函式庫文件網站時，查閱固定版本的 [Perfect Docs](https://github.com/malinskibeniamin/skills/blob/main/vendor/mattpocock/upstream/skills/in-progress/perfect-docs/SKILL.md)，了解快速入門、概念順序、指南和 API 涵蓋範圍。沿用既有章節名稱和檢查；驗證變更的範例及重新導向，不要把局部修改擴大成移轉整個網站。
+撰寫函式庫文件網站或使用 `/matt-perfect-docs` 時，請閱讀固定版本的 [Perfect Docs](https://github.com/malinskibeniamin/skills/blob/main/vendor/mattpocock/upstream/skills/in-progress/perfect-docs/SKILL.md)。先確認讀者的目標：執行第一個範例、理解概念、完成任務，還是查閱 API。每項事實僅在一個權威位置說明。請在乾淨的使用端專案驗證改動的快速入門，核對 API 名稱與公開匯出是否一致，並在移動網址時檢查重新導向。沿用網站現有的章節和檢查，不要把局部修改擴大成移轉整個網站。
 
 ## 撰寫或審查 [#write-or-review]
 

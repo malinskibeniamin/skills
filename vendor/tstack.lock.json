@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/t3dotgg/tstack",
-  "revision": "11e37a74d0a6868c121cd0910ab2b3bd9873b92a",
+  "revision": "1a1d7b076a633d31a33b2f3b984b7f9a9351246d",
   "skills": [
     {
       "name": "babysit-pr",
@@ -8,6 +8,13 @@
       "registration": "./tstack-skills/babysit-pr/",
       "short_description": "Monitor a PR through current CI and review feedback",
       "description": "Monitor, watch, or babysit a PR through CI and review. Only when monitoring is requested."
+    },
+    {
+      "name": "catch-up",
+      "source": "skills/catch-up/SKILL.md",
+      "registration": "./tstack-skills/catch-up/",
+      "short_description": "Summarize an existing thread and recommend its next step",
+      "description": "Use when asked to catch up on existing work. Read-only unless the user separately requests changes."
     },
     {
       "name": "council",
@@ -72,27 +79,31 @@
       "mode": 420
     },
     "README.md": {
-      "sha256": "682afc278d4a40d530fc22d2551694bcafc818cf9e056f5aa2d9afdb548333cb",
+      "sha256": "3f39e5dceda0298313cef168a4c530a7d0faf29abd95b07ecd1d1ba8a4c467d3",
       "mode": 420
     },
     "skills/babysit-pr/SKILL.md": {
-      "sha256": "fbe43ba3ab76a466a88ef8b46dca1b41fb8101347d24a396903849865173a6ac",
+      "sha256": "602fc949a5674894b28b363d0ae2474dff2a20006013dc4b40243d4fbfe5b640",
       "mode": 420
     },
     "skills/babysit-pr/scripts/pr-wait": {
       "sha256": "90393f85b95b78bff1b039744bdfb09dc88ff2b430e1c3df687ee6f449c97214",
       "mode": 493
     },
+    "skills/catch-up/SKILL.md": {
+      "sha256": "da480666b63dcb371ba14f9d0c170797e842f0d40488ea2aebaf54cf742be4c7",
+      "mode": 420
+    },
     "skills/council/SKILL.md": {
-      "sha256": "91cab56e85ca2ce2920961b50931573890e0513adbc5a60b33969b1e2501251c",
+      "sha256": "9db73376bb8f9ba5ad8828c71622141e62908d48899b139477cb61cdc0a5f75d",
       "mode": 420
     },
     "skills/file-pr/SKILL.md": {
-      "sha256": "174a7ae52e3b9d17f2bd0eaf0a11a89d744d1249164ecbdb0e642359eee75b1b",
+      "sha256": "0d4e9394e0002494e4188d7694614ce5c7711f3fe126cc872d119afbb61070f9",
       "mode": 420
     },
     "skills/full-send/SKILL.md": {
-      "sha256": "ba585e47cd901506b0e2de13025b0e39bc02462c136cf27491ad3efbdfe66020",
+      "sha256": "837647684178173719326816a99084b2484546df8e75107118efbc4d0b42ce80",
       "mode": 420
     },
     "skills/full-send/agents/openai.yaml": {
@@ -108,7 +119,7 @@
       "mode": 420
     },
     "skills/leaving-pr-comments/SKILL.md": {
-      "sha256": "1d110343022d0514c101dd942286cce10d6b9f5bd5b899f5a0530620d34cd295",
+      "sha256": "ea7bb2e542d7eff5e60c14d947ddab2cf3ddf58896a632f69ef4a52c938691fd",
       "mode": 420
     },
     "skills/leaving-pr-comments/agents/openai.yaml": {
@@ -124,7 +135,7 @@
       "mode": 420
     },
     "skills/sol-loop/SKILL.md": {
-      "sha256": "1db1eb4c4a156ee666070e9a12623d520cd1bd9b19c3fc21003fe5a440ba0b10",
+      "sha256": "e2bcdaa90e8532f14544b3515caade30da0d0aa2bd75a3b86262b825029b68ae",
       "mode": 420
     },
     "skills/takeover/SKILL.md": {

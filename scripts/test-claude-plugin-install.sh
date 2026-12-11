@@ -176,6 +176,7 @@ done < <(jq -r '.skills[]' "$manifest")
 
 # Check upstream bytes and every adapter dependency inside the actual plugin cache.
 [ -x "$installed_path/scripts/harness-lean.sh" ] || fail "Installed Lean provisioner is missing"
+python3 "$installed_path/scripts/refresh-skill-upstreams.py" --check-routes
 python3 "$installed_path/scripts/vendor-poteto.py" --check-routing
 bash "$installed_path/evals/run.sh" security-audit-vendored-skill
 python3 "$installed_path/scripts/vendor-t3code-skills.py" --check

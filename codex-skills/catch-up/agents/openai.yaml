@@ -1,0 +1,3 @@
+interface:
+  display_name: "Catch Up"
+  short_description: "Summarize an existing thread and recommend its next step"

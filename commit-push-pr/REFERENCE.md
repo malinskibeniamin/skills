@@ -1,5 +1,9 @@
 # Commit-push-pr reference
 
+For a T3 Code or Effect PR, use the scoped
+[finalization checks](../shared/T3CODE-SKILLS.md#pull-requests) within this workflow.
+They do not change the requested endpoint or draft state.
+
 When finishing or recovering another agent's local-only work, follow
 [remote completion](../shared/remote-completion.md) before reporting delivery.
 

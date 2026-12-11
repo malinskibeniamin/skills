@@ -8,4 +8,6 @@ disable-model-invocation: true
 
 Read [host compatibility](../../shared/MATT-POCOCK.md) first; it overrides conflicting source instructions.
 
+Read the existing [host owner](../../docs/SKILL.md); it remains authoritative. Use the upstream snapshot as supporting reference, not a replacement workflow.
+
 Read the complete [upstream skill](../../vendor/mattpocock/upstream/skills/in-progress/perfect-docs/SKILL.md). Resolve its relative references from that source directory. Loading grants no delegation, installation, scheduling or external-action permission.

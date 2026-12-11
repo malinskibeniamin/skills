@@ -14,8 +14,10 @@ from pathlib import Path, PurePosixPath
 
 
 REPOSITORY = "https://github.com/t3dotgg/tstack"
+PRE_CATCH_UP_REVISION = "11e37a74d0a6868c121cd0910ab2b3bd9873b92a"
 METADATA = {
     "babysit-pr": ("Monitor a PR through current CI and review feedback", "Monitor, watch, or babysit a PR through CI and review. Only when monitoring is requested."),
+    "catch-up": ("Summarize an existing thread and recommend its next step", "Use when asked to catch up on existing work. Read-only unless the user separately requests changes."),
     "council": ("Review with explicitly requested cross-provider delegates", "Run three read-only cross-provider reviewers for an explicit council request or standing authorized PR review."),
     "file-pr": ("File a problem-first PR at the requested endpoint", "File or update a concise, problem-first PR through the existing publication workflow. Preserve requested draft state."),
     "full-send": ("Author delivery preset through an authorized merge", "Use the existing full-send owner; retain its endpoint and permission rules."),
@@ -47,7 +49,7 @@ def inventory(root):
     return files
 
 
-def discover(payload):
+def discover(payload, *, pre_catch_up=False):
     names = set()
     for path, (data, _) in payload.items():
         if PurePosixPath(path).name != "SKILL.md":
@@ -58,8 +60,9 @@ def discover(payload):
         if not re.match(rf"---\nname: {re.escape(name)}\n", data.decode("utf-8")):
             raise ValueError(f"Invalid upstream frontmatter: {path}")
         names.add(name)
-    if names != set(METADATA) or not {"LICENSE", "README.md"} <= payload.keys():
-        raise ValueError("All nine reviewed skills, LICENSE and README.md are required")
+    required = set(METADATA) - ({"catch-up"} if pre_catch_up else set())
+    if names != required or not {"LICENSE", "README.md"} <= payload.keys():
+        raise ValueError("All reviewed skills, LICENSE and README.md are required")
     return [{"name": name, "source": f"skills/{name}/SKILL.md",
              "registration": "./full-send/" if name == "full-send" else f"./tstack-skills/{name}/",
              "short_description": METADATA[name][0], "description": METADATA[name][1]}
@@ -92,7 +95,10 @@ def check(repo, source=None):
     files = inventory(snapshot)
     if files != lock["files"]:
         raise ValueError("Snapshot bytes, executable modes or inventory drifted")
-    skills = discover({p: ((snapshot / p).read_bytes(), r["mode"]) for p, r in files.items()})
+    skills = discover(
+        {p: ((snapshot / p).read_bytes(), r["mode"]) for p, r in files.items()},
+        pre_catch_up=lock["revision"] == PRE_CATCH_UP_REVISION,
+    )
     if skills != lock["skills"]:
         raise ValueError("Skill metadata drifted")
     expected = {f'{s["name"]}/SKILL.md': {"sha256": hashlib.sha256(adapter(s).encode()).hexdigest(), "mode": 0o644}
@@ -110,7 +116,7 @@ def check(repo, source=None):
         if files != expected_source:
             raise ValueError("Snapshot does not match committed source at locked revision")
         print(f'OK: committed source matches pin {lock["revision"]}')
-    print(f'OK: 9 skills, 8 adapters; {len(files)} files verified (pin {lock["revision"]})')
+    print(f'OK: {len(skills)} skills, {len(expected)} adapters; {len(files)} files verified (pin {lock["revision"]})')
     return lock
 
 
@@ -174,8 +180,10 @@ def install(repo, source, revision):
         (directory / "SKILL.md").write_text(adapter(skill))
         (directory / "SKILL.md").chmod(0o644)
     lock_path.write_text(json.dumps(lock, indent=2) + "\n")
-    if not previous:
-        manifest["skills"] = retained + [s["registration"] for s in skills if s["name"] != "full-send"]
+    registered = set(manifest["skills"])
+    added = [s["registration"] for s in skills if s["registration"] not in registered]
+    if added:
+        manifest["skills"].extend(added)
         manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
     check(repo)
 

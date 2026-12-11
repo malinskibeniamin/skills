@@ -32,7 +32,7 @@ Pisz dokumenty, które czytelnicy mogą zrozumieć, zweryfikować i wykorzystać
 3. Stosuj zasady zgodności wszędzie tam, gdzie różnią się od upstream. Przeczytaj
    [zasady komunikacji](https://github.com/malinskibeniamin/skills/blob/main/shared/communication.md), aby zachować strukturę pierwszej lektury i intencję autora.
 
-W przypadku dokumentacji biblioteki przeczytaj [Perfect Docs](https://github.com/malinskibeniamin/skills/blob/main/vendor/mattpocock/upstream/skills/in-progress/perfect-docs/SKILL.md): szybki start, kolejność pojęć, przewodniki i pokrycie API. Zachowaj nazwy sekcji i istniejące kontrole; sprawdź zmienione przykłady i przekierowania bez rozszerzania zadania na migrację witryny.
+Pracując nad witryną dokumentacji biblioteki lub używając `/matt-perfect-docs`, przeczytaj [Perfect Docs](https://github.com/malinskibeniamin/skills/blob/main/vendor/mattpocock/upstream/skills/in-progress/perfect-docs/SKILL.md) w przypiętej wersji. Wybierz cel czytelnika: uruchomienie pierwszego przykładu, poznanie pojęcia, wykonanie zadania albo sprawdzenie API. Każdy fakt opisz w jednym miejscu. Zmienione szybkie starty sprawdź w czystym projekcie używającym biblioteki, nazwy API porównaj z publicznymi eksportami, a przy przenoszeniu adresów sprawdź przekierowania. Korzystaj z istniejących sekcji i kontroli; nie zamieniaj lokalnej zmiany w migrację witryny.
 
 ## Pisz lub recenzuj [#write-or-review]
 

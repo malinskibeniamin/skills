@@ -45,6 +45,8 @@ type: skill
 
 4. 依嚴重程度排序，向使用者呈現這些候選項目。
 
+如果代理程式指示愈積愈多，先[分類其中的陳述](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#harness-improvement)；若適合進行範圍明確的稽核，再建議使用 `/poteto-no-prose`。不要在回顧期間改寫規則。
+
 針對反覆出現的 API 誤用或匯入相依違規，可推薦 `/constrain`，建立經確認的允許清單及持續縮小的基線。回顧仍維持唯讀；只能由使用者呼叫該技能，且限制範圍必須確認。
 
 ## 參考 [#reference]

@@ -14,10 +14,12 @@ Write documents that readers can understand, verify, and use.
 3. Apply the compatibility rules wherever upstream differs. Read
    [communication](../shared/communication.md) for first-read structure and author intent.
 
-For a library docs site, read the pinned [Perfect Docs](../vendor/mattpocock/upstream/skills/in-progress/perfect-docs/SKILL.md)
-for quick starts, concept order, guides and API coverage. Use existing section
-names and checks; validate changed examples and redirects without broadening
-a scoped edit into a site migration.
+For a library docs site or `/matt-perfect-docs`, read the pinned
+[Perfect Docs](../vendor/mattpocock/upstream/skills/in-progress/perfect-docs/SKILL.md).
+Choose the reader journey: first working example, concept, task, or API lookup.
+Keep one home per fact. Verify touched quick starts from a clean consumer,
+API names against public exports, and redirects for moved URLs where applicable.
+Use the site's existing sections and checks; don't turn a scoped edit into a migration.
 
 ## Write or review
 

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.13
+
+- Refresh five priority skill packs, connect their native workflows, and reject updates that break packaged links.
+
 ## 4.45.12
 
 - Sync the released Antigravity harness across all projects of an opted-in T3 provider instance.

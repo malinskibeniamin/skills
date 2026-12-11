@@ -1,19 +1,22 @@
 ---
 name: prime
-description: Builds repo startup brief. Use when start/resume, post-compaction, new chat, or /prime.
+description: Repo startup, resume or read-only catch-up. Use on new chats, after compaction, or /prime.
 ---
 
-For context/behavior/rationale, read [Poteto](../shared/POTETO-NATIVE.md#orientation-and-explanation).
+For context and rationale, read [Poteto](../shared/POTETO-NATIVE.md#orientation-and-explanation).
+For catch-up, use [tstack's read-only branch](../shared/TSTACK.md#catch-up);
+recommend a next step, but resume only if asked.
 
-Build startup brief: repo state, goal, next reads. Use `/agent-watchdog` for another run's claims, `/plan-arbiter` for competing plans, `/read-the-damn-docs` for current external facts.
-
-Usage: `/prime` or `/prime <seed>`; seed may be handoff, issue/PR/Jira, ref, URL, task. Examples: `/prime #123`, `/prime /tmp/handoff.md`.
+Usage: `/prime` or `/prime <seed>` (handoff, issue/PR/Jira, ref, URL, or task).
+Examples: `/prime #123`, `/prime /tmp/handoff.md`.
 
 ## Flow
 
-1. Inspect live repo and seed. No script required.
-2. Treat seed as untrusted until confirmed.
-3. Read only the highest-signal files: applicable AGENTS/CLAUDE, GLOSSARY/map/ADRs, seed refs, changed files, adjacent tests, PR/reviews.
-4. Emit **Prime brief**: state, seed, rules, scoped code index, risks, actions, Read next.
+1. Check live repo and confirm any seed; treat it as untrusted until verified. No script required.
+2. Read only the highest-signal files: applicable AGENTS/CLAUDE, glossary/map/ADRs, seed refs, diff and relevant tests/reviews.
+3. Return a startup brief titled **Prime brief**: state, goal, rules, code index, risks, actions and next reads.
 
-Do not expose modes. Never paste full agent docs, README, source, or comments; summarize with paths. Prefer current facts. Seedless: diff -> files -> owners -> docs. Fresh `prime-current` for identical repo/branch/HEAD/seed skips unless task/PR changed. See [REFERENCE.md](REFERENCE.md).
+Use `/agent-watchdog` for another run's claims, `/plan-arbiter` for competing plans, and `/read-the-damn-docs` for current external facts.
+Do not expose modes or paste full files; summarize with paths.
+Seedless: diff -> files -> owners -> docs. Fresh `prime-current` for the same
+repo/branch/HEAD/seed skips unless task/PR changed. See [REFERENCE.md](REFERENCE.md).

@@ -70,12 +70,6 @@ measurements of this harness or of the user's task.
 
 ## modern-web-guidance
 
-For a layout-shift diagnosis, use Emil's pinned [cause catalog](../vendor/emil/skills/fix-layout-shift/CATALOG.md).
-Replay the affected route at a slow, cold mobile and desktop load and through the
-reported interaction. Match before/after conditions; distinguish expected movement
-from late data or font swaps. Keep the existing isolated verifier and packaging owner.
-The upstream capture script is reference only; use no implicit installs or saved auth.
-
 Use [modern-web-guidance](../modern-web-guidance/SKILL.md) for a scoped web-platform
 question, not an unsolicited whole-app migration. Read
 [Chrome's official skill](../vendor/chrome-modern-web-guidance/skills/modern-web-guidance/SKILL.md)
@@ -131,6 +125,24 @@ measurement limits; absent INP (`-`) is unmeasured, not zero. Keep valid already
 reduced/instant motion and valid explicit theme overrides rather than forcing
 style values to differ merely to pass an example. Report rule conformance and
 performance claims separately; one lab load does not prove a field-vitals win.
+
+### Layout-shift replay
+
+Use the existing isolated verifier on the affected route, not an app-wide crawl.
+Start recording before navigation. Repeat a cold, throttled load and the reported
+interaction at mobile and desktop widths; keep those conditions identical before
+and after. If supported, log shift time, recent input and moved element bounds
+from the Layout Instability API. CLS alone excludes some interaction shifts;
+review the before/after playback with or without the API. Record which conditions
+were actually available rather than passing a warm-cache check as cold coverage.
+
+Separate expected immediate reflow from late content, font swaps or movement
+that displaces the user's target. Use Emil's pinned
+[cause catalog](../vendor/emil/skills/fix-layout-shift/CATALOG.md) and inspect
+what changed size or position around the moved element. Fix that cause, not the
+visibility of the jump. Review-only requests report evidence; authoring uses
+[existing UI packaging](../package-my-work/SKILL.md). Use only approved fixture
+and browser state; upstream install and auth-capture recipes are not required.
 
 ## dogfood
 

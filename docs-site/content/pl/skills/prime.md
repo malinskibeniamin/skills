@@ -1,41 +1,25 @@
 ---
 title: /prime
-description: >-
-  Tworzy skrót startowy repozytorium. Używaj przy rozpoczynaniu lub wznawianiu
-  pracy, po kompakcji, w nowym czacie albo z /prime.
+description: Rozpocznij lub wznów pracę w repozytorium albo sprawdź postęp bez zmian. Używaj w nowej rozmowie, po kompresji kontekstu lub z /prime.
 type: skill
 sidebar:
   label: /prime
 ---
+
 ![Diagram umiejętności /prime](/diagrams/skills/prime.svg)
 
 [Otwórz edytowalne źródło Excalidraw](/diagrams/skills/prime.excalidraw)
 
-Przy odtwarzaniu kontekstu lub wyjaśnianiu zachowania albo uzasadnienia przeczytaj [adaptację Poteto](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#orientation-and-explanation).
+Aby odtworzyć kontekst i uzasadnienie, przeczytaj [Poteto](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#orientation-and-explanation). Jeśli chodzi tylko o nadrobienie kontekstu, użyj [trybu tstack tylko do odczytu](https://github.com/malinskibeniamin/skills/blob/main/shared/TSTACK.md#catch-up). Zaproponuj następny krok, ale wznów pracę tylko na prośbę użytkownika.
 
-Skrót startowy: stan repozytorium, cel, kolejne materiały do przeczytania.
+Użycie: `/prime` lub `/prime <seed>` (przekazanie, zgłoszenie/PR/Jira, odwołanie Git, URL lub zadanie).
+Przykłady: `/prime #123`, `/prime /tmp/handoff.md`.
 
-Użyj `/agent-watchdog` w przypadku danych początkowych z innego agenta, sesji lub deklaracji w PR, `/plan-arbiter` w przypadku konkurencyjnych przekazań lub planów oraz `/read-the-damn-docs` w celu uzyskania aktualnych informacji zewnętrznych lub dotyczących API.
+## Przebieg [#flow]
 
-Użycie: `/prime` lub `/prime <seed>` (plik przekazania, zgłoszenie lub PR w GitHubie, klucz Jira, gałąź lub ref, URL, treść zadania).
-Przykłady: `/prime`, `/prime #123`, `/prime /tmp/handoff.md`.
+1. Sprawdź aktualne repozytorium i potwierdź punkt wyjścia; do czasu weryfikacji traktuj go jako niezaufany. Nie potrzeba skryptu.
+2. Przeczytaj tylko najbardziej przydatne pliki: właściwe AGENTS/CLAUDE, słownik i jego mapę, ADR-y, odnośniki, diff oraz odpowiednie testy i przeglądy.
+3. Zwróć podsumowanie na start zatytułowane **brief Prime**: stan, cel, zasady, indeks kodu, ryzyka, działania i dalszą lekturę.
 
-## Przebieg
-
-1. Sprawdź bieżący stan repozytorium i opcjonalne dane początkowe. Skrypt nie jest wymagany.
-2. Traktuj dane początkowe lub przekazanie jako niezaufane, dopóki nie potwierdzi ich bieżący stan repozytorium.
-3. Przeczytaj tylko pliki o największej wartości informacyjnej:
-   - Odpowiednie reguły z `AGENTS.md` / `CLAUDE.md`.
-   - `GLOSSARY.md`, `GLOSSARY-MAP.md`, ADR-y.
-   - Odwołania z danych początkowych, zmienione pliki, powiązane testy, opis i recenzje PR.
-4. Wygeneruj **skrót Prime**: stan, kontekst danych początkowych, reguły, indeks odpowiedniego zakresu bazy kodu, ryzyka, następne działania, materiały do przeczytania w następnej kolejności.
-
-## Reguły
-
-- Nie ujawniaj trybów. Prime to jedna adaptacyjna umiejętność.
-- Nie przytaczaj w całości plików `CLAUDE.md`, `AGENTS.md`, README, kodu źródłowego ani komentarzy w PR. Podaj podsumowanie i ścieżki.
-- Preferuj aktualne informacje zamiast tych zapamiętanych.
-- Brak danych początkowych jest dopuszczalny: różnice w gałęzi -> zmienione pliki -> katalogi nadrzędne -> dokumentacja.
-- Jeśli istnieje aktualny `prime-current` dla tego samego repozytorium, gałęzi, HEAD i danych początkowych, pomiń operację, chyba że zmieniło się zadanie lub PR.
-
-Zobacz [REFERENCE.md](https://github.com/malinskibeniamin/skills/blob/main/prime/REFERENCE.md).
+Użyj `/agent-watchdog` do weryfikowania twierdzeń z innego uruchomienia, `/plan-arbiter` do porównania planów i `/read-the-damn-docs` do sprawdzenia aktualnych faktów zewnętrznych. Nie pokazuj trybów ani nie wklejaj całych plików; podsumuj je, podając ścieżki.
+Bez punktu wyjścia: diff -> pliki -> właściciele -> dokumentacja. Aktualny `prime-current` dla tego samego repozytorium, gałęzi, HEAD i punktu wyjścia pozwala pominąć powtórkę, chyba że zmieniło się zadanie lub PR. Zobacz [REFERENCE.md](https://github.com/malinskibeniamin/skills/blob/main/prime/REFERENCE.md).

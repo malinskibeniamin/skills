@@ -152,6 +152,7 @@
 | `/poteto-make-bot-ui` | Poteto: Build a dashboard that wakes a bot through a webhook. |
 | `/poteto-mode` | Poteto: Route rigorous work through Poteto playbooks. |
 | `/poteto-no-comments` | Poteto: Replace redundant comments with structural guarantees. |
+| `/poteto-no-prose` | Poteto: Audit and enforce scoped agent instructions. |
 | `/poteto-principle-attack-the-premise` | Poteto: Attack the premise. |
 | `/poteto-principle-boundary-discipline` | Poteto: Boundary discipline. |
 | `/poteto-principle-build-the-lever` | Poteto: Build the repeatable tool that does or proves the work. |
@@ -256,6 +257,7 @@
 | `/to-tickets` | Split a plan into tracer-bullet tickets with blockers. |
 | `/triage` | Prepare issues for reliable agent or human execution. |
 | `/babysit-pr` | Monitor a PR through current CI and review feedback. |
+| `/catch-up` | Summarize an existing thread and recommend its next step. |
 | `/council` | Review with explicitly requested cross-provider delegates. |
 | `/file-pr` | File a problem-first PR at the requested endpoint. |
 | `/full-stop` | Deliver verified PR readiness without merging. |

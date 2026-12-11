@@ -1,13 +1,13 @@
 {
   "repository": "https://github.com/emilkowalski/skills",
-  "revision": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+  "revision": "17a34418ac3085aa806f09be5669100ad13117a5",
   "files": {
     "LICENSE": {
       "sha256": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
       "mode": 420
     },
     "README.md": {
-      "sha256": "85f5f3e1f259ddb1c70b285e19d37f5d484dcc97c14881b07772bdc8dcf16abc",
+      "sha256": "2bc0744cee73dc02b67bb54282c6346bbe8f7dc4a2f7c1359e8ccaf69ae2f919",
       "mode": 420
     },
     "performance-cheatsheet.md": {
@@ -19,7 +19,7 @@
       "mode": 420
     },
     "skills/animate/SKILL.md": {
-      "sha256": "4ce49ea635ec175b45552bae070ea07b2d6aa5367047994250c1c095b71c8585",
+      "sha256": "ed1e7bf7433aa59516eeca9bd76f55fd2feb8ff9c40fcb04ee679a135ba571a6",
       "mode": 420
     },
     "skills/animate-expo/RECIPES.md": {
@@ -27,23 +27,23 @@
       "mode": 420
     },
     "skills/animate-expo/SKILL.md": {
-      "sha256": "67e5d2ebe23b3edf52ce9d399532f2ead2bd7eff127919dd1c3bbe489b04dd4d",
+      "sha256": "d60af4563c7d1dcc82c905bf1d6e00f70729401576ed6aee284be059de3c9060",
       "mode": 420
     },
     "skills/animation-performance/SKILL.md": {
-      "sha256": "6481e7a611b54c0d1d229ac3ac516c05648e63aa79de88c0a1bdc5ae2666ab80",
+      "sha256": "fddda1077634eed8b4e1fdcfd52d47ae5f5d095d0d2610d65943a32a4eb1d099",
       "mode": 420
     },
     "skills/animation-vocabulary/SKILL.md": {
-      "sha256": "42df33f1583483cc441fcd76693b3399148602705d2e9b8a26665d6b1951cd0b",
+      "sha256": "7e0593f58ad717324713112311d0460db336965c1ce063986586e3db3df2d837",
       "mode": 420
     },
     "skills/apple-design/SKILL.md": {
-      "sha256": "7fbacf928637e136da6d475358d0639667a3637ba772f03f8e815bb4c0b86946",
+      "sha256": "6be1c6ff92c14e4d254c31ef92ef135b6f2c57552b463779ef4136fbdb2f07b8",
       "mode": 420
     },
     "skills/ask-emil/SKILL.md": {
-      "sha256": "28d6d7977c5c493d2ff4ac0f8d3f99eff49e3f40ccef9ee7fa053b8bf1e6df9c",
+      "sha256": "f661009bf1deee8fecaba258acf5cd4d5532722ee7c40a01e1b4bb24016d4123",
       "mode": 420
     },
     "skills/ask-sonner/API.md": {
@@ -51,7 +51,7 @@
       "mode": 420
     },
     "skills/ask-sonner/SKILL.md": {
-      "sha256": "4350ebfef0437875de80cc989059900b21ad621ea09f4709cc2917e7dee82d46",
+      "sha256": "ee2e471b2a3ac342dacf31405fa11598a14077584faeba279b6411a8599b8df5",
       "mode": 420
     },
     "skills/break-ui/CATALOG.md": {
@@ -59,7 +59,7 @@
       "mode": 420
     },
     "skills/break-ui/SKILL.md": {
-      "sha256": "fb126d176f3b6bf7dfe71f2ae6620ab3dd81e6282c672a1801720055addfce18",
+      "sha256": "31f8e9444a89707380edb4969a476bfc55801cd18f72c5b0870912a68f8d2387",
       "mode": 420
     },
     "skills/choreograph/RECIPES.md": {
@@ -67,15 +67,15 @@
       "mode": 420
     },
     "skills/choreograph/SKILL.md": {
-      "sha256": "0a6802bb2fd5a3993842d48332b8ab56ae5bab369ffa8700f85f6fcff56b8478",
+      "sha256": "1f8de7bc468529709fee8ff8be25c0228012b4780f332cb04071b44262c7d2f6",
       "mode": 420
     },
     "skills/emil-design-eng/SKILL.md": {
-      "sha256": "cdbfe467e6c9a4940c3a19e795cecf1ba659378d7412e06c245c6ae49da47da6",
+      "sha256": "890c640904144ceb5ebc6cd6ba82453fb2f35f9df2b3dec14930c42a2f11e4d7",
       "mode": 420
     },
     "skills/find-animation-opportunities/SKILL.md": {
-      "sha256": "331479e0d867f90d637ef3ef1bdbbd38498d144ab493442afdfbc138abc751b4",
+      "sha256": "57ddad0d9e50785571717619d3f1757219bdd70c972492f400e84c9736c869e4",
       "mode": 420
     },
     "skills/fix-layout-shift/CATALOG.md": {
@@ -83,15 +83,7 @@
       "mode": 420
     },
     "skills/fix-layout-shift/SKILL.md": {
-      "sha256": "939dfd9f3e2d125a86b4f299f645efd1440354c9dc589eaa48d98e898ceb24ad",
-      "mode": 420
-    },
-    "skills/fix-layout-shift/Untitled": {
-      "sha256": "3bd7fd80e776ddeffda3bac5d13e5ccb5299903160db170d194fd1f91b334bbb",
-      "mode": 420
-    },
-    "skills/fix-layout-shift/scripts/shifts.cjs": {
-      "sha256": "f5a383124a130185b79d686b4bb478921a7a60e1b443696b23fa836ec488d187",
+      "sha256": "c21a7b2edf1628baf16bdb55daee5f170d4d7aae77c82244aa3f04f58fae366c",
       "mode": 420
     },
     "skills/gestures/SKILL.md": {
@@ -107,15 +99,19 @@
       "mode": 420
     },
     "skills/improve-animations/SKILL.md": {
-      "sha256": "632be90e04261192112571b05abd5708fbb846808a4a7780717ee206daa6c6f6",
+      "sha256": "08167a984f84fcadc798ae4e140f1042dafd3bd93669288292643582ea4af948",
+      "mode": 420
+    },
+    "skills/interrupt-ui/SKILL.md": {
+      "sha256": "4a6b1d898a91b5a2c55ebfc048f6841aff02d391ed10c0012b4fa9936eab344a",
       "mode": 420
     },
     "skills/learn-taste/SKILL.md": {
-      "sha256": "d624b8cd475eec24c5dc3f49b0380b56c8dab8399df11b92d7c9685aa8d4d33e",
+      "sha256": "d031e268cca3a20aa6386244e0c241869ded4f87b467b470ddc373733041b7d5",
       "mode": 420
     },
     "skills/mobile-native/SKILL.md": {
-      "sha256": "705e267bc47ea61e4c6f94d121efeebdb994055f482673b8a72f4a0dd62f1968",
+      "sha256": "a0dd9059ed4a18a3c0cb4f18eb09d0008d184aa30329e4dc7ef17312e04ee860",
       "mode": 420
     },
     "skills/pick-ui-library/SKILL.md": {
@@ -127,15 +123,15 @@
       "mode": 420
     },
     "skills/prototype/SKILL.md": {
-      "sha256": "30def86c5a5a0794a954b2a046d24c847c7129f316d79892abff73d54d79adc0",
+      "sha256": "fb2a0c3dc28abdda25440c6abe32347fbc292cd4eb19b907db96f9c05657975b",
       "mode": 420
     },
     "skills/remove-animations/SKILL.md": {
-      "sha256": "228d98a3d05637f2ff8fc2d1c2bd88c14783c8c901105cac39a7ae24a4d3e408",
+      "sha256": "31a729f8956b9823457ac88cd4d9e0a347858c26a5a67ca9a2aad6615c500894",
       "mode": 420
     },
     "skills/review-animations/SKILL.md": {
-      "sha256": "9ceb5072ce5d5e51b07efa60817c66d06fc6492b7900b44dff5ff0f8f7bcf188",
+      "sha256": "4b16494b611a7394eb11dc30cdfcc179342ce89ae05dca9564f9a0a9605c9f22",
       "mode": 420
     },
     "skills/review-animations/STANDARDS.md": {
@@ -143,7 +139,7 @@
       "mode": 420
     },
     "skills/write-swift/SKILL.md": {
-      "sha256": "ad8f3af70b627c165ecd73ecdba49449e35301dd845c397cf813f06582bbdac2",
+      "sha256": "92a6b1b66e42e1e9b7c5816d79e48c8fc5636ba25663b5917b0c1abf167f50bf",
       "mode": 420
     },
     "ui-cheatsheet.md": {
