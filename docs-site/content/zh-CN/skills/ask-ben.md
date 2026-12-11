@@ -105,6 +105,7 @@ type: skill
 | `/launchdarkly` | 使用 LaunchDarkly CLI 审计标志受众和清理条件。 |
 | `/learn-taste` | 将设计修正转化为有理由支持的规则，供后续智能体使用。 |
 | `/lie-detector` | 发现不会失败的测试和缺乏差异支持的声明。 |
+| `/lintmax` | 将审查反馈转化为严格的自动检查。 |
 | `/maintain-verification-skill` | 根据源代码和实时行为审计项目验证工具。 |
 | `/make-pr-easy-to-review` | 让拉取请求的历史记录和审查指南更易于审查。 |
 | `/matt-animatic` | Matt Pocock 原始技能指南：`animatic`。 |

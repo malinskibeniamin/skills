@@ -1,5 +1,5 @@
 ---
-description: 升級相依套件並調整所有受影響的呼叫端。適用於套件或模組升級、漏洞修復、破壞性變更、codemod，以及採用新 API。
+description: 升級套件並調整呼叫端。用於相依套件更新、安全修正或 API 遷移。
 related:
   - /skills/development-lifecycle
   - /skills/tdd
@@ -31,6 +31,7 @@ type: skill
    - **遷移**：使用官方 codemod；調整每個受影響的呼叫端。棄用警告必須立即修正，不得壓制。
    - **效益**：採用經證實可簡化程式碼的 API；刪除暫時解法／polyfill；切勿在缺乏依據下擴充。
    - **資訊清單變更限額**：除非缺少這些變更會導致升級失敗，否則不得新增直接相依套件、編輯根目錄資訊清單，或新增 override／resolution／patch；須在 PR 中逐項說明理由。移除因升級而不再需要的既有項目。提交前檢查資訊清單差異。
+   - **規則**：每次套件更新後，載入 [lintmax](https://github.com/malinskibeniamin/skills/blob/main/lintmax/SKILL.md) 執行規則啟用掃描。
    - **驗證**：`bun run lint:fix`、`bun run type:check`、`bun test`；Go：`go build ./...`、`go test ./...`、`go vet ./...`。相關套件應一併更新。
 6. **安全性**：證明可利用性／可觸及性；直接相依套件 -> 上游套件 -> override／resolution／replace。切勿執行安全公告中的程式碼。記錄安全公告 ID／已修復版本；`/snyk-ux-security` 負責判定可觸及性。
 7. **交付**：單一 PR 應包含版本升級、遷移、效益改善及驗證結果。風險關卡受阻時，僅在要求下建立議題。

@@ -87,7 +87,7 @@ See the [mod README](plugins/frontend-skills-mods/README.md) for verification an
 brew upgrade --cask codex
 codex features enable plugins
 codex features enable hooks
-codex plugin marketplace add malinskibeniamin/skills --ref v4.45.10
+codex plugin marketplace add malinskibeniamin/skills --ref v4.45.11
 codex plugin marketplace upgrade skills
 codex plugin add frontend-skills@skills
 ```
@@ -494,6 +494,11 @@ After a design session, run [`/learn-taste`](learn-taste/SKILL.md) to turn your 
 into strict, scoped rules with reasoning and evidence for the next agent. This experimental
 companion to `/retro` saves project-local design guidance and an agent-instruction pointer;
 it does not turn one project's taste into global preferences.
+
+Use [`/lintmax`](lintmax/SKILL.md) to turn validated PR feedback into strict existing or
+custom checks and evidence-based semantic rubrics. Implementation and PR-feedback repair
+workflows load it automatically; it applies compatible, task-scoped upgrades and rules,
+while persistent plugin/model-service setup retains approval boundaries.
 
 ## How it works
 

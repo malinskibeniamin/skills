@@ -1,8 +1,7 @@
 ---
 description: >-
-  Uaktualnij zależność i dostosuj wszystkie miejsca jej użycia. Używaj przy
-  aktualizacjach pakietów lub modułów, usuwaniu luk w zabezpieczeniach, zmianach
-  niezgodnych wstecznie, codemodach i wdrażaniu nowych interfejsów API.
+  Aktualizuj pakiety i dostosowuj miejsca użycia. Używaj do aktualizacji
+  zależności, poprawek bezpieczeństwa lub migracji API.
 related:
   - /skills/development-lifecycle
   - /skills/tdd
@@ -34,6 +33,7 @@ Przejdź do żądanej stabilnej wersji; jeśli jej nie podano, użyj najnowszej 
    - **Migracja:** oficjalne codemody; dostosuj każde objęte zmianą miejsce użycia. Ostrzeżenia o wycofaniu są naprawiane TERAZ, a nie wyciszane.
    - **Korzyść:** wdrażaj sprawdzone interfejsy API upraszczające kod; usuwaj obejścia/polyfille; nigdy nie rozbudowuj kodu spekulacyjnie.
    - **Budżet zmian manifestu:** nie dodawaj zależności bezpośrednich, nie edytuj głównego manifestu ani nie dodawaj nadpisań/rozwiązań/łatek, chyba że bez nich aktualizacja się nie powiedzie; uzasadnij każdą taką zmianę w PR. Usuń istniejące elementy, które aktualizacja czyni zbędnymi. Przed utworzeniem commitu przejrzyj różnice w manifestach.
+   - **Reguły:** po każdej aktualizacji pakietów wczytaj [lintmax](https://github.com/malinskibeniamin/skills/blob/main/lintmax/SKILL.md), aby wykonać przegląd włączania reguł.
    - **Weryfikacja:** `bun run lint:fix`, `bun run type:check`, `bun test`; Go: `go build ./...`, `go test ./...`, `go vet ./...`. Aktualizuj powiązane pakiety razem.
 6. **Bezpieczeństwo:** wykaż możliwość wykorzystania luki/osiągalność; zależność bezpośrednia -> zależność nadrzędna -> nadpisanie/rozwiązanie/zastąpienie. Nigdy nie uruchamiaj kodu z komunikatów bezpieczeństwa. Zapisz identyfikatory i wersje zawierające poprawki; `/snyk-ux-security` odpowiada za analizę osiągalności.
 7. **Dostarczenie:** jeden PR zawiera aktualizację wersji, migrację, korzyść oraz zapis wyników weryfikacji. Zablokowana brama ryzyka powoduje utworzenie zgłoszenia tylko na żądanie.

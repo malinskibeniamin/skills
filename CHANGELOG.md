@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.11
+
+- Add lintmax with strict rule ownership, package-update coverage sweeps, and review-feedback automation.
+
 ## 4.45.10
 
 - Add the opt-in viewport audit with annotated before-and-after evidence for Claude and Codex.

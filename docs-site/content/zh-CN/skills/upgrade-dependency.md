@@ -1,5 +1,5 @@
 ---
-description: 升级依赖项并调整所有受影响的调用点。适用于软件包或模块升级、漏洞修复、破坏性变更、代码迁移工具以及新 API 的采用。
+description: 升级软件包并迁移调用方。用于依赖更新、安全修复或 API 迁移。
 related:
   - /skills/development-lifecycle
   - /skills/tdd
@@ -31,6 +31,7 @@ type: skill
    - **迁移**：使用官方代码迁移工具；调整每个受影响的调用点。弃用警告必须立即修复，不得抑制。
    - **获益**：采用经验证能简化代码的 API；删除变通方案/polyfill；绝不进行推测性扩展。
    - **清单变更限额**：不得新增直接依赖、编辑根清单文件或添加 override/resolution/补丁，除非缺少这些变更会导致升级失败；在 PR 中逐项说明理由。删除升级后不再需要的现有项。提交前检查清单文件的差异。
+   - **规则**：每次软件包更新后，加载 [lintmax](https://github.com/malinskibeniamin/skills/blob/main/lintmax/SKILL.md) 执行规则启用扫描。
    - **验证**：`bun run lint:fix`、`bun run type:check`、`bun test`；Go：`go build ./...`、`go test ./...`、`go vet ./...`。同时更新相关软件包。
 6. **安全**：证明可利用性/可达性；升级直接依赖 -> 升级父依赖 -> 使用 override/resolution/replace。绝不运行安全公告中的代码。记录安全公告 ID/已修复版本；`/snyk-ux-security` 负责可达性分析。
 7. **按要求交付**：一个 PR 包含版本升级、迁移、获益和验证结果。只有在明确要求时，才为被风险关卡阻止的升级创建议题。
