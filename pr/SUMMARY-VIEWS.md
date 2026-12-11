@@ -188,6 +188,28 @@ Name affected users, callers, contracts, and credible failure modes, including s
 Apply the handoff rubric's error-detection assessment alongside recovery; keep material
 visibility gaps explicit rather than treating passing tests or a rollback plan as detection.
 
+## Deploy preview entry points
+
+Find the actual app deployment for the current PR head in its deployment/check/status
+results or provider bot comments, not a deploy log, dashboard or localhost URL. If only
+an older head has deployed, mark that URL stale and report the current head's status.
+
+1. Pick the main thing a reviewer should test from the full PR diff and acceptance
+   criteria. Trace changed UI to its real route using the router and existing test flows;
+   carry over supported path, query and fragment state and shareable test fixtures.
+   Keep credentials, bypass tokens and private data out of URLs.
+2. Open the resulting URL directly in a fresh browser context with reviewer-equivalent
+   access. Check that any required sign-in returns to that destination and that the
+   changed screen and expected state render. A successful HTTP response or a redirect
+   to the homepage is not proof. Name access or setup requirements beside the link.
+3. Add a short action and expected result when not obvious. Link additional verified
+   entry points only for distinct changed surfaces; label them by scenario and by app
+   when there are several apps. Use the homepage as the primary link only when the
+   change is there. When no deep link can be verified, label the nearest verified entry
+   point **Fallback** and give the shortest known steps plus any unverified state or
+   access. If nothing is verified, report what blocked verification rather than
+   presenting a guessed link as ready.
+
 ## Prototype hosting and verification
 
 When interaction, hard-to-reach app states or alternative approaches benefit from hands-on

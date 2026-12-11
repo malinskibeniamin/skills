@@ -34,9 +34,9 @@ type: skill
 
 ## 部署預覽 [#deploy-previews]
 
-建立、更新或交接 PR 時，查看目前最新提交的部署、檢查、狀態結果或供應商的機器人留言。將 `**Deploy preview (<app/provider>):** <full URL>` 放在 PR 內文與交接資訊的首行。填寫實際應用程式網址，而非部署記錄、儀表板或 localhost 網址。若有多個預覽，依應用程式和供應商標註。
+建立、更新或交接 PR 時，先提供目前最新提交中[可直接開啟變更畫面的已驗證連結](https://github.com/malinskibeniamin/skills/blob/main/pr/SUMMARY-VIEWS.md#deploy-preview-entry-points)。使用 `**Deploy preview (<app/provider>):**` 和 `[從這裡開始測試：<情境>](<已驗證的預覽網址>)`。
 
-若預期的預覽仍在等待、部署失敗或無法使用，首行改為說明狀態和原因；在目前最新提交部署完成前，將較舊提交的網址標為過時。推送後、部署完成後及交接前重新檢查，取代既有項目而非重複新增。在 URL 旁註明存取需求；找到 URL 並不代表應用程式可以正常運作。僅在沒有且不預期有預覽時省略此行。
+若預期的預覽仍在等待、部署失敗或無法使用，開頭改為說明狀態與原因。如果無法驗證目標畫面，請標明備用入口及步驟，或說明驗證受阻的原因。推送後、部署完成後及交接前重新檢查，取代過時項目，不要重複新增。僅在既沒有預覽也不預期有預覽時省略此項。
 
 ## 內文範本 [#body-template]
 
@@ -45,7 +45,7 @@ type: skill
 順序為：部署預覽（如適用） -> 一句話說明變更及原因 -> UI 變更前後擷取畫面表格 -> 有幫助時附可點選原型 -> 一個預設摺疊的 `<details>` 中的代理說明。原型連結也可緊接表格之前。不適用的視覺或原型部分應省略，不要發布佔位內容。使用以下結構：
 
 ```markdown
-**Deploy preview (<app/provider>):** <full URL or explicit state/reason; omit when inapplicable>
+**Deploy preview (<app/provider>):** <verified deep link, labeled fallback, or explicit state/reason; omit when inapplicable>
 
 <one human-authored line about the change and why, or an explicitly labeled agent draft>
 

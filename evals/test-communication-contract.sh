@@ -59,7 +59,8 @@ canonical, publication, github = [Path(path).read_text() for path in sys.argv[1:
 body = canonical.split("```markdown\n", 1)[1].split("\n```", 1)[0].strip()
 preview, summary_and_detail = body.split("\n\n", 1)
 assert preview.startswith("**Deploy preview (<app/provider>):** ")
-assert "full URL" in preview and "state/reason" in preview and "omit when inapplicable" in preview
+assert "verified deep link" in preview and "labeled fallback" in preview
+assert "state/reason" in preview and "omit when inapplicable" in preview
 
 def validate_opening(prompt, preview_applies):
     sections = prompt.split("\n\n")
@@ -83,7 +84,11 @@ for bad, preview_applies in (
         continue
     raise AssertionError("PR opening guard accepted a known-bad control")
 assert "../pr/SKILL.md#body-template" in publication
-assert github.index("One line: what changes and why") < github.index("| Before | After |")
+assert (
+    github.index("../pr/SKILL.md#deploy-previews")
+    < github.index("One line: what changes and why")
+    < github.index("| Before | After |")
+)
 def validate(prompt):
     visible = re.sub(r"<!--.*?-->", "", prompt, flags=re.S)
     assert visible.count("<details>") == visible.count("</details>") == 1
@@ -111,6 +116,9 @@ for bad in (
         continue
     raise AssertionError("PR template guard accepted a known-bad control")
 assert "SUMMARY-VIEWS.md#supporting-description" in canonical
+preview_reference = Path(sys.argv[1]).with_name("SUMMARY-VIEWS.md")
+assert "SUMMARY-VIEWS.md#deploy-preview-entry-points" in canonical
+assert "## Deploy preview entry points" in preview_reference.read_text().splitlines()
 PY_CHECK
 then
   echo '  PASS  PR templates keep applicable previews first, then human intent, UI evidence and collapsed agent detail'
