@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.13
+
+- Require final-head PR approval through a shared draft-safe review loop, preserve human queue decisions, and wake the owner on empty review decisions and CI completion.
+
 ## 4.45.12
 
 - Sync the released Antigravity harness across all projects of an opted-in T3 provider instance.

@@ -41,9 +41,14 @@ the repair's own push do not. It also compares immutable PR base/head SHAs using
 Missing base commits wake the original session without comments or another approval,
 including conflict resolution and drafts, independent of strict branch protection.
 Paginated check runs and commit statuses on the exact PR head also trigger CI repair;
-pending/successful checks do not. Failed checks are deduplicated by their identity and
+pending checks and success without a current approval do not. Failed checks are deduplicated by their identity and
 outcome on that head, so unchanged polls do not spend another agent turn. New attempts
 or failures on a new head remain eligible.
+Trusted approval/change-request/dismissal review events also wake the owner with an empty
+body; state and reviewed commit participate in deduplication. After a trusted current-head
+approval, an observed all-passing CI run wakes completion once. Unrelated green checks,
+missing CI and unchanged approval/check snapshots do not spend another turn. The owner
+still verifies actual approval, feedback and base state through [PR approval loop](../pr-approval-loop/SKILL.md).
 `configure` writes consent/settings without installing
 the job; `tick` runs one sweep, useful with another scheduler.
 

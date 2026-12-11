@@ -61,6 +61,13 @@ caching partial narration. Custom HTML is always re-rendered because linked CSS,
 images, fonts and scripts are not covered by its page hash. Generated self-contained
 frames and embedded images retain content-based caching.
 
+[`0003-closed-stdin-retry.patch`](mattpocock-patches/0003-closed-stdin-retry.patch)
+handles `EPIPE` when a speech command closes stdin before consuming narration.
+The child exit status still decides success, so failed commands retry and discard
+partial output; successful commands that take text through arguments remain valid.
+Other stdin errors still reject. The public CLI regression forces a pending write
+and early stdin closure, then verifies failure cleanup, recovery and cache reuse.
+
 The importer applies these reviewed patches in a disposable tree, rejects changes
 outside the animatic helper or to file inventory/modes, and records `upstream_files`,
 `patches` and resulting `files` separately. `--check` validates patch-input and output

@@ -19,6 +19,13 @@ chooses advisory checks or unrestricted admin merging, honor that decision witho
 blocking gates. Never infer approval to weaken hosted rules merely from admin access, sole
 contributor status or automatic PR maintenance.
 
+Owned PR/draft delivery separately follows [PR approval loop](../pr-approval-loop/SKILL.md):
+actual final-head approval, all existing feedback addressed, passing CI and current base
+integration. Its `full-send-check.ts --approval-reviewer LOGIN` mode checks that delivery
+snapshot, accepts drafts and does not diagnose protection requirements. Native hosted
+approval requirements still apply; the default readiness diagnostic below is unchanged.
+Neither mode provisions a reviewer or authorizes draft-ready, queue or merge actions.
+
 ## Automatic setup
 
 Reuse existing repository-native checks and review/PR guidance during implementation/delivery.

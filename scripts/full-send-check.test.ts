@@ -62,8 +62,17 @@ function fixture(dependencyReview = false, gates = false) {
   git("remote", "add", "origin", "https://github.com/example/project.git");
   git("push", "origin", "HEAD");
   const head = git("rev-parse", "HEAD");
+  const approvalReview = {
+    id: 1,
+    user: { login: "claude[bot]" },
+    state: "APPROVED",
+    body: "No findings",
+    commit_id: head,
+    submitted_at: "2026-12-10T00:00:00Z",
+  };
   const snapshot = {
     pr: {
+      author: { login: "owner" },
       body: "UI packaging: not applicable - headless fixture; no UI changes.\n\n```mermaid\nflowchart LR\n  Client-->API\n```",
       state: "OPEN",
       isDraft: false,
@@ -78,6 +87,9 @@ function fixture(dependencyReview = false, gates = false) {
     },
     checks: [{ name: "test", bucket: "pass", state: "SUCCESS" }],
     required: [{ name: "test", bucket: "pass", state: "SUCCESS" }],
+    reviews: [[approvalReview]],
+    revokeApprovalOnRead: false,
+    failReviews: false,
     pages: [
       {
         nodes: [] as { id: string; isResolved: boolean; isOutdated: boolean }[],
@@ -138,6 +150,10 @@ if (args[0] === "pr" && args[1] === "view") {
   console.log(JSON.stringify([d.rules]));
 } else if (args[0] === "api" && args[1].includes("/rulesets/")) {
   console.log(JSON.stringify(d.rulesets[args[1].split("/").at(-1)]));
+} else if (args[0] === "api" && args[1].endsWith("/reviews")) {
+  if (d.failReviews) process.exit(1);
+  console.log(JSON.stringify(d.reviews));
+  if (d.revokeApprovalOnRead) { d.reviews[0][0].state = "DISMISSED"; writeFileSync(process.env.DATA, JSON.stringify(d)); }
 } else if (args[0] === "api" && args[1].endsWith("/protection")) {
   if (!d.protection) { console.log(JSON.stringify({ status: "404", message: "Branch not protected" })); process.exit(1); }
   console.log(JSON.stringify(d.protection));
@@ -148,7 +164,12 @@ if (args[0] === "pr" && args[1] === "view") {
 `,
     { mode: 0o755 },
   );
-  const run = (checker = entry, cwd = worktree, base = head) => {
+  const run = (
+    checker = entry,
+    cwd = worktree,
+    base = head,
+    extra: string[] = [],
+  ) => {
     const result = Bun.spawnSync(
       [
         process.execPath,
@@ -162,6 +183,7 @@ if (args[0] === "pr" && args[1] === "view") {
         head,
         "--base",
         base,
+        ...extra,
       ],
       {
         cwd,
@@ -219,8 +241,149 @@ if (args[0] === "pr" && args[1] === "view") {
     );
     return { code: result.exitCode, error: result.stderr.toString() };
   };
-  return { git, run, runHook, snapshot, save, calls, worktree, head };
+  const runApproval = (base = head) =>
+    run(entry, worktree, base, ["--approval-reviewer", "claude[bot]"]);
+  return {
+    git,
+    run,
+    runApproval,
+    runHook,
+    snapshot,
+    approvalReview,
+    save,
+    calls,
+    worktree,
+    head,
+  };
 }
+
+test("approval delivery accepts a fresh real review on a draft without changing hosted policy", () => {
+  const f = fixture();
+  f.snapshot.pr.isDraft = true;
+  f.snapshot.pr.mergeStateStatus = "DRAFT";
+  f.snapshot.pr.reviewDecision = "";
+  f.snapshot.required = [];
+  f.snapshot.protection = null;
+  f.save();
+  expect(f.runApproval()).toEqual({
+    code: 0,
+    receipt: expect.objectContaining({
+      status: "pr-approval-pass",
+      head: f.head,
+    }),
+  });
+  const calls = readFileSync(f.calls, "utf8");
+  expect(calls).not.toContain("/protection");
+  expect(calls).not.toContain("/rules/");
+});
+
+for (const [label, change] of [
+  ["clean comment", { state: "COMMENTED" }],
+  ["stale approval", { commit_id: "a".repeat(40) }],
+  ["different reviewer", { user: { login: "other-bot" } }],
+  ["dismissed approval", { state: "DISMISSED" }],
+] as const) {
+  test(`approval delivery rejects ${label} as approval evidence`, () => {
+    const f = fixture();
+    Object.assign(f.approvalReview, change);
+    f.save();
+    expect(f.runApproval()).toEqual({
+      code: 1,
+      receipt: expect.objectContaining({
+        reasons: ["fresh-approval-missing:claude[bot]"],
+      }),
+    });
+  });
+}
+
+test("approval delivery rejects the PR author's own approval", () => {
+  const f = fixture();
+  f.snapshot.pr.author.login = "Claude[bot]";
+  f.save();
+  expect(f.runApproval().receipt.reasons).toContain(
+    "fresh-approval-missing:claude[bot]",
+  );
+});
+
+test("approval delivery paginates reviews and retains a later change request", () => {
+  const f = fixture();
+  const later = {
+    ...f.approvalReview,
+    user: { login: "human-reviewer" },
+    id: 2,
+    state: "COMMENTED",
+    submitted_at: "2026-12-10T00:01:00Z",
+  };
+  f.snapshot.reviews.push([later]);
+  f.save();
+  expect(f.runApproval().code).toBe(0);
+  later.state = "CHANGES_REQUESTED";
+  f.save();
+  expect(f.runApproval().receipt.reasons).toContain(
+    "reviewer-changes-requested:human-reviewer",
+  );
+});
+
+test("approval delivery notices approval revoked during verification", () => {
+  const f = fixture();
+  f.snapshot.revokeApprovalOnRead = true;
+  f.save();
+  expect(f.runApproval()).toEqual({
+    code: 3,
+    receipt: expect.objectContaining({
+      reasons: ["evidence-invalidated-during-read"],
+    }),
+  });
+});
+
+test("approval delivery fails closed when reviews cannot be read", () => {
+  const f = fixture();
+  f.snapshot.failReviews = true;
+  f.save();
+  expect(f.runApproval().code).toBe(2);
+});
+
+test("approval delivery retains native blocking merge state", () => {
+  const f = fixture();
+  f.snapshot.pr.mergeStateStatus = "BLOCKED";
+  f.save();
+  expect(f.runApproval().receipt.reasons).toContain("mergeability-not-clean");
+});
+
+test("approval delivery requires the current base in the published head", () => {
+  const f = fixture();
+  f.git("switch", "-c", "base");
+  f.git("commit", "--allow-empty", "-m", "feat(test): base advance");
+  const base = f.git("rev-parse", "HEAD");
+  f.git("switch", "ben-malinski/T-1/feature");
+  f.snapshot.pr.baseRefOid = base;
+  f.save();
+  expect(f.runApproval(base).receipt.reasons).toContain("base-not-current");
+});
+
+test("approval never excuses unresolved threads or skipped CI", () => {
+  const f = fixture();
+  const page = f.snapshot.pages[0];
+  if (!page) throw new Error("Missing fixture thread page");
+  page.nodes.push({
+    id: "thread",
+    isResolved: false,
+    isOutdated: true,
+  });
+  f.snapshot.checks = [{ name: "test", bucket: "skipping", state: "SKIPPED" }];
+  f.save();
+  expect(f.runApproval().receipt.reasons).toEqual(
+    expect.arrayContaining([
+      "unresolved-review-threads",
+      "check-skipping:test",
+    ]),
+  );
+  page.nodes = [];
+  f.snapshot.checks = [];
+  f.snapshot.required = [];
+  f.save();
+  expect(f.runApproval().receipt.reasons).toContain("checks-missing");
+});
 
 test("startup routes both hosts to generic no-wait guidance without hosted writes", () => {
   const f = fixture();
@@ -254,6 +417,9 @@ test("startup routes both hosts to generic no-wait guidance without hosted write
       .additionalContext;
     expect(context).toContain("Automatically set up");
     expect(context).toContain("delivery-workflow.md#automatic-pr-maintenance");
+    expect(context).toContain(
+      new URL("../pr-approval-loop/SKILL.md", import.meta.url).pathname,
+    );
     expect(context).toContain(
       new URL("../shared/review-enforcement.md", import.meta.url).pathname,
     );

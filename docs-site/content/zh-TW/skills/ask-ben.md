@@ -218,6 +218,7 @@ type: skill
 | `/poteto-typescript-best-practices` | Poteto：遵循 TypeScript 型別系統規則。 |
 | `/poteto-unslop` | Poteto：去除 AI 寫作模式，同時保留原意。 |
 | `/poteto-why` | Poteto：根據引用的實證研究設計依據。 |
+| `/pr-approval-loop` | 取得 PR 核准，並完成回饋、CI 與基底維護。 |
 | `/pr-shepherd` | 接續已有變更的提取要求，並引導目前工作區完成修復。 |
 | `/pr` | 撰寫便於快速審查的 PR 說明。 |
 | `/prime` | 建立精簡的儲存庫啟動簡報。 |

@@ -29,7 +29,7 @@ function json(args: string[], allowed = [0]): unknown {
 }
 const sha = /^[a-f0-9]{40}$/;
 const prFields =
-  "state,isDraft,isCrossRepository,headRefName,baseRefName,headRefOid,baseRefOid,reviewDecision,mergeable,mergeStateStatus";
+  "author,state,isDraft,isCrossRepository,headRefName,baseRefName,headRefOid,baseRefOid,reviewDecision,mergeable,mergeStateStatus";
 function candidate(repo: string, pr: string) {
   const value = object(
     json([
@@ -58,7 +58,65 @@ function candidate(repo: string, pr: string) {
     review: text(value.reviewDecision),
     mergeable: text(value.mergeable),
     mergeState: text(value.mergeStateStatus),
+    author: value.author ? text(object(value.author).login) : "",
   };
+}
+function approvalReviews(repo: string, pr: string) {
+  const pages = list(
+    json([
+      "gh",
+      "api",
+      `repos/${repo}/pulls/${pr}/reviews`,
+      "--hostname",
+      "github.com",
+      "--paginate",
+      "--slurp",
+    ]),
+  );
+  if (!pages.length) throw new Error("Incomplete review response");
+  return pages
+    .flatMap((page) =>
+      list(page).flatMap((value) => {
+        const item = object(value);
+        const state = text(item.state);
+        if (
+          ![
+            "APPROVED",
+            "CHANGES_REQUESTED",
+            "COMMENTED",
+            "DISMISSED",
+            "PENDING",
+          ].includes(state)
+        )
+          throw new Error("Unknown review state");
+        // Comments and unsubmitted reviews neither grant nor revoke approval.
+        if (state === "COMMENTED" || state === "PENDING") return [];
+        const submitted = text(item.submitted_at);
+        const commit = text(item.commit_id);
+        if (
+          !Number.isSafeInteger(item.id) ||
+          !sha.test(commit) ||
+          !Number.isFinite(Date.parse(submitted))
+        )
+          throw new Error("Malformed review evidence");
+        return [
+          {
+            id: item.id as number,
+            author:
+              item.user === null
+                ? ""
+                : text(object(item.user).login).toLowerCase(),
+            state,
+            commit,
+            submitted,
+          },
+        ];
+      }),
+    )
+    .sort(
+      (a, b) =>
+        Date.parse(a.submitted) - Date.parse(b.submitted) || a.id - b.id,
+    );
 }
 function checks(repo: string, pr: string, required: boolean) {
   return list(
@@ -162,11 +220,18 @@ try {
     if (
       !key ||
       !value ||
-      !["--repo", "--pr", "--head", "--base", "--review-plan"].includes(key) ||
+      ![
+        "--repo",
+        "--pr",
+        "--head",
+        "--base",
+        "--review-plan",
+        "--approval-reviewer",
+      ].includes(key) ||
       options.has(key)
     )
       throw new Error(
-        "Usage: full-send-check.ts --repo owner/repo --pr number --head SHA --base SHA [--review-plan FILE]",
+        "Usage: full-send-check.ts --repo owner/repo --pr number --head SHA --base SHA [--review-plan FILE] [--approval-reviewer LOGIN]",
       );
     options.set(key, value);
   }
@@ -174,6 +239,12 @@ try {
   const pr = options.get("--pr") ?? "";
   const head = options.get("--head") ?? "";
   const base = options.get("--base") ?? "";
+  const approvalReviewer = options.get("--approval-reviewer");
+  if (
+    approvalReviewer !== undefined &&
+    !/^[a-z\d][a-z\d-]*(?:\[bot\])?$/i.test(approvalReviewer)
+  )
+    throw new Error("Explicit trusted approval reviewer login required");
   if (
     !/^[\w.-]+\/[\w.-]+$/.test(repo) ||
     !/^[1-9]\d*$/.test(pr) ||
@@ -189,7 +260,7 @@ try {
     throw new Error("origin does not identify the requested GitHub repository");
   const before = candidate(repo, pr);
   const reasons: string[] = [];
-  let status = "hosted-gates-pass";
+  let status = approvalReviewer ? "pr-approval-pass" : "hosted-gates-pass";
   let code = 0;
   const note = (reason: string, severity: number) => {
     reasons.push(reason);
@@ -202,24 +273,28 @@ try {
   if (before.head !== head || before.base !== base)
     note("candidate-changed", 3);
   if (before.fork || before.state !== "OPEN") note("not-owned-open-pr", 2);
-  if (before.draft) note("draft-boundary", 2);
+  if (before.draft && !approvalReviewer) note("draft-boundary", 2);
   if (command(["git", "branch", "--show-current"]) !== before.branch)
     note("branch-mismatch", 3);
   if (command(["git", "status", "--porcelain"])) note("uncommitted-work", 3);
   if (localHead() !== head || publishedHead(before.branch) !== head)
     note("unpublished-or-stale-head", 3);
-  const policy = reviewPolicy(repo, before.baseBranch, base, head);
-  for (const reason of policy.reasons) note(reason, 2);
+  // Delivery has its own approval goal, not a request to install hosted protections.
+  const policy = approvalReviewer
+    ? null
+    : reviewPolicy(repo, before.baseBranch, base, head);
+  for (const reason of policy?.reasons ?? []) note(reason, 2);
   const allChecks = checks(repo, pr, false);
   const requiredChecks = checks(repo, pr, true);
-  for (const name of policy.requiredChecks) {
+  for (const name of policy?.requiredChecks ?? []) {
     if (
       requiredChecks.length &&
       !requiredChecks.some((check) => check.name === name)
     )
       note(`required-check-not-observed:${name}`, 1);
   }
-  if (!allChecks.length || !requiredChecks.length)
+  if (approvalReviewer && !allChecks.length) note("checks-missing", 1);
+  if (!approvalReviewer && (!allChecks.length || !requiredChecks.length))
     note("required-checks-missing-or-policy-unknown", 1);
   for (const check of [...allChecks, ...requiredChecks]) {
     if (check.bucket !== "pass")
@@ -236,7 +311,7 @@ try {
     throw new Error("Unknown provider review decision");
   if (
     before.review !== "APPROVED" &&
-    (policy.requiredApprovals > 0 || before.review !== "")
+    ((policy?.requiredApprovals ?? 0) > 0 || before.review !== "")
   )
     note(
       before.review === "CHANGES_REQUESTED"
@@ -244,9 +319,30 @@ try {
         : "reviews-pending-or-policy-unknown",
       1,
     );
+  const reviews = approvalReviewer ? approvalReviews(repo, pr) : undefined;
+  if (reviews && approvalReviewer) {
+    if (!before.author) throw new Error("Missing PR author identity");
+    const latest = new Map(reviews.map((review) => [review.author, review]));
+    const approval = latest.get(approvalReviewer.toLowerCase());
+    if (
+      approval?.state !== "APPROVED" ||
+      approval.commit !== head ||
+      approval.author === before.author.toLowerCase()
+    )
+      note(`fresh-approval-missing:${approvalReviewer}`, 1);
+    for (const review of latest.values())
+      if (review.state === "CHANGES_REQUESTED")
+        note(`reviewer-changes-requested:${review.author}`, 1);
+    if (command(["git", "merge-base", base, head]) !== base)
+      note("base-not-current", 1);
+  }
   const unresolved = threads(repo, pr);
   if (unresolved.length) note("unresolved-review-threads", 1);
-  if (before.mergeable !== "MERGEABLE" || before.mergeState !== "CLEAN")
+  if (
+    before.mergeable !== "MERGEABLE" ||
+    (before.mergeState !== "CLEAN" &&
+      !(approvalReviewer && before.draft && before.mergeState === "DRAFT"))
+  )
     note("mergeability-not-clean", 1);
   const reviewGates = reviewCheckpoint(
     process.cwd(),
@@ -272,7 +368,9 @@ try {
     command(["git", "branch", "--show-current"]) !== before.branch ||
     localHead() !== head ||
     publishedHead(before.branch) !== head ||
-    command(["git", "status", "--porcelain"])
+    command(["git", "status", "--porcelain"]) ||
+    (reviews &&
+      JSON.stringify(reviews) !== JSON.stringify(approvalReviews(repo, pr)))
   )
     note("evidence-invalidated-during-read", 3);
   console.log(
@@ -286,6 +384,7 @@ try {
       checks: allChecks,
       requiredChecks,
       policy,
+      ...(approvalReviewer ? { approvalReviewer, reviews } : {}),
       unresolvedThreads: unresolved,
       reviewGates,
       next:
@@ -293,7 +392,9 @@ try {
           ? "Refresh identity and replay affected verification."
           : code
             ? "Resolve named gates; notify the owner only for a genuine reserved decision or external blocker."
-            : "Verify acceptance and all feedback, then use the separately authorized protected merge path.",
+            : approvalReviewer
+              ? "Approval and sampled delivery checks pass; human owns draft-ready, merge queue and merge decisions."
+              : "Verify acceptance and all feedback, then use the separately authorized protected merge path.",
       limits:
         "Sampled read-only hosted gates, not product verification, complete semantic feedback triage, merge authorization, or atomic readiness.",
     }),

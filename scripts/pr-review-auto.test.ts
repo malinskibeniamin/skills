@@ -34,6 +34,8 @@ interface FixtureEvent {
   user: { login: string };
   body: string;
   updated_at: string;
+  state?: string;
+  commit_id?: string;
 }
 
 afterEach(() => {
@@ -564,8 +566,103 @@ test("trusted auto review resumes the bound feature session once, using gh", () 
   ]);
   expect(resumes[0].cwd).toBe(realpathSync(f.root));
   expect(resumes[0].input).toContain("/resolve-pr-feedback");
+  expect(resumes[0].input).toContain("/pr-approval-loop/SKILL.md");
   expect(resumes[0].input).toContain("gh CLI");
   expect(resumes[0].input).toContain("all applicable");
+});
+
+test("empty approval wakes once, green CI resumes completion, and dismissal re-arms review", () => {
+  const f = fixture();
+  f.snapshot.comments = [];
+  const review: FixtureEvent = {
+    id: 21,
+    user: { login: "reviewer[bot]" },
+    body: "",
+    updated_at: "2026-12-10T00:00:00Z",
+    state: "APPROVED",
+    commit_id: f.snapshot.pr.headRefOid,
+  };
+  f.snapshot.reviews.push(review);
+  f.snapshot.checks = [
+    {
+      id: 101,
+      head_sha: f.snapshot.pr.headRefOid,
+      status: "in_progress",
+      conclusion: null,
+      completed_at: null,
+    },
+  ];
+  f.save();
+  f.bind();
+  expect(f.run(["tick"]).code).toBe(0);
+  expect(f.run(["tick"]).code).toBe(0);
+  expect(f.recorded().filter((call) => call.tool === "codex")).toHaveLength(1);
+  f.snapshot.checks = [
+    {
+      id: 101,
+      head_sha: f.snapshot.pr.headRefOid,
+      status: "completed",
+      conclusion: "success",
+      completed_at: "2026-12-10T00:01:00Z",
+    },
+  ];
+  f.save();
+  expect(f.run(["tick"]).code).toBe(0);
+  expect(f.run(["tick"]).code).toBe(0);
+  expect(f.recorded().filter((call) => call.tool === "codex")).toHaveLength(2);
+  review.state = "DISMISSED";
+  f.save();
+  expect(f.run(["tick"]).code).toBe(0);
+  expect(f.recorded().filter((call) => call.tool === "codex")).toHaveLength(3);
+});
+
+test("untrusted, empty commented and stale approvals do not unlock green-CI completion wakes", () => {
+  const f = fixture();
+  f.snapshot.comments = [];
+  const review: FixtureEvent = {
+    id: 21,
+    user: { login: "unknown[bot]" },
+    body: "",
+    updated_at: "today",
+    state: "APPROVED",
+    commit_id: f.snapshot.pr.headRefOid,
+  };
+  f.snapshot.reviews.push(review);
+  f.snapshot.checks = [
+    {
+      id: 101,
+      head_sha: f.snapshot.pr.headRefOid,
+      status: "completed",
+      conclusion: "success",
+      completed_at: "today",
+    },
+  ];
+  f.save();
+  f.bind();
+  expect(f.run(["tick"]).code).toBe(0);
+  expect(f.recorded().filter((call) => call.tool === "codex")).toHaveLength(0);
+  review.user.login = "reviewer[bot]";
+  review.state = "COMMENTED";
+  f.save();
+  expect(f.run(["tick"]).code).toBe(0);
+  expect(f.recorded().filter((call) => call.tool === "codex")).toHaveLength(0);
+  review.state = "APPROVED";
+  review.commit_id = "a".repeat(40);
+  f.save();
+  expect(f.run(["tick"]).code).toBe(0);
+  expect(f.recorded().filter((call) => call.tool === "codex")).toHaveLength(1);
+  f.snapshot.checks = [
+    {
+      id: 102,
+      head_sha: f.snapshot.pr.headRefOid,
+      status: "completed",
+      conclusion: "success",
+      completed_at: "later",
+    },
+  ];
+  f.save();
+  expect(f.run(["tick"]).code).toBe(0);
+  expect(f.recorded().filter((call) => call.tool === "codex")).toHaveLength(1);
 });
 
 test("human/unknown/empty comments do not wake agents; all three paginated surfaces do", () => {

@@ -102,6 +102,7 @@ SHORT_DESCRIPTIONS = {
     "reverse-engineer-anything": "Inspect shipped artifacts and runtime evidence with REA",
     "retro": "Conduct a retrospective on a coding session",
     "resolve-pr-feedback": "Resolve pull request feedback and review threads",
+    "pr-approval-loop": "Obtain PR approval and finish feedback, CI, and base upkeep",
     "revamp": "Run a large rewrite with baseline-driven translation",
     "review": "Review a diff with evidence-triggered specialist hats",
     "security-audit": "Review source trust boundaries with Cloudflare's audit workflow",

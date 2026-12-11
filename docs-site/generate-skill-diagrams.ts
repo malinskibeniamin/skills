@@ -692,6 +692,15 @@ const SKILL_DIAGRAMS: Record<string, DiagramSpec> = {
     kind: "pipeline",
     nodes: ["Primary source", "Summary view", "Before + after", "Merge danger"],
   },
+  "pr-approval-loop": {
+    kind: "state-machine",
+    nodes: [
+      "Request or reuse review",
+      "Repair + push + re-review",
+      "Final-head approval + clean?",
+      "Human handoff; keep draft",
+    ],
+  },
   "pr-shepherd": {
     kind: "state-machine",
     nodes: [
