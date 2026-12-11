@@ -1,6 +1,6 @@
 {
   "name": "frontend-skills",
-  "version": "4.45.11",
+  "version": "4.45.12",
   "description": "React/TypeScript + Go enforcement harness. Hooks enforce accessibility, React/TypeScript correctness, styling, env/data rules, warning-free tests and CI, security, PR feedback completeness, worktree safety, and lockfile parity. Skills cover planning, TDD, review, dependency upgrades, resilience, PR reviewability, visual planning, status summaries, CI-green shipping, and handoff. Includes Builder.io and Cursor Team Kit workflows. POSIX-friendly.",
   "author": {
     "name": "Beniamin Malinski",
@@ -102,6 +102,7 @@
     "4.45.8": "Teach /animate to reproduce and verify mid-flight animation interruptions.",
     "4.45.9": "Support Antigravity ACP and IDE hooks with Gemini 4 guidance and safe workspace bundle updates.",
     "4.45.10": "Add the opt-in viewport audit with annotated before-and-after evidence for Claude and Codex.",
-    "4.45.11": "Add lintmax with strict rule ownership, package-update coverage sweeps, and review-feedback automation."
+    "4.45.11": "Add lintmax with strict rule ownership, package-update coverage sweeps, and review-feedback automation.",
+    "4.45.12": "Sync the released Antigravity harness across all projects of an opted-in T3 provider instance."
   }
 }

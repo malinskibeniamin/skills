@@ -87,7 +87,7 @@ See the [mod README](plugins/frontend-skills-mods/README.md) for verification an
 brew upgrade --cask codex
 codex features enable plugins
 codex features enable hooks
-codex plugin marketplace add malinskibeniamin/skills --ref v4.45.11
+codex plugin marketplace add malinskibeniamin/skills --ref v4.45.12
 codex plugin marketplace upgrade skills
 codex plugin add frontend-skills@skills
 ```
@@ -97,7 +97,7 @@ Track `main` instead of the pin with `--ref main`. Restart Codex after adding or
 Optional: [review/fix presets](docs/CODEX-PRESETS.md) for Codex CLI 0.164.0.
 Export reusable prompts and a review-model shortcut from this checkout without changing personal configuration or permissions.
 
-**Gemini 4 in T3 Code (Antigravity ACP)** - build the opt-in [Antigravity workspace plugin](docs/ANTIGRAVITY.md) for Neon, Carbon, or Hydrogen. See the guide for setup, coverage, and the live verification checklist.
+**Gemini 4 in T3 Code (Antigravity ACP)** - build the opt-in [Antigravity plugin](docs/ANTIGRAVITY.md) for Neon, Carbon, or Hydrogen. See the guide for setup, coverage, and the live verification checklist.
 
 ### Lean for feature verification
 
@@ -153,9 +153,10 @@ or updates project-scoped installs. Claude needs a release with a relative marke
 The 4.45.0 release predates both that source and Antigravity packaging.
 
 Run `bash scripts/update-released-skills.sh --codex --claude --antigravity` once
-from a stable harness checkout, selecting only clients to manage. For T3 ACP use
-`--antigravity-workspace /absolute/path/to/project` instead of the standalone
-`--antigravity` flag. The workspace option refuses to overwrite an unmanaged bundle.
+from a stable harness checkout, selecting only clients to manage. For T3 ACP, use
+`--antigravity-t3-profile /absolute/path/to/profile` once per provider instance,
+or `--antigravity-workspace /absolute/path/to/project` for just one workspace.
+These targets are separate from `--antigravity` and never replace unmanaged bundles.
 After verifying one manual update, schedule the same command in your existing
 LaunchAgent with `gh`, Git, jq, Python and the selected host CLIs on its PATH.
 Clients need a reload/new session; updating loose skills with `skills update -g`

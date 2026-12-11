@@ -6,7 +6,7 @@ repo=malinskibeniamin/skills
 remote="https://github.com/$repo.git"
 state="${SKILLS_RELEASE_HOME:-$HOME/.local/state/frontend-skills-release}"
 codex=false claude=false agy=false lean=false without_lean=false
-workspaces=()
+workspaces=() t3_profiles=()
 case "$state" in /*) ;; *) echo "SKILLS_RELEASE_HOME must be absolute" >&2; exit 2;; esac
 while [ "$#" -gt 0 ]; do
   case "$1" in
@@ -20,8 +20,17 @@ while [ "$#" -gt 0 ]; do
         { echo "An existing absolute Antigravity workspace is required" >&2; exit 2; }
       workspaces+=("$(cd "$2" && pwd -P)")
       shift ;;
+    --antigravity-t3-profile)
+      [ "$#" -ge 2 ] && [[ "$2" = /* ]] && [ -d "$2" ] ||
+        { echo "An existing absolute T3 Antigravity profile is required" >&2; exit 2; }
+      profile="$(cd "$2" && pwd -P)"
+      [[ "$profile" =~ /providers/antigravity/[0-9a-f]{64}$ && -d "$profile/config" ]] ||
+        { echo "Not a T3 Antigravity profile: $profile" >&2; exit 2; }
+      t3_profiles+=("$profile")
+      shift ;;
 
-    *) echo "Usage: $0 [--codex] [--claude] [--antigravity] [--antigravity-workspace /project] [--lean | --without-lean]" >&2; exit 2 ;;
+    *) printf 'Usage: %s [--codex] [--claude] [--antigravity] [--lean | --without-lean]\n' "$0" >&2
+       echo '  [--antigravity-workspace /project] [--antigravity-t3-profile /profile]' >&2; exit 2 ;;
   esac
   shift
 done
@@ -107,7 +116,7 @@ update_claude() {
 }
 
 update_antigravity() (
-  # The standalone CLI is separate from T3 ACP workspace discovery.
+  # The standalone CLI does not install into T3's isolated ACP profile.
   local bundle receipt
   receipt="$state/antigravity-release"
   if [ -f "$receipt" ] && [ "$(cat "$receipt")" = "$sha" ]; then return 0; fi
@@ -122,20 +131,22 @@ update_antigravity() (
   echo "Antigravity standalone: installed $tag; reload the session"
 )
 
-update_workspace() (
-  local project="$1" dest stage
-  dest="$project/.agents/plugins/frontend-skills"
-  [ ! -L "$project/.agents" ] && [ ! -L "$project/.agents/plugins" ] && [ ! -L "$dest" ] ||
-    { echo "Antigravity: refusing symlinked workspace destination" >&2; return 1; }
+update_antigravity_bundle() (
+  local config="$1" label="$2" dest stage
+  dest="$config/plugins/frontend-skills"
+  [ ! -L "$config" ] && [ ! -L "$config/plugins" ] && [ ! -L "$dest" ] ||
+    { echo "Antigravity: refusing symlinked plugin destination: $dest" >&2; return 1; }
   if [ -e "$dest" ]; then
-    [ -f "$dest/.release-ref" ] ||
+    [ -f "$dest/.release-ref" ] && [ ! -L "$dest/.release-ref" ] ||
       { echo "Antigravity: move the unmanaged bundle aside before opting in: $dest" >&2; return 1; }
-    if [ "$(cat "$dest/.release-ref")" = "$sha" ]; then return 0; fi
+    if [ "$(cat "$dest/.release-ref")" = "$sha" ] &&
+      jq -e --arg v "$version" '.version == $v' "$dest/plugin.json" >/dev/null 2>&1; then return 0; fi
   fi
   mkdir -p "$(dirname "$dest")" || return 1
   stage="$(mktemp -d "$(dirname "$dest")/.skills-stage.XXXXXX")" || return 1
   trap 'rm -rf "$stage"' EXIT
   python3 "$checkout/scripts/build-antigravity-plugin.py" "$stage/new" || return 1
+  jq -e --arg v "$version" '.version == $v' "$stage/new/plugin.json" >/dev/null || return 1
   printf '%s\n' "$sha" > "$stage/new/.release-ref" || return 1
   if [ -e "$dest" ]; then mv "$dest" "$stage/previous" || return 1; fi
   if ! mv "$stage/new" "$dest"; then
@@ -145,8 +156,20 @@ update_workspace() (
     fi
     return 1
   fi
-  echo "Antigravity workspace: installed $tag in $project; start a new thread"
+  echo "Antigravity $label: installed $tag at $dest; start a fresh agent session"
 )
+
+update_t3_profile() {
+  local config="$1/config"
+  [ -d "$config" ] && [ ! -L "$config" ] ||
+    { echo "Antigravity T3: expected an existing profile config directory: $config" >&2; return 1; }
+  if [ -e "$config/config.json" ] &&
+    ! jq -e 'type == "object" and .plugins["frontend-skills"].enabled != false' "$config/config.json" >/dev/null; then
+    echo "Antigravity T3: frontend-skills is disabled or config is invalid: $config/config.json" >&2
+    return 1
+  fi
+  update_antigravity_bundle "$config" 'T3 profile'
+}
 
 failed=0
 provision_lean="$lean"
@@ -157,7 +180,10 @@ if "$codex"; then update_client update_codex; fi
 if "$claude"; then update_client update_claude; fi
 if "$agy"; then update_client update_antigravity; fi
 for workspace in "${workspaces[@]+${workspaces[@]}}"; do
-  update_client update_workspace "$workspace"
+  update_client update_antigravity_bundle "$workspace/.agents" workspace
+done
+for profile in "${t3_profiles[@]+${t3_profiles[@]}}"; do
+  update_client update_t3_profile "$profile"
 done
 if "$provision_lean" && ! "$without_lean"; then
   if [ -f "$checkout/scripts/harness-lean.sh" ]; then
