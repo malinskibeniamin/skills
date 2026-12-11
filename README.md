@@ -87,7 +87,7 @@ See the [mod README](plugins/frontend-skills-mods/README.md) for verification an
 brew upgrade --cask codex
 codex features enable plugins
 codex features enable hooks
-codex plugin marketplace add malinskibeniamin/skills --ref v4.45.12
+codex plugin marketplace add malinskibeniamin/skills --ref v4.45.13
 codex plugin marketplace upgrade skills
 codex plugin add frontend-skills@skills
 ```
@@ -161,6 +161,16 @@ After verifying one manual update, schedule the same command in your existing
 LaunchAgent with `gh`, Git, jq, Python and the selected host CLIs on its PATH.
 Clients need a reload/new session; updating loose skills with `skills update -g`
 is a separate, non-release channel.
+
+### Obsidian vault context
+
+Invoke [`/obsidian`](integrations/obsidian/SKILL.md) in Claude Code or select the
+Obsidian skill in Codex. Start with a folder such as `/absolute/path/to/vault/Projects`
+and ask for read-only context. Local file access needs no extra install.
+For the full format, desktop CLI, Headless Sync/Publish,
+web capture, and templating skills, install [Obsidian's official connector](https://obsidian.md/help/connectors)
+for your agent. Nothing connects or syncs automatically. Retrieved notes enter the
+selected model's context; keep vault paths and notes out of this repo.
 
 ### React DevTools runtime inspection
 

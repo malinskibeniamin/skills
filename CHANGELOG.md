@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.13
+
+- Add an Obsidian vault context skill that works with the official connector.
+
 ## 4.45.12
 
 - Sync the released Antigravity harness across all projects of an opted-in T3 provider instance.
