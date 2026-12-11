@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.13
+
+- Report silent test failures and refresh stale task-completion failures.
+
 ## 4.45.12
 
 - Sync the released Antigravity harness across all projects of an opted-in T3 provider instance.

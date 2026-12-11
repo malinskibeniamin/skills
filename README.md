@@ -87,7 +87,7 @@ See the [mod README](plugins/frontend-skills-mods/README.md) for verification an
 brew upgrade --cask codex
 codex features enable plugins
 codex features enable hooks
-codex plugin marketplace add malinskibeniamin/skills --ref v4.45.12
+codex plugin marketplace add malinskibeniamin/skills --ref v4.45.13
 codex plugin marketplace upgrade skills
 codex plugin add frontend-skills@skills
 ```
@@ -524,6 +524,28 @@ resets on tool calls, so it is not a total retry limit.
 
 Claude receives blocking diagnostics to repair the work; non-blocking notes and
 unresolved failures after the repair attempt remain visible to the user.
+
+`TaskCompleted` refreshes a recorded test failure against current session-owned
+TypeScript files and the selected project runner. A passing or missing result adds
+no test run. Without current ownership, matching files, or a runner, the old marker
+stays unchanged and does not block task completion. This is not passing evidence:
+final Stop verification still applies.
+
+```mermaid
+flowchart LR
+    T[TaskCompleted] --> F{Recorded FAIL?}
+    F -- No --> A[Allow task completion]
+    F -- Yes --> S{Owned TS files and runner?}
+    S -- No --> A
+    S -- Yes --> R[Run current related tests once]
+    R --> E{Exit code zero?}
+    E -- Yes --> P[Record PASS and allow]
+    E -- No --> B[Record FAIL and block with diagnostics]
+```
+
+The [verification-state regressions](scripts/verification-state.test.ts) exercise
+silent failures, failure recovery, stdin session IDs, and worktree isolation through
+the actual hook entrypoints.
 
 ### Configuration
 
