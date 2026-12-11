@@ -6,6 +6,8 @@ set -eo pipefail
 
 # Source hook-lib for session-scoped file tracking
 _shim="$(dirname "$0")/source-hook-lib.sh"; if [ -f "$_shim" ]; then . "$_shim" 2>/dev/null || true; fi
+type hook_adopt_stdin_session &>/dev/null && hook_adopt_stdin_session
+type _hook_assert_bound_worktree &>/dev/null && _hook_assert_bound_worktree
 
 # Session-scoped: only check files this session touched
 if type hook_session_changed_files &>/dev/null; then
@@ -86,9 +88,9 @@ test_output=""
 test_exit=0
 test_output=$(hook_run_related_tests "$repo_root" "$changed_files" 2>&1) || test_exit=$?
 
-if [ $test_exit -ne 0 ] && [ -n "$test_output" ]; then
+if [ "$test_exit" -ne 0 ]; then
   truncated=$(echo "$test_output" | tail -20)
-  hook_stop_finding "$(printf "Related tests fail:\n%s" "$truncated")"
+  hook_stop_finding "$(printf "Related tests fail (exit %s):\n%s" "$test_exit" "${truncated:-No diagnostics were emitted.}")"
   echo "typecheck PASS, tests FAIL" > "$_hook_session_dir/last-stop" 2>/dev/null || true
   hook_stop_save_test_results "FAIL" "$test_output"
 else
