@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.13
+
+- Verify that native Codex skill discovery exposes viewport-audit after installing frontend-skills.
+
 ## 4.45.12
 
 - Sync the released Antigravity harness across all projects of an opted-in T3 provider instance.

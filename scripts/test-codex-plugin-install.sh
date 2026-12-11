@@ -114,6 +114,50 @@ installed_skill_count="$(
 [ "$installed_skill_count" -eq "$expected_skill_count" ] ||
   fail "installed Codex skill count does not match the source"
 
+# A file in the cache is not proof that the native skill picker can discover it.
+HOME="$test_home" CODEX_HOME="$codex_home" python3 - "$codex_bin" "$test_root" "$plugin_id" "$installed_path" <<'PYTHON'
+import json
+import signal
+import subprocess
+import sys
+from pathlib import Path
+
+codex, cwd, plugin_id, installed = sys.argv[1:]
+
+
+def timeout(*_):
+    raise TimeoutError("Codex app server did not return native skill discovery")
+
+
+signal.signal(signal.SIGALRM, timeout)
+signal.alarm(30)
+server = subprocess.Popen([codex, "app-server"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+try:
+    def send(method, **fields):
+        server.stdin.write(json.dumps({"method": method, **fields}) + "\n")
+        server.stdin.flush()
+
+    send("initialize", id=1, params={"clientInfo": {"name": "skills-install-smoke", "version": "1.0"}})
+    for line in server.stdout:
+        message = json.loads(line)
+        if message.get("id") == 1 and "result" in message:
+            send("initialized")
+            send("skills/list", id=2, params={"cwds": [cwd], "forceReload": True})
+        elif message.get("id") in (1, 2):
+            expected = Path(installed) / "codex-skills/viewport-audit/SKILL.md"
+            skills = (skill for group in message.get("result", {}).get("data", []) for skill in group["skills"])
+            if any(skill["name"] == "frontend-skills:viewport-audit" and skill["enabled"]
+                   and skill.get("pluginId") == plugin_id and Path(skill["path"]).resolve() == expected
+                   for skill in skills):
+                break
+            sys.exit("Codex native discovery did not expose the installed viewport-audit skill")
+    else:
+        sys.exit("Codex app server closed before native skill discovery completed")
+finally:
+    server.kill()
+    server.wait()
+PYTHON
+
 # Check upstream bytes and every proxy dependency inside the actual plugin cache.
 [ -x "$installed_path/scripts/harness-lean.sh" ] || fail "Installed Lean provisioner is missing"
 python3 "$installed_path/scripts/vendor-poteto.py" --check-routing
