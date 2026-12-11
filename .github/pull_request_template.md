@@ -1,5 +1,10 @@
 <!-- Use a concise, human-readable PR title. Human-authored title/line preferred;
 agent drafts must be labeled for human editing, never claimed as human-written. -->
+
+<!-- When a deploy preview exists or is expected: lead with the verified Start testing
+here link to the changed screen, a labeled fallback with steps, or the preview status.
+See ../pr/SKILL.md#deploy-previews. -->
+
 <!-- One line: what changes and why. Preserve the author's wording on updates. -->
 
 <!-- UI changes: replace cells with comparable hosted screenshots; otherwise remove.
