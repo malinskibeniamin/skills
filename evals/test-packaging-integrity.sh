@@ -71,16 +71,15 @@ else
 fi
 
 # Ignore examples in fenced and inline code; only prose links resolve in the package.
-_pi_bad=$(python3 - "$REPO_ROOT" <<'PY'
+if ! _pi_bad=$(python3 -B - "$REPO_ROOT" <<'PY'
 import os
 import pathlib
-import re
 import sys
 
 repo = pathlib.Path(sys.argv[1])
+sys.path.insert(0, str(repo / "scripts"))
+from markdown_links import inline_targets
 excluded_dirs = {"node_modules", ".git", ".context", "dist", "deprecated"}
-link_pattern = re.compile(r"(?<!\x60)(\x60+)(?!\x60).*?(?<!\x60)\1(?!\x60)|\]\((?P<target>[^)]+)\)")
-fence_pattern = re.compile(r"^[ \t]{0,3}((?:\x60){3,}|~{3,})")
 bad = []
 
 markdown_paths = []
@@ -93,46 +92,31 @@ for root, dirs, files in os.walk(repo):
     )
 
 for path in markdown_paths:
-    fence = None
-    for line in path.read_text().splitlines():
-        if fence is not None:
-            closing_pattern = re.compile(
-                rf"^[ \t]{{0,3}}{re.escape(fence[0])}{{{fence[1]},}}[ \t]*$"
-            )
-            if closing_pattern.match(line):
-                fence = None
+    for _, target in inline_targets(path.read_text()):
+        if target.startswith(("http", "#", "mailto:", "<")) or target in {"link", "url"}:
             continue
-
-        match = fence_pattern.match(line)
-        if match:
-            marker = match.group(1)
-            fence = (marker[0], len(marker))
+        clean = target.split("#", 1)[0].split(" ", 1)[0]
+        # Pinned upstream example describes a consumer's layout, not a bundled resource.
+        if path == repo / "vendor/mattpocock/upstream/skills/in-progress/setup-ts-deep-modules/SKILL.md" and clean == "./src/packages/README.md":
             continue
-
-        for link in link_pattern.finditer(line):
-            target = link["target"]
-            if target is None or target.startswith(("http", "#", "mailto:", "<")) or target in {"link", "url"}:
+        # These four upstream report-template paths are future consumer captures.
+        if path == repo / "vendor/agent-browser/skill-data/dogfood/templates/dogfood-report-template.md" and clean in {
+            "screenshots/issue-001-step-1.png", "screenshots/issue-001-step-2.png",
+            "screenshots/issue-001-step-3.png", "screenshots/issue-001-result.png",
+        }:
+            continue
+        if (path.parent / clean).exists() or (repo / clean).exists():
+            continue
+        if path.is_relative_to(repo / "docs-site/content") and clean.startswith("/"):
+            if (repo / "docs-site/public" / clean.lstrip("/")).exists():
                 continue
-            clean = target.split("#", 1)[0].split(" ", 1)[0]
-            # Pinned upstream example describes a consumer's layout, not a bundled resource.
-            if path == repo / "vendor/mattpocock/upstream/skills/in-progress/setup-ts-deep-modules/SKILL.md" and clean == "./src/packages/README.md":
-                continue
-            # These four upstream report-template paths are future consumer captures.
-            if path == repo / "vendor/agent-browser/skill-data/dogfood/templates/dogfood-report-template.md" and clean in {
-                "screenshots/issue-001-step-1.png", "screenshots/issue-001-step-2.png",
-                "screenshots/issue-001-step-3.png", "screenshots/issue-001-result.png",
-            }:
-                continue
-            if (path.parent / clean).exists() or (repo / clean).exists():
-                continue
-            if path.is_relative_to(repo / "docs-site/content") and clean.startswith("/"):
-                if (repo / "docs-site/public" / clean.lstrip("/")).exists():
-                    continue
-            bad.append(f" {path}->{clean}")
+        bad.append(f" {path}->{clean}")
 
 print("".join(bad))
 PY
-)
+); then
+  _pi_bad=" unable to inspect packaged Markdown"
+fi
 
 if [ -n "$_pi_bad" ]; then
   echo "  FAIL  dangling markdown links:$_pi_bad"

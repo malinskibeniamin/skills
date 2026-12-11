@@ -1,7 +1,7 @@
 # Emil Kowalski skills: selection and provenance
 
 Maintain nine focused web skills from [emilkowalski/skills](https://github.com/emilkowalski/skills),
-reviewed at [`f2a50de0df80919bea4a498af1c7d2b38bce5ebf`](https://github.com/emilkowalski/skills/tree/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills).
+reviewed at [`17a34418ac3085aa806f09be5669100ad13117a5`](https://github.com/emilkowalski/skills/tree/17a34418ac3085aa806f09be5669100ad13117a5/skills).
 They fill motion subtraction, auditing, implementation, frame diagnosis, terminology,
 mobile-platform, data-stress, toast-library, and direct-manipulation gaps. Consolidate overlapping motion workflows;
 preserve existing design/prototype owners. Upstream defaults need adaptation to
@@ -35,10 +35,12 @@ Rows refer to `skills/<name>/SKILL.md` at the snapshot revision above, unless a 
 
 | Upstream skill | Decision | Reason/local owner |
 |---|---|---|
+| [`ask-emil`](../vendor/emil/skills/ask-emil/SKILL.md) | Consolidate | [Ask Ben](../ask-ben/SKILL.md) and [change evidence](change-evidence.md) select local design owners; no second assistant router |
 | [`gestures`](https://aiforui.dev/skills/gestures) | Add | Direct tracking, rubber banding, signed release velocity, momentum, snap points and catch/cancel behavior |
 | [`choreograph`](https://aiforui.dev/skills/choreograph) | Consolidate | Multi-element timing lives in `animate/REFERENCE.md`; no separate choreography router |
 | [`animate`](https://aiforui.dev/skills/animate) | Add | Purpose-first implementation; also owns scoped motion review, audit, and opportunities |
-| [`interrupt-ui`](https://github.com/emilkowalski/skills/blob/fba220cc17cf5699e925e6b7eac006c36eed0d00/skills/interrupt-ui/SKILL.md) | Consolidate | [Mid-flight reproduction and replay](../animate/REFERENCE.md#interruption) extend `animate`; `gestures` still owns drag/re-grab physics |
+| [`fix-layout-shift`](../vendor/emil/skills/fix-layout-shift/SKILL.md) | Consolidate | [Cold load and interaction replay](AGENT-BROWSER.md#layout-shift-replay) reuse the existing verifier and pinned cause catalog |
+| [`interrupt-ui`](../vendor/emil/skills/interrupt-ui/SKILL.md) | Consolidate | [Mid-flight reproduction and replay](../animate/REFERENCE.md#interruption) extend `animate`; `gestures` still owns drag/re-grab physics |
 | [`animation-performance`](https://aiforui.dev/skills/animation-performance) | Add | Frame-driver/rendering diagnosis is narrower than general `ux-performance` |
 | [`animation-vocabulary`](https://aiforui.dev/skills/animation-vocabulary) | Add | Reverse lookup of motion terms; answer-only, no implementation |
 | [`mobile-native`](https://aiforui.dev/skills/mobile-native) | Add | Mobile **web** viewport/touch/keyboard/PWA behavior, not native development |
@@ -82,9 +84,8 @@ review-only requests stay read-only and publication retains its original scope.
   front door. Upstream `choreograph` and its recipes add Together/Overlap/Sequence/Carry
   relationships, bounded timelines and cancellation-safe sequencing here rather than
   another command. Exact timing/curve candidates retained without turning every upstream
-  preference into a blocking rule. The separately pinned `interrupt-ui` guidance adds
-  a reversal replay and stale-exit checks without copying upstream instructions,
-  refreshing the vendor snapshot, or changing modal/focus ownership.
+  preference into a blocking rule. The vendored `interrupt-ui` guidance informs
+  reversal replay and stale-exit checks without changing modal/focus ownership.
 - `animation-performance/SKILL.md`: upstream same-name entrypoint, with measured
   diagnosis and browser/version-dependent acceleration instead of blanket GPU claims.
 - `animation-vocabulary/SKILL.md` and `GLOSSARY.md`: upstream same-name entrypoint;
@@ -152,8 +153,9 @@ Keep the existing front doors and load only the capability the task needs:
   mobile guidance owns browser friction, Sonner owns its driver, and `animate` owns choreography.
 - [UI prototypes](../prototype/UI.md#2-generate-radically-different-variants) load
   motion, data-stress or mobile guidance only when it helps answer the prototype question.
-- [UX profiling](../ux-performance/OPTIMIZATION.md#reduce-react-and-main-thread-work)
-  uses `animation-performance` for measured frame problems, retaining its journey metric.
+- [Layout-shift replay](AGENT-BROWSER.md#layout-shift-replay) uses Emil's cause
+  catalog for unexpected geometry; frame drops go to
+  [animation performance](../animation-performance/SKILL.md).
 
 These handoffs do not install Emil's whole stack, replace existing components or grant
 editing/delivery permission. The adapted skills remain the source of craft guidance;
@@ -165,12 +167,8 @@ The complete upstream `skills/` tree, README, cheatsheets and MIT license are re
 byte-exact in [`vendor/emil`](../vendor/emil), including deferred and consolidated
 skills as reference material, not registered commands.
 [`vendor/emil.lock.json`](../vendor/emil.lock.json) records the immutable revision and
-SHA-256/mode of every file. Compared with the previous `715c180` pin, this refresh retains
-all 19 upstream skills, including `learn-taste`, and the November 13 API/cross-skill fixes.
-The inventory grows from 31 to 32 files; the MIT license is unchanged. Local owners adopt
-timing exceptions, hidden-state safeguards, reserved-domain fixtures, clearer terminology
-and invalid-variant fallback. Existing token, compositor, gesture, reduced-motion and
-audit safeguards already cover the other applicable corrections. Sonner APIs still come
+SHA-256/mode of every file. The selection above accounts for the current source
+inventory; only the local owners register as skills. Sonner APIs still come
 from installed types/current docs, not the snapshot's prop table. Keep native/fixed-stack
 skills deferred and all nine registrations intact; `learn-taste` retains its existing owner.
 Instruction checks do not prove rendered behavior, frame rate or perceived feel.
@@ -206,4 +204,4 @@ bun run type:check
 ```
 
 Each adapted skill includes the upstream MIT license, copyright 2026 Emil Kowalski,
-from [LICENSE at the reviewed revision](https://github.com/emilkowalski/skills/blob/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/LICENSE).
+from [LICENSE at the reviewed revision](https://github.com/emilkowalski/skills/blob/17a34418ac3085aa806f09be5669100ad13117a5/LICENSE).

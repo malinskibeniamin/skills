@@ -87,7 +87,7 @@ See the [mod README](plugins/frontend-skills-mods/README.md) for verification an
 brew upgrade --cask codex
 codex features enable plugins
 codex features enable hooks
-codex plugin marketplace add malinskibeniamin/skills --ref v4.45.12
+codex plugin marketplace add malinskibeniamin/skills --ref v4.45.13
 codex plugin marketplace upgrade skills
 codex plugin add frontend-skills@skills
 ```
@@ -374,11 +374,12 @@ Delivery ownership: [diagram](docs/architecture/author-delivery.png) and
 
 ### tstack skills
 
-All nine [tstack](https://github.com/t3dotgg/tstack) skills ship as a
-[pinned, MIT-licensed snapshot](vendor/tstack-NOTICE.md). Eight new entrypoints
+All ten [tstack](https://github.com/t3dotgg/tstack) skills ship as a
+[pinned, MIT-licensed snapshot](vendor/tstack-NOTICE.md). Nine entrypoints
 compose existing owners: `/full-stop`, `/file-pr`, `/babysit-pr`, `/takeover`,
-`/modernize`, `/council`, `/sol-loop` and `/leaving-pr-comments`. `/full-send`
-keeps its existing owner. Publication, monitoring, watchdog takeover and feedback
+`/modernize`, `/council`, `/sol-loop`, `/leaving-pr-comments`, and read-only
+`/catch-up`. `/full-send` keeps its existing owner. Publication, monitoring,
+watchdog takeover and feedback
 load the matching guidance automatically, not a second workflow stack.
 
 [Host compatibility](shared/TSTACK.md) preserves requested drafts, narrower
@@ -650,13 +651,13 @@ agent-evals/capability-probes/run.sh --dry
 
 **Automatic refresh:** [Daily priority skill updates](shared/priority-skill-updates.md) fetch pstack, Matt Pocock, T3 Code, tstack and Emil into one guarded draft PR. Local owners stay intact; compatibility blockers remain visible and nothing auto-merges.
 
-The complete [mattpocock/skills](https://github.com/mattpocock/skills) suite is vendored locally: **43 skills** (40 at the main pin and three retained supplements), including engineering, productivity, misc and in-progress skills, plus every skill-local reference, helper and asset. The source snapshot is pinned to [upstream `fe3b143d`](https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643) in [the inventory lock](vendor/mattpocock.lock.json), with SHA-256 digests, executable modes and the upstream MIT license. [Reviewed import-time helper patches](vendor/mattpocock-NOTICE.md#reviewed-helper-patches) isolate voice calibration, reject failed speech takes and refresh custom HTML assets; the lock retains both upstream and patched digests. Nothing needs installing from the upstream repository. The upstream-removed `/animatic` and `/setup-animatic` remain pinned supplements for their existing local owners; its runtime tooling is installed only during a separately authorized setup/build.
+The complete [mattpocock/skills](https://github.com/mattpocock/skills) suite is vendored locally: **43 skills** (40 at the main pin and three retained supplements), including engineering, productivity, misc and in-progress skills, plus every skill-local reference, helper and asset. The source snapshot is pinned to [upstream `de544d8d`](https://github.com/mattpocock/skills/tree/de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e) in [the inventory lock](vendor/mattpocock.lock.json), with SHA-256 digests, executable modes and the upstream MIT license. [Reviewed import-time helper patches](vendor/mattpocock-NOTICE.md#reviewed-helper-patches) isolate voice calibration, reject failed speech takes and refresh custom HTML assets; the lock retains both upstream and patched digests. Nothing needs installing from the upstream repository. The upstream-removed `/animatic` and `/setup-animatic` remain pinned supplements for their existing local owners; its runtime tooling is installed only during a separately authorized setup/build.
 
 Every source skill is available through an explicit-only `/matt-<upstream-name>` adapter, including previously omitted experiments and misc tools. Existing unprefixed skills keep their local workflow owners and invocation policies; `pr` remains registered, with its full source and Dex Horthy's `show-me` credits included. Existing skills are reconciled with the refresh rather than overwritten. [Host compatibility](shared/MATT-POCOCK.md) preserves toolchains, delivery endpoints and explicit authorization; vendoring starts no agents, hooks or schedules. `/resolving-merge-conflicts` remains retired.
 
 `/animatic` produces narrated still-frame MP4s from a topic or PR; `/setup-animatic` chooses and tests its voice, renderer, style and stitcher. These remain upstream experiments. [Local video boundaries](animatic/SKILL.md) keep uploads explicit, dependency caches scoped, and secret values out of config; [setup](setup-animatic/SKILL.md) saves tested per-repo choices. This import does not configure the machine or automatically add videos to PRs.
 
-`/constrain` deliberately narrows one tool's API and import edges through user-confirmed allowlists and a shrinking violation baseline. It is explicit-only, with `/matt-constrain` routed to the same [host owner](constrain/SKILL.md). The [draft supplement](vendor/mattpocock-NOTICE.md#constrain-draft-supplement), pinned at `f4413d9e`, preserves the animatic draft and applies no default bans, hooks or dependencies. `/ask-ben`, `/retro` and agent-writing guidance recommend it when appropriate; they do not invoke it automatically.
+`/constrain` deliberately narrows one tool's API and import edges through user-confirmed allowlists and a shrinking violation baseline. It is explicit-only, with `/matt-constrain` routed to the same [host owner](constrain/SKILL.md). The [draft supplement](vendor/mattpocock-NOTICE.md#retained-supplements), pinned at `31964faf`, retains the upstream checker reference and applies no default bans, hooks or dependencies. `/ask-ben`, `/retro` and agent-writing guidance recommend it when appropriate; they do not invoke it automatically.
 
 Verify with `python3 scripts/vendor-mattpocock.py --check`. Refresh all skills with `python3 scripts/vendor-mattpocock.py --source /path/to/skills --revision <full-reviewed-sha>`, reconcile the affected local owners, then run `bash scripts/generate-skill-catalog.sh` and `bash evals/run.sh matt-refresh`. [Provenance, reconciliation and the full refresh procedure](vendor/mattpocock-NOTICE.md) distinguish the complete snapshot from local adaptations and the merged in-progress software-factory source.
 
@@ -715,7 +716,7 @@ host adapter is registered; no browser, runtime dependency or connector is insta
 
 `/cli-for-agents` adds Cursor's guidance for non-interactive, composable CLIs through a host-safe adapter. [Pinned sources, licenses, selection, and refresh](shared/CURSOR-SKILLS-CREDITS.md) cover the Cursor recheck; provider-specific integrations and duplicate workflows remain unregistered.
 
-The **complete [Poteto/pstack](https://github.com/cursor/plugins/tree/main/pstack) stack** is vendored: all **62 skills** from pstack **0.15.50**, including the 3 Benny skills, plus mode playbooks, references, agents, scripts, templates, guide assets, and the MIT license. The byte-exact source is pinned to [`ee0b0d82edfc0b352f78943a4703b7866d0f98e6`](https://github.com/cursor/plugins/tree/ee0b0d82edfc0b352f78943a4703b7866d0f98e6/pstack) in [`vendor/pstack.lock.json`](vendor/pstack.lock.json).
+The **complete [Poteto/pstack](https://github.com/cursor/plugins/tree/main/pstack) stack** is vendored: all **63 skills** from pstack **0.15.51**, including the 3 Benny skills, plus mode playbooks, references, agents, scripts, templates, guide assets, and the MIT license. The byte-exact source is pinned to [`d618077ddf2fa8e8f35e0616b18c8692677a4efb`](https://github.com/cursor/plugins/tree/d618077ddf2fa8e8f35e0616b18c8692677a4efb/pstack) in [`vendor/pstack.lock.json`](vendor/pstack.lock.json).
 
 Use `/poteto-in-your-own-words` to hear the agent's understanding of your goal and problem before work starts. Use `/poteto-reframe` to learn the terms experts use for your problem and get a rewritten description backed by real examples. Both are explicit-only in Claude Code and Codex.
 
@@ -781,7 +782,7 @@ local adaptations, and the MIT notice live in
 
 All **18 skills from T3 Code's reviewed checkout** ship as local adapters with
 unchanged upstream instructions, references, helpers and MIT licenses. The source
-is pinned at [`e0661db`](https://github.com/pingdotgg/t3code/tree/e0661db2c851d1c8c2f126d37c40dc3e665e5ec6)
+is pinned at [`cfd39ab`](https://github.com/pingdotgg/t3code/tree/cfd39ab7a62cbb4fac6a7daa531af73b0b6a5030)
 in [the snapshot lock](vendor/t3code-skills.lock.json).
 
 - CI and imports: `/ci-maintenance`, `/vendored-assets`.

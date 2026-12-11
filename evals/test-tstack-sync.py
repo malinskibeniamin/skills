@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/vendor-tstack.py"
 NAMES = {"full-send", "full-stop", "council", "sol-loop", "file-pr", "takeover",
-         "babysit-pr", "modernize", "leaving-pr-comments"}
+         "babysit-pr", "modernize", "leaving-pr-comments", "catch-up"}
 
 
 class TstackSyncTest(unittest.TestCase):
@@ -78,7 +78,7 @@ class TstackSyncTest(unittest.TestCase):
         manifest = json.loads((self.repo / ".claude-plugin/plugin.json").read_text())["skills"]
         self.assertEqual(set(manifest), {"./full-send/", "./tdd/"} |
                          {f"./tstack-skills/{name}/" for name in NAMES - {"full-send"}})
-        self.assertEqual(len(manifest), 10)
+        self.assertEqual(len(manifest), len(NAMES) + 1)
         self.assertEqual({p.name for p in (self.repo / "tstack-skills").iterdir()}, NAMES - {"full-send"})
         helper = self.repo / "vendor/tstack/skills/babysit-pr/scripts/pr-wait"
         self.assertEqual(subprocess.check_output([str(helper)], text=True), "fixture-event\n")

@@ -33,6 +33,8 @@ do not treat the tree as permission to install tooling or rewrite product code.
 
 4. Present these candidates to the user, in order of severity.
 
+For accumulated agent prose, [classify claims](../shared/POTETO-NATIVE.md#harness-improvement)
+and recommend `/poteto-no-prose` when a scoped audit would help. Do not rewrite policy during the retro.
 For repeated API misuse or import-edge violations, recommend `/constrain` as a
 candidate for a confirmed allowlist and shrinking baseline. Keep the retrospective
 read-only; only the human invokes this skill, and its fence needs confirmation.

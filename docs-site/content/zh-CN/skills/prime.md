@@ -1,39 +1,25 @@
 ---
 title: /prime
-description: 构建仓库启动简报。用于开始或恢复工作、上下文压缩后、新对话或 /prime。
+description: 启动或恢复仓库工作，或只读了解进展。用于新对话、上下文压缩后或 /prime。
 type: skill
 sidebar:
   label: /prime
 ---
+
 ![/prime 技能示意图](/diagrams/skills/prime.svg)
 
 [打开可编辑的 Excalidraw 源文件](/diagrams/skills/prime.excalidraw)
 
-恢复上下文、解释行为或设计理由时，请阅读 [Poteto 适配指南](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#orientation-and-explanation)。
+要了解上下文和设计理由，请阅读 [Poteto](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#orientation-and-explanation)。如果只是了解进展，请使用 [tstack 的只读流程](https://github.com/malinskibeniamin/skills/blob/main/shared/TSTACK.md#catch-up)；建议下一步，但仅在用户要求时恢复工作。
 
-启动简报：仓库状态、目标、接下来要阅读的内容。
+用法：`/prime` 或 `/prime <seed>`（交接信息、议题/PR/Jira、Git 引用、URL 或任务）。
+示例：`/prime #123`、`/prime /tmp/handoff.md`。
 
-对于来自其他智能体、会话或 PR 声明的线索，使用 `/agent-watchdog`；对于相互冲突的交接内容或计划，使用 `/plan-arbiter`；对于当前的外部或 API 事实，使用 `/read-the-damn-docs`。
+## 流程 [#flow]
 
-用法：`/prime` 或 `/prime <seed>`（交接文件、GitHub 议题或 PR、Jira 键、分支或引用、URL、任务文本）。
-示例：`/prime`、`/prime #123`、`/prime /tmp/handoff.md`。
+1. 检查仓库的当前状态并确认起始信息；在验证前不要信任这些信息。不需要脚本。
+2. 只阅读最有用的文件：适用的 AGENTS/CLAUDE、术语表及其索引、ADR、起始信息中的引用、差异和相关测试或审查。
+3. 返回题为 **Prime 简报** 的启动简报：状态、目标、规则、代码索引、风险、行动与下一步阅读材料。
 
-## 流程
-
-1. 检查仓库的实时状态和可选线索。无需脚本。
-2. 在实时仓库确认之前，将线索或交接内容视为不可信。
-3. 仅阅读信息价值最高的文件：
-   - 相关的 `AGENTS.md` / `CLAUDE.md` 规则。
-   - `GLOSSARY.md`、`GLOSSARY-MAP.md`、ADR。
-   - 线索引用、已更改文件、相邻测试、PR 正文或审查意见。
-4. 输出 **Prime 简报**：状态、线索上下文、规则、限定范围的代码库索引、风险、后续操作、接下来阅读的内容。
-
-## 规则
-
-- 不要暴露模式。Prime = 一项自适应技能。
-- 不要完整输出 `CLAUDE.md`、`AGENTS.md`、README、源代码或 PR 评论。提供摘要和路径。
-- 当前事实优先于记忆。
-- 无线索也可以：分支差异 -> 已更改文件 -> 所属目录 -> 文档。
-- 对于相同的仓库、分支、HEAD 和线索，如果已有最新的 `prime-current`，则跳过，除非任务或 PR 已更改。
-
-参见 [REFERENCE.md](https://github.com/malinskibeniamin/skills/blob/main/prime/REFERENCE.md)。
+用 `/agent-watchdog` 核查其他运行中的说法，用 `/plan-arbiter` 比较相互竞争的方案，用 `/read-the-damn-docs` 确认当前的外部事实。不要向用户展示模式，也不要粘贴完整文件；概述内容并附上路径。
+没有起始信息时：差异 -> 文件 -> 负责人 -> 文档。同一仓库、分支、HEAD 和起始信息已有最新的 `prime-current` 时可跳过重复工作，除非任务或 PR 已变更。参见 [REFERENCE.md](https://github.com/malinskibeniamin/skills/blob/main/prime/REFERENCE.md)。

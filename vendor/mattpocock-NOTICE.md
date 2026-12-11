@@ -1,7 +1,7 @@
 # Matt Pocock skills
 
 Source: [mattpocock/skills](https://github.com/mattpocock/skills), reviewed at
-[`fe3b143d813e0d9f0b22531e4e4c5f239745d643`](https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643)
+[`de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e`](https://github.com/mattpocock/skills/tree/de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e)
 on upstream main.
 
 All **40 skills** under `skills/` at that base, plus three retained supplements
@@ -32,7 +32,7 @@ These two pins preserve compatibility; they are not claimed as current upstream 
 
 The complete `skills/in-progress/constrain/` directory (entrypoint and OpenAI
 invocation metadata) is pinned byte-exact to
-[`f4413d9e642c3c1e274afdfad5d990ccf5552d10`](https://github.com/mattpocock/skills/tree/f4413d9e642c3c1e274afdfad5d990ccf5552d10/skills/in-progress/constrain)
+[`31964fafe0b281b2cd581c0da49ea221d75c36de`](https://github.com/mattpocock/skills/tree/31964fafe0b281b2cd581c0da49ea221d75c36de/skills/in-progress/constrain)
 from Matt's draft [PR #1441](https://github.com/mattpocock/skills/pull/1441).
 Its license is byte-identical to the retained MIT license. The lock's `supplements`
 records each independent source revision, directory and license digest.
@@ -79,7 +79,7 @@ inputs. Fetch into a temporary source checkout without changing the host's remot
 source_dir=$(mktemp -d)
 git clone https://github.com/mattpocock/skills.git "$source_dir/upstream"
 git -C "$source_dir/upstream" fetch origin \
-  f4413d9e642c3c1e274afdfad5d990ccf5552d10 \
+  31964fafe0b281b2cd581c0da49ea221d75c36de \
   71009050da79506823464512ee76d71bbc014ce1
 git -C "$source_dir/upstream" rev-parse HEAD # review this immutable revision before importing
 python3 scripts/vendor-mattpocock.py --source "$source_dir/upstream" --revision <full-reviewed-sha>
@@ -106,8 +106,8 @@ To reproduce the explicit supplement list, keeping the base above:
 
 ```bash
 python3 scripts/vendor-mattpocock.py --source "$source_dir/upstream" \
-  --revision fe3b143d813e0d9f0b22531e4e4c5f239745d643 \
-  --supplement f4413d9e642c3c1e274afdfad5d990ccf5552d10:skills/in-progress/constrain \
+  --revision de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e \
+  --supplement 31964fafe0b281b2cd581c0da49ea221d75c36de:skills/in-progress/constrain \
   --supplement 71009050da79506823464512ee76d71bbc014ce1:skills/in-progress/animatic \
   --supplement 71009050da79506823464512ee76d71bbc014ce1:skills/in-progress/setup-animatic
 ```
