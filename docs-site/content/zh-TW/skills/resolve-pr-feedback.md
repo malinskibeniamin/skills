@@ -1,5 +1,5 @@
 ---
-description: 用於處理 PR 評論、變更請求、回覆和執行緒關閉。
+description: 用於處理 PR 回饋並關閉討論串。
 related:
   - /skills/development-lifecycle
   - /skills/tdd
@@ -93,4 +93,5 @@ bash scripts/pr-unresolved-count.sh --verbose
 
 ## 自動喚醒 [#automatic-wake-up]
 
-遵循[自動維護](https://github.com/malinskibeniamin/skills/blob/main/shared/delivery-workflow.md#automatic-pr-maintenance)；[本機設定](https://github.com/malinskibeniamin/skills/blob/main/resolve-pr-feedback/AUTO-REVIEW.md)仍須主動啟用。保留草稿狀態；絕不自動合併。
+PR／草稿的接續工作載入[核准循環](https://github.com/malinskibeniamin/skills/blob/main/pr-approval-loop/SKILL.md)。
+[本機設定](https://github.com/malinskibeniamin/skills/blob/main/resolve-pr-feedback/AUTO-REVIEW.md)仍須主動啟用。保留草稿狀態；絕不自動合併。

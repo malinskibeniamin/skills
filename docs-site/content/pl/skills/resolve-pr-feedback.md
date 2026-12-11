@@ -1,7 +1,5 @@
 ---
-description: >-
-  Używaj do rozwiązywania komentarzy PR, żądanych zmian, odpowiedzi i zamykania
-  wątków.
+description: Rozwiązuj uwagi do PR-a i zamykaj wątki.
 related:
   - /skills/development-lifecycle
   - /skills/tdd
@@ -108,6 +106,6 @@ Stosuj [limit napraw tego samego błędu](https://github.com/malinskibeniamin/sk
   zamiast publikować je ponownie.
 
 ## Automatyczne wznowienie [#automatic-wake-up]
-Stosuj [automatyczne utrzymanie](https://github.com/malinskibeniamin/skills/blob/main/shared/delivery-workflow.md#automatic-pr-maintenance);
-[lokalna konfiguracja](https://github.com/malinskibeniamin/skills/blob/main/resolve-pr-feedback/AUTO-REVIEW.md) wymaga jawnego włączenia.
-Zachowaj stan szkicu; nigdy nie scalaj automatycznie.
+
+Kontynuacje PR-a/szkicu wczytują [pętlę zatwierdzania](https://github.com/malinskibeniamin/skills/blob/main/pr-approval-loop/SKILL.md).
+[Lokalna konfiguracja](https://github.com/malinskibeniamin/skills/blob/main/resolve-pr-feedback/AUTO-REVIEW.md) pozostaje opcjonalna. Zachowaj stan szkicu; nigdy nie scalaj automatycznie.

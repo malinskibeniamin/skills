@@ -398,6 +398,10 @@
     "0002-failed-speech-and-linked-assets.patch": {
       "sha256": "22ba04e0699e93b44bfca83eb3b847202ee3f1cb78df232b308c3b0734ae3933",
       "mode": 420
+    },
+    "0003-closed-stdin-retry.patch": {
+      "sha256": "f6cd7fd1069845aeb17d5dfafd8909ffc79ae567dcacfb574b7d256d659c1517",
+      "mode": 420
     }
   },
   "upstream_files": {
@@ -1308,7 +1312,7 @@
       "mode": 420
     },
     "skills/in-progress/animatic/scripts/animatic.mjs": {
-      "sha256": "29d5baec7f60ccd87dd9ccf1e3b489374a5a03aec4a04dec7d24d9db9c34bcfc",
+      "sha256": "7387dd36ea377065c04bbd0c12146d9158a8c6cf36c155283891a075fe04b748",
       "mode": 420
     },
     "skills/in-progress/animatic/scripts/frames.mjs": {

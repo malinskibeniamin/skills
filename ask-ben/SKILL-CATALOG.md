@@ -193,6 +193,7 @@
 | `/poteto-typescript-best-practices` | Poteto: Apply TypeScript type-system discipline. |
 | `/poteto-unslop` | Poteto: Remove AI writing patterns while preserving meaning. |
 | `/poteto-why` | Poteto: Research design rationale from cited evidence. |
+| `/pr-approval-loop` | Obtain PR approval and finish feedback, CI, and base upkeep. |
 | `/pr-shepherd` | Resume changed PRs and shepherd current workspace repairs. |
 | `/pr` | Write a PR body that is fast to review. |
 | `/prime` | Build a concise repository startup brief. |

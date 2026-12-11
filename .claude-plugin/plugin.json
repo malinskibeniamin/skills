@@ -1,7 +1,7 @@
 {
   "name": "frontend-skills",
   "description": "React/TypeScript + Go enforcement harness. Hooks enforce accessibility, React/TypeScript correctness, styling, env/data rules, warning-free tests and CI, PR feedback completeness, worktree safety, and lockfile parity. Skills cover planning, TDD, review, dependency upgrades, resilience, PR reviewability, visual planning, status summaries, CI-green shipping, and handoff. Includes Builder.io and Cursor Team Kit workflows. POSIX-friendly.",
-  "version": "4.45.12",
+  "version": "4.45.13",
   "author": {
     "name": "Beniamin Malinski"
   },
@@ -89,6 +89,7 @@
     "./plow-ahead/",
     "./postgresql/",
     "./pr/",
+    "./pr-approval-loop/",
     "./pr-shepherd/",
     "./prime/",
     "./product/",
@@ -385,7 +386,8 @@
     "4.45.9": "Support Antigravity ACP and IDE hooks with Gemini 4 guidance and safe workspace bundle updates.",
     "4.45.10": "Add the opt-in viewport audit with annotated before-and-after evidence for Claude and Codex.",
     "4.45.11": "Add lintmax with strict rule ownership, package-update coverage sweeps, and review-feedback automation.",
-    "4.45.12": "Sync the released Antigravity harness across all projects of an opted-in T3 provider instance."
+    "4.45.12": "Sync the released Antigravity harness across all projects of an opted-in T3 provider instance.",
+    "4.45.13": "Require final-head PR approval through a shared draft-safe review loop, preserve human queue decisions, and wake the owner on empty review decisions and CI completion."
   },
   "outputStyles": "./output-styles/"
 }

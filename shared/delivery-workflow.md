@@ -25,8 +25,8 @@ Explicit local, commit-only, push-only, no-monitoring and publication-only stops
 | Local | Requested changes and local verification |
 | Commit | Verified scope committed, no push |
 | Push / ordinary implementation | Verified scope committed and remote HEAD matches |
-| PR / draft PR | Published in requested draft state; current repairs verified/pushed, review evidence current; continue authorized maintenance or report exact blocker |
-| Ship / `/go` / full stop / `--no-merge` | Maintained PR with current verification/check/feedback evidence; no merge |
+| PR / draft PR | Actual approval on final pushed HEAD, existing feedback addressed, CI passing and current base integrated; hand off in requested draft state, or continue authorized maintenance/report exact blocker |
+| Ship / `/go` / full stop / `--no-merge` | Same approval/feedback/CI/base checkpoint with current product verification; human owns queue/merge |
 | Explicit merge / full send | Policy-compliant hosted merge confirmed, or exact current blocker reported; use authorized host wakes for pending checks/reviews |
 
 Earlier narrower stops win. A request to discuss a command is not an invocation. Bare
@@ -112,6 +112,11 @@ narrow. Push every local CI fix or rebase after verification; include review rep
 
 ## Automatic PR maintenance
 
+For owned PR/draft delivery, load [PR approval loop](../pr-approval-loop/SKILL.md)
+separately. It owns reviewer discovery, deduplicated Claude review requests and the actual
+approval stop criterion; this section owns repairs and continuation. A zero-finding comment
+is not approval. Preserve narrower endpoints and setup/host authorization boundaries.
+
 For every owned PR, including drafts, run this loop without another human trigger:
 
 1. Re-read PR ownership, head/base, all current check results, paginated review threads,
@@ -140,6 +145,8 @@ For every owned PR, including drafts, run this loop without another human trigge
 6. Re-read the published head/base, checks and feedback after each material change.
    Refresh the PR body and checkpoint with current evidence. A new event resumes this
    same owner and PR, not a new branch, session or approval request.
+   Run the approval loop's delivery checkpoint before handoff. Approval ends solicitation
+   only for that candidate; finish all existing feedback and reapprove any changed HEAD.
 
 Choose exactly one continuation transport, obeying the current host's permissions:
 
@@ -156,7 +163,8 @@ Choose exactly one continuation transport, obeying the current host's permission
   or silently return ordinary repair coordination to the person.
 
 A clean snapshot proves only that candidate's observed state. Keep late-event maintenance
-with the owner until the requested stop, closed/merged PR or genuine blocker; unregister
+with the owner until the approval/feedback/CI/base endpoint, another requested stop,
+closed/merged PR or genuine blocker; unregister
 on terminal handoff as required by the host. Never merge or deploy without explicit scope.
 
 ## Authorized merge and receipt

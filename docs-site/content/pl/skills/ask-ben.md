@@ -218,6 +218,7 @@ Aby celowo zawęzić dostępne API lub graf importów, poleć `/constrain`; uruc
 | `/poteto-typescript-best-practices` | Poteto: Stosuj zasady systemu typów TypeScript. |
 | `/poteto-unslop` | Poteto: Usuń schematy pisania typowe dla AI, zachowując znaczenie. |
 | `/poteto-why` | Poteto: Badaj uzasadnienie projektu na podstawie cytowanych źródeł. |
+| `/pr-approval-loop` | Uzyskanie zatwierdzenia PR-a oraz dokończenie obsługi uwag, CI i aktualizacji bazy. |
 | `/pr-shepherd` | Wznawianie zmienionych PR-ów i doprowadzanie bieżących poprawek obszaru roboczego do końca. |
 | `/pr` | Pisanie opisu PR, który szybko się przegląda. |
 | `/prime` | Tworzenie zwięzłego wprowadzenia do repozytorium. |

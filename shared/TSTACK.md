@@ -73,6 +73,9 @@ human endorsement, reviewer results or model identities.
 
 ## babysit-pr
 
+For an owned PR/draft delivery continuation, load [PR approval loop](../pr-approval-loop/SKILL.md)
+before terminal handoff. Monitoring-only requests retain their read-only scope and explicit stop.
+
 Handle current checks and findings first through
 [feedback freshness](../resolve-pr-feedback/REFERENCE.md#coverage-and-evidence-freshness).
 It overrides upstream's latest-push-only comment filter: unresolved older findings
@@ -257,3 +260,6 @@ No second attribution/footer. Scrub secrets, preview Markdown, verify the posted
 URL, then resolve the thread only after success. Posting still requires intent.
 Preserve verbatim-post exceptions. Triage-owned comments retain their existing
 [triage disclosure](../triage/SKILL.md#comment-invariant), not two prefixes.
+For a machine-parsed review request, put the configured command on the first line,
+then the single attribution note below it. Code Review requires `@claude review` at
+the start of the comment; an attribution prefix would prevent that trigger.
