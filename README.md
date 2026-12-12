@@ -524,14 +524,15 @@ resets on tool calls, so it is not a total retry limit.
 
 ### Test results at task completion
 
-Stop records the test command’s exit status, even when it prints nothing.
+Stop treats a nonzero test exit as a failure, even with no output.
 A type error outside the session or in the starting baseline does not skip
 tests. If no test command applies, Stop reports `SKIP` and keeps the previous
 result. A configured runner that cannot be found is a failure, not a skip.
 
 `TaskCompleted` rechecks only a previous failure. It uses the same project
-runner as Stop, including the Bun fallback for edited or adjacent tests. A Bun project’s
-`test` script can run its whole suite. No task-level check replaces final Stop.
+runner as Stop, including the Bun fallback for edited or adjacent tests.
+In Bun projects, the `test` script can run the full suite. The final Stop
+check still runs.
 
 ```mermaid
 flowchart TD
