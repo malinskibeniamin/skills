@@ -87,7 +87,7 @@ See the [mod README](plugins/frontend-skills-mods/README.md) for verification an
 brew upgrade --cask codex
 codex features enable plugins
 codex features enable hooks
-codex plugin marketplace add malinskibeniamin/skills --ref v4.45.13
+codex plugin marketplace add malinskibeniamin/skills --ref v4.45.14
 codex plugin marketplace upgrade skills
 codex plugin add frontend-skills@skills
 ```
@@ -509,7 +509,7 @@ Three layers automation run without manual invocation:
 
 **Layer 2 -- Pattern Enforcement** (every Edit/Write, ~293ms): PostToolUse hooks catch violations real-time. Claude see error, fix, hook re-check -- cycle repeat until clean. Plus file-aware guidance: write test file -> async leak tips, write component -> accessibility checklist.
 
-**Layer 3 -- Quality Gate** (when Claude finishes, <10s): Stop hooks verify local quality,
+**Layer 3 -- Quality Gate** (when Claude finishes): Stop hooks verify local quality,
 reject silent completion once, and enforce only the requested endpoint. Local implementation
 never auto-commits or opens a PR.
 
@@ -522,8 +522,31 @@ resets on tool calls, so it is not a total retry limit.
 
 **Auto-loading skills**: Skills with `paths:` frontmatter auto-load when Claude work on matching files. Write test -> TDD patterns load. Edit route -> TanStack Router patterns load. No `/skill-name` invocation needed.
 
-Claude receives blocking diagnostics to repair the work; non-blocking notes and
-unresolved failures after the repair attempt remain visible to the user.
+### Test results at task completion
+
+Stop records the test command’s exit status, even when it prints nothing.
+A type error outside the session or in the starting baseline does not skip
+tests. If no test command applies, Stop reports `SKIP` and keeps the previous
+result. A configured runner that cannot be found is a failure, not a skip.
+
+`TaskCompleted` rechecks only a previous failure. It uses the same project
+runner as Stop, including the Bun fallback for edited or adjacent tests. A Bun project’s
+`test` script can run its whole suite. No task-level check replaces final Stop.
+
+```mermaid
+flowchart TD
+    T{Recorded test failure?} -- No --> A[Allow without running tests]
+    T -- Yes --> S{Session TypeScript changes and a test command?}
+    S -- No --> A
+    S -- Yes --> R[Run tests once]
+    R -- Exit 0 --> P[Record PASS and allow]
+    R -- Nonzero exit --> B[Record FAIL and block with diagnostics]
+```
+
+Run the [hook regressions](scripts/verification-state.test.ts) with
+`bun test ./scripts/verification-state.test.ts`. After changing the shared
+library or Stop hook, run `bash scripts/generate-hook-configs.sh --apply` to
+sync the plugin and standalone starter copies.
 
 ### Configuration
 

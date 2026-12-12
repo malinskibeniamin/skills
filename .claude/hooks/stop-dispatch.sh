@@ -72,7 +72,7 @@ while IFS= read -r script; do
   out="$tmp_dir/${script}.out"
   err="$tmp_dir/${script}.err"
   status=0
-  "$child" <"$tmp_dir/input" >"$out" 2>"$err" || status=$?
+  HOOK_STOP_DISPATCHED=1 "$child" <"$tmp_dir/input" >"$out" 2>"$err" || status=$?
 
   if [ "$status" -eq 2 ]; then
     message=$(extract_message "$err")

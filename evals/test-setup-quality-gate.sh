@@ -25,7 +25,7 @@ run_content_eval "$SKILL_DIR/REFERENCE.md" "related" "REFERENCE mentions related
 # ── Hook script content ─────────────────────────────────────────
 
 run_content_eval "$SCRIPT" "bun run type:check" "hook uses bun run type:check"
-run_content_eval "$SCRIPT" "git diff --name-only" "hook checks for changed JS/TS files"
+run_content_eval "$REPO_ROOT/shared/hook-lib.sh" "git diff --name-only" "session scope includes the current git diff"
 run_content_eval "$SCRIPT" "hook_(block|stop_block|stop_finding)|decision.*block|exit 2" "hook blocks on failure"
 run_content_eval "$SCRIPT" "head -30" "hook truncates output"
 run_content_eval "$SCRIPT" "scripts.*type:check" "hook skips when type:check script missing"

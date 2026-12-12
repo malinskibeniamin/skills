@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.14
+
+- Report silent test failures and recheck failed tests before marking a task complete.
+
 ## 4.45.13
 
 - Lead PRs and review handoffs with a verified deep link to the changed screen and give reviewers a clear fallback when needed.

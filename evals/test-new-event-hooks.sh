@@ -142,11 +142,12 @@ fi
 rm -f "$_claude_env_file"
 rm -rf "$_input_only_dir"
 
-# TaskCompleted gate: FAIL status blocks, no status allows
+# Unscoped historical markers are not current task verdicts. Real failure and
+# recovery sequences are covered by scripts/verification-state.test.ts.
 echo "FAIL" > "$_eval_session_dir/shared-test-status"
 run_hook_eval "$HOOKS_DIR/task-completed-gate.sh" \
-  '{"task":{"subject":"Ship it"}}' 2 \
-  "task-completed-gate blocks on FAIL test status" "test run FAILED"
+  '{"task":{"subject":"Ship it"}}' 0 \
+  "task-completed-gate does not block on an unscoped historical failure"
 rm -f "$_eval_session_dir/shared-test-status"
 run_hook_eval "$HOOKS_DIR/task-completed-gate.sh" \
   '{"task":{"subject":"Ship it"}}' 0 \

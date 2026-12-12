@@ -756,6 +756,30 @@ hook_filter_errors_to_session() {
     return
   fi
 
+  # TypeScript reports paths relative to the checker's package. Match the
+  # full location, not an unrelated src/index.ts or a path in the message.
+  if [ -n "${3:-}" ]; then
+    awk -v root="$3/" -v cwd="$(pwd -P)/" '
+      function matches(path) {
+        if (substr(path, 1, 1) != "/") path = cwd path
+        while (sub(/\/\.\//, "/", path)) {}
+        while (sub(/\/[^\/]+\/\.\.\//, "/", path)) {}
+        return path in owned
+      }
+      NR == FNR { owned[root $0] = 1; next }
+      {
+        path = $0
+        sub(/\([0-9]+,[[:space:]]*[0-9]+\).*/, "", path)
+        if (matches(path)) { print; next }
+        # Build tools can prefix a compiler location with [name] or name:.
+        while (sub(/^(\[[^]]+\]|[^[:space:]]+:)[[:space:]]+/, "", path)) {
+          if (matches(path)) { print; break }
+        }
+      }
+    ' <(printf '%s\n' "$session_files") - <<< "$output"
+    return
+  fi
+
   # Build grep pattern from file list
   local pattern
   pattern=$(echo "$session_files" | sed 's/[.[\*^$()+?{|]/\\&/g' | paste -sd '|' -)
@@ -1309,28 +1333,24 @@ hook_stop_enforce() {
   exit 0
 }
 
-# ── Stop hook: Save test results for sharing across hooks ────────
-# typecheck-stop.sh saves test-runner output here so orchestration-stop
-# and test-perf-stop can read it instead of re-running tests.
+# ── Related tests: Stop and TaskCompleted share one result ──────
 
 # Select one project runner from its scripts/config before inspecting installed
 # binaries. This avoids choosing a transitive runner dependency by accident.
 hook_select_test_runner() {
   local repo_root="${1:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}"
-  local test_script="" all_scripts=""
+  local test_script="" all_scripts="" runner config
 
   if [ -f "$repo_root/package.json" ] && command -v jq >/dev/null 2>&1; then
     test_script=$(jq -r '.scripts.test // empty' "$repo_root/package.json" 2>/dev/null || true)
+    case "$test_script" in
+      *rstest*) echo "rstest"; return 0 ;;
+      *vitest*) echo "vitest"; return 0 ;;
+      *jest*) echo "jest"; return 0 ;;
+      *"bun test"*) echo "bun"; return 0 ;;
+    esac
     all_scripts=$(jq -r '.scripts // {} | values[]' "$repo_root/package.json" 2>/dev/null || true)
   fi
-
-  case "$test_script" in
-    *rstest*) echo "rstest"; return 0 ;;
-    *vitest*) echo "vitest"; return 0 ;;
-    *jest*) echo "jest"; return 0 ;;
-    *"bun test"*) echo "bun"; return 0 ;;
-  esac
-
   for runner in vitest rstest jest; do
     if printf '%s\n' "$all_scripts" | grep -qw "$runner"; then
       echo "$runner"
@@ -1353,69 +1373,91 @@ hook_select_test_runner() {
   return 0
 }
 
+# Run a newline-separated set of changed paths. The raw mode is used by the
+# Codex batch check. --record also exposes hook_test_status and a bounded
+# hook_test_failure to the Stop and TaskCompleted hooks in the calling shell.
 hook_run_related_tests() {
-  local repo_root="$1"
-  local changed_files="$2"
-  local runner bin="" abs_changed="" test_files=""
-
+  local repo_root="$1" changed_files="$2" mode="${3:-}"
+  local runner file
+  local -a paths=()
+  hook_test_status=SKIP
+  hook_test_failure=""
   [ -n "$changed_files" ] || return 0
+
   runner=$(hook_select_test_runner "$repo_root")
-  for file in $changed_files; do
-    case "$file" in
-      /*) abs_changed="$abs_changed $file" ;;
-      *) abs_changed="$abs_changed $repo_root/$file" ;;
-    esac
-  done
-
-  if [ -n "$runner" ]; then
-    bin="$repo_root/node_modules/.bin/$runner"
-    [ -x "$bin" ] || bin=$(command -v "$runner" 2>/dev/null || true)
-    if [ -z "$bin" ]; then
-      echo "Configured test runner '$runner' not found. Install dependencies before finishing." >&2
-      return 127
-    fi
+  if [ -z "$runner" ]; then
+    # With no project runner, Bun can still run an edited test or a source
+    # file's sibling tests. Editing both should not add the same test twice.
+    changed_files=$(
+      while IFS= read -r file; do
+        if [[ "${file%.*}" = *.test || "${file%.*}" = *.spec ]]; then
+          printf '%s\n' "$file"
+        else
+          printf '%s\n' "${file%.*}.test.${file##*.}" "${file%.*}.spec.${file##*.}"
+        fi
+      done <<< "$changed_files" | sort -u
+    )
   fi
+  while IFS= read -r file; do
+    [ -n "$file" ] || continue
+    case "$file" in
+      /*) ;;
+      *) file="$repo_root/$file" ;;
+    esac
+    [ -n "$runner" ] || [ -f "$file" ] || continue
+    paths+=("$file")
+  done <<< "$changed_files"
 
-  case "$runner" in
-    bun)
-      "$bin" run --cwd "$repo_root" test
-      return $?
-      ;;
-    rstest)
-      "$bin" run --related $abs_changed
-      return $?
-      ;;
-    vitest)
-      "$bin" related --run --passWithNoTests $abs_changed
-      return $?
-      ;;
-    jest)
-      "$bin" --findRelatedTests $abs_changed --passWithNoTests
-      return $?
-      ;;
-  esac
-
-  for file in $changed_files; do
-    local base="${file%.*}" ext="${file##*.}" suffix candidate
-    for suffix in test spec; do
-      candidate="$repo_root/${base}.${suffix}.${ext}"
-      [ -f "$candidate" ] && test_files="$test_files $candidate"
-    done
-  done
-  if [ -n "$test_files" ]; then
-    bun test $test_files
+  # No command is not a successful command. Keep any previous evidence.
+  [ "${#paths[@]}" -gt 0 ] || return 0
+  if [ "$mode" != "--record" ]; then
+    _hook_exec_related_tests "$repo_root" "$runner" "${paths[@]}"
     return $?
   fi
-  return 0
+
+  local output code=0 diagnostics
+  output=$(_hook_exec_related_tests "$repo_root" "$runner" "${paths[@]}" 2>&1) || code=$?
+  if [ "$code" -eq 0 ]; then
+    hook_test_status=PASS
+  else
+    hook_test_status=FAIL
+    # Reserve room for the task subject and the block header.
+    diagnostics=$(printf '%s' "$output" | tail -20 | tail -c "$((_HOOK_MSG_MAX - 600))")
+    hook_test_failure=$(printf 'Related tests fail (exit %s):\n%s' "$code" "${diagnostics:-No diagnostics were emitted.}")
+  fi
+  hook_stop_save_test_results "$hook_test_status" "$output"
+  return "$code"
+}
+
+_hook_exec_related_tests() {
+  local repo_root="$1" runner="$2" bin
+  shift 2
+  if [ -z "$runner" ]; then
+    bun test "$@"
+    return $?
+  fi
+  bin="$repo_root/node_modules/.bin/$runner"
+  [ -x "$bin" ] || bin=$(command -v "$runner" 2>/dev/null || true)
+  if [ -z "$bin" ]; then
+    echo "Configured test runner '$runner' not found. Install dependencies before finishing." >&2
+    return 127
+  fi
+  case "$runner" in
+    bun) "$bin" run --cwd "$repo_root" test ;;
+    rstest) "$bin" run --related "$@" ;;
+    vitest) "$bin" related --run --passWithNoTests "$@" ;;
+    jest) "$bin" --findRelatedTests "$@" --passWithNoTests ;;
+  esac
 }
 
 hook_stop_save_test_results() {
-  local status="$1"  # PASS or FAIL
-  local output="$2"  # full test-runner output (optional)
-  echo "$status" > "$_hook_session_dir/shared-test-status" 2>/dev/null || true
+  local status="$1" output="$2"
   if [ -n "$output" ]; then
-    echo "$output" > "$_hook_session_dir/shared-test-output" 2>/dev/null || true
+    printf '%s\n' "$output" > "$_hook_session_dir/shared-test-output" 2>/dev/null || true
+  else
+    rm -f "$_hook_session_dir/shared-test-output" 2>/dev/null || true
   fi
+  printf '%s\n' "$status" > "$_hook_session_dir/shared-test-status" 2>/dev/null || true
 }
 
 hook_stop_get_test_status() {

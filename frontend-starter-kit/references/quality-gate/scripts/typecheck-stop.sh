@@ -1,99 +1,64 @@
 #!/bin/bash
 set -eo pipefail
 
-# Stop hook: run type checking and related tests before Claude finishes.
-# Only runs if JS/TS files were actually changed BY THIS SESSION.
-
-# Source hook-lib for session-scoped file tracking
-_shim="$(dirname "$0")/source-hook-lib.sh"; if [ -f "$_shim" ]; then . "$_shim" 2>/dev/null || true; fi
-
-# Session-scoped: only check files this session touched
-if type hook_session_changed_files &>/dev/null; then
-  changed_files=$(hook_session_changed_files "ts|tsx")
-else
-  changed_files=$(git diff --name-only HEAD 2>/dev/null | grep -E '\.(ts|tsx)$' || true)
+# Canonical hook. scripts/generate-hook-configs.sh syncs the starter copy.
+# The dispatcher owns the retry limit and needs the actual repair verdict.
+# Keep the loop guard for standalone installations.
+_hook_input=$(cat)
+if printf '%s' "$_hook_input" | jq -e '.stop_hook_active == true' >/dev/null 2>&1; then
+  [ "${HOOK_STOP_DISPATCHED:-}" = 1 ] || exit 0
+  # The dispatcher reports this verdict without another continuation.
+  # Spending the block budget (or downgrading to a note) would hide a failure.
+  HOOK_STOP_BLOCK_CAP_GUARD=0
 fi
 
-if [ -z "$changed_files" ]; then
-  exit 0
+_shim="$(dirname "$0")/source-hook-lib.sh"
+if [ -f "$_shim" ]; then . "$_shim"; fi
+if ! type hook_run_related_tests &>/dev/null; then
+  echo "Cannot verify: install source-hook-lib.sh and _hook-lib.sh alongside typecheck-stop.sh." >&2
+  exit 1
 fi
+hook_adopt_stdin_session
+_hook_assert_bound_worktree
 
-# Skip if project doesn't have a type:check script
-if [ ! -f "package.json" ] || ! jq -e '.scripts["type:check"]' package.json >/dev/null 2>&1; then
-  exit 0
-fi
+# Discover paths from the worktree root even when invoked from a subdirectory.
+# Keep a package-local type:check when there is one.
+repo_root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+changed_files=$(cd "$repo_root" && hook_session_changed_files "ts|tsx")
+[ -n "$changed_files" ] || exit 0
+if [ ! -f package.json ]; then cd "$repo_root"; fi
+jq -e '.scripts["type:check"]' package.json >/dev/null 2>&1 || exit 0
 
-# ── Type check (incremental for speed) ──────────────────────────
-# Type checkers (tsc, tsrs) cannot target single files — they need the full project graph.
-# --incremental reuses .tsbuildinfo to skip unchanged modules.
-output=""
-exit_code=0
-output=$(bun run type:check 2>&1) || exit_code=$?
-
-if [ $exit_code -ne 0 ]; then
-  # ── Filter errors to session-owned files ──────────────────────────
-  # The checker runs project-wide, so filter output to only errors in files
-  # this session touched. Errors in sibling-session files pass through.
-  if [ "$(hook_has_session_tracking 2>/dev/null && echo true || echo false)" = true ] && [ -n "$changed_files" ]; then
-    _session_errors=$(hook_filter_errors_to_session "$output" "$changed_files")
-    if [ -z "$_session_errors" ]; then
-      # All errors are in files OTHER sessions touched — allow through
-      echo "{\"decision\":\"allow\",\"reason\":\"Type errors exist but none in session files. Allow.\"}"
-      echo "typecheck FAIL (other session)" > "$_hook_session_dir/last-stop" 2>/dev/null || true
-      exit 0
-    fi
-    # Show only this session's errors
-    truncated=$(echo "$_session_errors" | head -30)
+# Type errors outside this session or already in the baseline are not new
+# findings. Neither case should skip related tests or imply they passed.
+type_status=PASS
+type_exit=0
+output=$(bun run type:check 2>&1) || type_exit=$?
+if [ "$type_exit" -ne 0 ]; then
+  type_status=FAIL
+  errors=$(printf '%s\n' "$output" | grep -E '^.+\.(ts|tsx)\([0-9]+,' | sort || true)
+  if [ -z "$errors" ] || grep -Eq '^error TS[0-9]+:' <<< "$output"; then
+    # A crashed checker or project-level error has no file to attribute.
+    truncated=$(head -30 <<< "$output")
+    hook_stop_finding "$(printf 'Type check failed (exit %s):\n%s' "$type_exit" "${truncated:-No diagnostics were emitted.}")"
   else
-    truncated=$(echo "$output" | head -30)
-  fi
-
-  # ── Baseline comparison (second filter layer) ────────────────────
-  _baseline="$_hook_session_dir/typecheck-baseline"
-  if [ -f "$_baseline" ]; then
-    _current_errors=$(echo "$output" | grep -E '^.+\.(ts|tsx)\([0-9]+,' | sort)
-    _new_errors=$(echo "$_current_errors" | comm -23 - "$_baseline" 2>/dev/null || echo "$_current_errors")
-
-    # Apply session-file filter to new errors too
-    if [ "$(hook_has_session_tracking 2>/dev/null && echo true || echo false)" = true ] && [ -n "$changed_files" ]; then
-      _new_errors=$(hook_filter_errors_to_session "$_new_errors" "$changed_files")
+    # If scoping itself fails, retain the checker diagnostics.
+    if hook_has_session_tracking && scoped=$(hook_filter_errors_to_session "$errors" "$changed_files" "$repo_root" 2>/dev/null); then
+      errors="$scoped"
+      [ -n "$errors" ] || type_status="FAIL (other session)"
     fi
-
-    if [ -z "$_new_errors" ]; then
-      _error_count=$(echo "$_current_errors" | wc -l | tr -d ' ')
-      echo "{\"decision\":\"allow\",\"reason\":\"$_error_count pre-existing type error(s). Allow.\"}"
-      echo "typecheck FAIL (pre-existing only)" > "$_hook_session_dir/last-stop" 2>/dev/null || true
-      exit 0
+    baseline="$_hook_session_dir/typecheck-baseline"
+    if [ -n "$errors" ] && [ -s "$baseline" ]; then
+      errors=$(comm -23 - "$baseline" <<< "$errors" 2>/dev/null || printf '%s' "$errors")
+      [ -n "$errors" ] || type_status="FAIL (pre-existing only)"
     fi
-
-    truncated=$(echo "$_new_errors" | head -20)
-    _new_count=$(echo "$_new_errors" | wc -l | tr -d ' ')
-    hook_stop_finding "$(printf "Type errors (%s new):\n%s" "$_new_count" "$truncated")"
-    echo "typecheck FAIL (new errors)" > "$_hook_session_dir/last-stop" 2>/dev/null || true
-  fi
-
-  # ── Fallback: no baseline available ──────────────────────────────
-  if [ -z "${_new_errors+x}" ]; then
-    # Only report if we didn't already handle via baseline comparison
-    hook_stop_finding "$(printf "Type errors:\n%s" "$truncated")"
-    echo "typecheck FAIL" > "$_hook_session_dir/last-stop" 2>/dev/null || true
+    if [ -n "$errors" ]; then
+      hook_stop_finding "$(printf 'Type errors:\n%s' "$(head -30 <<< "$errors")")"
+    fi
   fi
 fi
 
-# ── Related tests (only tests affected by session's changed files) ──
-repo_root=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
-test_output=""
-test_exit=0
-test_output=$(hook_run_related_tests "$repo_root" "$changed_files" 2>&1) || test_exit=$?
-
-if [ $test_exit -ne 0 ] && [ -n "$test_output" ]; then
-  truncated=$(echo "$test_output" | tail -20)
-  hook_stop_finding "$(printf "Related tests fail:\n%s" "$truncated")"
-  echo "typecheck PASS, tests FAIL" > "$_hook_session_dir/last-stop" 2>/dev/null || true
-  hook_stop_save_test_results "FAIL" "$test_output"
-else
-  echo "typecheck PASS, tests PASS" > "$_hook_session_dir/last-stop" 2>/dev/null || true
-  hook_stop_save_test_results "PASS" "$test_output"
-fi
-
-exit 0
+cd "$repo_root"
+hook_run_related_tests "$repo_root" "$changed_files" --record || hook_stop_finding "$hook_test_failure"
+printf 'typecheck %s, tests %s\n' "$type_status" "$hook_test_status" > "$_hook_session_dir/last-stop" 2>/dev/null || true
+hook_stop_enforce
