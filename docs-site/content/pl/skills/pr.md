@@ -36,9 +36,9 @@ Na początku lub po wznowieniu sesji, po istotnych zmianach zakresu, implementac
 
 ## Podglądy wdrożeń [#deploy-previews]
 
-Przy tworzeniu i aktualizacji PR-a oraz przed przekazaniem pracy sprawdź wyniki wdrożeń, kontroli i statusów lub komentarze bota dostawcy dla bieżącego commita PR-a. Na początku opisu PR-a i przekazania pracy umieść `**Deploy preview (<app/provider>):** <full URL>` z rzeczywistym adresem aplikacji, nie adresem logu wdrożenia, panelu ani localhosta. Jeśli jest kilka podglądów, oznacz je nazwą aplikacji i dostawcy.
+Przy tworzeniu i aktualizacji PR-a oraz przed przekazaniem pracy podaj najpierw [zweryfikowany link bezpośrednio do zmienionego ekranu](https://github.com/malinskibeniamin/skills/blob/main/pr/SUMMARY-VIEWS.md#deploy-preview-entry-points) w podglądzie bieżącego commita. Użyj nagłówka `**Deploy preview (<app/provider>):**` i linku `[Zacznij testowanie tutaj: <scenariusz>](<zweryfikowany-URL-podglądu>)`.
 
-Jeśli oczekiwany podgląd jest w toku, nie powiódł się lub jest niedostępny, podaj na początku jego stan i przyczynę. Oznacz adres starszego commita jako nieaktualny do czasu wdrożenia bieżącego. Sprawdzaj stan po wypchnięciu zmian, po zakończeniu wdrożenia i przed przekazaniem pracy. Zastępuj istniejący wpis zamiast dodawać duplikaty. Podaj wymagania dostępu obok adresu; sam adres nie dowodzi, że aplikacja działa. Pomiń ten wiersz tylko wtedy, gdy podglądu nie ma i nie jest oczekiwany.
+Jeśli oczekiwany podgląd nadal się wdraża, wdrożenie nie powiodło się lub jest niedostępne, podaj jego stan i przyczynę. Jeśli nie można zweryfikować docelowego ekranu, oznacz wejście zastępcze i podaj kroki albo wyjaśnij, co uniemożliwiło weryfikację. Po wypchnięciu zmian, po wdrożeniu i przed przekazaniem pracy sprawdź ponownie i zastąp nieaktualne wpisy zamiast dodawać duplikaty. Pomiń podgląd tylko wtedy, gdy go nie ma i nie jest oczekiwany.
 
 ## Szablon opisu [#body-template]
 
@@ -47,7 +47,7 @@ Użyj zwięzłego tytułu opisującego rezultat, zgodnego z konwencjami repozyto
 Kolejność: podgląd wdrożenia, jeśli ma zastosowanie -> jedno zdanie o zmianie i jej celu -> tabela zrzutów przed/po dla UI -> klikalny prototyp, gdy przydatny -> opis agenta w jednym zwiniętym `<details>`. Link do prototypu może też poprzedzać tabelę. Pomijaj nieadekwatne sekcje zamiast publikować puste pola. Stosuj ten układ:
 
 ```markdown
-**Deploy preview (<app/provider>):** <full URL or explicit state/reason; omit when inapplicable>
+**Deploy preview (<app/provider>):** <verified deep link, labeled fallback, or explicit state/reason; omit when inapplicable>
 
 <one human-authored line about the change and why, or an explicitly labeled agent draft>
 

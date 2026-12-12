@@ -23,16 +23,14 @@ At start/resume, after material scope, implementation, or evidence changes, and 
 
 ## Deploy previews
 
-On PR creation, updates and handoff, inspect deployment/check/status results or provider
-bot comments for the current PR head. Lead the PR body and PR-related handoff with
-`**Deploy preview (<app/provider>):** <full URL>`, using the actual app URL rather than
-a deploy log, dashboard or localhost URL. Label multiple previews by app/provider.
-When an expected preview is pending, failed or unavailable, lead with that state and
-reason instead; identify any older-head URL as stale until the current head deploys.
-Recheck after pushes, deployment completion and before handoff; replace the existing
-entry rather than appending duplicates. Note access requirements beside the URL;
-finding a URL does not prove the app works. Omit this line only when no preview exists
-or is expected.
+On PR creation, updates and handoff, lead with a verified deep link to the changed
+screen on the current PR head. Follow [preview entry points](SUMMARY-VIEWS.md#deploy-preview-entry-points).
+Use `**Deploy preview (<app/provider>):**` and `[Start testing here: <scenario>](<verified-preview-URL>)`.
+When an expected preview is pending, failed or unavailable, lead with its state and reason
+instead. If the target cannot be verified, give a labeled fallback with steps or state
+what blocked verification. Recheck after pushes, deployment completion and before handoff;
+replace stale entries rather than appending duplicates. Omit the preview only when
+there is neither an existing nor an expected preview.
 
 ## Body template
 
@@ -49,7 +47,7 @@ The optional prototype link may sit immediately before the table. Omit inapplica
 visual/prototype sections instead of publishing placeholders. Use this body shape:
 
 ```markdown
-**Deploy preview (<app/provider>):** <full URL or explicit state/reason; omit when inapplicable>
+**Deploy preview (<app/provider>):** <verified deep link, labeled fallback, or explicit state/reason; omit when inapplicable>
 
 <one human-authored line about the change and why, or an explicitly labeled agent draft>
 
