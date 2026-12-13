@@ -22,6 +22,9 @@ set -euo pipefail
 #   .codex/rules/frontend-skills.rules — execpolicy copy (same writability caveat)
 #   hooks/codex-hooks.json       — Codex-supported hook events only, plugin-root paths
 #
+#   frontend-starter-kit/references/quality-gate/scripts/typecheck-stop.sh
+#     — standalone copy of the plugin hook (packaging may break symlinks)
+#
 # Flags:
 #   --check    compare existing files to would-be generated; exit 1 if drift
 #   --apply    write the generated files (default)
@@ -37,6 +40,7 @@ ROOT=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
 cd "$ROOT"
 
 MANIFEST="skill-manifest.json"
+STARTER_SCRIPTS="frontend-starter-kit/references/quality-gate/scripts"
 [ -f "$MANIFEST" ] || { echo "ERROR: $MANIFEST not found" >&2; exit 1; }
 command -v jq >/dev/null || { echo "ERROR: jq required" >&2; exit 1; }
 
@@ -223,6 +227,11 @@ case "$MODE" in
       echo "DRIFT: .claude/hooks/_hook-lib.sh diverged from shared/hook-lib.sh" >&2
       _drift=1
     fi
+    if [ -d "$STARTER_SCRIPTS" ] && { [ -L "$STARTER_SCRIPTS/typecheck-stop.sh" ] ||
+        ! cmp -s .claude/hooks/typecheck-stop.sh "$STARTER_SCRIPTS/typecheck-stop.sh"; }; then
+      echo "DRIFT: starter typecheck-stop.sh must be a real copy of the plugin hook" >&2
+      _drift=1
+    fi
     _cur_settings=$(jq -S . .claude/settings.json 2>/dev/null || echo "{}")
     _new_settings_sorted=$(echo "$NEW_SETTINGS" | jq -S .)
     if ! diff <(echo "$_cur_settings") <(echo "$_new_settings_sorted") >/dev/null 2>&1; then
@@ -259,6 +268,13 @@ case "$MODE" in
   apply)
     mkdir -p .codex hooks
     cp shared/hook-lib.sh .claude/hooks/_hook-lib.sh && chmod +x .claude/hooks/_hook-lib.sh  # hook-lib mirror sync
+    if [ -d "$STARTER_SCRIPTS" ]; then
+      # Replace a stale symlink rather than overwriting its target.
+      if [ -L "$STARTER_SCRIPTS/typecheck-stop.sh" ]; then
+        rm "$STARTER_SCRIPTS/typecheck-stop.sh"
+      fi
+      cp .claude/hooks/typecheck-stop.sh "$STARTER_SCRIPTS/typecheck-stop.sh"
+    fi
     echo "$NEW_SETTINGS" > .claude/settings.json
     echo "$NEW_PLUGIN" > hooks/hooks.json
     if _codex_local_writable; then

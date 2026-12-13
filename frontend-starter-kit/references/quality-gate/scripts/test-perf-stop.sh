@@ -5,7 +5,7 @@ set -eo pipefail
 # Compares per-test durations against session-start baseline captured
 # by session-env.sh. Non-blocking — outputs audit table as context.
 
-source "$(dirname "$0")/../../shared/hook-lib.sh" 2>/dev/null || true
+source "$(dirname "$0")/source-hook-lib.sh" 2>/dev/null || true
 
 baseline="$_hook_session_dir/test-timing-baseline.tsv"
 
