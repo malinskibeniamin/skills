@@ -91,7 +91,8 @@ const OTHER_HOST_MANUAL_SKILLS = new Set([
 ]);
 
 export const BUDGETS = {
-  claudeMdMaxBytes: 4500,
+  claudeMdMaxBytes: 4200,
+  agentsMdMaxBytes: 6200,
   antigravityCoreAutoDescMaxChars: 14000,
   antigravityMinEvents: 6,
 } as const;
@@ -240,6 +241,11 @@ export function collectHarnessHealth(rootDir: string): HarnessHealthReport {
       name: "claude-md-budget",
       ok: claudeMdBytes > 0 && claudeMdBytes <= BUDGETS.claudeMdMaxBytes,
       detail: `${claudeMdBytes} / ${BUDGETS.claudeMdMaxBytes} bytes`,
+    },
+    {
+      name: "agents-md-budget",
+      ok: agentsMdBytes > 0 && agentsMdBytes <= BUDGETS.agentsMdMaxBytes,
+      detail: `${agentsMdBytes} / ${BUDGETS.agentsMdMaxBytes} bytes`,
     },
     {
       name: "antigravity-core-description-budget",

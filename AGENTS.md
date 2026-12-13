@@ -1,126 +1,98 @@
 <!-- GENERATED from CLAUDE.md + .agents/codex-appendix.md by scripts/generate-agents-md.sh -- do not edit by hand -->
 # Project rules
 
-## Toolchain
-
-`bun` | TS 7 `tsc`/tsrs | Biome | Vitest | React Doctor
-
-Local policy wins.
-[Navigation](shared/repo-navigation.md).
-
-- UI: `@/components/ui/` first; buttons: `<Button>`, variants/tokens.
-  Functional React components; React Compiler owns memoization.
-- State: zustand=client, TanStack Query=server, connect-query=ConnectRPC; app env from `@/env`.
-- Proto: enum names, not magic numbers. Validate formats, not only presence.
-- Tests: `.test.ts` unit, `.test.tsx` integration, `.browser.test.tsx` visual,
-  `e2e/*.spec.ts` Playwright; co-locate with source.
-- Services: repo CLI. LaunchDarkly flags: `ldcli` only; read `shared/ldcli.md`.
-
-Follow local idioms. Keep zoom/worktree isolation,
-secrets/types/generated files; use `exemplars/`.
-
-[Code quality](shared/verifiability.md).
-
-## Human-facing text
-
-`shared/communication.md`: decision/value/ask first; own claims, intent,
-uncertainty. Above 200 words: <=120-word brief, then detail.
-Tool-count word limits; never invent human endorsement.
-
-Substantial artifacts: `shared/intent-map.md` maps objective, assumptions, references,
-risks, implementation, verification and superseded choices. Trivial/single-path output stays linear.
-
-## Execution contract
-
-Endpoint owns scope:
-
-- Answer, explain, plan, review: return the artifact; do not edit.
-- Build, fix, implement: plan, continue, verify, commit, push the user-owned
-  feature branch unless explicitly told to stop earlier.
-- Commit: commit only. Push: commit, push. PR: verify, commit, push, open via `/commit-push-pr`.
-  PR/draft: automatic upkeep via `shared/delivery-workflow.md`; publication is not readiness.
-
-Earlier stop wins. Ask for reserved/irreversible production, legal/privacy, destructive
-or high-security decisions; otherwise proceed reversibly.
-Commit/push/rebase owned features without another permission prompt.
-Owned PRs/drafts: fix CI/feedback, consolidate owned commits before rebase, resolve conflicts,
-verify and lease-push automatically.
-Push CI fix or rebase now (`--force-with-lease`).
-Never merge, use plain `--force`, or rewrite default/shared/foreign/concurrent branches
-without explicit permission.
-Delivery follow-ups replace local stops; no restart/reconfiguration requests.
-Keep follow-ups in the current PR: `pr/SKILL.md#existing-pr` at start/resume and handoff.
-Push/PR/ship: verify origin HEAD/scope; follow `shared/review-enforcement.md`.
-Report blockers; uncommitted/unpushed owned work is incomplete.
-`shared/remote-completion.md`: recover verified scope; preserve local stops, unrelated work and active owners.
-PR upkeep: one authorized transport; honor no-monitoring stops.
-Agents/council require host-valid consent. Standing owner consent is reusable only
-within its explicit scope; no nested delegation. Persistent setup needs authorization.
-Browser automation: agent-browser default; never take over human-owned browsers/apps.
-
-End actions with one status line:
-`🟢 done — <evidence>`, `🟡 awaiting decision — <decision>`, or
-`🔴 blocked — <external blocker and needed input>`.
-Immediately before each: `Intent: <outcome> | Impact: <value>`.
-Keep user's goal; known/expected user/business value or `not established`; invent no claims/metrics.
-For any PR, include its full PR URL on the final status line.
+Local policy wins. Follow local idioms and [repo navigation](shared/repo-navigation.md).
+Use the smallest working diff. Protect secrets, types, user work, zoom and worktree isolation.
 
 ## Work
 
-Smallest working diff; reuse code/tests.
-Apply [proportionate verification](shared/verifiability.md#proportionate-verification).
-Temporary evidence, inline results; retain requested/required/reusable files.
-Project/user requirements win.
+One outcome contract: **Objective**, **Guardrails**, **Verification**, **Stop**.
+Infer it from the request and repo. Ask only for a material decision you cannot resolve
+or a reserved production, legal/privacy, destructive or high-security action.
+Otherwise proceed reversibly: inspect -> act -> verify -> repeat.
 
-One outcome contract: **Objective** (end state), **Guardrails** (bounds),
-**Verification** (proof), **Stop** (endpoint/blockers).
+Use existing checks and [proportionate verification](shared/verifiability.md#proportionate-verification).
+Start with a credible failure and the real entry point. Reuse unchanged evidence;
+keep temporary logs out of git. Use scripts for repeatable work, judgment for uncertainty.
+Improve the feedback loop before adding concurrency. Fix mistakes at the
+[owning layer](shared/POTETO-NATIVE.md#harness-improvement), not with more global rules.
 
-inspect -> act -> verify -> repeat. Use scripts for repeatable work, judgment for uncertainty.
-Improve feedback loops before opt-in concurrency. Continue reversible decisions;
-pair status with the next action, not recaps/offers/non-blocking options.
-No extra gates/ceremonies. Correct via [tree](shared/POTETO-NATIVE.md#harness-improvement);
-reuse local notes for long-run checkpoints, not routine evidence/checklist files.
+## Execution contract
 
-Quality-first: `config/model-routing.json`, `/efficient-frontier`; xhigh only.
-Opus daily/UI, Fable hardest, Sol reviews. Fable/handoffs: `shared/model-prompting.md`.
+- Answer, explain, plan, review: return the artifact; do not edit.
+- Build, fix, implement: plan briefly, implement, verify, commit and push the user-owned feature.
+- Commit: commit only. Push: commit and push. PR: verify, commit, push, open via `/commit-push-pr`.
+- Keep follow-ups in the current PR. Drafts need evidence too. At start/resume and handoff
+  use `pr/SKILL.md#existing-pr`. Follow `shared/delivery-workflow.md` for automatic
+  CI/feedback/base upkeep. One authorized transport; honor no-monitoring stops.
+
+Earlier stops win. Persistence is not publication authority. An explicit delivery follow-up
+can replace a local stop. Commit/push/rebase owned features without another permission prompt.
+Consolidate owned commits before rebase, resolve conflicts, verify, push CI fix or rebase now
+(`--force-with-lease` for rewritten history). Never merge, use plain `--force`, or rewrite
+default/shared/foreign/concurrent branches without explicit permission.
+Verify scope and origin HEAD via `shared/remote-completion.md` and `shared/review-enforcement.md`.
+Resume from existing local notes for long tasks. No restart or reconfiguration requests.
+Report incomplete delivery or blockers; publication is not readiness.
+
+Agents/council need host-valid consent within scope; no nested delegation or persistent setup
+without authorization. Browser automation: agent-browser default; never take over human-owned apps or browsers.
+Quality-first: `config/model-routing.json`, `/efficient-frontier`, xhigh only.
+Opus daily/UI, Fable hardest, Sol reviews. Handoffs: `shared/model-prompting.md`.
 Unrequested promotions: `agent-evals/context-ablation/`.
 
-Before done: `bun run lint:fix` + `bun run type:check`. Never hand-edit generated files
-(`*.gen.*`, `*_pb.*`, `*_connectquery.*`, or an `@generated`/`DO NOT EDIT` header).
+## Human-facing text
+
+`shared/communication.md`: decision, value or ask first. Own intent and uncertainty;
+never invent endorsement or metrics. Over 200 words: brief <=120 words first. Tool-count limits.
+For substantial work, `shared/intent-map.md` connects objective, assumptions, references,
+risks, implementation, verification and superseded choices. Keep single-path outputs linear.
+During work pair status with the next action, not recaps/offers/non-blocking options.
+
+End actions with `Intent: <outcome> | Impact: <value or not established>`, then one line:
+`🟢 done — <evidence>`, `🟡 awaiting decision — <decision>` or `🔴 blocked — <blocker and needed input>`.
+Include the full PR URL on the final status line for PRs.
+
+## Toolchain
+
+Bun, TS 7 tsc/tsrs, Biome, Vitest, React Doctor. See `exemplars/`.
+
+- Functional React components, React Compiler memoization, `@/components/ui/` first,
+  `<Button>` variants/tokens. Zustand client, TanStack Query server, connect-query RPC, `@/env`.
+- Proto enum names, not numbers. Validate formats. Repo CLI for services; flags: `ldcli` only
+  (read `shared/ldcli.md`).
+- Co-locate unit `.test.ts`, integration `.test.tsx`, visual `.browser.test.tsx`; Playwright `e2e/*.spec.ts`.
+- Before done: `bun run lint:fix` + `bun run type:check`. Never hand-edit generated files
+  (`*.gen.*`, `*_pb.*`, `*_connectquery.*`, `@generated` or `DO NOT EDIT` headers).
 
 ## Codex-specific
 
-### Commits
-
-`type(scope): description` -- feat|fix|refactor|style|test|docs|chore|perf|ci|build|revert. Scope required. Lowercase, 5-72 chars. (Codex has no conventional-commits deny hook on every event; state the format here.)
-
-### Runtime notes
-
-- Hooks arrive per-call; `codex-edit-dispatch.sh` adapts edits to the shared batch protocol.
-- `process.env` allowed only in build/test configs; app code goes through `@/env`.
-- Subagent output enforcement is best effort; follow `agents/references/findings-schema.md` for review findings.
+- Commits: `type(scope): description`, lowercase, 5-72 chars. Types:
+  feat|fix|refactor|style|test|docs|chore|perf|ci|build|revert.
+- Per-call edits: `codex-edit-dispatch.sh`. Only build/test configs may use `process.env`.
 
 ### Code exploration
 
-- Follow repo-root `shared/repo-navigation.md` for source precedence, TraceDecay exploration, and bounded fallback.
-- Treat TraceDecay savings as local estimates, not Codex usage, quota, or billing evidence. In linked worktrees, confirm the active project and branch before relying on graph results.
+Confirm the TraceDecay project/branch in linked worktrees. Its savings are local estimates,
+not usage, quota or billing evidence. Use the bounded fallback in `shared/repo-navigation.md`.
 
 ### Native delegation
 
-- In native Codex, do not spawn subagents or start a recursive `codex exec` unless the user explicitly requests subagents, delegation, parallel agent work, or invokes `/swarm`. Skill activation alone is not consent. `/work`, `/go`, `/review`, `/grilling`, `/resilience-review`, and `/plow-ahead` do not grant it.
-- Without consent, run required review and planning axes inline in the root context. Report them as inline, never independent or cross-family. Parallel shell and tool calls remain allowed.
-- Spawned agents may not create descendants without separate authorization for nested delegation.
-- Preserve the user's selected model and reasoning effort. Do not rewrite Codex config or enable experimental multi-agent flags as part of this policy.
+In native Codex, do not spawn agents or run recursive `codex exec` unless the user
+explicitly requests subagents, delegation, parallel agent work or invokes `/swarm`.
+Skill activation alone is not consent. `/plow-ahead` grants no delegation.
+Otherwise run planning/review axes inline; never call them independent or cross-family.
+Parallel tools are fine. No descendants without separate authorization.
+Use `agents/references/findings-schema.md`; enforcement is best effort.
+Preserve the selected model and reasoning effort. Do not rewrite config or enable experimental multi-agent flags.
 
-### Native stop boundaries
+### Delivery and usage
 
-- Honor the endpoint-aware execution contract above. A well-scoped build/fix/implement
-  request continues after its concise plan through commit and push; an explicit local,
-  no-commit, or no-push instruction stops earlier. Stop for plan approval only when the user
-  requested planning/grilling or a material reserved decision remains.
-- Owned PR requests include automatic CI/feedback/base maintenance through
-  `shared/delivery-workflow.md`; preserve hosted merge policy and explicit narrower stops.
-  Use host-authorized wakes rather than polling; unavailable monitoring is a visible gap,
-  not green readiness. `/plow-ahead` is not delegation consent. Standing owner consent covers only its explicit review scope; preserve model routes
-  and disclose unavailable providers.
-- `ccusage` token/cost reports are not Codex subscription-quota evidence. Use a host meter or user-reported value; otherwise usage is unknown and report `Codex usage unavailable to the harness`. Never infer quota from session tokens. Do not guess reset time. Keep the owner-selected Opus/Fable/Sol `xhigh` routes; unknown usage never invents a 50% effort gate. Authorized unknown-usage agent waves checkpoint after one explicitly requested wave.
+Pause for plan approval only on requested planning/grilling or a reserved decision.
+Owned PRs include automatic CI/feedback/base maintenance; preserve hosted merge policy.
+Use host-authorized wakes rather than polling. Report unavailable monitoring and providers.
+Standing consent covers only the specified review.
+
+Only a host meter or user report establishes subscription usage.
+Never infer quota from session tokens or `ccusage`, guess resets or invent a 50% gate. If unknown, report
+`Codex usage unavailable to the harness`; checkpoint after one explicitly requested agent wave.

@@ -1,88 +1,65 @@
 # Project rules
 
-## Toolchain
-
-`bun` | TS 7 `tsc`/tsrs | Biome | Vitest | React Doctor
-
-Local policy wins.
-[Navigation](shared/repo-navigation.md).
-
-- UI: `@/components/ui/` first; buttons: `<Button>`, variants/tokens.
-  Functional React components; React Compiler owns memoization.
-- State: zustand=client, TanStack Query=server, connect-query=ConnectRPC; app env from `@/env`.
-- Proto: enum names, not magic numbers. Validate formats, not only presence.
-- Tests: `.test.ts` unit, `.test.tsx` integration, `.browser.test.tsx` visual,
-  `e2e/*.spec.ts` Playwright; co-locate with source.
-- Services: repo CLI. LaunchDarkly flags: `ldcli` only; read `shared/ldcli.md`.
-
-Follow local idioms. Keep zoom/worktree isolation,
-secrets/types/generated files; use `exemplars/`.
-
-[Code quality](shared/verifiability.md).
-
-## Human-facing text
-
-`shared/communication.md`: decision/value/ask first; own claims, intent,
-uncertainty. Above 200 words: <=120-word brief, then detail.
-Tool-count word limits; never invent human endorsement.
-
-Substantial artifacts: `shared/intent-map.md` maps objective, assumptions, references,
-risks, implementation, verification and superseded choices. Trivial/single-path output stays linear.
-
-## Execution contract
-
-Endpoint owns scope:
-
-- Answer, explain, plan, review: return the artifact; do not edit.
-- Build, fix, implement: plan, continue, verify, commit, push the user-owned
-  feature branch unless explicitly told to stop earlier.
-- Commit: commit only. Push: commit, push. PR: verify, commit, push, open via `/commit-push-pr`.
-  PR/draft: automatic upkeep via `shared/delivery-workflow.md`; publication is not readiness.
-
-Earlier stop wins. Ask for reserved/irreversible production, legal/privacy, destructive
-or high-security decisions; otherwise proceed reversibly.
-Commit/push/rebase owned features without another permission prompt.
-Owned PRs/drafts: fix CI/feedback, consolidate owned commits before rebase, resolve conflicts,
-verify and lease-push automatically.
-Push CI fix or rebase now (`--force-with-lease`).
-Never merge, use plain `--force`, or rewrite default/shared/foreign/concurrent branches
-without explicit permission.
-Delivery follow-ups replace local stops; no restart/reconfiguration requests.
-Keep follow-ups in the current PR: `pr/SKILL.md#existing-pr` at start/resume and handoff.
-Push/PR/ship: verify origin HEAD/scope; follow `shared/review-enforcement.md`.
-Report blockers; uncommitted/unpushed owned work is incomplete.
-`shared/remote-completion.md`: recover verified scope; preserve local stops, unrelated work and active owners.
-PR upkeep: one authorized transport; honor no-monitoring stops.
-Agents/council require host-valid consent. Standing owner consent is reusable only
-within its explicit scope; no nested delegation. Persistent setup needs authorization.
-Browser automation: agent-browser default; never take over human-owned browsers/apps.
-
-End actions with one status line:
-`🟢 done — <evidence>`, `🟡 awaiting decision — <decision>`, or
-`🔴 blocked — <external blocker and needed input>`.
-Immediately before each: `Intent: <outcome> | Impact: <value>`.
-Keep user's goal; known/expected user/business value or `not established`; invent no claims/metrics.
-For any PR, include its full PR URL on the final status line.
+Local policy wins. Follow local idioms and [repo navigation](shared/repo-navigation.md).
+Use the smallest working diff. Protect secrets, types, user work, zoom and worktree isolation.
 
 ## Work
 
-Smallest working diff; reuse code/tests.
-Apply [proportionate verification](shared/verifiability.md#proportionate-verification).
-Temporary evidence, inline results; retain requested/required/reusable files.
-Project/user requirements win.
+One outcome contract: **Objective**, **Guardrails**, **Verification**, **Stop**.
+Infer it from the request and repo. Ask only for a material decision you cannot resolve
+or a reserved production, legal/privacy, destructive or high-security action.
+Otherwise proceed reversibly: inspect -> act -> verify -> repeat.
 
-One outcome contract: **Objective** (end state), **Guardrails** (bounds),
-**Verification** (proof), **Stop** (endpoint/blockers).
+Use existing checks and [proportionate verification](shared/verifiability.md#proportionate-verification).
+Start with a credible failure and the real entry point. Reuse unchanged evidence;
+keep temporary logs out of git. Use scripts for repeatable work, judgment for uncertainty.
+Improve the feedback loop before adding concurrency. Fix mistakes at the
+[owning layer](shared/POTETO-NATIVE.md#harness-improvement), not with more global rules.
 
-inspect -> act -> verify -> repeat. Use scripts for repeatable work, judgment for uncertainty.
-Improve feedback loops before opt-in concurrency. Continue reversible decisions;
-pair status with the next action, not recaps/offers/non-blocking options.
-No extra gates/ceremonies. Correct via [tree](shared/POTETO-NATIVE.md#harness-improvement);
-reuse local notes for long-run checkpoints, not routine evidence/checklist files.
+## Execution contract
 
-Quality-first: `config/model-routing.json`, `/efficient-frontier`; xhigh only.
-Opus daily/UI, Fable hardest, Sol reviews. Fable/handoffs: `shared/model-prompting.md`.
+- Answer, explain, plan, review: return the artifact; do not edit.
+- Build, fix, implement: plan briefly, implement, verify, commit and push the user-owned feature.
+- Commit: commit only. Push: commit and push. PR: verify, commit, push, open via `/commit-push-pr`.
+- Keep follow-ups in the current PR. Drafts need evidence too. At start/resume and handoff
+  use `pr/SKILL.md#existing-pr`. Follow `shared/delivery-workflow.md` for automatic
+  CI/feedback/base upkeep. One authorized transport; honor no-monitoring stops.
+
+Earlier stops win. Persistence is not publication authority. An explicit delivery follow-up
+can replace a local stop. Commit/push/rebase owned features without another permission prompt.
+Consolidate owned commits before rebase, resolve conflicts, verify, push CI fix or rebase now
+(`--force-with-lease` for rewritten history). Never merge, use plain `--force`, or rewrite
+default/shared/foreign/concurrent branches without explicit permission.
+Verify scope and origin HEAD via `shared/remote-completion.md` and `shared/review-enforcement.md`.
+Resume from existing local notes for long tasks. No restart or reconfiguration requests.
+Report incomplete delivery or blockers; publication is not readiness.
+
+Agents/council need host-valid consent within scope; no nested delegation or persistent setup
+without authorization. Browser automation: agent-browser default; never take over human-owned apps or browsers.
+Quality-first: `config/model-routing.json`, `/efficient-frontier`, xhigh only.
+Opus daily/UI, Fable hardest, Sol reviews. Handoffs: `shared/model-prompting.md`.
 Unrequested promotions: `agent-evals/context-ablation/`.
 
-Before done: `bun run lint:fix` + `bun run type:check`. Never hand-edit generated files
-(`*.gen.*`, `*_pb.*`, `*_connectquery.*`, or an `@generated`/`DO NOT EDIT` header).
+## Human-facing text
+
+`shared/communication.md`: decision, value or ask first. Own intent and uncertainty;
+never invent endorsement or metrics. Over 200 words: brief <=120 words first. Tool-count limits.
+For substantial work, `shared/intent-map.md` connects objective, assumptions, references,
+risks, implementation, verification and superseded choices. Keep single-path outputs linear.
+During work pair status with the next action, not recaps/offers/non-blocking options.
+
+End actions with `Intent: <outcome> | Impact: <value or not established>`, then one line:
+`🟢 done — <evidence>`, `🟡 awaiting decision — <decision>` or `🔴 blocked — <blocker and needed input>`.
+Include the full PR URL on the final status line for PRs.
+
+## Toolchain
+
+Bun, TS 7 tsc/tsrs, Biome, Vitest, React Doctor. See `exemplars/`.
+
+- Functional React components, React Compiler memoization, `@/components/ui/` first,
+  `<Button>` variants/tokens. Zustand client, TanStack Query server, connect-query RPC, `@/env`.
+- Proto enum names, not numbers. Validate formats. Repo CLI for services; flags: `ldcli` only
+  (read `shared/ldcli.md`).
+- Co-locate unit `.test.ts`, integration `.test.tsx`, visual `.browser.test.tsx`; Playwright `e2e/*.spec.ts`.
+- Before done: `bun run lint:fix` + `bun run type:check`. Never hand-edit generated files
+  (`*.gen.*`, `*_pb.*`, `*_connectquery.*`, `@generated` or `DO NOT EDIT` headers).

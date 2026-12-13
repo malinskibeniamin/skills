@@ -6,16 +6,8 @@ trap 'exit 0' ERR
 # Target: <200ms total. Claude starts each response knowing the project state
 # without wasting tool calls on git status, file reads, or config checks.
 #
-# Turn-aware output (Opus 4.7 caching optimization):
-#   First turn of session:  full dynamic context (config + paths + state)
-#   Subsequent turns:       delta only (git state + new violations)
-#   Rationale: stable rules/config in CLAUDE.md already; re-injecting per-turn
-#   wastes ~150 tok/turn. First-turn injection + CLAUDE.md covers cache-miss path.
-#
-# Levels (PROMPT_CONTEXT_LEVEL env var):
-#   minimal  — git state only (~80ms)
-#   standard — git + scripts + violations + config + rules (~120ms, default)
-#   full     — standard + paths + UI inventory + route tree + proto version (~170ms)
+# PROMPT_CONTEXT_LEVEL: minimal = git and violations, standard adds checks
+# and config, full adds all scripts and inventories. Subsequent turns: delta only.
 
 input=$(cat)
 hook_event=$(echo "$input" | jq -r '.hook_event_name // empty')
@@ -54,8 +46,9 @@ fi
 
 # ── Git state (~80ms) ───────────────────────────────────────────
 
-branch=$(git branch --show-current 2>/dev/null || echo "detached")
-dirty=$(git diff --stat HEAD 2>/dev/null | tail -1 || echo "clean")
+branch=$(git branch --show-current 2>/dev/null || echo "unavailable")
+branch=${branch:-detached}
+dirty=$(git diff --shortstat HEAD 2>/dev/null || echo "diff unavailable")
 last_commit=$(git log --oneline -1 2>/dev/null || echo "no commits")
 ahead_behind=$(git rev-list --left-right --count HEAD...@{upstream} 2>/dev/null | awk '{if(NF>=2) print "ahead:"$1" behind:"$2}' 2>/dev/null || echo "")
 
@@ -68,10 +61,10 @@ if [ -f "$vfile" ] && [ -s "$vfile" ]; then
 fi
 
 state_raw="$branch|$dirty|$last_commit|$ahead_behind|$violation_state"
-state_hash=$(printf '%s' "$state_raw" | cksum | awk '{print $1":"$2}')
+state_hash=$(printf '%s' "$state_raw" | cksum)
 state_file="$_session_dir/last-prompt-state"
 if [ "$_is_first_turn" != "1" ] && [ -f "$state_file" ] \
-  && [ "$(cat "$state_file" 2>/dev/null)" = "$state_hash" ]; then
+  && IFS= read -r previous < "$state_file" && [ "$previous" = "$state_hash" ]; then
   exit 0
 fi
 printf '%s\n' "$state_hash" > "$state_file" 2>/dev/null || true
@@ -89,7 +82,13 @@ if [ "$_is_first_turn" = "1" ] && { [ "$level" = "standard" ] || [ "$level" = "f
   # ── Package.json scripts (~30ms) ───────────────────────────────
 
   if [ -f "package.json" ]; then
-    scripts=$(jq -r '.scripts // {} | keys[]' package.json 2>/dev/null | paste -sd ", " - || echo "")
+    scripts=$(jq -r --arg level "$level" '
+      (.scripts // {} | keys) as $all |
+      if $level == "full" or ($all | join(", ") | length) <= 140 then $all | join(", ")
+      else
+        ($all | map(select(test("^(build|check|dev|type[-:]?check|lint(:fix)?|format:check|test(:(unit|integration|e2e|ci))?)$")))) as $checks |
+        ($checks + ["\($all | length) total in package.json"]) | join(", ")
+      end' package.json 2>/dev/null || echo "")
     [ -n "$scripts" ] && context="$context\nScripts: $scripts"
   fi
 

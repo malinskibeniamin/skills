@@ -12,19 +12,51 @@ BUDGET_DIR="$REPO_ROOT"
 
 # -- Test A: doc budget ---------------------------------------------
 
-# Cap bumped from 7200 to 7500 (2026-04-19) to fit the External Services
-# section introduced with the MCP-ban hook. Bumped 7500 -> 7900 (2026-04-29)
-# after rtk-rewrite + green-not-done sections pushed CLAUDE.md to 7823
-# post-caveman-compress. Bumped 7900 -> 8000 (2026-04-29) for headroom
-# while the prose-style-check linter is still settling.
-claude_md_bytes=$(wc -c < "$BUDGET_DIR/CLAUDE.md" 2>/dev/null | tr -d ' ')
-if [ "$claude_md_bytes" -lt 8000 ]; then
-  echo "  PASS  CLAUDE.md under 8000 bytes ($claude_md_bytes)"
+# Use the same limits as CI, including the generated Codex appendix.
+if bun run "$BUDGET_DIR/scripts/harness-health.ts" --json | jq -e '
+  [.checks[] | select(.name == "claude-md-budget" or .name == "agents-md-budget")]
+  | length == 2 and all(.[]; .ok)' >/dev/null; then
+  echo "  PASS  CLAUDE.md and AGENTS.md meet the harness budgets"
   PASS=$((PASS + 1))
 else
-  echo "  FAIL  CLAUDE.md over budget: $claude_md_bytes bytes (cap: 8000)"
+  echo "  FAIL  check ambient instruction budgets with bun run harness:health"
   FAIL=$((FAIL + 1))
-  ERRORS="$ERRORS\n  FAIL: CLAUDE.md over 8000 bytes"
+  ERRORS="$ERRORS\n  FAIL: ambient instruction budgets"
+fi
+
+# Bound the default payload in script-heavy consumers; full mode remains opt-in.
+if python3 - "$BUDGET_DIR/.claude/hooks/user-prompt-context.sh" <<'PY'
+import json, os, subprocess, sys, tempfile, uuid
+from pathlib import Path
+
+with tempfile.TemporaryDirectory() as d:
+    scripts = {**{f"custom:{i}": "hidden command" for i in range(120)}, "test": "bun test", "type:check": "tsc"}
+    Path(d, "package.json").write_text(json.dumps({"scripts": scripts}))
+    for level in ("minimal", "standard", "full"):
+        sid = f"budget-{uuid.uuid4()}"
+        def invoke():
+            return subprocess.check_output([sys.argv[1]], cwd=d, text=True,
+                input='{"hook_event_name":"UserPromptSubmit"}',
+                env={**os.environ, "CLAUDE_SESSION_ID": sid, "PROMPT_CONTEXT_LEVEL": level})
+        try:
+            context = json.loads(invoke())["hookSpecificOutput"]["additionalContext"]
+            assert invoke() == "", "unchanged context repeated"
+            assert "hidden command" not in context
+            if level == "minimal": assert "Scripts:" not in context
+            elif level == "full": assert "custom:119" in context
+            else:
+                assert "type:check" in context and "test" in context and "package.json" in context
+                assert "custom:119" not in context and len(context.encode()) < 400
+        finally:
+            import shutil
+            shutil.rmtree("/tmp/hook-session-" + sid, ignore_errors=True)
+PY
+then
+  echo "  PASS  standard prompt context lists checks without dumping consumer scripts"
+  PASS=$((PASS + 1))
+else
+  echo "  FAIL  consumer script inventory or delta budget"
+  FAIL=$((FAIL + 1)); ERRORS="$ERRORS\n  FAIL: consumer script inventory or delta budget"
 fi
 
 ethos_bytes=$(wc -c < "$BUDGET_DIR/ETHOS.md" 2>/dev/null | tr -d ' ')
