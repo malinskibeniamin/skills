@@ -116,44 +116,39 @@ requested endpoint; an inaccessible or unreviewed export is not a finished packa
 
 ## Per-PR delivery
 
-Apply this in every repository consuming the harness, on every authored PR with a
-consumer/end-user-facing UI delta. Cover web, mobile/native, desktop and end-user CLI/TUI
-surfaces, including authenticated, admin/operator and embedded UI-not just public pages.
-Changed styling, text, layout, responsive states, accessibility and interaction all count;
-component/library PRs use their real consumer or existing runnable example. API-only,
-headless internals and behavior-preserving mechanical work can declare non-applicability.
+Every consuming repository, **drafts and ready PRs**: compare the full diff to its real
+base. Pick the shortest explanation a reviewer can follow without the chat:
 
-Review the full PR against its actual base, not just the latest commit. Package the changed
-user journeys and results; one clip or a concise set of chapters may cover related changes.
-Every materially distinct affected surface needs coverage, not one recording per file or edit.
-For static changes, show the real entry into the changed state; do not fabricate activity.
-Mixed UI/backend PRs still require the clip and any unexplained non-UI contract diagram.
-The before/after screenshot table remains separate evidence, not a replacement for the clip.
-For end-user CLI/TUI, retain the original asciinema cast; record its real playback when an
-inline PR video is needed rather than synthesizing terminal output or discarding the replay.
+- **Customer UI:** a [captioned walkthrough](../commit-push-pr/VIDEO.md) plus comparable
+  before/after stills. Cover each distinct journey and changed edge case, including failure
+  and recovery. Split by outcome rather than speeding up. For static changes, show the real
+  path into the state. Close on matched light/dark captures where supported. Flag omissions.
+  This includes design, copy, accessibility, responsive states, admin, embedded, desktop,
+  mobile and component changes in a real consumer/example. For end-user CLI/TUI, retain the
+  asciinema cast and record its actual playback. Never reconstruct product behavior.
+- **Backend, API, CI or dependency behavior:** show the changed ordering, contract or
+  boundary in one [source-grounded diagram](../excalidraw-diagram/PR-WORKFLOW.md), usually
+  inline Mermaid. Keep the decisive test/result beside it. Mixed changes still need the UI
+  clip and a diagram for any contract it doesn't explain.
+- **No behavior, contract or relationship change:** prefer a concrete example or check to
+  a decorative video. If no visual helps, record `Visual evidence: not applicable - <why>`.
+  Judge the diff, not the filename: docs can change the user journey too.
 
-Before PR creation, after UI follow-up edits or relevant base movement, and before handoff:
-load this skill, inspect/reuse still-current captures, refresh invalidated beats, and check
-playback against the published head. Put the reviewer-accessible recording inline in the
-PR body with a short account of covered journeys and any untested surface. Keep draft or
-ready state as found. Local, commit-only and push-only endpoints keep their publication stops;
-review-only work evaluates missing packaging without capturing, editing or posting.
+On creation, relevant head/base changes and handoff, reuse current proof; refresh only
+invalidated beats. Keep the primary artifact above the [collapsed receipt](../pr/SKILL.md#body-template).
+Verify reviewer access and playback against the published head. Keep draft/ready state;
+local, commit-only and push-only stops stand. Review-only work checks without posting or editing.
 
 Every PR body must include exactly one visible declaration, outside code/comments:
 
-- UI change: `UI packaging: https://approved-host.example/demo.mp4` (or a native GitHub video
-  attachment URL). Display that same recording inline; keep captions/playback checks.
+- UI change: `UI packaging: https://approved-host.example/demo.mp4` (or the same native GitHub
+  video attachment URL as the inline player). Use the primary clip if there are chapters.
 - No UI delta: `UI packaging: not applicable - <concrete non-UI reason>`.
 - Recording explicitly waived by the owner: `UI packaging: waived - <reason>; approval: <reference>`.
   Name the actual approval; missing access is a blocker, not permission to invent a waiver.
 
-The existing lifecycle Stop hook invokes `scripts/pr-visual-evidence.py` for PR/ship
-endpoints in Claude and Codex consumers. It requires the declaration plus the existing
-visual evidence contract; screenshots, diagrams, hidden examples, local paths and a generic
-`Visual evidence: not applicable` line cannot silently stand in for UI packaging.
-This is a publication-presence gate, not automatic UI-scope detection or a media/MIME,
-accessibility, freshness or playback verifier. Opaque GitHub attachment URLs are author-attested
-recordings. Authors/reviewers still verify truthful scope, actual owner approval, complete
-coverage, media type, reader access and correspondence to the current head. A passing gate
-alone is not evidence that the skill ran or the UI works. Installation ships the hook;
-it does not change consumer-hosted branch protection or deploy updates to existing installs.
+The Claude/Codex lifecycle Stop hook runs `scripts/pr-visual-evidence.py` on the hosted
+body for PR/ship. It checks presence, not scope, approval, coverage, MIME, playback,
+freshness or accessibility. Verify those yourself. Opaque attachments are author-attested.
+Screenshots and diagrams do not replace required clips. Installation doesn't change
+branch protection or deploy updates to existing installs.

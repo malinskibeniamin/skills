@@ -6,10 +6,69 @@ for command in 'gh pr create --fill' 'gh pr edit 12 --body-file /tmp/body.md' 'g
     "PR evidence reminder: $command" '[pr-evidence]'
 done
 
+# Native PR writes have no shell command. Check both hosts' generated matchers
+# and the model-visible result; metadata-only edits must stay quiet.
+if python3 - "$REPO_ROOT" <<'PY'
+import json, re, subprocess, sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+hook = root / ".claude/hooks/pr-evidence-nudge.sh"
+for config in ["hooks/hooks.json", "hooks/codex-hooks.json"]:
+    entries = json.loads((root / config).read_text())["hooks"]["PreToolUse"]
+    for name, args, expected in [
+        ("mcp__t3_code__pull_request_create", {"body": "draft", "draft": True}, True),
+        ("mcp__t3_code__pull_request_update", {"body": "revised"}, True),
+        ("mcp__t3_code__pull_request_update", {"ready": True}, True),
+        ("mcp__t3_code__pull_request_update", {"ready": False}, True),
+        ("mcp__t3_code__pull_request_update", {"addLabels": ["ui"]}, False),
+        ("mcp__t3_code__pull_request_read", {}, False),
+        ("mcp__codex_apps__github_create_pull_request", {"body": "ready"}, True),
+        ("mcp__codex_apps__github_mark_pull_request_ready_for_review", {"pr_number": 1}, True),
+        ("mcp__codex_apps__github_convert_pull_request_to_draft", {"pr_number": 1}, True),
+        ("mcp__codex_apps__github_list_pull_request_reviews", {"pr_number": 1}, False),
+        ("mcp__codex_apps__github_update_pull_request", {"body": "updated"}, True),
+        ("mcp__codex_apps__github_update_pull_request", {"base_branch": "release"}, True),
+        ("mcp__codex_apps__github_update_pull_request", {"title": "title only"}, False),
+        ("Bash", {"command": "git push origin feature"}, True),
+        ("Bash", {"command": "gh pr create --draft"}, True),
+    ]:
+        matched = name == "Bash" or any(
+            re.search(entry.get("matcher", ""), name)
+            and any(hook.name in item["command"] for item in entry["hooks"])
+            for entry in entries
+        )
+        output = subprocess.check_output([hook], text=True, input=json.dumps(
+            {"tool_name": name, "tool_input": args}
+        )) if matched else ""
+        assert bool(output) == expected, (config, name, args)
+        if output:
+            context = json.loads(output)["hookSpecificOutput"]["additionalContext"]
+            assert "[pr-evidence]" in context and len(context.encode()) <= 480, context
+            assert "pr/SKILL.md" in context
+PY
+then
+  echo '  PASS  bounded evidence guidance reaches native and shell publication'
+  PASS=$((PASS + 1))
+else
+  echo '  FAIL  evidence routing or context budget'
+  FAIL=$((FAIL + 1)); ERRORS="$ERRORS\n  FAIL: evidence routing or context budget"
+fi
+
 # Successful hooks must return model-visible additionalContext; stderr alone is
 # debug output on some hosts. A later RTK rewrite must survive alongside it.
 fixture=$(mktemp -d)
 cp "$REPO_ROOT/.claude/hooks/pre-bash.sh" "$REPO_ROOT/.claude/hooks/pr-evidence-nudge.sh" "$fixture/"
+# A matching first line can make grep -q close a pipe while printf is still
+# writing the body. Under pipefail the dispatcher used to skip the child.
+if jq -nc '{tool_name:"Bash",tool_input:{command:("gh pr create --draft\n#" + ("x" * 262144))}}' \
+  | "$fixture/pre-bash.sh" | jq -se 'length == 1 and (.[0].hookSpecificOutput.additionalContext | contains("[pr-evidence]"))' >/dev/null; then
+  echo "  PASS  a long multiline body still routes the first command"
+  PASS=$((PASS + 1))
+else
+  echo "  FAIL  a long multiline body lost the PR evidence reminder"
+  FAIL=$((FAIL + 1)); ERRORS="$ERRORS\n  FAIL: long command routing"
+fi
 cat > "$fixture/rtk-rewrite.sh" <<'EOF'
 #!/bin/bash
 cat >/dev/null
@@ -60,6 +119,33 @@ for command in 'gh pr view 12' 'gh pr checks 12' 'gh issue create' 'gh stack vie
 done
 
 # Completion must inspect the hosted PR body, not just print a reminder.
+if python3 - "$REPO_ROOT" <<'PY'
+import subprocess, sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+template = (root / "pr/SKILL.md").read_text().split("```markdown\n", 1)[1].split("\n```", 1)[0]
+url = "https://github.com/user-attachments/assets/1234"
+def accepted(text):
+    return subprocess.run([sys.executable, root / "scripts/pr-visual-evidence.py"],
+                          text=True, input=text, capture_output=True).returncode == 0
+
+filled = "\n".join(
+    "UI packaging: " + url if line.startswith("UI packaging: ") else line
+    for line in template.replace("<hosted-recording-url>", url).splitlines()
+)
+assert not accepted(template)
+assert accepted(filled)
+assert not accepted(filled.replace(f"![]({url})", ""))
+PY
+then
+  echo "  PASS  the PR body template requires a real player and matching receipt"
+  PASS=$((PASS + 1))
+else
+  echo "  FAIL  PR body template and hosted evidence checker disagree"
+  FAIL=$((FAIL + 1)); ERRORS="$ERRORS\n  FAIL: PR body template and hosted evidence checker disagree"
+fi
+
 visual_root=$(mktemp -d)
 visual_repo="$visual_root/repo"
 visual_sid="pr-visual-eval-$$"
@@ -83,8 +169,18 @@ git -C "$visual_repo" push -qu origin feature/api-contract
 cat > "$visual_root/bin/gh" <<'GH'
 #!/bin/bash
 case "$1 $2" in
-  'pr list') printf '17\n' ;;
-  'pr view') cat "$VISUAL_BODY" ;;
+  'pr list')
+    case "${PR_LOOKUP:-ok}" in
+      error) exit 1 ;;
+      empty) echo '[]'; exit 0 ;;
+      malformed) echo 'null'; exit 0 ;;
+      stale) echo '[{"headRefOid":"old","body":"another revision"}]'; exit 0 ;;
+      ambiguous) echo '[{},{}]'; exit 0 ;;
+    esac
+    test -f "$VISUAL_BODY" || exit 1
+    jq -n --arg head "$(git rev-parse HEAD)" --rawfile body "$VISUAL_BODY" \
+      '[{number:17,headRefOid:$head,body:$body}]'
+    ;;
   *) exit 1 ;;
 esac
 GH
@@ -97,6 +193,10 @@ printf 'pr\n' > "$visual_session/task-endpoint"
 export PATH="$visual_root/bin:$PATH"
 
 printf 'Adds the result contract.\n\n- Testing: compatibility passes.\n' > "$VISUAL_BODY"
+for result in 'error:Cannot read' 'malformed:Cannot read' 'stale:does not match' 'ambiguous:Multiple open PRs' 'empty:requested draft or ready'; do
+  PR_LOOKUP=${result%%:*} CLAUDE_SESSION_ID="$visual_sid" run_hook_eval "$REPO_ROOT/.claude/hooks/lifecycle-stop.sh" \
+    "$visual_input" 2 "PR lookup distinguishes missing, failed and stale: ${result%%:*}" "${result#*:}"
+done
 CLAUDE_SESSION_ID="$visual_sid" run_hook_eval "$REPO_ROOT/.claude/hooks/lifecycle-stop.sh" \
   "$visual_input" 2 'backend PR without visuals cannot complete' 'visual evidence'
 
@@ -121,6 +221,9 @@ for body in \
   $'```mermaid\nsequenceDiagram\n```' \
   $'```mermaid\nflowchart LR\n A-->B' \
   $'```markdown\n![Example](https://example.com/example.png)\n```' \
+  $'<details>\n```mermaid\nflowchart LR\n  A-->B\n```\n</details>' \
+  $'<details>\n![Hidden](https://example.com/diagram.png)\n</details>' \
+  '    ![Code, not a diagram](https://example.com/diagram.png)' \
   '<!-- ![Hidden](https://example.com/hidden.png) -->' \
   'Visual evidence: not applicable —'; do
   printf '%s\nUI packaging: not applicable — API-only change.\n' "$body" > "$VISUAL_BODY"
@@ -136,6 +239,14 @@ for body in \
   $'UI packaging: https://example.com/old.mp4\n<video src="https://example.com/new.mp4" controls></video>' \
   $'```mermaid\nflowchart LR\n  A-->B\n```' \
   $'UI packaging: https://example.com/screen.png\n![UI screenshot](https://example.com/screen.png)' \
+  $'UI packaging: https://example.com/demo.mp4\n<img src="https://example.com/demo.mp4">' \
+  $'UI packaging: https://example.com/demo.mp4\n<details>\n<video src="https://example.com/demo.mp4"></video>\n</details>' \
+  $'UI packaging: https://example.com/demo.mp4\n<details><details>notes</details>\n![](https://example.com/demo.mp4)\n</details>' \
+  $'UI packaging: https://example.com/demo.mp4\n<video data-src="https://example.com/demo.mp4"></video>' \
+  $'UI packaging: https://example.com/demo.mp4\n<pre>\n![](https://example.com/demo.mp4)\n</pre>' \
+  $'UI packaging: https://example.com/demo.mp4\n[watch this](https://example.com/demo.mp4)' \
+  $'UI packaging: https://github.com/user-attachments/assets/1234\n![Screenshot](https://github.com/user-attachments/assets/1234)' \
+  $'UI packaging: https://example.com/demo.mp4\n    <video src="https://example.com/demo.mp4"></video>' \
   $'UI packaging: /tmp/demo.mp4\n![UI screenshot](https://example.com/screen.png)' \
   $'UI packaging: https://localhost/demo.mp4\n![UI screenshot](https://example.com/screen.png)' \
   $'<!-- UI packaging: https://example.com/demo.mp4 -->\n![UI screenshot](https://example.com/screen.png)' \
@@ -148,7 +259,10 @@ for body in \
 done
 for body in \
   $'UI packaging: https://example.com/demo.mp4\n<video src="https://example.com/demo.mp4" controls></video>' \
+  $'![](<https://example.com/demo.mp4>)\n\n<details>\nUI packaging: https://example.com/demo.mp4\n</details>' \
+  $'<details>notes</details>\n\n![](https://example.com/demo.mp4)\n\nUI packaging: https://example.com/demo.mp4' \
   $'UI packaging: https://github.com/user-attachments/assets/1234\nhttps://github.com/user-attachments/assets/1234' \
+  $'https://github.com/user-attachments/assets/1234\n\n<details>\n<summary>Notes</summary>\nUI packaging: https://github.com/user-attachments/assets/1234\n</details>' \
   $'UI packaging: waived — capture access unavailable; approval: user message in this PR.\n![UI state](https://example.com/state.png)'; do
   printf '%s\n' "$body" > "$VISUAL_BODY"
   CLAUDE_SESSION_ID="$visual_sid" run_hook_eval "$REPO_ROOT/.claude/hooks/lifecycle-stop.sh" \

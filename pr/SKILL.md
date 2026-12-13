@@ -15,7 +15,7 @@ Read [the reader-attention contract](../shared/communication.md). The complete [
 
 At start/resume, after material scope, implementation, or evidence changes, and before handoff:
 
-1. Find open PRs linked to this conversation/session/chat; otherwise use `gh pr view` for this branch. Verify open state, repository/head/base and ownership; no unrelated recent PRs or implicit creation.
+1. Find this session's open PR through host tools (or `gh pr view` where allowed). Verify repository/head/base and ownership. A failed lookup is not an absent PR. Never select an unrelated PR or implicitly create a replacement.
 2. Compare the published body with the **full PR diff**, original objective and current verification, not the latest turn/commit; compare stack layers with their parents. Check the [deploy preview](#deploy-previews) for the current head and check visual captures, callouts, and legend for staleness per [visual annotations](../commit-push-pr/REFERENCE.md#visual-annotations).
 3. Load [quantify-impact](../quantify-impact/SKILL.md) separately; reassess business value and product/codebase impact. Reuse valid evidence, rerun invalid comparisons, remove unsupported claims; unknown value is `not established`.
 4. For authorized write/delivery work, refresh affected captures, callouts, and legend together; preserve the human opening (flag stale intent for author editing), refresh agent-drafted openings and replace stale agent bullets in place with concise beneficiary, value, decisive evidence and material risks. Refresh the [human-review handoff](../shared/review-contract.md#human-review-handoff), including review routing, recovery and detection gaps. Preserve human intent/required evidence; link detail, skip accurate descriptions, omit session logs.
@@ -40,16 +40,16 @@ When drafting for them, label the title/line as agent-drafted pending human edit
 never claim human authorship or endorsement. Authorized draft publication can proceed.
 On upkeep, preserve human text and flag changed intent rather than silently rewriting it.
 
-Keep this order: deploy preview when applicable -> one-line change/why -> before/after
-screenshot table for UI changes -> clickable prototype when useful -> agent description
-in one collapsed `<details>`.
-The optional prototype link may sit immediately before the table. Omit inapplicable
-visual/prototype sections instead of publishing placeholders. Use this body shape:
+Draft or ready, [show the evidence](../package-my-work/PACKAGING.md#per-pr-delivery) above the fold.
+UI: use a standalone native attachment URL, `![](...)` or `<video src="...">`. Non-UI: replace player/table with a diagram when needed.
+Omit unused slots; keep one packaging declaration in the receipt:
 
 ```markdown
 **Deploy preview (<app/provider>):** <verified deep link, labeled fallback, or explicit state/reason; omit when inapplicable>
 
 <one human-authored line about the change and why, or an explicitly labeled agent draft>
+
+![](<hosted-recording-url>)
 
 | Before | After |
 | --- | --- |
@@ -61,7 +61,8 @@ visual/prototype sections instead of publishing placeholders. Use this body shap
 <summary>Agent-generated description</summary>
 
 - Lane / Review: <beneficiary, scope, closest-review paths and owner routing/gaps>
-UI packaging: <hosted recording URL, or explicit non-UI reason/owner waiver per package-my-work>
+
+UI packaging: <same hosted recording URL, or explicit non-UI reason/owner waiver per package-my-work>
 
 - Testing: <commands, observed results, real-entrypoint evidence and gaps>
 - Risk / Rollback: <failure modes, blast radius, recovery, detection and gaps>
@@ -77,11 +78,8 @@ Assess all five [human-review handoff](../shared/review-contract.md#human-review
 criteria inside the agent description without adding five boilerplate headings.
 Keep required references, acceptance criteria and repository-specific fields.
 
-For UI changes, use comparable real base/candidate captures per the
-[visual-evidence contract](../commit-push-pr/REFERENCE.md#frontendcustomer-facing-detection--screenshot-table-phase-5).
-Explain an unavailable or inapplicable comparison; never invent a before state or use
-placeholder URLs as evidence. For non-UI changes, omit the screenshot table and retain
-applicable diagram evidence. A prototype complements, not replaces, screenshots or tests.
+Use comparable [real base/candidate captures](../commit-push-pr/REFERENCE.md#frontendcustomer-facing-detection--screenshot-table-phase-5).
+Explain gaps; never invent a before state. Prototypes supplement proof. Index longer clips by edge case.
 
 ### Clickable review prototypes
 

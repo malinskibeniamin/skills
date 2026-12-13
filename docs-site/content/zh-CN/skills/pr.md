@@ -26,7 +26,7 @@ type: skill
 
 在会话开始或恢复时、范围、实现或证据发生实质变化后，以及交接前：
 
-1. 查找与此对话、会话或聊天明确关联的已打开 PR；否则通过 `gh pr view` 检查当前分支。核实打开状态、仓库、源分支、基分支和归属；绝不选择无关的近期 PR。没有已打开的 PR 就无需维护，也不意味着可以创建 PR。
+1. 用宿主工具查找本会话中仍打开的 PR（允许时可用 `gh pr view`）。核实仓库、源分支、目标分支和所有权。查询失败不代表 PR 不存在。不要选择无关的 PR，也不要擅自新建替代项。
 2. 将已发布的描述与**完整 PR 差异**、原始目标及当前验证结果对照，而非只看最近一轮对话或提交。对于堆叠 PR，逐一对照父分支评估受影响的层。检查当前 PR 头提交的[部署预览](#deploy-previews)。按照[视觉标注](https://github.com/malinskibeniamin/skills/blob/main/commit-push-pr/REFERENCE.md#visual-annotations)检查截图、标记和图例是否过时。
 3. 单独加载 [quantify-impact](https://github.com/malinskibeniamin/skills/blob/main/quantify-impact/SKILL.md)。重新评估业务价值及产品或代码库影响；复用仍有效的证据，重跑已失效的比较，并删除缺乏依据的主张。价值未知时明确写出 `not established`。
 4. 对已获授权的修改或交付，一并刷新受影响的截图、标记及图例；保留人工开头（意图过时时提醒作者编辑），刷新代理草拟的开头，就地替换过时的代理条目，简明说明受益方、价值、证据及实质风险。更新[人工审查交接](https://github.com/malinskibeniamin/skills/blob/main/shared/review-contract.md#human-review-handoff)，包括审查人指派、恢复及检测缺口。保留人工意图和必需证据；链接详情，跳过准确描述，省略会话日志。
@@ -42,12 +42,14 @@ type: skill
 
 使用简洁易懂、描述结果且符合仓库规范的标题。标题和说明变更及原因的那一行属于人类作者：保留其提供的措辞。代拟时，明确标记标题和开头为等待人工编辑的代理草稿；不得声称由人类撰写或已获认可。已获授权的草稿 PR 可以继续发布。维护时保留人工文本；意图变化时指出问题，不要悄悄改写。
 
-顺序为：部署预览（如适用） -> 一句话说明变更及原因 -> UI 变更前后截图表 -> 有帮助时附可点击原型 -> 一个默认折叠的 `<details>` 中的代理说明。原型链接也可紧邻表格之前。不适用的视觉或原型部分应省略，不要发布占位内容。使用以下结构：
+无论是草稿还是待审 PR，开头都要让读者无需展开详情就能看懂。[按变更选择证据](https://github.com/malinskibeniamin/skills/blob/main/package-my-work/PACKAGING.md#per-pr-delivery)。对 UI 变更，在播放器位置单独一行放置原生附件 URL、`![](...)` 或 `<video src="...">`。非 UI 变更按需用图表替换播放器和表格。移除未使用的占位符，详情内只保留一条打包声明。模板如下：
 
 ```markdown
 **Deploy preview (<app/provider>):** <verified deep link, labeled fallback, or explicit state/reason; omit when inapplicable>
 
 <one human-authored line about the change and why, or an explicitly labeled agent draft>
+
+![](<hosted-recording-url>)
 
 | Before | After |
 | --- | --- |
@@ -59,7 +61,7 @@ type: skill
 <summary>Agent-generated description</summary>
 
 - Lane / Review: <beneficiary, scope, closest-review paths and owner routing/gaps>
-UI packaging: <已发布录屏 URL，或按 package-my-work 明确说明非 UI 原因/所有者豁免>
+UI packaging: <同一已发布录屏的 URL，或按 package-my-work 说明非 UI 的具体原因或所有者批准的豁免>
 
 - Testing: <commands, observed results, real-entrypoint evidence and gaps>
 - Risk / Rollback: <failure modes, blast radius, recovery, detection and gaps>
@@ -71,7 +73,7 @@ UI packaging: <已发布录屏 URL，或按 package-my-work 明确说明非 UI �
 
 验证失败或受阻、实质风险、回滚成本高或检测缺口，应在详情之前提供简短的**可见警告**。折叠常规记录，不要隐藏阻碍。在代理说明中评估[人工审查交接](https://github.com/malinskibeniamin/skills/blob/main/shared/review-contract.md#human-review-handoff)的全部五项标准，无需新增五个套话标题。保留必需的引用、验收标准及仓库专有字段。
 
-UI 变更按照[视觉证据契约](https://github.com/malinskibeniamin/skills/blob/main/commit-push-pr/REFERENCE.md#frontendcustomer-facing-detection--screenshot-table-phase-5)提供可比的真实基版本与候选版本截图。说明比较不可用或不适用的原因；不得编造变更前状态或将占位 URL 当作证据。非 UI 变更省略截图表，保留适用的图表证据。原型补充而非替代截图或测试。
+使用可比较的[基准版本和候选版本的真实截图](https://github.com/malinskibeniamin/skills/blob/main/commit-push-pr/REFERENCE.md#frontendcustomer-facing-detection--screenshot-table-phase-5)。无法比较时说明原因，切勿虚构变更前的状态。原型只能补充证据，不能取代证据。若有多个步骤，用简短的时间索引帮助审查者定位边界情况。
 
 ### 可点击的审查原型 [#clickable-review-prototypes]
 

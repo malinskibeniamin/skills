@@ -118,19 +118,25 @@ if ! command -v gh &>/dev/null; then
   hook_stop_block "Requested '$endpoint' endpoint needs the authenticated gh CLI. Install or authenticate gh, then retry."
 fi
 
-# ── Step 2: No PR → create one ──────────────────────────────────
-
-pr_number=$(gh pr list --head "$branch" --json number --jq '.[0].number' 2>/dev/null || true)
-
-if [ -z "$pr_number" ]; then
-  hook_stop_block "No PR for '$branch'. Create one NOW: gh pr create --fill — then retry."
+# Read identity and body in one snapshot. A failed lookup is not permission to
+# create a duplicate, and the first result may be another stack or fork.
+if ! prs=$(gh pr list --state open --head "$branch" --limit 2 --json headRefOid,body 2>/dev/null) \
+  || ! count=$(jq -er 'select(type == "array") | length' <<< "$prs"); then
+  hook_stop_block "Cannot read open PRs for '$branch'. Restore access and verify the existing PR; do not create a replacement."
+fi
+if [ "$count" = 0 ]; then
+  hook_stop_block "No open PR for '$branch'. Confirm repo, base and scope. Create the requested draft or ready PR with evidence via pr/SKILL.md#body-template only if authorized; never replace a closed PR implicitly."
+elif [ "$count" != 1 ]; then
+  hook_stop_block "Multiple open PRs for '$branch'. Verify the intended repository, head and base before reporting delivery."
+elif ! jq -e --arg head "$remote_head" '.[0].headRefOid == $head' <<< "$prs" >/dev/null; then
+  hook_stop_block "Hosted PR for '$branch' does not match the verified origin HEAD. Recheck the target and refresh stale evidence; do not create a replacement."
 fi
 
 # ── Step 3: Hosted visual explanation or explicit scoped exception ───────────
 # Read back the published body: a local capture or a pre-publication reminder is
 # not evidence the reviewer can see. This checks presence, not semantic quality.
-if ! pr_body=$(gh pr view "$pr_number" --json body --jq .body 2>/dev/null); then
-  hook_stop_block "Cannot read PR #$pr_number body to verify visual evidence. Restore access and retry, or report the external blocker."
+if ! pr_body=$(jq -er '.[0].body | select(type == "string")' <<< "$prs"); then
+  hook_stop_block "Cannot read PR body to verify visual evidence. Restore access and retry, or report the external blocker."
 fi
 if ! visual_result=$(printf '%s' "$pr_body" | python3 "$(dirname "$0")/../../scripts/pr-visual-evidence.py" 2>&1); then
   hook_stop_block "$visual_result"

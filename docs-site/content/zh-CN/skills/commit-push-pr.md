@@ -19,16 +19,16 @@ type: skill
 
 阅读 [Poteto](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#execution)。
 
-使用 [REFERENCE.md](https://github.com/malinskibeniamin/skills/blob/main/commit-push-pr/REFERENCE.md)和[依赖加载规则](https://github.com/malinskibeniamin/skills/blob/main/writing-for-agents/SKILL-MECHANICS.md#loading-dependencies)。
+只加载一次相关的[参考章节](https://github.com/malinskibeniamin/skills/blob/main/commit-push-pr/REFERENCE.md)和[依赖项](https://github.com/malinskibeniamin/skills/blob/main/writing-for-agents/SKILL-MECHANICS.md#loading-dependencies)。优先使用宿主工具。
 
 仅在明确授权时合并：[合并约定](https://github.com/malinskibeniamin/skills/blob/main/commit-push-pr/references/merge.md)。
 
 ## 前置检查 [#preflight]
 
-1. 检查状态、差异、分支、日志和 PR；推送或创建 PR 时，对自己负责且落后于基分支的 PR 执行[自动变基](https://github.com/malinskibeniamin/skills/blob/main/commit-push-pr/REFERENCE.md#automatic-rebase)。
-2. 确定终点：仅提交、推送（`--no-pr`）或 PR。仅提交会跳过远程仓库和 `gh` 前置检查。
+1. 先确定交付终点。若只提交，跳过远程仓库和 `gh` 的前置检查。
+2. 检查状态、差异、分支和历史记录。推送或创建 PR 前，核实现有 PR；若自有 PR 落后于基准分支，执行[自动变基](https://github.com/malinskibeniamin/skills/blob/main/commit-push-pr/REFERENCE.md#automatic-rebase)。
 3. 推送/PR：[自动配置审查保障](https://github.com/malinskibeniamin/skills/blob/main/shared/review-enforcement.md)；遵守更窄的终点范围。
-4. 对于 PR，运行 `gh stack view --json`。仅负责一层；绝不隐式运行 `gh stack submit`。
+4. 处理 PR 时检查堆栈（允许时用 `gh stack view --json`）。只负责一层；不得默认执行 `gh stack submit`。
 5. 使用负责该项工作的技能进行审查；已授权的评审委员会保留实际覆盖范围，不得仅因技能调用形式而阻止交付。
 6. 对可运行的 PR 工作，加载 [dogfood](https://github.com/malinskibeniamin/skills/blob/main/dogfood/SKILL.md)；要求当前的 PASS。BLOCKED 需要用户豁免。
 7. 按用途暂存；如果归属不明确，请询问。
@@ -37,7 +37,7 @@ type: skill
 
 使用 Changesets 的仓库在检查后加载 [changesets](https://github.com/malinskibeniamin/skills/blob/main/t3code-skills/changesets/SKILL.md)。
 
-1. 保持在功能分支上；如果位于默认分支，则创建 `type/description`。
+1. 保留现有功能分支。如果在默认分支上，按所有者的规则命名新分支；没有规则时用 `type/description`。
 2. 对每个逻辑一致的分组，先执行 `git add <explicit paths>`，再使用 `type(scope): description` 提交：小写、5-72 个字符、末尾不加句号。
 3. 明确要求仅提交时，检查工作树是否干净后在此停止。
 4. 推送/PR、任何 CI 修复或变基：显示 `origin/<branch>..HEAD`，然后推送并设置跟踪关系。
@@ -48,10 +48,10 @@ type: skill
 `--no-pr` 绝不会创建 PR。推送后执行[现有 PR 维护](https://github.com/malinskibeniamin/skills/blob/main/pr/SKILL.md#existing-pr)，然后检查工作树。准备证据。
 
 1. 基分支：`"${CLAUDE_PLUGIN_ROOT:-.}/scripts/resolve-pr-base.sh"`。后续工作保留在当前 PR，并维护[元数据](https://github.com/malinskibeniamin/skills/blob/main/commit-push-pr/references/metadata.md)，包括草稿状态。创建草稿 PR 无需批准；堆栈使用 `/stacked-prs`。
-2. 每个 PR 都应分别加载 [PR](https://github.com/malinskibeniamin/skills/blob/main/tstack-skills/file-pr/SKILL.md)、[影响评估](https://github.com/malinskibeniamin/skills/blob/main/quantify-impact/SKILL.md)和[正文](https://github.com/malinskibeniamin/skills/blob/main/pr/SKILL.md)；保留草稿状态并说明价值。
+2. 只加载一次[影响评估](https://github.com/malinskibeniamin/skills/blob/main/quantify-impact/SKILL.md)和[正文](https://github.com/malinskibeniamin/skills/blob/main/pr/SKILL.md)。[file-pr](https://github.com/malinskibeniamin/skills/blob/main/tstack-skills/file-pr/SKILL.md) 是另一种入口，并非前提。
 3. 必须提供[视觉证据](https://github.com/malinskibeniamin/skills/blob/main/commit-push-pr/REFERENCE.md#frontendcustomer-facing-detection--screenshot-table-phase-5)，或说明适用范围内的例外。
-4. 公开仓库（`gh repo view --json visibility`）：推送前，从提交、标题、正文和证据中清除内部组织、仓库、产品、人员名称及私有链接。
-5. 在正文中简述关键检查和重要限制，不另建证据文件。包含适用的 dogfood 结果；重新读取正文并确认所附媒体可访问。编辑仅使受影响的证据失效。
+4. 确认可见性。公开推送前，清除提交、标题、正文和证据中的内部组织、仓库、产品名称、人员姓名及私有链接。
+5. 在正文中简述检查结果、限制和实际试用情况。核实已发布的正文及媒体，更新过期的证据。
 
 维护：[维护负责方](https://github.com/malinskibeniamin/skills/blob/main/shared/delivery-workflow.md#automatic-pr-maintenance)。开始监视前选择原生通道；不要重复运行派发器。
 
@@ -59,7 +59,7 @@ type: skill
 
 ## 完成 [#completion]
 
-1. 读取 CI：`gh pr checks <number>`；缺失、等待中或已跳过的检查不代表通过。
+1. 检查 CI；缺失、等待中或跳过的检查均不算通过。
 2. 自动修复适用的反馈、CI 问题和冲突；验证并推送，通过一个已授权的通道持续维护。
 3. 报告 head、PR、检查、审查缺口以及继续执行的方式或阻碍；遵守更窄的停止条件。
 4. 遵循 CLAUDE.md：意图/影响/状态，并在最后的状态行附上完整 PR URL，包括更新时。

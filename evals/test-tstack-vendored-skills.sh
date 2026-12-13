@@ -21,6 +21,7 @@ run_content_eval "$REPO_ROOT/shared/TSTACK.md" 'do not replace native watch' 'na
 run_content_eval "$REPO_ROOT/commit-push-pr/REFERENCE.md" 'git range-diff' 'owned rebases compare preserved intent before publication'
 run_content_eval "$REPO_ROOT/full-send/SKILL.md" 'TSTACK.md#full-send' 'full-send retains its owner and composes tstack'
 run_content_eval "$REPO_ROOT/commit-push-pr/SKILL.md" 'tstack-skills/file-pr/SKILL.md' 'publication reaches tstack PR guidance'
+run_content_eval "$REPO_ROOT/commit-push-pr/SKILL.md" 'alternate entry.*not a prerequisite' 'ordinary publication does not recurse into its adapter'
 run_content_eval "$REPO_ROOT/shared/delivery-workflow.md" 'tstack-skills/babysit-pr/SKILL.md' 'delivery reaches tstack monitoring guidance'
 run_content_eval "$REPO_ROOT/agent-watchdog/references/takeover.md" 'tstack-skills/takeover/SKILL.md' 'watchdog reaches contributor-credit guidance'
 run_content_eval "$REPO_ROOT/resolve-pr-feedback/SKILL.md" 'tstack-skills/leaving-pr-comments/SKILL.md' 'feedback reaches attributed-comment guidance'

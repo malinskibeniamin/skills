@@ -48,8 +48,8 @@ If required evidence cannot fit, name the conflict rather than silently dropping
   applicable, followed by one sentence capturing the entire change and why it matters,
   before headings or other metadata. Budget at most **10 seconds** for this first read. Preserve the
   human's title/line; mark agent drafts for human editing without claiming endorsement.
-  Follow the [PR body owner](../pr/SKILL.md#body-template): UI before/after table and useful
-  clickable prototype outside one collapsed agent-generated description. Keep failed/blocked
+  Follow the [PR body owner](../pr/SKILL.md#body-template): visible UI player and before/after
+  or a useful diagram outside one collapsed agent-generated description. Keep failed/blocked
   checks, material risks, costly recovery and detection gaps visible as a short warning;
   routine review/testing/risk detail stays inside. Omit empty sections and unrelated media.
   A file-by-file changelog cannot replace the why.
@@ -64,9 +64,10 @@ Keep the same first-read budget across prose and an intent map; do not double th
 
 ## Protect attention while working
 
-In interactive agentic work, say what you will do before tools, then give a one-line
-update every few tool calls with the finding and next action. Close with a self-contained
-result, decisive evidence and remaining limits. A progress note does not end unfinished work.
+For substantial work, give a short plan, then update on a decision, material finding,
+blocker or meaningful milestone, not a tool-call count. For long quiet stretches, say
+what is still running and why. Close with the result, proof and gaps. Do not ask the
+person to reconfirm routine steps already covered by the requested endpoint.
 
 Use deterministic scripts, CLIs, libraries, or a small reusable app for regular, repeatable
 work. Reserve agent judgment for irregular, uncertain, or ad hoc work. Fix slow checks and

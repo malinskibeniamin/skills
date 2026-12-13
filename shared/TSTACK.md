@@ -1,6 +1,7 @@
 # tstack compatibility and composition
 
-Read this contract before the requested upstream skill. It takes precedence over
+Read the host contract and the matching branch before the requested upstream skill;
+follow its explicit cross-references, not unrelated adapters. This takes precedence over
 the [pinned snapshot](../vendor/tstack-NOTICE.md). Loading instructions is not
 execution, delegation consent, review evidence, or a permission grant.
 
@@ -62,6 +63,7 @@ auto-merge, enqueue, or bypass protection. Unwatch before handing back readiness
 
 ## file-pr
 
+This adapter enters the existing author loop once; do not reload it from publication.
 Use the host's [one-sentence PR opening](communication.md#match-the-artifact); add
 upstream's problem/solution context only when it adds meaning. Keep verified model/harness
 attribution and the host's evidence, risk and rollback sections. Publication stays with

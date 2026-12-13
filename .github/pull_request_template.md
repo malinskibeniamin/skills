@@ -7,6 +7,11 @@ See ../pr/SKILL.md#deploy-previews. -->
 
 <!-- One line: what changes and why. Preserve the author's wording on updates. -->
 
+<!-- Draft or ready: put the captioned UI recording here, outside details.
+End with the same state in light and dark where supported. For non-UI contracts
+use a short source-grounded diagram instead. If nothing observable changed,
+explain why in "Visual evidence: not applicable - <reason>". Omit unused slots. -->
+
 <!-- UI changes: replace cells with comparable hosted screenshots; otherwise remove.
 If a before state cannot be captured, explain why instead of inventing one. -->
 | Before | After |
@@ -25,7 +30,8 @@ visible here. Routine receipts belong below. Remove unused sections/comments. --
 <summary>Agent-generated description</summary>
 
 - Review: <!-- Beneficiary, scope/focus and owner routing; omit if none. -->
-UI packaging: <!-- Hosted recording URL; or not applicable - non-UI reason; or waived - reason; approval: actual owner reference. -->
+
+UI packaging: <!-- Same hosted recording URL; or not applicable - non-UI reason; or waived - reason; approval: actual owner reference. -->
 
 - Testing: <!-- Commands/results, failure/recovery evidence and gaps. -->
 - Risk / Rollback: <!-- Consumers, failure modes, rollout/recovery, detection and gaps. -->

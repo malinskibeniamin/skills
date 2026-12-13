@@ -110,6 +110,15 @@
         ]
       },
       {
+        "matcher": "^(mcp__t3_code__pull_request_(create|update)|mcp__codex_apps__github_((create|update)_pull_request|mark_pull_request_ready_for_review|convert_pull_request_to_draft))$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(git rev-parse --show-toplevel 2>/dev/null)/.claude/hooks/pr-evidence-nudge.sh; [ -x \"$f\" ] && exec \"$f\"; exit 0"
+          }
+        ]
+      },
+      {
         "hooks": [
           {
             "type": "command",

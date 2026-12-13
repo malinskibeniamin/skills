@@ -87,7 +87,7 @@ See the [mod README](plugins/frontend-skills-mods/README.md) for verification an
 brew upgrade --cask codex
 codex features enable plugins
 codex features enable hooks
-codex plugin marketplace add malinskibeniamin/skills --ref v4.45.13
+codex plugin marketplace add malinskibeniamin/skills --ref v4.45.14
 codex plugin marketplace upgrade skills
 codex plugin add frontend-skills@skills
 ```
@@ -671,10 +671,11 @@ Nine focused skills from [Emil Kowalski](https://github.com/emilkowalski/skills)
 cues, detail focus and readable pacing. It feeds `/demo` and UI PR recordings through
 the existing capture/rendering stack, reusing verification footage without expanding
 upload/publication permissions. [Per-PR delivery](package-my-work/PACKAGING.md#per-pr-delivery)
-covers every consumer/end-user-facing UI PR across consuming repositories, including mixed
-changes and follow-ups. The completion hook requires an explicit recording/non-UI/owner-waiver
-declaration; screenshots and diagrams alone cannot substitute. Missing required capture
-access needs a blocker or explicit waiver. This is a
+covers drafts, ready PRs and follow-ups in consuming repositories. UI: caption each changed
+journey and finish with matched light/dark states where supported. Non-UI: use a short
+inline diagram for changed contracts, not a decorative movie. The completion hook checks
+the recording/non-UI/owner-waiver declaration; missing required capture access needs
+a blocker or explicit waiver. This is a
 [local adaptation of Emil's posted brief](package-my-work/PROVENANCE.md), not his unpublished
 course skill or an expansion of the pinned public-source snapshot.
 

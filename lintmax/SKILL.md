@@ -13,6 +13,8 @@ another adversarial review of a pattern the tools could already catch.
 Apply strict compatible changes automatically within the active repository and task.
 Read-only requests return proposals; preserve local/no-commit/no-push endpoints.
 Auto-loading is guidance, not a daemon or permission to change unrelated repositories.
+For a product fix, use the existing checks first. Do not turn a local correction into
+a toolchain migration: scope steps 2-3 to relevant enforcement work or package updates.
 Keep the selected model. Agents, external model calls, paid services, hosted policy,
 persistent plugins/MCP/hooks and private-data transmission retain their approval boundaries.
 Without delegation consent, do the work inline; never imply independent review.

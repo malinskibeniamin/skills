@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.14
+
+- Preserve active hook sessions on macOS, honor delivery stops, trim repeated context and give draft and ready PRs captioned UI walkthroughs or focused diagrams.
+
 ## 4.45.13
 
 - Lead PRs and review handoffs with a verified deep link to the changed screen and give reviewers a clear fallback when needed.

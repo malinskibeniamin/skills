@@ -35,6 +35,8 @@ run_content_eval "$REFERENCE" 'isolated browser' \
 run_content_eval "$REFERENCE" '"type": "excalidraw"' \
   "reference provides a native editable scene, not only canvas shorthand"
 run_file_eval "$PR_WORKFLOW" "backend diagram workflow exists"
+run_content_eval "$PR_WORKFLOW" 'Start with inline Mermaid' \
+  "simple PR diagrams need no install or upload"
 run_content_eval "$PR_WORKFLOW" 'architecture, data flow, API contracts, or workflows' \
   "backend diagrams target meaningful structural and contract changes"
 run_content_eval "$PR_WORKFLOW" 'mechanical|docs-only' \

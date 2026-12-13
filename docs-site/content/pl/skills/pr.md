@@ -28,7 +28,7 @@ Przeczytaj [kontrakt ochrony uwagi czytelnika](https://github.com/malinskibeniam
 
 Na początku lub po wznowieniu sesji, po istotnych zmianach zakresu, implementacji lub dowodów i przed przekazaniem pracy:
 
-1. Znajdź otwarte PR-y jawnie powiązane z tą rozmową, sesją lub czatem; w przeciwnym razie sprawdź bieżącą gałąź przez `gh pr view`. Zweryfikuj stan otwarty, repozytorium, gałąź źródłową, bazę i własność. Nie wybieraj niepowiązanego ostatniego PR-a. Brak otwartego PR-a oznacza brak aktualizacji i nie daje zgody na jego utworzenie.
+1. Znajdź otwarty PR tej sesji za pomocą narzędzi hosta (lub `gh pr view`, jeśli dozwolone). Sprawdź repozytorium, gałęzie źródłową i docelową oraz właściciela. Błąd wyszukiwania nie oznacza braku PR-a. Nie wybieraj niezwiązanego PR-a ani nie twórz automatycznie zastępstwa.
 2. Porównaj opublikowany opis z **pełną różnicą PR-a**, pierwotnym celem i aktualną weryfikacją, nie tylko ostatnią turą lub commitem. W stosach oceniaj każdą zmienioną warstwę względem jej rodzica. Sprawdź [podgląd wdrożenia](#deploy-previews) dla bieżącego commita PR-a. Sprawdź aktualność zrzutów, oznaczeń i legendy zgodnie z [adnotacjami wizualnymi](https://github.com/malinskibeniamin/skills/blob/main/commit-push-pr/REFERENCE.md#visual-annotations).
 3. Osobno załaduj [quantify-impact](https://github.com/malinskibeniamin/skills/blob/main/quantify-impact/SKILL.md). Ponownie oceń wartość biznesową i wpływ na produkt lub bazę kodu; wykorzystaj nadal aktualne dowody, powtórz unieważnione porównania i usuń niepoparte twierdzenia. Gdy wartość jest nieznana, napisz `not established`.
 4. Przy autoryzowanych zmianach odświeżaj razem zrzuty, oznaczenia i legendę. Zachowaj pierwsze zdanie człowieka (zgłoś nieaktualną intencję do edycji przez autora); aktualizuj otwarcia napisane przez agenta i zastępuj jego nieaktualne punkty zwięzłą informacją o odbiorcy, wartości, dowodach i istotnych ryzykach. Odśwież [materiał do przeglądu przez człowieka](https://github.com/malinskibeniamin/skills/blob/main/shared/review-contract.md#human-review-handoff), w tym dobór recenzentów, odzyskiwanie i luki wykrywania. Zachowaj intencję człowieka i wymagane dowody; podlinkuj szczegóły, pomiń poprawne opisy i dziennik sesji.
@@ -44,12 +44,14 @@ Jeśli oczekiwany podgląd nadal się wdraża, wdrożenie nie powiodło się lub
 
 Użyj zwięzłego tytułu opisującego rezultat, zgodnego z konwencjami repozytorium. Tytuł i zdanie o zmianie oraz jej celu należą do autora-człowieka: zachowaj dostarczone brzmienie. Jeśli tworzy je agent, oznacz je jako szkic do edycji przez człowieka; nie przypisuj mu autorstwa ani akceptacji. Autoryzowany szkic PR można opublikować. Przy aktualizacji zachowaj tekst człowieka i zgłoś zmianę intencji zamiast po cichu go przepisywać.
 
-Kolejność: podgląd wdrożenia, jeśli ma zastosowanie -> jedno zdanie o zmianie i jej celu -> tabela zrzutów przed/po dla UI -> klikalny prototyp, gdy przydatny -> opis agenta w jednym zwiniętym `<details>`. Link do prototypu może też poprzedzać tabelę. Pomijaj nieadekwatne sekcje zamiast publikować puste pola. Stosuj ten układ:
+Zarówno w szkicu, jak i w gotowym PR-ze początek opisu powinien być przydatny bez rozwijania szczegółów. [Dobierz dowód do zmiany](https://github.com/malinskibeniamin/skills/blob/main/package-my-work/PACKAGING.md#per-pr-delivery). Dla UI w miejscu odtwarzacza wstaw w osobnym wierszu natywny adres załącznika, `![](...)` albo `<video src="...">`. Dla zmian poza UI zastąp odtwarzacz i tabelę diagramem, jeśli jest potrzebny. Pomiń zbędne pola; w szczegółach zachowaj jedną deklarację dotyczącą nagrania. Wzór:
 
 ```markdown
 **Deploy preview (<app/provider>):** <verified deep link, labeled fallback, or explicit state/reason; omit when inapplicable>
 
 <one human-authored line about the change and why, or an explicitly labeled agent draft>
+
+![](<hosted-recording-url>)
 
 | Before | After |
 | --- | --- |
@@ -61,7 +63,7 @@ Kolejność: podgląd wdrożenia, jeśli ma zastosowanie -> jedno zdanie o zmian
 <summary>Agent-generated description</summary>
 
 - Lane / Review: <beneficiary, scope, closest-review paths and owner routing/gaps>
-UI packaging: <adres opublikowanego nagrania albo jawny powód braku zmian UI/odstąpienie właściciela zgodnie z package-my-work>
+UI packaging: <ten sam adres opublikowanego nagrania, konkretny powód braku zmian UI lub zgoda właściciela na wyjątek zgodnie z package-my-work>
 
 - Testing: <commands, observed results, real-entrypoint evidence and gaps>
 - Risk / Rollback: <failure modes, blast radius, recovery, detection and gaps>
@@ -73,7 +75,7 @@ UI packaging: <adres opublikowanego nagrania albo jawny powód braku zmian UI/od
 
 Przed szczegółami umieść krótkie **widoczne ostrzeżenie** o nieudanej lub zablokowanej weryfikacji, istotnych ryzykach, kosztownym wycofaniu lub lukach wykrywania. Zwijaj rutynowe dowody, nie blokery. W opisie agenta oceń wszystkie pięć kryteriów [przekazania do przeglądu](https://github.com/malinskibeniamin/skills/blob/main/shared/review-contract.md#human-review-handoff), bez pięciu szablonowych nagłówków. Zachowaj wymagane odnośniki, kryteria akceptacji i pola repozytorium.
 
-Dla zmian UI używaj porównywalnych rzeczywistych zrzutów bazy i kandydata zgodnie z [kontraktem dowodów wizualnych](https://github.com/malinskibeniamin/skills/blob/main/commit-push-pr/REFERENCE.md#frontendcustomer-facing-detection--screenshot-table-phase-5). Wyjaśnij brak lub nieadekwatność porównania; nie wymyślaj stanu „przed” ani nie przedstawiaj zastępczych URL-i jako dowodów. Dla zmian poza UI pomiń tabelę i zachowaj wymagane diagramy. Prototyp uzupełnia, a nie zastępuje zrzuty i testy.
+Użyj porównywalnych [rzeczywistych zrzutów z wersji bazowej i proponowanej](https://github.com/malinskibeniamin/skills/blob/main/commit-push-pr/REFERENCE.md#frontendcustomer-facing-detection--screenshot-table-phase-5). Wyjaśnij brak porównania; nigdy nie wymyślaj stanu początkowego. Prototyp uzupełnia dowody, nie zastępuje ich. W dłuższym nagraniu krótkie znaczniki czasu pomagają znaleźć przypadki brzegowe.
 
 ### Klikalne prototypy do przeglądu [#clickable-review-prototypes]
 

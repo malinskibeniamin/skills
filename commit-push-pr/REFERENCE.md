@@ -117,8 +117,8 @@ CODEOWNERS review routing. It also owns draft deferral and metadata readback/rec
 
 Run `/quantify-impact` for every PR, including non-UI changes. Use the canonical
 [PR body template](../pr/SKILL.md#body-template): lead with the deploy preview when
-applicable, then one-line human intent (explicitly label agent drafts), UI before/after
-table, useful prototype link and one collapsed agent-generated description. Preserve
+applicable, then human intent (label agent drafts), UI player and before/after table or
+diagram, useful prototype link and one collapsed agent-generated description. Preserve
 human title and wording on upkeep. Omit inapplicable sections.
 
 Apply the [human-review handoff](../shared/review-contract.md#human-review-handoff)
@@ -169,7 +169,7 @@ stronger project-specific checks; reuse their captures instead of another pipeli
 
 1. **Scope:** resolve the real PR base (parent for stacks) and inspect the complete diff,
    including staged/unstaged/relevant untracked work. Identify affected surfaces and states;
-   expand to viewports, themes, keyboard or failure paths only when the change warrants it.
+   include changed edge cases and supported themes. Expand device coverage by risk.
 2. **Check:** run relevant existing visual tests when applicable. Inspect mismatches before
    intended baseline updates, then rerun normally. Never bulk-accept or weaken assertions
    to pass. Add a new case/runner only for a credible uncovered risk, not every visible edit.
@@ -185,53 +185,30 @@ stronger project-specific checks; reuse their captures instead of another pipeli
 5. **Diagram fallback:** backend/API/Protobuf/contract, architecture, data-flow or workflow
    changes without explanatory captures require a source-grounded architecture, sequence or
    flow diagram inline after the opening. Follow [backend diagrams](../excalidraw-diagram/PR-WORKFLOW.md):
-   prefer Excalidraw; use inline Mermaid when export/hosting is unavailable. No rendering
-   tool or upload failure silently waives the explanation. Mixed changes need a diagram
-   too when captures do not explain the changed non-UI contract.
+   inline Mermaid for a simple path, Excalidraw for spatial or maintained views.
+   Mixed changes still need a diagram for contracts the clip does not explain.
 6. **Summarize:** put the decisive command/result and material limits in the existing PR.
    Include only media that helps the reviewer, with a short previous -> new claim. Keep
    captures/logs in temporary or ignored scratch unless requested, already required, or a
    reusable maintenance asset. Refresh only evidence invalidated by subsequent edits.
 
-When publishing media, use repository-approved hosting and check privacy/access. Native
-GitHub CLI attachments support inline MP4: put `![](<local MP4 path>)` alone in its
+When publishing, use host-authorized tools and repository-approved hosting. Where
+GitHub CLI attachments are allowed, put `![](<local MP4 path>)` alone in its
 paragraph and pass `--attach <media>` with `gh pr create/edit --body-file <body>`.
 `scripts/pr-video.sh attach [--body-file <body>] <media>` uses that path; its `publish`
 command provides SHA-pinned image/GIF hosting on `pr-evidence` without touching the PR
-branch. Never publish private evidence without authorization. Re-read the hosted body;
-local paths and localhost links are not reviewer-accessible proof. CLI readback proves
-publication, not playback. Do not launch a browser just to verify publication.
+branch. No new hosts or private uploads without permission. Read back the hosted body;
+reuse the actual primary attachment URL in `UI packaging:` without uploading twice.
+Preserve concurrent edits, verify the current head, then re-read. Local paths are not
+proof. Readback does not prove playback; do not launch a browser just for publication.
 
-Every consumer/end-user-facing UI PR in every consuming repository follows
-[per-PR packaging](../package-my-work/PACKAGING.md#per-pr-delivery), including mixed changes,
-component consumers and UI follow-ups. Refresh the current recording in the hosted body.
-Every PR declares `UI packaging: <hosted recording URL>`, a concrete non-UI reason with
-`UI packaging: not applicable - <reason>`, or an explicit owner waiver with
-`UI packaging: waived - <reason>; approval: <reference>`. Screenshots/diagrams are not
-substitutes for a UI recording. Scope, approval, current-head coverage and playback remain
-author/review responsibilities; the presence gate cannot certify them.
-
-Before completion, `lifecycle-stop.sh` reads the hosted body and runs
-`scripts/pr-visual-evidence.py`: include a hosted Markdown image/video, HTML image/video,
-standalone GitHub attachment URL, or a non-empty inline Mermaid diagram. For docs-only,
-formatting, mechanical or other changes with no behavior/contract/relationship delta,
-use `Visual evidence: not applicable - <concrete reason>`. A UI-source edit with no rendered
-change may use that exception. Authored visible UI changes require a packaged clip or an
-explicit owner waiver; they report unavailable comparisons rather than claiming non-UI
-scope. Eligible backend changes still need their diagram. Exemptions
-are reviewable author assertions, not machine-verified scope. The gate checks presence,
-not diagram correctness, accessibility or coverage; author/review still owns those.
-The general visual-presence check accepts a single image or diagram; UI packaging is
-checked separately. Neither check enforces the UI table, revision freshness, access
-controls or real-app verification. Record route/state -> actions -> observed outcome,
-relevant failure/recovery, revision and skips in the Testing bullet; label prototype-only
-results separately. A gate pass is not a visual-review PASS.
-Commit/push-only and genuine blocked/awaiting-decision endpoints retain their stops.
-
-Optional annotation/extra-media gaps do not block delivery; required UI clips remain
-blocked until captured or explicitly waived. Required diagrams use inline Mermaid fallback.
-A missing explicitly required check remains a named gap needing the owner's decision,
-not a fabricated PASS or permission to relax repository policy.
+Drafts and ready PRs follow the same [declarations and exceptions](../package-my-work/PACKAGING.md#per-pr-delivery).
+`lifecycle-stop.sh` runs `scripts/pr-visual-evidence.py` for hosted evidence presence,
+not visual-review PASS. In Testing give revision, route/state -> action -> observed
+outcome, failure/recovery and gaps; label prototype-only results. Required UI clips
+stay blocked until captured or explicitly waived by the owner. Use inline Mermaid if
+diagram rendering fails. Optional polish doesn't block; missing required checks remain
+visible. Preserve local, commit/push-only and genuine blocked/awaiting-decision stops.
 
 ### Visual annotations
 

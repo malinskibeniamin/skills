@@ -6,16 +6,16 @@ argument-hint: "[--no-pr]"
 
 Read [Poteto](../shared/POTETO-NATIVE.md#execution).
 
-Use [REFERENCE.md](REFERENCE.md) and [dependencies](../writing-for-agents/SKILL-MECHANICS.md#loading-dependencies).
+Use matching [reference sections](REFERENCE.md) and [dependencies](../writing-for-agents/SKILL-MECHANICS.md#loading-dependencies) once. Prefer host tools.
 
 Explicit merge only: [contract](references/merge.md).
 
 ## Preflight
 
-1. Check status/diff/branch/log/PR; push/PR [auto-rebase](REFERENCE.md#automatic-rebase) behind owned PRs.
-2. Resolve endpoint: commit only, push (`--no-pr`), or PR. Commit-only skips remote and `gh` preflight.
+1. Resolve endpoint first. Commit-only skips remote and `gh` preflight.
+2. Check status/diff/branch/log. Push/PR: verify existing PR; [auto-rebase](REFERENCE.md#automatic-rebase) behind owned PRs.
 3. Push/PR: [auto-setup safeguards](../shared/review-enforcement.md); honor narrower endpoints.
-4. For PR, run `gh stack view --json`. Own one layer; never implicit `gh stack submit`.
+4. For PR, inspect stack (`gh stack view --json` where allowed). Own one layer; never implicit `gh stack submit`.
 5. Review with owning skills; authorized council preserves coverage; do not block merely over skill invocation.
 6. Load [dogfood](../dogfood/SKILL.md) for runnable PR work; require current PASS. BLOCKED needs user waiver.
 7. Stage by purpose; ask on unclear ownership.
@@ -24,7 +24,7 @@ Explicit merge only: [contract](references/merge.md).
 
 With Changesets, load [changesets](../t3code-skills/changesets/SKILL.md) after checks.
 
-1. Keep feature branches; on default, create `type/description`.
+1. Keep feature branches. On default use the owner's naming rule, else `type/description`.
 2. Per coherent group, `git add <explicit paths>` then `type(scope): description`: lowercase, 5-72 chars, no period.
 3. Explicit commit-only intent stops here after clean-tree check.
 4. Push/PR, any CI fix or rebase: show `origin/<branch>..HEAD`, then push with tracking.
@@ -35,12 +35,11 @@ With Changesets, load [changesets](../t3code-skills/changesets/SKILL.md) after c
 `--no-pr` never creates a PR. After push: [existing PR upkeep](../pr/SKILL.md#existing-pr), then check tree. Prepare evidence.
 
 1. Base: `"${CLAUDE_PLUGIN_ROOT:-.}/scripts/resolve-pr-base.sh"`. Keep follow-up in current PR and [metadata](references/metadata.md), including draft state. Draft PRs open without approval; stacks: `/stacked-prs`.
-2. Every PR: load [PR](../tstack-skills/file-pr/SKILL.md), [impact](../quantify-impact/SKILL.md) and [body](../pr/SKILL.md) separately; keep drafts/value.
+2. Load [impact](../quantify-impact/SKILL.md) and [body](../pr/SKILL.md) once. [file-pr](../tstack-skills/file-pr/SKILL.md) is an alternate entry, not a prerequisite.
 3. Require [visual evidence](REFERENCE.md#frontendcustomer-facing-detection--screenshot-table-phase-5)
    or a scoped exception.
-4. Public repo (`gh repo view --json visibility`): scrub internal org, repo, product, person names and private links from commits, title, body, and evidence before push.
-5. Summarize checks/limits and dogfood inline; read back body/media access.
-   Refresh invalidated evidence; no separate evidence file.
+4. Check visibility. Before public push, scrub internal org, repo, product, person names and private links from commits, title, body and evidence.
+5. Summarize checks/limits and dogfood inline. Verify hosted body/media; refresh stale proof.
 
 Upkeep: [maintenance owner](../shared/delivery-workflow.md#automatic-pr-maintenance),
 select native transport before watching; no duplicate dispatcher.
@@ -49,7 +48,7 @@ Do not run `/visual-recap` or `/make-pr-easy-to-review` unless the user explicit
 
 ## Completion
 
-1. Read CI: `gh pr checks <number>`; absent/pending/skipped is not green.
+1. Read CI; absent/pending/skipped is not green.
 2. Automatically fix applicable feedback/CI/conflicts; verify/push; continue one authorized transport.
 3. Report head/PR/checks/review gaps and continuation/blocker; honor narrower stops.
 4. Follow CLAUDE.md: intent/impact/status and full PR URL on final status line, including updates.

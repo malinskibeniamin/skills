@@ -11,11 +11,11 @@ capture access stays blocked unless explicitly waived; review-only work stays re
 
 ## Choose the story before recording
 
-Write a few beats: starting state -> meaningful action -> visible result. Show an
-error and recovery when they explain the change. Start near the first action;
-remove setup, loading gaps, repeated output, and idle tails. Keep enough time to
-read each result. Prefer a short complete journey over a tour of every test case;
-longer journeys are useful when each beat adds information, not to meet a runtime.
+Lead with the outcome. Map each changed edge case to a visible beat or a short
+labeled chapter: starting state -> action -> result, including error and recovery.
+Aim for one 15-30s journey when it fits, not a runtime quota. Cut setup, not reading
+time. Explain unfilmable cases with the observed check or name the gap. A checklist
+or sped-up tour is not a walkthrough.
 
 - **Changed behavior:** capture the same scenario on base and candidate. Use
   `pr-video.sh compose before.webm after.webm out` for matched, focused comparisons.
@@ -31,6 +31,23 @@ Use the repository's native recording workflow or the host's recording tools;
 `pr-video.sh record` is the agent-browser adapter, not a prerequisite for `demo`.
 Record genuine commands/output or UI interactions, not a reconstruction from the
 diff. Disclose fixtures, local authentication, cuts, and untested integration seams.
+
+## End UI clips with a fair comparison
+
+After the action, capture the **candidate** in light and dark at the same route,
+data, viewport, focus and crop. Verify readiness in each mode. Use the actual app
+control (or system preference if the app follows it). Pass the pair to either path:
+
+```bash
+scripts/pr-video.sh demo take.webm out --themes light.png dark.png
+PR_VIDEO_BEFORE_LABEL="Draft cleared on error" PR_VIDEO_AFTER_LABEL="Draft retained for retry" \
+  scripts/pr-video.sh compose base.webm head.webm out --themes light.png dark.png
+```
+
+The last 4s show both PNGs together. The tool rejects mismatched dimensions or
+identical pixels; you verify the labels and state. Use a close crop for phone UI.
+For one supported theme, show it and state the limitation. Never recolor a capture.
+This is separate from comparing the **same theme** across base and head.
 
 ## Subtitles and optional execution context
 
@@ -49,11 +66,12 @@ sidecar against the **edited footage**, in seconds:
 }
 ```
 
-`demo` requires a title (up to 80 characters), ordered steps starting at zero,
-and nonempty captions (up to 80 characters). Each caption lasts until the next
-step or the recording's end: at least 2 seconds or 1 second plus 0.3 seconds per
-word, whichever is longer. Shorten prose instead of covering the screen. Burned-in
-subtitles work without audio; no music or voiceover is required for review evidence.
+Both paths require ordered steps starting at zero and captions of 1-80 characters
+on every take. Give `demo` a title (at most 80 characters). Hold each caption through the
+next step or take's end for at least **2s or 1s + 0.3s/word**, whichever is longer,
+after short-take scaling, excluding frozen tails. Explain the change, not each pointer
+movement. Burned-in subtitles must work muted. Voiceover is optional, never a reason
+to share text with a new service.
 
 Omit `diagram` and `active` for full-width footage. When explanation helps, use
 2-6 short diagram nodes (up to 60 characters each) and optional zero-based `active`
@@ -62,11 +80,6 @@ state update. The execution model sits beside the real footage; it never replace
 it. Base nodes and relationships on inspected source or traces and cite those
 sources in the PR. Its highlight is an explanation, **not a measured live trace**;
 never infer server execution, causality, or latency from a click alone.
-
-```bash
-scripts/pr-video.sh demo recording.mp4 out
-scripts/pr-video.sh attach out/demo.mp4
-```
 
 ## Quality gate and review
 

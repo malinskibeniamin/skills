@@ -129,7 +129,7 @@ if (args[0] === "pr" && args[1] === "view") {
   if (checks.some(c => c.bucket === "fail")) process.exit(1);
   if (checks.some(c => c.bucket === "pending")) process.exit(8);
 } else if (args[0] === "pr" && args[1] === "list") {
-  console.log("42");
+  console.log(JSON.stringify([{headRefOid:d.pr.headRefOid, body:d.pr.body}]));
 } else if (args[0] === "api" && args[1] === "graphql") {
   const cursor = args.find(a => a.startsWith("cursor="));
   const page = cursor ? d.pages[1] : d.pages[0];
@@ -534,16 +534,20 @@ for (const endpoint of ["pr", "ship"]) {
         .split("\n")
         .map((line) => JSON.parse(line));
       // Publication needs its PR and visible explanation, not CI/review readiness.
-      expect(calls.length).toBeGreaterThan(0);
-      expect(
-        calls.every(
-          (args) =>
-            args[0] === "pr" &&
-            (args[1] === "list" ||
-              (args[1] === "view" &&
-                args[args.indexOf("--json") + 1] === "body")),
-        ),
-      ).toBe(true);
+      expect(calls).toEqual([
+        [
+          "pr",
+          "list",
+          "--state",
+          "open",
+          "--head",
+          f.snapshot.pr.headRefName,
+          "--limit",
+          "2",
+          "--json",
+          "headRefOid,body",
+        ],
+      ]);
     });
   }
 }
@@ -558,6 +562,10 @@ test("no-wait delivery still requires a published branch and PR", () => {
   f.git("commit", "--allow-empty", "-m", "fix(test): unpublished work");
   expect(f.runHook("ship").code).toBe(2);
   f.git("push", "origin", "HEAD");
+  // The server may still expose the previous commit after a successful push.
+  expect(f.runHook("ship").code).toBe(2);
+  f.snapshot.pr.headRefOid = f.git("rev-parse", "HEAD");
+  f.save();
   expect(f.runHook("ship").code).toBe(0);
   f.git("push", "origin", "--delete", "ben-malinski/T-1/feature");
   expect(f.runHook("ship").code).toBe(2);

@@ -27,6 +27,7 @@ zamiast kolejnego adversarialnego przeglądu wzorca, który narzędzia już mog�
 Automatycznie stosuj zgodne, rygorystyczne zmiany w aktywnym repozytorium i zadaniu.
 Żądania tylko do odczytu kończą się propozycjami; zachowaj ograniczenia local/no-commit/no-push.
 Automatyczne wczytanie to wskazówki, nie demon ani uprawnienie do zmieniania innych repozytoriów.
+Przy poprawianiu produktu zacznij od istniejących kontroli. Nie zmieniaj narzędzi przy okazji lokalnej poprawki: kroki 2–3 ogranicz do prac nad egzekwowaniem reguł lub aktualizacji pakietów.
 Zachowaj wybrany model. Agenci, zewnętrzne wywołania modeli, płatne usługi, polityka hostingu,
 trwałe wtyczki/MCP/hooki i wysyłanie prywatnych danych nadal wymagają odpowiednich zgód.
 Bez zgody na delegowanie pracuj w bieżącym kontekście; nie sugeruj niezależnego przeglądu.
