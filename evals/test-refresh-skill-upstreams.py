@@ -44,7 +44,7 @@ class RefreshTest(unittest.TestCase):
             self.write(self.repo, f'scripts/vendor-{importer}.py', f'''import argparse,json
 from pathlib import Path
 p=argparse.ArgumentParser()
-p.add_argument('--repo-root',type=Path);p.add_argument('--source');p.add_argument('--revision');p.add_argument('--check',action='store_true')
+p.add_argument('--repo-root',type=Path);p.add_argument('--source');p.add_argument('--revision');p.add_argument('--check','--check-routing',action='store_true')
 a=p.parse_args()
 if not a.check:
     lock=a.repo_root/'vendor/{lock}.lock.json'
@@ -53,6 +53,7 @@ if not a.check:
     (a.repo_root/'vendor/{name}/snapshot').write_text('Imported '+a.revision+'\\n')
 ''')
         self.write(self.repo, 'scripts/generate-skill-catalog.sh', '#!/bin/bash\nset -eu\n')
+        self.write(self.repo, '.claude-plugin/plugin.json', '{"skills":["./animate/"]}\n')
         self.write(self.repo, 'CLAUDE.md', 'Local execution policy\n')
         self.write(self.repo, 'animate/SKILL.md', 'Local Emil adaptation\n')
         self.base = self.commit(self.repo)
@@ -135,6 +136,93 @@ if not a.check:
         self.assertEqual(lock['revision'], self.before['pstack'])
         self.assertIn('Compatibility blockers', (self.repo/'reports/skill-updates.md').read_text())
         self.assertEqual(result['sources'][1]['status'], 'updated')
+
+    def test_pstack_requires_native_routing_before_refresh_is_applied(self):
+        helper = self.repo / 'scripts/vendor-poteto.py'
+        helper.write_text(helper.read_text() + f"""
+import sys
+lock = a.repo_root / 'vendor/pstack.lock.json'
+if '--check-routing' in sys.argv and json.loads(lock.read_text())['revision'] != {self.before['pstack']!r}:
+    raise SystemExit('Unrouted Poteto skills: new-skill')
+""")
+        self.commit(self.repo)
+
+        result = self.result('--apply')
+
+        sources = {source['name']: source for source in result['sources']}
+        self.assertEqual(sources['pstack']['status'], 'blocked')
+        self.assertIn('Unrouted Poteto skills', sources['pstack']['error'])
+        self.assertEqual(sources['mattpocock']['status'], 'updated')
+        lock = json.loads((self.repo / 'vendor/pstack.lock.json').read_text())
+        self.assertEqual(lock['revision'], self.before['pstack'])
+
+    def test_refresh_keeps_pins_when_native_workflow_links_would_break(self):
+        t3_adapter = 't3code-skills/test-t3-app/SKILL.md'
+        emil_recipe = 'vendor/emil/skills/fix-layout-shift/CATALOG.md'
+        self.write(self.repo, t3_adapter, 'Local T3 adapter\n')
+        self.write(self.repo, emil_recipe, 'Pinned recipe\n')
+        self.write(self.repo, 'animate/REFERENCE.md',
+                   '[T3 verifier](../' + t3_adapter + ')\n')
+        self.write(self.repo, 'shared/AGENT-BROWSER.md',
+                   '[Cause catalog](../' + emil_recipe + '#fonts)\n')
+        for importer, removed in [('t3code-skills', t3_adapter), ('emil', emil_recipe)]:
+            helper = self.repo / f'scripts/vendor-{importer}.py'
+            helper.write_text(helper.read_text() +
+                              f"\nif not a.check: (a.repo_root / {removed!r}).unlink()\n")
+        self.commit(self.repo)
+
+        result = self.result('--apply')
+
+        sources = {source['name']: source for source in result['sources']}
+        for name, origin, target in [
+            ('t3code', 'animate/REFERENCE.md', t3_adapter),
+            ('emil', 'shared/AGENT-BROWSER.md', emil_recipe),
+        ]:
+            with self.subTest(source=name):
+                self.assertEqual(sources[name]['status'], 'blocked')
+                self.assertIn(origin, sources[name]['error'])
+                self.assertIn(target, sources[name]['error'])
+                lock = json.loads((self.repo / f'vendor/{SOURCES[name][2]}.lock.json').read_text())
+                self.assertEqual(lock['revision'], self.before[name])
+                self.assertTrue((self.repo / target).is_file())
+        self.assertEqual(sources['mattpocock']['status'], 'updated')
+        self.assertEqual(sources['tstack']['status'], 'updated')
+
+    def test_offline_route_check_ignores_examples_but_fails_on_missing_live_destination(self):
+        pinned = self.write(self.repo, 'vendor/emil/catalog.md', '# Cue\n')
+        tick = chr(96)
+        self.write(self.repo, 'animate/REFERENCE.md', '\n'.join((
+            '[live](../vendor/emil/catalog.md#cue)',
+            tick + '[sample](../vendor/emil/example.md)' + tick,
+            tick * 3 + 'md',
+            '[sample](../vendor/emil/example.md)',
+            tick * 3,
+        )))
+        command = ['python3', str(SCRIPT), '--repo-root', str(self.repo), '--check-routes']
+
+        good = subprocess.run(command, capture_output=True, text=True)
+        self.assertEqual(good.returncode, 0, good.stderr)
+        self.assertIn('1 native priority-skill links resolve', good.stdout)
+
+        pinned.unlink()
+        missing = subprocess.run(command, capture_output=True, text=True)
+        self.assertNotEqual(missing.returncode, 0)
+        self.assertIn('animate/REFERENCE.md:1 -> vendor/emil/catalog.md', missing.stderr)
+        self.assertFalse((self.repo / 'reports/skill-updates.md').exists())
+
+    def test_refresh_report_keeps_matt_owner_reconciliation_from_the_importer(self):
+        helper = self.repo / 'scripts/vendor-mattpocock.py'
+        helper.write_text(helper.read_text() + """
+if not a.check:
+    print('Reconcile perfect-docs -> docs (changed)')
+    print('Internal importer output')
+""")
+        self.commit(self.repo)
+
+        result = self.result('--apply')
+
+        self.assertIn('perfect-docs -> docs (changed)', result['report'])
+        self.assertNotIn('Internal importer output', result['report'])
 
     def test_protected_changes_roll_back_source_instead_of_copying_policy(self):
         helper = self.repo/'scripts/vendor-poteto.py'

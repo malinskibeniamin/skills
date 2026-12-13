@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.15
+
+- Refresh five priority skill packs, connect their native workflows, and reject updates that break packaged links.
+
 ## 4.45.14
 
 - Report silent test failures and recheck failed tests before marking a task complete.

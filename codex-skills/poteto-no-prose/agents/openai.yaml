@@ -1,0 +1,5 @@
+interface:
+  display_name: "Poteto No Prose"
+  short_description: "Poteto: Audit and enforce scoped agent instructions"
+policy:
+  allow_implicit_invocation: false

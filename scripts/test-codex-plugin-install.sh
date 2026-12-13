@@ -116,6 +116,7 @@ installed_skill_count="$(
 
 # Check upstream bytes and every proxy dependency inside the actual plugin cache.
 [ -x "$installed_path/scripts/harness-lean.sh" ] || fail "Installed Lean provisioner is missing"
+python3 "$installed_path/scripts/refresh-skill-upstreams.py" --check-routes
 python3 "$installed_path/scripts/vendor-poteto.py" --check-routing
 python3 "$installed_path/scripts/vendor-t3code-skills.py" --check
 python3 "$installed_path/scripts/vendor-tstack.py" --check

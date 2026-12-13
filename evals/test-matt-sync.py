@@ -22,6 +22,28 @@ class MattSyncTest(unittest.TestCase):
         self.write(self.repo, "vendor/mattpocock-patches/0001-calibration.patch", patch)
         return revision
 
+    def test_refresh_adds_a_local_owner_to_a_previously_source_only_adapter(self):
+        self.assertEqual(self.install().returncode, 0)
+        lock_path = self.repo / "vendor/mattpocock.lock.json"
+        adapter_path = self.repo / "matt-skills/matt-pr/SKILL.md"
+        full_adapter = adapter_path.read_text()
+
+        # Recreate the installed state before an owner was assigned to this adapter.
+        lock = json.loads(lock_path.read_text())
+        next(skill for skill in lock["skills"] if skill["name"] == "matt-pr")["owner"] = None
+        lock_path.write_text(json.dumps(lock))
+        adapter_path.write_text("\n\n".join(
+            section for section in full_adapter.split("\n\n")
+            if "host owner" not in section
+        ))
+        self.assertNotEqual(self.cli("--check").returncode, 0)
+
+        result = self.install()
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(adapter_path.read_text(), full_adapter)
+        self.assertEqual(self.cli("--check").returncode, 0)
+
     def test_security_patch_retains_both_inventories_and_rejects_input_drift(self):
         target = "skills/in-progress/animatic/scripts/animatic.mjs"
         revision = self.security_patch(target)

@@ -45,6 +45,8 @@ Zastosuj [drzewo korekt](https://github.com/malinskibeniamin/skills/blob/main/sh
 
 4. Przedstaw tych kandydatów użytkownikowi w kolejności od najpoważniejszych.
 
+Jeśli nagromadziły się instrukcje dla agentów, [sklasyfikuj ich twierdzenia](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#harness-improvement) i poleć `/poteto-no-prose`, gdy pomoże audyt o określonym zakresie. Podczas retrospektywy nie zmieniaj zasad.
+
 Przy powtarzającym się błędnym użyciu API lub naruszaniu zależności importów zaproponuj `/constrain`: potwierdzoną listę dozwolonych elementów i malejącą bazę naruszeń. Retrospektywa pozostaje tylko do odczytu; umiejętność uruchamia człowiek, a ograniczenia wymagają potwierdzenia.
 
 ## Materiały referencyjne [#reference]

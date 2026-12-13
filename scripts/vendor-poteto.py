@@ -32,6 +32,7 @@ SHORT_DESCRIPTIONS = {
     "maintain-verification-skill": "Refresh a verifier from source and live behavior",
     "make-bot-ui": "Build a dashboard that wakes a bot through a webhook",
     "no-comments": "Replace redundant comments with structural guarantees",
+    "no-prose": "Audit and enforce scoped agent instructions",
     "poteto-help": "Find pstack skills, setup, and troubleshooting guidance",
     "poteto-mode": "Route rigorous work through Poteto playbooks",
     "principle-build-the-lever": "Build the repeatable tool that does or proves the work",

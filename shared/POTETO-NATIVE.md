@@ -221,6 +221,13 @@ Sources: [plain language](../vendor/pstack/skills/bro/SKILL.md),
 
 ## Harness improvement
 
+When agent instructions grow or a retrospective finds repeated drift, separate
+restatements, enforceable claims and judgment. Replace an enforceable claim only
+after its owning check passes a valid case and rejects the failure. Preserve
+authorization and operational rules that lack an equivalent check. Recommend
+`/poteto-no-prose` for an explicitly scoped [prose audit](../vendor/pstack/skills/no-prose/SKILL.md);
+without separate authorization, do not run delegated ablations.
+
 Owners: [agent writing](../writing-for-agents/SKILL.md), [hook audit](../hook-audit/SKILL.md),
 [harness extension](../extend-harness/SKILL.md), [feedback repair](../resolve-pr-feedback/SKILL.md),
 [retrospectives](../retro/SKILL.md), [factory planning](../software-factory/SKILL.md).

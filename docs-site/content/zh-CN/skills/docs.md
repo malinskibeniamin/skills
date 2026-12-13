@@ -28,7 +28,7 @@ type: skill
 3. 上游指导与兼容性规则不一致时，采用兼容性规则。阅读
    [沟通规则](https://github.com/malinskibeniamin/skills/blob/main/shared/communication.md)，了解首次阅读的结构和作者意图。
 
-编写库文档站点时，查阅固定版本的 [Perfect Docs](https://github.com/malinskibeniamin/skills/blob/main/vendor/mattpocock/upstream/skills/in-progress/perfect-docs/SKILL.md)，了解快速入门、概念顺序、指南和 API 覆盖。沿用现有章节名称和检查；验证改动的示例和重定向，不要把局部修改扩展为迁移整个站点。
+编写库文档站点或使用 `/matt-perfect-docs` 时，查阅固定版本的 [Perfect Docs](https://github.com/malinskibeniamin/skills/blob/main/vendor/mattpocock/upstream/skills/in-progress/perfect-docs/SKILL.md)。先确定读者的目标：运行第一个示例、理解概念、完成任务，还是查阅 API。每项事实只在一个权威位置说明。在干净的使用方项目中验证改动的快速入门，核对 API 名称与公开导出是否一致，并在 URL 迁移时检查重定向。沿用站点已有的章节和检查，不要把局部修改扩大为迁移整个站点。
 
 ## 撰写或审查 [#write-or-review]
 

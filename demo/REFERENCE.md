@@ -1,5 +1,9 @@
 # Customer demo reference
 
+For an explicitly requested T3 Code launch video in a T3 checkout, recommend
+[/launch-video](../t3code-skills/launch-video/SKILL.md) instead of this demo
+workflow. Label staged scenes as staged; this route never substitutes for real PR evidence.
+
 ## Ground the story
 
 1. Resolve the remote default branch and inspect the whole diff from its merge-base.
