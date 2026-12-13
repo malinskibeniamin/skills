@@ -79,11 +79,10 @@ replacement=$(printf '%s' "$result" | jq -c \
 ') || exit 0
 
 if command -v _hook_log_bash_drain >/dev/null 2>&1; then
-  cmd_for_log=$(printf '%s' "$input" | jq -r '.tool_input.command // empty')
   kept_bytes=$(printf '%s' "$replacement" | jq '
     .hookSpecificOutput.updatedToolOutput | [.stdout, .stderr] | map(utf8bytelength) | add
   ')
-  _hook_log_bash_drain "cap_hit" "$cmd_for_log" "$((result_bytes - kept_bytes))"
+  _hook_log_bash_drain "cap_hit" "$((result_bytes - kept_bytes))"
 fi
 printf '%s\n' "$replacement"
 exit 0

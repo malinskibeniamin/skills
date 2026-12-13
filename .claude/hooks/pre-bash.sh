@@ -34,8 +34,8 @@ _hooks=(
   # (PR 72 review). The union below covers every shape the guard accepts.
   "snyk-project-create-guard.sh|snyk"
   "launchdarkly-cli-guard.sh|[Ll][Aa][Uu][Nn][Cc][Hh][Dd][Aa][Rr][Kk][Ll][Yy]"
-  "bash-verbose-guard.sh|git commit|gh |curl|wget|taskw|bun run|--json|--jq"
-  "pr-evidence-nudge.sh|gh|git"
+  "bash-verbose-guard.sh|git[[:space:]]+commit|gh[[:space:]]"
+  "pr-evidence-nudge.sh|gh[[:space:]]|git[[:space:]]+push"
   "bend-laws-guard.sh|\.bend"
   # Universal by design: RTK's registry is the command allowlist.
   "rtk-rewrite.sh|.+"
@@ -51,7 +51,13 @@ for _entry in "${_hooks[@]}"; do
   _h="${_entry%%|*}"
   _union="${_entry#*|}"
   [ -x "$_dir/$_h" ] || continue
-  printf '%s' "$_cmd_norm" | grep -qE "$_union" || continue
+  # No per-rule process on ordinary calls. For multiline input preserve
+  # grep's line boundaries without a short-read SIGPIPE under pipefail.
+  if [[ "$_cmd_norm" == *$'\n'* ]]; then
+    grep -qE -- "$_union" <<< "$_cmd_norm" || continue
+  else
+    [[ "$_cmd_norm" =~ $_union ]] || continue
+  fi
   # Children write stderr straight through. Payload-file failures block rather
   # than silently disabling guards. Deny = exit 2. A child emitting
   # updatedInput rewrites the command for every LATER child, so rewrites

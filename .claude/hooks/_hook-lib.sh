@@ -111,20 +111,26 @@ _hook_log_file="$_hook_session_dir/structured.jsonl"
 
 _hook_log_entry() {
   local decision="$1" rule="$2" hook="${3:-${_hook_current_check:-$(basename "$0" .sh)}}" ms="${4:-}"
-  local target="${file_path:-}"
+  # Batch callers already know the root and the end time of each check.
+  local target="${file_path:-}" root="${5:-}" ts="${6:-}"
   # Strip repo root for privacy — store relative path only
   if [ -n "$target" ]; then
-    local root
-    root=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
+    [ -n "$root" ] || root=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
     target="${target#"$root"/}"
   fi
+  [ -n "$ts" ] || ts=$(date +%s)
+  if [[ "$target" = *'"'* || "$target" = *'\'* || "$target" = *[[:cntrl:]]* ]]; then
+    target=$(_safe_json_escape "$target")
+  else
+    target="\"$target\""
+  fi
   if [ -n "$ms" ]; then
-    printf '{"ts":%d,"hook":"%s","rule":"%s","decision":"%s","file":"%s","ms":%d}\n' \
-      "$(date +%s)" "$hook" "$rule" "$decision" "$target" "$ms" \
+    printf '{"ts":%d,"hook":"%s","rule":"%s","decision":"%s","file":%s,"ms":%d}\n' \
+      "$ts" "$hook" "$rule" "$decision" "$target" "$ms" \
       2>/dev/null >> "$_hook_log_file" || true
   else
-    printf '{"ts":%d,"hook":"%s","rule":"%s","decision":"%s","file":"%s"}\n' \
-      "$(date +%s)" "$hook" "$rule" "$decision" "$target" \
+    printf '{"ts":%d,"hook":"%s","rule":"%s","decision":"%s","file":%s}\n' \
+      "$ts" "$hook" "$rule" "$decision" "$target" \
       2>/dev/null >> "$_hook_log_file" || true
   fi
 }
@@ -142,34 +148,17 @@ _hook_rule_shadowed() {
 }
 
 # ── Bash token-drain log (persistent, cross-session) ────────────
-# One JSONL line per drain event: nudges fired by bash-verbose-guard
-# and cap-hits recorded by llm-truncate. Used by scripts/bash-drain-report.sh
-# to measure hook ROI against the 2026-04-19 baseline.
-#
-# Fields:
-#   ts              unix seconds
-#   session_id      hook session id (scrubbed)
-#   drain_type      nudge-git-commit | nudge-gh-jq | nudge-repeat-cmd
-#                   | nudge-find | nudge-git-log | nudge-cat-artifact
-#                   | nudge-grep-root | cap_hit
-#   cmd_snippet     first 120 chars of the command (ANSI-stripped)
-#   bytes           cap_hit: actual bytes truncated; nudges: 0 (fire count proxy)
+# Count nudges and truncated bytes. Commands and output can contain private
+# URLs, arguments and form data; they do not belong in persistent metrics.
 _hook_drain_log="${HOOK_METRICS_DIR:-${HOME}/.claude/hook-metrics}/bash-drains.jsonl"
 
 _hook_log_bash_drain() {
-  local drain_type="$1" cmd_snippet="$2" bytes="${3:-0}"
+  local drain_type="$1" bytes="${3:-${2:-0}}" # Older callers passed a command before bytes.
   [ "${HOOK_METRICS_DISABLED:-0}" = "1" ] && return 0
+  [[ "$bytes" =~ ^[0-9]+$ ]] || return 0
   mkdir -p "$(dirname "$_hook_drain_log")" 2>/dev/null || true
-  # Trim + escape cmd_snippet for JSON. Cap length to keep log compact.
-  cmd_snippet="${cmd_snippet:0:120}"
-  local escaped_cmd
-  if command -v jq >/dev/null 2>&1; then
-    escaped_cmd=$(printf '%s' "$cmd_snippet" | jq -Rs . 2>/dev/null) || escaped_cmd='""'
-  else
-    escaped_cmd='"'${cmd_snippet//\"/\\\"}'"'
-  fi
-  printf '{"ts":%d,"session_id":"%s","drain_type":"%s","cmd_snippet":%s,"bytes":%d}\n' \
-    "$(date +%s)" "$_hook_session_id" "$drain_type" "$escaped_cmd" "$bytes" \
+  printf '{"ts":%d,"session_id":"%s","drain_type":"%s","bytes":%d}\n' \
+    "$(date +%s)" "$_hook_session_id" "$drain_type" "$bytes" \
     >> "$_hook_drain_log" 2>/dev/null || true
 }
 
@@ -516,9 +505,26 @@ hook_skip_tests() {
   fi
 }
 
+# One file, one payload. The batch runs checks in subshells, so prime the
+# snapshot in their parent. Keep empty diffs and the original return codes.
+_hook_snapshot_file=""
+hook_snapshot_edit() {
+  _hook_snapshot_file=""
+  _hook_snapshot_diff_status=0
+  _hook_snapshot_generated_status=0
+  added_lines=""
+  hook_get_added_lines || _hook_snapshot_diff_status=$?
+  _hook_snapshot_lines=$added_lines
+  hook_skip_generated || _hook_snapshot_generated_status=$?
+  _hook_snapshot_file=$file_path
+}
+
 # ── Skip auto-generated files ────────────────────────────────────
 
 hook_skip_generated() {
+  if [ -n "$_hook_snapshot_file" ] && [ "$_hook_snapshot_file" = "$file_path" ]; then
+    return "$_hook_snapshot_generated_status"
+  fi
   case "$file_path" in
     *.gen.ts|*.gen.tsx|*.gen.js) _hook_debug "skip: generated (.gen)"; _hook_skip_or_exit 1; return $? ;;
     *_pb.ts|*_pb.js) _hook_debug "skip: generated (_pb)"; _hook_skip_or_exit 1; return $? ;;
@@ -569,6 +575,10 @@ hook_skip_ui_dirs() {
 # strip the prefix (e.g. `sed 's/^+//'`).
 
 hook_get_added_lines() {
+  if [ -n "$_hook_snapshot_file" ] && [ "$_hook_snapshot_file" = "$file_path" ]; then
+    added_lines=$_hook_snapshot_lines
+    return "$_hook_snapshot_diff_status"
+  fi
   local tool old_str new_str content head_content
   tool=$(echo "$_hook_input" | jq -r '.tool_name // empty' 2>/dev/null || true)
 
