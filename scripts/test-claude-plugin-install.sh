@@ -27,6 +27,14 @@ run_claude() {
   HOME="$test_home" CLAUDE_CONFIG_DIR="$claude_config" "$claude_bin" "$@" 3>/dev/null
 }
 
+# Validation (including SDK drift) and marketplace errors can be stdout-only.
+check_claude() {
+  run_claude "$@" >"$test_root/check.log" || {
+    cat "$test_root/check.log" >&2
+    fail "Claude $1 $2 failed in the isolated marketplace"
+  }
+}
+
 claude_bin="$(command -v "$claude_bin" 2>/dev/null || true)"
 [ -n "$claude_bin" ] || fail "Claude Code CLI not found"
 command -v jq >/dev/null 2>&1 || fail "jq is required"
@@ -81,11 +89,11 @@ jq '.plugins |= map(if .name == "frontend-skills" then .source = "./" else . end
   "$marketplace" >"$marketplace_tmp"
 mv "$marketplace_tmp" "$marketplace"
 
-run_claude plugin validate "$marketplace_root" >/dev/null
+check_claude plugin validate "$marketplace_root"
 if [ "$plugin_name" = frontend-skills-mods ]; then
-  run_claude plugin validate --strict "$marketplace_root/$plugin_relative_path" >/dev/null
+  check_claude plugin validate --strict "$marketplace_root/$plugin_relative_path"
 fi
-run_claude plugin marketplace add "$marketplace_root" >/dev/null
+check_claude plugin marketplace add "$marketplace_root"
 # Claude Code 2.1.220 exits its process group when plugin-install stdout is
 # redirected. Keep the progress line attached; CI still gets deterministic
 # assertions from the JSON list call below.
@@ -130,7 +138,7 @@ if [ "$plugin_name" = frontend-skills-mods ]; then
   run_claude plugin validate --strict "$installed_path"
   run_claude plugin test "$installed_path"
 
-  # The loader emits this build's declarations before /help returns. A built-in
+  # The pinned loader emits its declarations before /help returns. A built-in
   # command, empty config/HOME and no inherited credentials: never a model prompt.
   # Work in the scratch directory, not a repository with settings or MCP servers.
   (
@@ -143,7 +151,9 @@ if [ "$plugin_name" = frontend-skills-mods ]; then
     fail "Claude could not load the mod to emit SDK declarations"
   }
   sdk="$installed_path/.claude-plugin/types/claude-code/index.d.ts"
-  [ -f "$sdk" ] || fail "Claude did not emit mod SDK declarations"
+  if [ ! -f "$sdk" ]; then
+    fail "Claude $claude_version did not emit SDK types in headless mode. Use CLAUDE_BIN pointing to the CI build (2.1.287) for the full gate; never reuse another build's declarations."
+  fi
   [ "$(head -1 "$sdk")" = "// Written by Claude Code $claude_version." ] ||
     fail "generated mod SDK does not match the tested Claude build"
   "$repo_root/node_modules/.bin/tsc" -p "$installed_path"
