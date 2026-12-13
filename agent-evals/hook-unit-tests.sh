@@ -419,7 +419,7 @@ echo "━━━ session-env.sh (skills repo excluded) ━━━"
 
 echo "  skills repo (no package.json warning):"
 cd "$(git rev-parse --show-toplevel)"
-_run_hook "session-env.sh" ""
+HOOK_SESSION_SWEEP_DISABLED=1 _run_hook "session-env.sh" ""
 if echo "$_last_stderr" | grep -q "No package.json"; then
   FAIL=$((FAIL + 1))
   echo -e "  ${RED}✗${NC} skills repo still shows package.json warning"

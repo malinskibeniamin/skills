@@ -17,6 +17,9 @@ export HOOK_STOP_BLOCK_CAP_GUARD=0
 # Fixture and dogfood calls must never enter the production telemetry corpus.
 # Telemetry-specific evals opt back in with an isolated HOOK_METRICS_DIR.
 export HOOK_METRICS_DISABLED=1
+# Session-start fixtures must never sweep a developer's actual temporary root.
+# Cleanup tests pass their own HOOK_SESSION_ROOT to the maintenance entry point.
+export HOOK_SESSION_SWEEP_DISABLED=1
 # A Claude session started in a non-React directory exports this flag; evals
 # that need it set it per call.
 unset DISABLE_FRONTEND_HOOKS

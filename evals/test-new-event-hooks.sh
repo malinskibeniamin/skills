@@ -589,7 +589,11 @@ mkdir -p "$_setup_active"
 echo "recent" > "$_setup_active/violations"
 touch -t 202601010000 "$_setup_stale"
 touch -t 202601010000 "$_setup_active"
-HOOK_SESSION_ROOT="$_setup_root" run_hook_eval "$HOOKS_DIR/setup-init.sh" '{"trigger":"maintenance"}' 0 \
+# macOS /tmp is a symlink. The root may be followed; session entries may not.
+ln -s "$_setup_root" "$_setup_root/root link"
+ln -s "$_setup_stale" "$_setup_root/hook-session-pointer"
+mkdir "$_setup_root/hook-session-new"
+HOOK_SESSION_SWEEP_DISABLED=0 HOOK_SESSION_ROOT="$_setup_root/root link" run_hook_eval "$HOOKS_DIR/setup-init.sh" '{"trigger":"maintenance"}' 0 \
   "setup-init maintenance exits 0"
 if [ ! -d "$_setup_stale" ]; then
   echo "  PASS  setup-init maintenance sweeps stale session dirs (trigger parsed)"
@@ -600,7 +604,8 @@ else
   ERRORS="$ERRORS\n  FAIL: setup-init trigger dispatch"
   rm -rf "$_setup_stale"
 fi
-if [ -d "$_setup_active" ]; then
+if [ -s "$_setup_active/violations" ] && [ -d "$_setup_root/hook-session-new" ] \
+  && [ -L "$_setup_root/hook-session-pointer" ]; then
   echo "  PASS  setup-init maintenance keeps sessions with recent state"
   PASS=$((PASS + 1))
 else

@@ -144,13 +144,13 @@ _plow_dir="/tmp/hook-session-${_plow_session}"
 rm -rf "$_plow_dir"
 printf '%s' '{"hook_event_name":"UserPromptSubmit","session_id":"completion-contract-plow-eval-'$$'","prompt":"do not stop; keep going until done"}' \
   | CLAUDE_SESSION_ID="$_plow_session" "$INTENT" >/dev/null
-if [ "$(cat "$_plow_dir/task-endpoint" 2>/dev/null)" = "ship" ]; then
-  echo "  PASS  plow-ahead wording records ship endpoint"
+if [ ! -e "$_plow_dir/task-endpoint" ]; then
+  echo "  PASS  persistence alone grants no publication endpoint"
   PASS=$((PASS + 1))
 else
-  echo "  FAIL  plow-ahead wording records ship endpoint"
+  echo "  FAIL  persistence alone escalates delivery"
   FAIL=$((FAIL + 1))
-  ERRORS="$ERRORS\n  FAIL: plow-ahead endpoint missing"
+  ERRORS="$ERRORS\n  FAIL: persistence escalated delivery"
 fi
 
 _negative_session="completion-contract-negative-eval-$$"
