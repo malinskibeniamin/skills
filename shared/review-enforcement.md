@@ -19,6 +19,18 @@ chooses advisory checks or unrestricted admin merging, honor that decision witho
 blocking gates. Never infer approval to weaken hosted rules merely from admin access, sole
 contributor status or automatic PR maintenance.
 
+Owned PR/draft delivery separately follows [PR approval loop](../pr-approval-loop/SKILL.md):
+actual final-head approval, all existing feedback addressed, passing CI and current base
+integration. Its `full-send-check.ts --approval-reviewer LOGIN` mode checks that delivery
+snapshot, accepts drafts and does not diagnose protection requirements. Native hosted
+approval requirements still apply; the default readiness diagnostic below is unchanged.
+Neither mode provisions a reviewer or authorizes draft-ready, queue or merge actions.
+
+In delivery mode, an optional neutral [Claude Code Review](https://code.claude.com/docs/en/code-review-pull-requests#check-run-output)
+can coexist with passing CI. The checkpoint verifies a unique current-head run from the
+Claude app with zero findings and annotations. Neither that run nor Claude Approvals
+counts as CI. Required checks still need success.
+
 ## Automatic setup
 
 Reuse existing repository-native checks and review/PR guidance during implementation/delivery.

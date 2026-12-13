@@ -1,5 +1,5 @@
 ---
-description: 提交、推送并创建便于审查的 PR，或执行明确授权的合并。适用于交付请求；--no-pr 会在推送后停止。
+description: 提交、推送和发布 PR，或执行明确授权的合并；--no-pr 在推送后停止。
 related:
   - /skills/development-lifecycle
   - /skills/tdd
@@ -45,7 +45,7 @@ type: skill
 
 ## 拉取请求 [#pull-request]
 
-`--no-pr` 绝不会创建 PR。推送后执行[现有 PR 维护](https://github.com/malinskibeniamin/skills/blob/main/pr/SKILL.md#existing-pr)，然后检查工作树。准备证据。
+`--no-pr` 绝不会创建 PR。推送后执行[现有 PR 维护](https://github.com/malinskibeniamin/skills/blob/main/pr/SKILL.md#existing-pr)，然后检查工作树。
 
 1. 基分支：`"${CLAUDE_PLUGIN_ROOT:-.}/scripts/resolve-pr-base.sh"`。后续工作保留在当前 PR，并维护[元数据](https://github.com/malinskibeniamin/skills/blob/main/commit-push-pr/references/metadata.md)，包括草稿状态。创建草稿 PR 无需批准；堆栈使用 `/stacked-prs`。
 2. 每个 PR 都应分别加载 [PR](https://github.com/malinskibeniamin/skills/blob/main/tstack-skills/file-pr/SKILL.md)、[影响评估](https://github.com/malinskibeniamin/skills/blob/main/quantify-impact/SKILL.md)和[正文](https://github.com/malinskibeniamin/skills/blob/main/pr/SKILL.md)；保留草稿状态并说明价值。
@@ -58,6 +58,8 @@ type: skill
 除非用户明确要求，否则不要运行 `/visual-recap` 或 `/make-pr-easy-to-review`。
 
 ## 完成 [#completion]
+
+PR／草稿：加载[批准循环](https://github.com/malinskibeniamin/skills/blob/main/pr-approval-loop/SKILL.md)。
 
 1. 读取 CI：`gh pr checks <number>`；缺失、等待中或已跳过的检查不代表通过。
 2. 自动修复适用的反馈、CI 问题和冲突；验证并推送，通过一个已授权的通道持续维护。

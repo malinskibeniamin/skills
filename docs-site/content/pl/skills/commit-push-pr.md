@@ -1,8 +1,7 @@
 ---
 description: >-
-  Utwórz commit, wypchnij zmiany i otwórz PR gotowy do przeglądu albo wykonaj
-  jawnie autoryzowane scalenie. Użyj przy żądaniach dostarczenia; --no-pr kończy
-  działanie po wypchnięciu.
+  Zatwierdzaj zmiany, wypychaj i publikuj PR-y; scalaj tylko z wyraźną zgodą.
+  --no-pr kończy po wypchnięciu.
 related:
   - /skills/development-lifecycle
   - /skills/tdd
@@ -48,7 +47,7 @@ Jeśli repozytorium używa Changesets, po weryfikacji załaduj [changesets](http
 
 ## Pull request
 
-`--no-pr` nigdy nie tworzy PR-a. Po wypchnięciu zadbaj o [istniejący PR](https://github.com/malinskibeniamin/skills/blob/main/pr/SKILL.md#existing-pr), następnie sprawdź drzewo. Przygotuj dowody.
+`--no-pr` nigdy nie tworzy PR-a. Po wypchnięciu zadbaj o [istniejący PR](https://github.com/malinskibeniamin/skills/blob/main/pr/SKILL.md#existing-pr), następnie sprawdź drzewo.
 
 1. Baza: `"${CLAUDE_PLUGIN_ROOT:-.}/scripts/resolve-pr-base.sh"`. Kontynuuj pracę w bieżącym PR-ze i zachowaj [metadane](https://github.com/malinskibeniamin/skills/blob/main/commit-push-pr/references/metadata.md), w tym stan szkicu. Tworzenie szkiców PR nie wymaga zatwierdzenia; stosy: `/stacked-prs`.
 2. Dla każdego PR-a załaduj osobno [PR](https://github.com/malinskibeniamin/skills/blob/main/tstack-skills/file-pr/SKILL.md), [wpływ](https://github.com/malinskibeniamin/skills/blob/main/quantify-impact/SKILL.md) i [opis](https://github.com/malinskibeniamin/skills/blob/main/pr/SKILL.md); zachowaj szkic i przedstaw wartość.
@@ -62,6 +61,8 @@ Przed monitorowaniem wybierz natywny mechanizm wznowień; nie uruchamiaj drugieg
 Nie uruchamiaj `/visual-recap` ani `/make-pr-easy-to-review`, chyba że użytkownik wyraźnie o to poprosi.
 
 ## Zakończenie [#completion]
+
+PR/szkic: wczytaj [pętlę zatwierdzania](https://github.com/malinskibeniamin/skills/blob/main/pr-approval-loop/SKILL.md).
 
 1. Odczytaj CI: `gh pr checks <number>`; brak, oczekiwanie lub pominięcie nie oznacza przejścia kontroli.
 2. Automatycznie naprawiaj zasadne uwagi, CI i konflikty; zweryfikuj i wypchnij zmiany. Kontynuuj przez jeden autoryzowany mechanizm wznowień.

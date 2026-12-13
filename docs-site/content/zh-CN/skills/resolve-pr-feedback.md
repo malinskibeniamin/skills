@@ -1,5 +1,5 @@
 ---
-description: 用于处理 PR 评论、变更请求、回复和线程关闭。
+description: 用于处理 PR 反馈并关闭讨论线程。
 related:
   - /skills/development-lifecycle
   - /skills/tdd
@@ -91,4 +91,5 @@ bash scripts/pr-unresolved-count.sh --verbose
 
 ## 自动唤醒 [#automatic-wake-up]
 
-遵循[自动维护](https://github.com/malinskibeniamin/skills/blob/main/shared/delivery-workflow.md#automatic-pr-maintenance)；[本地配置](https://github.com/malinskibeniamin/skills/blob/main/resolve-pr-feedback/AUTO-REVIEW.md)仍需主动启用。保持草稿状态；绝不自动合并。
+PR／草稿的后续工作加载[批准循环](https://github.com/malinskibeniamin/skills/blob/main/pr-approval-loop/SKILL.md)。
+[本地配置](https://github.com/malinskibeniamin/skills/blob/main/resolve-pr-feedback/AUTO-REVIEW.md)仍需主动启用。保留草稿状态；绝不自动合并。

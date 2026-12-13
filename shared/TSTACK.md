@@ -110,6 +110,8 @@ Watching alone is observation, not authority to fix, push, comment or merge.
 Use the [author's maintenance loop](delivery-workflow.md#automatic-pr-maintenance)
 only for an owned delivery or explicitly authorized repair. A one-time check
 ends with [status](#catch-up), without registering a watcher.
+For an owned PR/draft delivery continuation, load [PR approval loop](../pr-approval-loop/SKILL.md)
+before terminal handoff.
 
 Handle current checks and findings first through
 [feedback freshness](../resolve-pr-feedback/REFERENCE.md#coverage-and-evidence-freshness).
@@ -297,3 +299,6 @@ No second attribution/footer. Scrub secrets, preview Markdown, verify the posted
 URL, then resolve the thread only after success. Posting still requires intent.
 Preserve verbatim-post exceptions. Triage-owned comments retain their existing
 [triage disclosure](../triage/SKILL.md#comment-invariant), not two prefixes.
+For a machine-parsed review request, put the configured command on the first line,
+then the single attribution note below it. Code Review requires `@claude review` at
+the start of the comment; an attribution prefix would prevent that trigger.

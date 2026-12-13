@@ -1,6 +1,6 @@
 ---
 name: resolve-pr-feedback
-description: Use to resolve PR comments, requested changes, replies, and thread closure.
+description: Use to resolve PR feedback and close threads.
 ---
 
 # Resolve PR Feedback
@@ -88,5 +88,5 @@ Report dispositions, threads and CI.
   Deduplicate root causes; resolve existing threads, not reposts.
 
 ## Automatic wake-up
-Follow [automatic maintenance](../shared/delivery-workflow.md#automatic-pr-maintenance);
-[local setup](AUTO-REVIEW.md) stays opt-in. Keep drafts draft; never auto-merge.
+PR/draft continuations load [approval loop](../pr-approval-loop/SKILL.md).
+[Local setup](AUTO-REVIEW.md) stays opt-in. Keep drafts draft; never auto-merge.

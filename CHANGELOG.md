@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.20
+
+- Require final-head PR approval through a shared draft-safe review loop, preserve human queue decisions, and wake the owner on empty review decisions and CI completion.
+
 ## 4.45.19
 
 - Refresh all ten tstack skills. Use read-only catch-up for thread updates and resumes, and load PR guidance as each delivery step begins.
