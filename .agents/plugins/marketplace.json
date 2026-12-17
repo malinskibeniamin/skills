@@ -86,7 +86,7 @@
         "4.45.15": "Refresh five priority skill packs, connect their native workflows, and reject updates that break packaged links.",
         "4.45.16": "Add an Obsidian vault context skill that works with the official connector.",
         "4.45.17": "Verify that Codex lists the enabled frontend-skills:viewport-audit skill after an isolated plugin install.",
-        "4.45.18": "Add /ui-research for evidence-backed interface decisions and refresh the pinned Emil skills."
+        "4.45.18": "Use /ui-research automatically for open design decisions, carry findings into prototypes and verification, and refresh the pinned Emil skills."
       }
     }
   ]

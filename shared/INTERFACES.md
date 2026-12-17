@@ -186,8 +186,10 @@ verification and delivery loop, not a stop before the requested PR. Discover
 available Figma tools for supplied Figma links; when unavailable, name the missing
 access and use a supplied export only with its limitations stated. No unrequested
 plugin/dependency installation. Distinguish exact source values from image estimates.
-Map onto existing tokens/components, document unavoidable rounding, and use the
-smallest reversible assumption unless a reserved decision remains. Preserve required
+Map onto existing tokens/components. If a frame leaves consequential behavior open
+(e.g. where focus returns after dismissal), apply [UI decisions](change-evidence.md#ui-decisions)
+only to that gap. Preserve specified choices, document unavoidable rounding, and use
+the smallest reversible assumption unless a reserved decision remains. Preserve required
 states and safety when the design omits them. Compare each supplied viewport through
 `visual-review`; never claim a match from a file write or inferred CSS alone.
 

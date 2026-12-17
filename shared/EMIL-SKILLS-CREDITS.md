@@ -147,9 +147,12 @@ justifies separate subtraction and roadmap triggers without duplicating the craf
 
 Keep the existing front doors and load only the capability the task needs:
 
-- [Ask Ben](../ask-ben/SKILL.md), [research](../research/SKILL.md) and [UI prototypes](../prototype/UI.md)
-  route questions about existing interface patterns to `ui-research`. Use `prototype`
-  for runnable comparisons and `animation-vocabulary` to name effects.
+- [UI decisions](change-evidence.md#ui-decisions) connects authoring, [product planning](POTETO-NATIVE.md#product-and-planning),
+  [visual plans](BUILDER-SKILLS-CREDITS.md#host-compatibility) and [design implementation](INTERFACES.md#build-design).
+  [Ask Ben](../ask-ben/SKILL.md), [research](../research/SKILL.md) and [UI prototypes](../prototype/UI.md)
+  reach the same model-invoked owners. A research question ends in a recommendation;
+  an embedded decision becomes a check in the original workflow. The prompt hook keeps
+  questions distinct from delivery requests; skill selection stays with the host.
 - `/work` and `/review` use [change evidence](change-evidence.md) to reach motion,
   mobile-web symptoms, data/layout stress and Sonner guidance conditionally.
 - [Visual review](../visual-review/REFERENCE.md#motion-decision-framework) uses

@@ -210,7 +210,7 @@ fi
 run_absent_eval ".claude/hooks/post-compact-context.sh" 'no-memo|zustand:create' "compaction restores state, not static rules"
 run_absent_eval ".claude/hooks/session-env.sh" '\[HOOK INVENTORY\]' "session start omits ambient hook counts"
 
-for skill in research prototype what-did-i-get-done hook-audit visual-plan; do
+for skill in research ui-research prototype what-did-i-get-done hook-audit visual-plan; do
   run_absent_eval "$skill/SKILL.md" '^disable-model-invocation: true$' "$skill remains model-discoverable"
   run_content_eval "$skill/SKILL.md" '^description: .*Use when' "$skill keeps model-facing triggers"
   run_absent_eval "codex-skills/$skill/agents/openai.yaml" 'allow_implicit_invocation: false' \

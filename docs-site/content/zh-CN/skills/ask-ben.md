@@ -19,7 +19,8 @@ type: skill
 
 前端/React/TypeScript/Go 技能仓库；可安装的插件接口。
 两个日常入口：`/work <结果 + 终点>` 用于编写和交付；`/review <分支或 PR>` 用于只读评估。作者自动选择证据、可视化、PR 展示和交付辅助步骤，用户不需要串联 `/work` -> `/go`。其他命令是专用能力或兼容预设。并行任务使用 `/implement-spec`，但仅限明确授权委派后。回顾使用 `/retro`。开放决定用 `/grilling`，困难缺陷用 `/diagnosing-bugs`，庞大且模糊的工作用 `/wayfinder` -> `/to-spec` -> `/to-tickets`。 [阶段](https://github.com/malinskibeniamin/skills/blob/main/ask-ben/PHASE-BOUNDARIES.md)
-要了解“其他应用是如何解决这个问题的？”，请用 [/ui-research](https://github.com/malinskibeniamin/skills/blob/main/ui-research/SKILL.md)；要试用不同设计方案，请用 [/prototype](https://github.com/malinskibeniamin/skills/blob/main/prototype/SKILL.md)。
+如果用户问“其他应用如何解决这个问题？”，加载 [/ui-research](https://github.com/malinskibeniamin/skills/blob/main/ui-research/SKILL.md)；要试用不同设计方案，加载 [/prototype](https://github.com/malinskibeniamin/skills/blob/main/prototype/SKILL.md)。
+在更大的任务中，遵循[界面决策指南](https://github.com/malinskibeniamin/skills/blob/main/shared/change-evidence.md#ui-decisions)。按原定范围完成任务，不要让用户再输入一条命令。
 修复错误后，推荐用户运行 `/retro`，了解什么措施本可预防该错误；若缺少测试接缝，则推荐 `/improve-codebase-architecture`。两者均由用户调用，不是自动交接步骤。
 在推荐或跳过技能前，先阅读其规范 `SKILL.md`；目录仅用于定位。
 需要主动缩小可用 API 或导入图时，推荐 `/constrain`；它只能由用户显式调用，并在修改前确认限制范围。

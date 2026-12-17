@@ -32,7 +32,7 @@ Domyślnie prowadź badania bezpośrednio w bieżącym kontekście. Praca w tle 
 
 ## Wybór ścieżki [#routing]
 
-- Porównanie wzorców interfejsu przed wdrożeniem -> [/ui-research](https://github.com/malinskibeniamin/skills/blob/main/ui-research/SKILL.md).
+- Porównanie wzorców interfejsu przed wdrożeniem -> zamiast tego wczytaj [/ui-research](https://github.com/malinskibeniamin/skills/blob/main/ui-research/SKILL.md).
 - Fakt dotyczący API lub wersji potrzebny od razu -> `/read-the-damn-docs` bezpośrednio w bieżącym kontekście, bez tworzenia artefaktu.
 - Dlaczego istnieje dany kod lub projekt -> przeczytaj [DESIGN-RATIONALE.md](https://github.com/malinskibeniamin/skills/blob/main/research/DESIGN-RATIONALE.md); prześledź
   historię źródła i dowody decyzji bez wymyślania intencji.

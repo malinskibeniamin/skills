@@ -145,7 +145,7 @@ try:
             send("skills/list", id=2, params={"cwds": [cwd], "forceReload": True})
         elif message.get("id") in (1, 2):
             skills = [skill for group in message.get("result", {}).get("data", []) for skill in group["skills"]]
-            for name in ("viewport-audit", "ui-research"):
+            for name in ("viewport-audit", "ui-research", "prototype", "research"):
                 expected = Path(installed) / "codex-skills" / name / "SKILL.md"
                 if not any(skill["name"] == f"frontend-skills:{name}" and skill["enabled"]
                            and skill.get("pluginId") == plugin_id and Path(skill["path"]).resolve() == expected
@@ -166,6 +166,7 @@ python3 "$installed_path/scripts/vendor-poteto.py" --check-routing
 python3 "$installed_path/scripts/vendor-t3code-skills.py" --check
 python3 "$installed_path/scripts/vendor-tstack.py" --check
 python3 "$installed_path/scripts/vendor-emil.py" --check
+bash "$installed_path/evals/run.sh" emil-workflow-routing
 python3 "$installed_path/scripts/vendor-jakubkrehel.py" --check
 python3 "$installed_path/scripts/vendor-mattpocock.py" --check
 bash "$installed_path/evals/run.sh" stack-diagram-vendored-skills

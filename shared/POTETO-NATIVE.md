@@ -72,7 +72,10 @@ Sources: [architect](../vendor/pstack/skills/architect/SKILL.md),
 Owners: [product](../product/SKILL.md), [grilling](../grilling/SKILL.md), [prototype](../prototype/SKILL.md).
 
 For a material product or design fork, name the beneficiary and the question whose answer
-changes the decision. Resolve observable facts with the cheapest faithful probe. For novel
+changes the decision. For UI, apply [UI decisions](change-evidence.md#ui-decisions)
+before proposing options or asking preference questions. Include the resulting behavior
+and boundary case in the plan, not a separate research report.
+Resolve observable facts with the cheapest faithful probe. For novel
 interactions without precedent, compare a few distinct prototypes rather than polish the
 first idea. Tighten the central user or caller journey; do not grow scope merely to make
 the task sound deeper. Reserve genuine preference and irreversible decisions for their

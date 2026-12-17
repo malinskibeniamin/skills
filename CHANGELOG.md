@@ -4,7 +4,7 @@
 
 ## 4.45.18
 
-- Add /ui-research for evidence-backed interface decisions and refresh the pinned Emil skills.
+- Use /ui-research automatically for open design decisions, carry findings into prototypes and verification, and refresh the pinned Emil skills.
 
 ## 4.45.17
 

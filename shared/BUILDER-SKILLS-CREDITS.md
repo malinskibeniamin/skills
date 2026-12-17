@@ -37,6 +37,10 @@ only offline lint ran. Browser access and server startup follow the host's
 requested-surface rules. An iteration budget never authorizes handing off a
 known broken artifact: report the unresolved defect instead.
 
+For a visual plan with an open interaction, apply [UI decisions](change-evidence.md#ui-decisions)
+before drawing wireframes. Show the chosen behavior and its exception in the plan;
+reserve open questions for choices the evidence cannot settle.
+
 ## Refresh and verification
 
 Use a separate trusted Git checkout at a reviewed full revision. Review source,

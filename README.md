@@ -704,15 +704,18 @@ Ten focused skills from [Emil Kowalski](https://github.com/emilkowalski/skills) 
 [`/ui-research`](ui-research/SKILL.md), `/animate`, `/remove-animations`, `/improve-animations`,
 `/animation-performance`, `/animation-vocabulary`, `/mobile-native`, `/break-ui`, `/ask-sonner`, and `/gestures`.
 
-Try `/ui-research What should our command menu show before someone types?` It compares
-real products, source code and accessibility guidance, then recommends one approach
-for your project. Ask for a handoff to get a standalone prompt instead. Use
-`/prototype` when you want to try variants.
+You don't need to pick a command. Ask "What should our command menu show before
+someone types?" for a sourced recommendation, or "Build a command menu for new
+and returning users" to carry that decision through implementation and verification.
+The [UI workflow](shared/change-evidence.md#ui-decisions) starts with your existing
+patterns. If a choice is still open, it compares other products or tries runnable
+variants, depending on what would settle it. Specified designs and routine fixes
+skip the survey.
 
-Use `/remove-animations` -> `/improve-animations` -> `/animation-performance` to subtract
-unnecessary motion, plan improvements to what remains, then diagnose measured frame
-problems. `/gestures` adds direct tracking, rubber banding, release velocity, momentum
-and catch/cancel behavior. `/animate` owns implementation, diff review, opportunity
+Motion work follows the symptom: remove unnecessary motion, plan improvements to
+what remains, or diagnose measured frame problems. `/gestures` adds direct tracking,
+rubber banding, release velocity, momentum and catch/cancel behavior.
+`/animate` owns implementation, diff review, opportunity
 searches and multi-element choreography. The complete upstream skills are pinned offline,
 not fetched at runtime. The fixed library picker and native Swift/Expo skills are not
 installed. [Selection, pinned sources, compatibility changes, and refresh steps](shared/EMIL-SKILLS-CREDITS.md).

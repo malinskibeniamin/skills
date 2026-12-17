@@ -26,7 +26,7 @@ type: skill
 選擇成本最低且能如實反映問題的形式：
 
 - 邏輯／狀態的不確定性 -> 小型可執行狀態模型；請參閱 [LOGIC.md](https://github.com/malinskibeniamin/skills/blob/main/prototype/LOGIC.md)。
-- UI 與互動 -> 應用程式內探索或[可分享的審查網站](https://github.com/malinskibeniamin/skills/blob/main/prototype/UI.md#shareable-review-prototype)；設計尚未確定時提供具有實質差異的變體。
+- UI 與互動 -> [應用程式內探索](https://github.com/malinskibeniamin/skills/blob/main/prototype/UI.md)或[可分享的審查網站](https://github.com/malinskibeniamin/skills/blob/main/prototype/UI.md#shareable-review-prototype)；只為尚未決定的部分提供不同方案。
 - API／工具的不確定性 -> 對沙箱或測試資料進行最小化呼叫。
 - [比較實作](https://github.com/malinskibeniamin/skills/blob/main/prototype/COMPARISON.md).
 

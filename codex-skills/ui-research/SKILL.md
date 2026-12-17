@@ -1,6 +1,6 @@
 ---
 name: ui-research
-description: Compare real UI patterns before building. Give one cited recommendation or a handoff prompt.
+description: Use when choosing a UI pattern or flow, or asking how other apps solve a design problem.
 ---
 
 Read and follow the complete [canonical skill instructions](../../ui-research/SKILL.md) before acting.

@@ -12,6 +12,29 @@ requirement. Every consumer/end-user UI PR in every consuming repository require
 [per-PR packaging](../package-my-work/PACKAGING.md#per-pr-delivery), including mixed changes
 and follow-up pushes; reuse still-current captures across iterations.
 
+## UI decisions
+
+For a UI task, check what the brief, supplied design, existing flows, accessibility
+requirements and prior findings already settle. Keep those choices. Routine fixes,
+copy changes and faithful implementations need no survey. In review, check the
+agreed behavior against the change; don't start research unless comparison is in scope.
+
+- **What should it do?** When comparing real products could change an open interaction,
+  default or flow, load [ui-research](../ui-research/SKILL.md) automatically. Also load
+  it for requested comparisons. Research only the gap; reuse current evidence.
+  Another product's choice is evidence, not a requirement.
+- **Which feels right?** If trying alternatives will settle the remaining question,
+  load [prototype](../prototype/SKILL.md) for that question, not another survey.
+  Skip straight there for requested runnable variants. A plan or recommendation alone
+  does not authorize building them.
+
+Resume the original task with the choice, source and a boundary case in its plan or
+acceptance check. If a command menu opens on recent items, what does a first-time
+user see? When building, use the matching [verification owners](#verification-owners)
+to implement and replay both states. Don't run a second survey at the next phase.
+
+## Verification owners
+
 Web-platform work (HTML, CSS, browser APIs or Baseline compatibility):
 load [modern web guidance](../modern-web-guidance/SKILL.md)
 before edits; carry its guide/rule assertions through the same verification loop.

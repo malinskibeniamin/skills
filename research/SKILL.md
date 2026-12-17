@@ -14,7 +14,7 @@ Authorized agents: fresh contexts, task/source pointers; no chat forks.
 
 ## Routing
 
-- UI patterns before building -> [/ui-research](../ui-research/SKILL.md).
+- UI patterns before building -> load [/ui-research](../ui-research/SKILL.md) instead.
 - Immediate API/version fact -> `/read-the-damn-docs` inline, no artifact.
 - Why code or design exists -> read [DESIGN-RATIONALE.md](DESIGN-RATIONALE.md); trace
   source history and decision evidence without inventing intent.

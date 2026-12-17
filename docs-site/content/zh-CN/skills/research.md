@@ -30,7 +30,7 @@ type: skill
 
 ## 路由 [#routing]
 
-- 实现前比较界面模式 -> [/ui-research](https://github.com/malinskibeniamin/skills/blob/main/ui-research/SKILL.md).
+- 实现前比较界面模式 -> 改为加载 [/ui-research](https://github.com/malinskibeniamin/skills/blob/main/ui-research/SKILL.md)。
 - 需要立即获取 API 或版本事实 -> 以内联方式使用 `/read-the-damn-docs`，不生成产物。
 - 需要了解代码或设计为何存在 -> 阅读 [DESIGN-RATIONALE.md](https://github.com/malinskibeniamin/skills/blob/main/research/DESIGN-RATIONALE.md)；追溯
   源代码历史和决策证据，不臆测意图。

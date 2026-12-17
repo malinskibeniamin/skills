@@ -7,7 +7,7 @@ For product/design forks, read [Poteto](../shared/POTETO-NATIVE.md#product-and-p
 
 Prove one named question, not an early production branch.
 
-Choose cheapest faithful shape: [logic/state model](LOGIC.md); UI in-app or a [shareable review website](UI.md#shareable-review-prototype), variants for open designs; API/tool sandbox/fixture; [implementation comparison](COMPARISON.md).
+Choose the cheapest faithful shape: [logic/state model](LOGIC.md); [in-app UI](UI.md) or a [shareable review website](UI.md#shareable-review-prototype), varying only open choices; API/tool fixture; [implementation comparison](COMPARISON.md).
 
 Go target-adjacent only if the runtime must load it; mark in-tree artifacts.
 

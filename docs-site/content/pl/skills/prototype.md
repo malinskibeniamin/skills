@@ -1,5 +1,8 @@
 ---
-description: Twórz tymczasowe dowody dla otwartych pytań dotyczących logiki, interakcji, warstwy wizualnej lub implementacji. Użyj tej umiejętności, gdy działający przykład pozwoli rozwiać wątpliwości przed podjęciem decyzji.
+description: >-
+  Twórz tymczasowe dowody dla otwartych pytań dotyczących logiki, interakcji,
+  warstwy wizualnej lub implementacji. Użyj tej umiejętności, gdy działający
+  przykład pozwoli rozwiać wątpliwości przed podjęciem decyzji.
 related:
   - /skills/development-lifecycle
   - /skills/tdd
@@ -26,7 +29,7 @@ Prototyp odpowiada na jedno konkretnie określone pytanie. Jest dowodem, a nie w
 Wybierz najprostszy wariant, który wiernie odwzorowuje problem:
 
 - Niepewność dotycząca logiki lub stanu -> mały wykonywalny model stanu; zobacz [LOGIC.md](https://github.com/malinskibeniamin/skills/blob/main/prototype/LOGIC.md).
-- UI i interakcje -> eksploracja w aplikacji lub [witryna do udostępnienia recenzentom](https://github.com/malinskibeniamin/skills/blob/main/prototype/UI.md#shareable-review-prototype), z istotnie różnymi wariantami, gdy projekt jest otwarty.
+- UI i interakcje -> [eksploracja w aplikacji](https://github.com/malinskibeniamin/skills/blob/main/prototype/UI.md) lub [witryna do udostępnienia recenzentom](https://github.com/malinskibeniamin/skills/blob/main/prototype/UI.md#shareable-review-prototype). Zmieniaj tylko te elementy, co do których decyzja jeszcze nie zapadła.
 - Niepewność dotycząca API lub narzędzia -> minimalne wywołanie w środowisku testowym lub z użyciem fixtury.
 - [Porównaj implementacje](https://github.com/malinskibeniamin/skills/blob/main/prototype/COMPARISON.md).
 

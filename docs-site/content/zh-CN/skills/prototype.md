@@ -26,7 +26,7 @@ type: skill
 选择成本最低且能如实验证问题的形式：
 
 - 逻辑/状态不确定性 -> 一个小型可执行状态模型；参见 [LOGIC.md](https://github.com/malinskibeniamin/skills/blob/main/prototype/LOGIC.md)。
-- UI 与交互 -> 应用内探索或[可分享的审查网站](https://github.com/malinskibeniamin/skills/blob/main/prototype/UI.md#shareable-review-prototype)；设计尚未确定时提供有实质差异的变体。
+- UI 与交互 -> [应用内探索](https://github.com/malinskibeniamin/skills/blob/main/prototype/UI.md)或[可分享的审查网站](https://github.com/malinskibeniamin/skills/blob/main/prototype/UI.md#shareable-review-prototype)；只为尚未确定的部分提供不同方案。
 - API/工具不确定性 -> 针对沙箱或固定测试数据执行一次最小调用。
 - [对比实现](https://github.com/malinskibeniamin/skills/blob/main/prototype/COMPARISON.md).
 
