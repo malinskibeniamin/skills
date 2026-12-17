@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.17
+
+- Verify that Codex lists the enabled frontend-skills:viewport-audit skill after an isolated plugin install.
+
 ## 4.45.16
 
 - Add an Obsidian vault context skill that works with the official connector.
