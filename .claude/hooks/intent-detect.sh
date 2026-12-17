@@ -20,6 +20,7 @@ fi
 prompt=$(printf '%s' "$input" | jq -r '
   .prompt // empty
   | gsub("(?s)<(system_instruction|hook_prompt)\\b[^>]*>.*?</(system_instruction|hook_prompt)>"; "")
+  | gsub("[\u2018\u2019]"; "\u0027") | gsub("[\u201c\u201d]"; "\"")
 ' | awk '
   {
     line=$0
@@ -51,6 +52,9 @@ if grep -qE '^[[:space:]]*/(frontend-skills:)?work([[:space:]]|$)' <<< "$_workfl
   prompt=$(printf '%s\n' "$prompt" | sed -E '1s#^[[:space:]]*/(frontend-skills:)?work([[:space:]]+|$)##')
 elif grep -qE '^[[:space:]]*/(frontend-skills:)?(review|(ui-)?research)([[:space:]]|$)' <<< "$_workflow_line"; then
   prompt=$(printf '%s\n' "$prompt" | sed -E '1s#^[[:space:]]*/(frontend-skills:)?(ui-)?(review|research)#\3#')
+elif [[ "$_workflow_line" =~ ^[[:space:]]*/(frontend-skills:)?poteto-(reframe|in-your-own-words|sharpen)([[:space:]]|$) ]]; then
+  # Arguments to a brief-only command are its subject, not a new endpoint.
+  prompt="reframe"
 fi
 
 directives=""
@@ -80,11 +84,14 @@ _negated_action=false
 _artifact_only=false
 _delivery_override=false
 _action_verbs='build|implement|fix|debug|refactor|update|change|add|remove|delete|write|wire|integrate|upgrade|migrate|rebase|correct|resolve|address'
-_artifact_verbs='answer|explain|plan|review|analy[sz]e|summarize|inspect|audit|evaluate'
+_artifact_verbs='answer|explain|diagnose|plan|review|analy[sz]e|summarize|inspect|audit|evaluate'
+_rewrite='(sharpen|rewrite|improve) (this |my |our |the )?(task|brief|prompt|request|idea|description|plan)'
+_readback="restate|rephrase|reframe|in your own words|walk me through|$_rewrite"
 _research_verbs='research|compare|recommend'
 _request_start='^[[:space:]]*(please[[:space:]]+)?((can|could|would)[[:space:]]+you[[:space:]]+(please[[:space:]]+)?)?'
-_decision_question='how|what|which|where|should[[:space:]]+(we|i)'
+_decision_question='how|why|what|which|where|should[[:space:]]+(we|i)'
 _handoff='(give me|write|draft|prepare) ((a|the) )?(handoff prompt|prompt for (another|an) agent)'
+_question_request="$_research_verbs|$_decision_question|$_handoff"
 _pr_request='(make|create|open)[[:space:]]+((a|the)[[:space:]]+)?(new[[:space:]]+|draft[[:space:]]+)?(pr|pull request)'
 _delivery_verbs="push|commit|ship|/go|/commit-push-pr|$_pr_request"
 _first_line=$(awk 'NF { print; exit }' <<< "$prompt")
@@ -114,6 +121,15 @@ elif request_starts "$_resume"; then
 elif request_starts "$_watch"; then
   _thread_mode=watch
   _artifact_only=true
+elif request_starts "$_readback|$_artifact_verbs|$_question_request"; then
+  _artifact_only=true
+fi
+if [ "$_artifact_only" = true ] || [ "$_thread_mode" = resume ]; then
+  # A quoted task cannot choose the PR or delivery endpoint, even when an
+  # explicit follow-up comes after it: 'Catch me up on "ship it", then commit'.
+  prompt=$(sed -E -e 's/"[^"]*"/subject/g' -e "s/\`[^\`]*\`/subject/g" \
+    -e "s/(^|[[:space:]])'[^']*'/\1subject/g" <<< "$prompt")
+  _first_line=${prompt%%$'\n'*}
 fi
 grep -qiE '(^|[.!?;][[:space:]]*|please[[:space:]]+)unblock yourself|((do not|don.t|dont|never|stop)[^.;]{0,60}(ask|request)[^.;]{0,60}(permission|approval|prompt)[^.;]{0,100}(commit|push|rebase))' <<< "$prompt" && _delivery_override=true
 grep -qiE "(do not|don.t|dont|never|without)[^.;]{0,80}((make|create|open)[[:space:]]+(a[[:space:]]+)?)?(pr|pull request)" <<< "$prompt" && _negated_pr=true
@@ -121,14 +137,16 @@ grep -qiE "(do not|don.t|dont|never|without)[^.;]{0,80}push" <<< "$prompt" && _n
 grep -qiE "(do not|don.t|dont|never|without)[^.;]{0,80}commit" <<< "$prompt" && _negated_commit=true
 grep -qiE "(do not|don.t|dont|never|without)[^.;]{0,80}($_action_verbs)" <<< "$prompt" && _negated_action=true
 grep -qiE 'unblock yourself[^.;]{0,100}(((do not|don.t|dont|never)[^.;]{0,40}push)|keep[^.;]{0,30}local)' <<< "$prompt" && _delivery_override=false
+
+# A compound request may name its PR before the action that sets delivery.
 _compound_action=false
 _context_prompt=$prompt
 _compound_prompt=$prompt
+_compound=""
 _example_header='(transcript|report|prompt|instructions|example)[[:space:]]*:'
-if [[ $_first_line =~ $_example_header ]]; then
+if [[ $_first_line =~ $_example_header ]] || request_starts "$_readback"; then
   _compound_prompt=${_first_line%%:*}
 fi
-_question_request="${_request_start}($_research_verbs|$_decision_question|$_handoff)([[:space:][:punct:]]|$)"
 _handoff_clause="^[[:space:][:punct:]]*(then |and )?(please )?$_handoff"
 if [ -n "$_thread_mode" ]; then
   # Only classify the requested follow-up. "What's left to fix and ship?"
@@ -152,11 +170,10 @@ if [ -n "$_thread_mode" ]; then
       _compound_action=true
     fi
   fi
-elif [[ $_first_line =~ $_question_request ]]; then
+elif request_starts "$_question_request"; then
   # "How do apps add and remove members?" describes actions, not permission.
   # Only a separate command sets the endpoint. Ignore delivery words in the
   # subject ("Research how to open a PR, then build the dialog").
-  _artifact_only=true
   _command="(please[[:space:]]+)?($_action_verbs|$_delivery_verbs|draft (pr|pull request))"
   _boundary=$'[.?!;][[:space:]]+|\n[[:space:]]*'
   _compound="($_boundary)(then[[:space:]]+)?$_command"
@@ -172,26 +189,38 @@ elif [[ $_first_line =~ $_question_request ]]; then
     fi
     _compound="$_compound|[[:space:]]+${_join}[[:space:]]+(please[[:space:]]+)?$_directed"
   fi
+elif [ "$_artifact_only" = true ]; then
+  # Explanations of how to deliver are still explanations. Otherwise preserve
+  # explicit compound commands such as "review this, then open a draft PR".
+  _compound_prefix='([,;][[:space:]]*(then[[:space:]]+)?|[[:space:]]+(and|then)[[:space:]]+)'
+  # A list of verbs in a question or description is not a compound command.
+  _indirect="${_request_start}(in your own words|walk me through|[a-z]+ (how|why|what|whether))([[:space:][:punct:]]|$)"
+  if request_starts "$_readback"; then
+    _indirect+="| to ($_action_verbs|$_delivery_verbs)([^[:alnum:]_]|$)"
+  fi
+  if [[ "$_compound_prompt" =~ $_indirect ]]; then
+    _compound_prefix='[,;.?][[:space:]]*then[[:space:]]+'
+  fi
+  _compound="$_compound_prefix(please[[:space:]]+)?($_action_verbs|$_delivery_verbs)"
+  _diagnosis="${_request_start}diagnose[[:space:]]"
+  if [[ "$_first_line" =~ $_diagnosis ]]; then
+    _compound+="| and fix (it|this|that)"
+  fi
+fi
+if [ -n "$_compound" ]; then
+  # Select delivery from the follow-up, not the subject or a handoff prompt.
   _compound="($_compound)([^[:alnum:]_]|$).*"
   if [[ $_compound_prompt =~ $_compound ]]; then
     prompt=${BASH_REMATCH[0]}
+    # Only a direct follow-up on the first line of a readback makes later
+    # delivery instructions operative. Never reattach a colon-delimited example.
+    if [[ $_compound_prompt == "$_first_line" ]]; then
+      prompt+=${_context_prompt#"$_first_line"}
+    fi
     if ! [[ $prompt =~ $_handoff_clause ]]; then
       _artifact_only=false
       _compound_action=true
     fi
-  fi
-elif grep -qiE "${_request_start}($_artifact_verbs)([[:space:][:punct:]]|$)" <<< "$_first_line"; then
-  # Explanations of how to deliver are still explanations. Otherwise preserve
-  # explicit compound commands such as "review this, then open a draft PR".
-  _artifact_only=true
-  _compound_prefix='([,;][[:space:]]*(then[[:space:]]+)?|[[:space:]]+(and|then)[[:space:]]+)'
-  if ! [[ $_first_line =~ $_example_header ]] \
-    && grep -qiE "${_request_start}($_artifact_verbs)[[:space:]]+(how|why|what|whether)([[:space:][:punct:]]|$)" <<< "$_first_line"; then
-    _compound_prefix='[,;][[:space:]]*(then[[:space:]]+)?'
-  fi
-  if grep -qiE "$_compound_prefix(please[[:space:]]+)?($_action_verbs|$_delivery_verbs)([^[:alnum:]_]|$)" <<< "$_compound_prompt"; then
-    _artifact_only=false
-    _compound_action=true
   fi
 fi
 # A proposal ending in a feasibility question is not an implementation request.
@@ -295,7 +324,7 @@ elif [ "$_artifact_only" = false ]; then
   fi
 fi
 if [ -n "$_route" ]; then
-  _plugin=$(CDPATH= cd "$(dirname "$0")/../.." && pwd -P)
+  _plugin=$(CDPATH='' cd "$(dirname "$0")/../.." && pwd -P)
   _skill="$_plugin/tstack-skills/$_route/SKILL.md"
   if [ -f "$_skill" ]; then
     if [ "$_route" = catch-up ]; then
@@ -314,7 +343,7 @@ if [[ "$prompt" =~ $_pr_ref ]]; then
   _pr_number=${BASH_REMATCH[3]}
   if [ -n "$_thread_mode" ] && [ -z "$_endpoint" ]; then
     add_context "[PR-CONTEXT] PR #$_pr_number: verify live state read-only."
-  elif [ -z "$_endpoint" ] && grep -qiE 'review|analy[sz]e|summarize|inspect|explain' <<< "$prompt"; then
+  elif [ -z "$_endpoint" ] && { [ "$_artifact_only" = true ] || grep -qiE 'review|analy[sz]e|summarize|inspect|explain' <<< "$prompt"; }; then
     add_context "[PR-CONTEXT] Review PR #$_pr_number and its diff read-only with host PR tools (otherwise gh pr view $_pr_number and gh pr diff $_pr_number). Do not checkout, edit, push, or comment unless asked."
   else
     add_context "[PR-CONTEXT] Explicit PR #$_pr_number. Verify it with the host before any requested write. Keep the current branch on mismatch."

@@ -38,7 +38,7 @@
 | `/diagnosing-bugs` | Diagnose hard bugs with a tight feedback loop. |
 | `/docs` | Write and review factual technical documents. |
 | `/dogfood` | Use and stress-test every runnable change. |
-| `/domain-modeling` | Build a shared domain model and vocabulary. |
+| `/domain-modeling` | Reframe goals and name domain concepts precisely. |
 | `/e2e-testing` | Build resilient Playwright end-to-end tests. |
 | `/effect-ts` | Set up repositories for Effect. |
 | `/effect-v3-to-v4` | Migrate Effect v3 codebases to v4 from upstream references. |
@@ -53,7 +53,7 @@
 | `/go` | Author delivery preset for verified PR readiness. |
 | `/golang-review` | Review Go diffs against evidence-backed conventions. |
 | `/golang` | Write Go with evidence-backed engineering conventions. |
-| `/grilling` | Stress-test plans, decisions, and ideas. |
+| `/grilling` | Sharpen a brief or stress-test a plan or decision. |
 | `/handoff` | Prepare a compact session handoff for another agent. |
 | `/hill-climb` | Improve a defined outcome through bounded evaluation loops. |
 | `/hook-audit` | Audit hook effectiveness, latency, and drift. |
@@ -198,7 +198,7 @@
 | `/pr-approval-loop` | Obtain PR approval and finish feedback, CI, and base upkeep. |
 | `/pr-shepherd` | Resume changed PRs and shepherd current workspace repairs. |
 | `/pr` | Write a PR body that is fast to review. |
-| `/prime` | Build a concise repository startup brief. |
+| `/prime` | Explore a repo and trace how code works and why. |
 | `/product` | Check that work earns its time and ships business value. |
 | `/protobuf` | Design and review protobuf schemas and their consumers. |
 | `/prototype` | Build a throwaway artifact to answer a design question. |

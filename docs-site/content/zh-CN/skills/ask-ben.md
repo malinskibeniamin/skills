@@ -68,7 +68,7 @@ type: skill
 | `/diagnosing-bugs` | 通过紧密的反馈循环诊断棘手缺陷。 |
 | `/docs` | 撰写和审查基于事实的技术文档。 |
 | `/dogfood` | 使用并压力测试每项可运行的变更。 |
-| `/domain-modeling` | 构建共享的领域模型和词汇表。 |
+| `/domain-modeling` | 重新表述目标，准确命名领域概念。 |
 | `/e2e-testing` | 构建具有韧性的 Playwright 端到端测试。 |
 | `/effect-ts` | 为 Effect 配置仓库。 |
 | `/effect-v3-to-v4` | 依据上游参考资料将 Effect v3 代码库迁移到 v4。 |
@@ -83,7 +83,7 @@ type: skill
 | `/go` | 达到已验证 PR 就绪状态的作者交付预设。 |
 | `/golang-review` | 根据有证据支持的约定审查 Go 差异。 |
 | `/golang` | 按照有证据支持的工程约定编写 Go。 |
-| `/grilling` | 对计划、决策和想法进行压力测试。 |
+| `/grilling` | 完善任务描述，检验计划或决策。 |
 | `/handoff` | 为其他智能体准备精简的会话交接信息。 |
 | `/hill-climb` | 通过有界评估循环改进明确的目标。 |
 | `/hook-audit` | 审计钩子的有效性、延迟和偏移。 |
@@ -228,7 +228,7 @@ type: skill
 | `/pr-approval-loop` | 获取 PR 批准，并完成反馈、CI 与基线维护。 |
 | `/pr-shepherd` | 恢复已变更的 PR，并跟进当前工作区的修复。 |
 | `/pr` | 撰写便于快速审查的 PR 描述。 |
-| `/prime` | 构建简明的仓库启动说明。 |
+| `/prime` | 熟悉代码库，追踪代码的工作原理和设计依据。 |
 | `/product` | 检查工作是否值得投入时间，并带来相应的业务价值。 |
 | `/protobuf` | 设计并审查 protobuf 模式及其使用方。 |
 | `/prototype` | 构建一次性产物来回答设计问题。 |

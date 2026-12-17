@@ -54,7 +54,7 @@
 
 - `/prime`: repo-led brief.
 - `/prime <seed>`: handoff, GitHub issue/PR, Jira key, ref, URL, task.
-- Manual only by default: user chooses `/prime`; no prompt nudge.
+- Manual only for the full startup brief; no prompt nudge.
 - SessionStart: optional deterministic scout only; poor for AI reads. Never source dump.
 
 ## Scout scope

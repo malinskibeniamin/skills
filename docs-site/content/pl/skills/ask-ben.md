@@ -68,7 +68,7 @@ Na pytanie o stan wątku wczytaj [catch-up](https://github.com/malinskibeniamin/
 | `/diagnosing-bugs` | Diagnozowanie trudnych błędów w krótkiej pętli informacji zwrotnej. |
 | `/docs` | Pisanie i recenzowanie dokumentów technicznych opartych na faktach. |
 | `/dogfood` | Używanie i intensywne testowanie każdej uruchamialnej zmiany. |
-| `/domain-modeling` | Tworzenie wspólnego modelu domeny i słownictwa. |
+| `/domain-modeling` | Precyzowanie celu i nazywanie pojęć domenowych. |
 | `/e2e-testing` | Tworzenie odpornych testów end-to-end w Playwright. |
 | `/effect-ts` | Konfiguracja repozytoriów pod kątem Effect. |
 | `/effect-v3-to-v4` | Migracja kodu z Effect v3 do v4 na podstawie materiałów upstream. |
@@ -83,7 +83,7 @@ Na pytanie o stan wątku wczytaj [catch-up](https://github.com/malinskibeniamin/
 | `/go` | Preset autora do zweryfikowanej gotowości PR. |
 | `/golang-review` | Przeglądanie zmian w Go zgodnie z konwencjami opartymi na dowodach. |
 | `/golang` | Pisanie kodu Go zgodnie z konwencjami inżynierskimi opartymi na dowodach. |
-| `/grilling` | Rygorystyczne sprawdzanie planów, decyzji i pomysłów. |
+| `/grilling` | Dopracowywanie opisu zadania lub sprawdzanie planu czy decyzji. |
 | `/handoff` | Przygotowywanie zwięzłego przekazania sesji innemu agentowi. |
 | `/hill-climb` | Doskonalenie określonego wyniku poprzez ograniczone pętle oceny. |
 | `/hook-audit` | Audytowanie skuteczności, opóźnień i rozbieżności hooków. |
@@ -228,7 +228,7 @@ Na pytanie o stan wątku wczytaj [catch-up](https://github.com/malinskibeniamin/
 | `/pr-approval-loop` | Uzyskanie zatwierdzenia PR-a oraz dokończenie obsługi uwag, CI i aktualizacji bazy. |
 | `/pr-shepherd` | Wznawianie zmienionych PR-ów i doprowadzanie bieżących poprawek obszaru roboczego do końca. |
 | `/pr` | Pisanie opisu PR, który szybko się przegląda. |
-| `/prime` | Tworzenie zwięzłego wprowadzenia do repozytorium. |
+| `/prime` | Poznawanie repozytorium i wyjaśnianie, jak i dlaczego działa kod. |
 | `/product` | Sprawdzanie, czy praca uzasadnia poświęcony jej czas i dostarcza wartość biznesową. |
 | `/protobuf` | Projektowanie i przegląd schematów protobuf oraz ich odbiorców. |
 | `/prototype` | Tworzenie jednorazowego artefaktu w celu rozstrzygnięcia kwestii projektowej. |

@@ -22,6 +22,8 @@ the toolchain; a new article or model preference does not authorize migration.
   excluding failing files, or weakening authorization/sanitization to get green.
   Intentional verification-policy changes need their own stated rationale and review;
   include those changes in the final diff inspection.
+- If repairs keep failing, [test the shared premise](POTETO-NATIVE.md#review-and-diagnosis)
+  before retrying. A repeated command is not evidence that a repair was made.
 - Keep observed failures as replayable fixtures with independently established expected
   results. For parsers or streams, test meaningful partial inputs and completed input;
   use a specification or independent parser as the oracle, not the repair function.

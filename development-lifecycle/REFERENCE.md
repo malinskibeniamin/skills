@@ -9,7 +9,8 @@ require explicit user authorization.
 | Task | First useful evidence | Completion evidence |
 |---|---|---|
 | Feature | Existing public seam and nearest example | Requested behavior at the real entrypoint plus repository checks |
-| Bug | Reproduction and root-cause hypothesis | Regression test fails before the fix, passes after, original path works |
+| Bug | [Reproduction and competing explanations](#bug-branch) | Original path works; regression check fails before the fix and passes after |
+| Performance | [Identify the user's wait](../shared/POTETO-NATIVE.md#measurement) and measure it before edits | Same workload, improvement beyond noise and no omitted work |
 | Refactor | Preserved public contract and named verification, ownership or performance goal | Contract checks remain green; focused evidence proves the stated gain, not a size/complexity reduction |
 | Test-only | Missing behavior proof | New test fails against the faulty behavior and passes against the intended behavior |
 | Docs/config | Consumer or validator for the artifact | Render, parser, generator check, or representative invocation |
@@ -36,10 +37,11 @@ implementation detail into a user decision.
 
 ## Bug branch
 
-1. Reproduce the full failure at the narrowest public seam.
-2. Trace the faulty value or behavior to its source; compare a working path.
-3. State one falsifiable hypothesis and run a discriminating check.
-4. Add the smallest regression test for the public contract.
+1. Reproduce the user's example at the narrowest public seam.
+2. Compare a working case and trace the first divergence to its source.
+3. Predict what would distinguish the likely causes. Probe before editing; for
+   repeated failures, [challenge the premise](../shared/POTETO-NATIVE.md#review-and-diagnosis).
+4. Reuse the reproduction or add a missing public-contract regression.
 5. Fix at the source. Keep defense in depth only at real trust boundaries.
 6. Replay both the reproduction and one adjacent recovery path.
 
@@ -93,8 +95,7 @@ schedule fixed review rounds or invoke other skills just to satisfy ceremony.
 
 The [author delivery workflow](../shared/delivery-workflow.md#exit-contract) owns endpoint
 selection, self-review, publication, CI/feedback follow-through and authorized merge. Reuse
-its table; do not maintain a parallel definition here. A normal PR request ends after one CI
-snapshot. Ship owns active CI remediation; merge still requires explicit authorization.
+its table for PR upkeep and narrower stops. Merge still requires explicit authorization.
 
 ## Isolation and long runs
 

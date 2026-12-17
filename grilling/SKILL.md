@@ -1,9 +1,10 @@
 ---
 name: grilling
-description: Explore and stress-test plans, decisions, ideas, brainstorming approaches, and UI layouts when a material choice remains open.
+description: Sharpen a brief or stress-test plans, decisions, ideas, brainstorming approaches and UI layouts with open choices.
 ---
 
-Forks: read [Poteto](../shared/POTETO-NATIVE.md#product-and-planning).
+Apply [framing](../shared/POTETO-NATIVE.md#framing). For a brief alone, return it and stop.
+For open choices, read [planning](../shared/POTETO-NATIVE.md#product-and-planning).
 
 Resolve unknowns; no production code or implementation while a material user-reserved decision is open. Invocation grants no delegation.
 
@@ -11,7 +12,7 @@ Plans/RFCs/replies: read [communication](../shared/communication.md).
 Load skills per [dependency loading](../writing-for-agents/SKILL-MECHANICS.md#loading-dependencies).
 ## 1. Build evidence
 
-Ground request, plan and decisions in repo/tests/docs. Ask only for user-owned preferences, scope, risk appetite or decisions evidence cannot settle. Name the blind spot. Prototype when behavior beats prose.
+Check the repo, tests, docs, environment, filesystem and tools before asking. Name the blind spot. Prototype when behavior beats prose.
 
 `/brain-dump` is optional: retain every opportunity track and its **Answer ledger**. Never re-ask **Settled**; challenge **Tentative** only for material downside; ask **Unknown** only if it could invalidate/prioritize a track.
 
@@ -43,7 +44,7 @@ A confident, reversible **Recommended:** answer is an assumption, not a question
 
 Ask so yes accepts the recommendation.
 
-An unsettled prerequisite delays only its branch. Recompute the frontier each round. Keep fact-finding inline; explicit delegation uses fresh contexts and self-contained briefs. Use environment/filesystem/tools. User decisions stay theirs.
+An unsettled prerequisite delays only its branch. Recompute the frontier each round. Keep fact-finding inline; explicit delegation uses fresh contexts and self-contained briefs. User decisions stay theirs.
 
 ## 3. Exit
 

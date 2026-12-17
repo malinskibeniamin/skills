@@ -12,6 +12,10 @@ requirement. Every consumer/end-user UI PR in every consuming repository require
 [per-PR packaging](../package-my-work/PACKAGING.md#per-pr-delivery), including mixed changes
 and follow-up pushes; reuse still-current captures across iterations.
 
+Start with the user's example. If two interpretations would change the fix or the
+acceptance check, [distinguish them](POTETO-NATIVE.md#framing) first. Reuse the
+same case for the baseline, verification and review, not a new example per owner.
+
 ## UI decisions
 
 For a UI task, check what the brief, supplied design, existing flows, accessibility
@@ -41,7 +45,9 @@ before edits; carry its guide/rule assertions through the same verification loop
 
 | Changed behavior / needed explanation | Owner and completion evidence |
 |---|---|
-| Product or maintainer improvement | [quantify-impact](../quantify-impact/SKILL.md): value sentence for obvious value; paired measurements for explicit performance claims, no benchmark theater |
+| Product or maintainer improvement | [quantify-impact](../quantify-impact/SKILL.md): value sentence for obvious value; for performance, measure the affected journey before and after under the same conditions |
+| Unexplained regression or repeated failed repair | [diagnosing-bugs](../diagnosing-bugs/SKILL.md): compare a working case, locate the first divergence and test the premise before another repair |
+| Retryable writes, interrupted jobs or duplicate effects | [Recovery](POTETO-NATIVE.md#design): interrupt after a real effect in an isolated fixture, resume, then distinguish a replay from a legitimate new operation |
 | New or changed interface, state owner, or structural invariant | [codebase-design](../codebase-design/SKILL.md): author a caller-first sketch before types; use the [curated structural probe](POTETO-ENGINEERING.md#probe-the-shortest-wrong-edit) in review against paths the diff already permits. Skip relationship-preserving mechanical moves |
 | Unused/unreachable code, dead stores, duplication or feature retirement | [Semantic cleanup](verifiability.md#dead-code-and-duplication): diagnose before autofix/deletion, verify intended behavior and entry points; diagnostic clearance alone is not proof |
 | Runnable behavior | [dogfood](../dogfood/SKILL.md): actual entrypoint, intended use and a credible failure/recovery path |

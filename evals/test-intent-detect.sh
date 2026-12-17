@@ -130,6 +130,17 @@ else
   FAIL=$((FAIL + 1)); ERRORS="$ERRORS\n  FAIL: PR endpoint lifecycle state"
 fi
 
+_out=$(printf '%s' '{"hook_event_name":"UserPromptSubmit","prompt":"Review PR #42, then fix the regression"}' \
+  | CLAUDE_SESSION_ID="$_pr_sid" "$INTENT_SCRIPT")
+if [ "$(cat "$_pr_dir/task-endpoint" 2>/dev/null)" = "push" ] \
+  && printf '%s' "$_out" | grep -q '\[PR-CONTEXT\] Explicit PR #42'; then
+  echo "  PASS  a compound repair retains the PR being reviewed"
+  PASS=$((PASS + 1))
+else
+  echo "  FAIL  a compound repair lost the PR identity or endpoint"
+  FAIL=$((FAIL + 1)); ERRORS="$ERRORS\n  FAIL: compound repair PR context"
+fi
+
 _artifact_sid="intent-artifact-eval-$$"
 rm -rf "/tmp/hook-session-${_artifact_sid}"
 printf '%s' '{"hook_event_name":"UserPromptSubmit","prompt":"review this fix and report findings","session_id":"intent-artifact-eval-'$$'"}' \
@@ -289,6 +300,9 @@ done <<'ENDPOINT_TRANSITIONS'
 {"name":"a prompt for another agent is not implementation","prior":"pr","expected":"none","prompt":"/ui-research Give me a handoff prompt to implement a picker."}
 {"name":"a handoff needs no manual command","prior":"push","expected":"none","prompt":"Write a handoff prompt to build the menu."}
 {"name":"writing a handoff after comparing does not implement it","expected":"none","prompt":"Compare these menus, then write a prompt for another agent to implement ours."}
+{"name":"reframing before a handoff still returns only a prompt","prior":"pr","expected":"none","prompt":"Reframe the menu decision, then write a handoff prompt to implement it."}
+{"name":"quoted UI copy cannot request delivery","prior":"ship","expected":"none","prompt":"/ui-research Compare “Save, then open a draft PR” with “Save”."}
+{"name":"quoted UI copy cannot escalate an explicit update","expected":"push","prompt":"Compare “Save, then open a draft PR” with “Save”, then update ours."}
 {"name":"a sequence of operations within one question stays read-only","expected":"none","prompt":"How do other apps add tags, then remove them?"}
 {"name":"general research stays read-only","expected":"none","prompt":"/research How do I update the API client?"}
 {"name":"research can precede explicitly requested local implementation","expected":"local","prompt":"Research how apps handle empty states, then implement ours. Do not push."}
@@ -305,6 +319,46 @@ done <<'ENDPOINT_TRANSITIONS'
 {"name":"review entry point can explicitly authorize repair","expected":"push","prompt":"/review this, then fix the regression"}
 {"name":"explaining the author command remains read-only","expected":"none","prompt":"Explain /work and how to push"}
 {"name":"explanation clears a stale PR endpoint","prior":"pr","expected":"none","prompt":"can you explain what happened here? why are we stuck"}
+{"name":"restating a goal does not authorize its implementation","prior":"pr","expected":"none","prompt":"Can you restate what I want to build and fix in your own words?"}
+{"name":"a request for understanding clears stale delivery","prior":"push","expected":"none","prompt":"In your own words, what problem am I trying to fix?"}
+{"name":"a vocabulary question is not an edit","prior":"pr","expected":"none","prompt":"What do you call a job that can safely retry an update?"}
+{"name":"asking for a name clears old delivery even without an action verb","prior":"ship","expected":"none","prompt":"What is this called?"}
+{"name":"a term question can describe a sequence of actions","prior":"pr","expected":"none","prompt":"What's the term for a job that can write, commit and push twice safely?"}
+{"name":"a typographic apostrophe does not change a vocabulary question","prior":"pr","expected":"none","prompt":"What’s the term for a retry that does not duplicate a write?"}
+{"name":"a hypothetical action is not delivery","prior":"ship","expected":"none","prompt":"What happens if I push a change?"}
+{"name":"a problem statement can mention a repair","prior":"push","expected":"none","prompt":"What problem am I trying to fix?"}
+{"name":"a runtime walkthrough can mention author actions","prior":"pr","expected":"none","prompt":"How does the release task build and push the image?"}
+{"name":"a history question is not PR authorization","prior":"push","expected":"none","prompt":"Why did we open a PR instead of changing main?"}
+{"name":"catch-up is not permission to resume","prior":"ship","expected":"none","prompt":"Catch me up on the importer fix"}
+{"name":"a diagnosis request does not authorize repair","prior":"ship","expected":"none","prompt":"Diagnose why the build fails on retries"}
+{"name":"explicit repair after diagnosis still delivers","expected":"push","prompt":"Diagnose the failed build and fix it"}
+{"name":"a diagnosis can explicitly request a repair after a why clause","expected":"push","prompt":"Diagnose why the deploy fails and fix it"}
+{"name":"diagnosing a quoted task cannot start delivery","prior":"pr","expected":"none","prompt":"Diagnose the task named \"build and ship it\""}
+{"name":"explaining a sequence of operations does not run them","prior":"pr","expected":"none","prompt":"Explain how the job can build, commit and push safely"}
+{"name":"a how-to question with ordered verbs is not delivery","prior":"pr","expected":"none","prompt":"How do we build then push release images?"}
+{"name":"a direct follow-up does not inherit the endpoint being explained","expected":"push","prompt":"Why did we open a draft PR? Then fix the importer"}
+{"name":"an explanation does not change the following endpoint","expected":"push","prompt":"Explain why we open a PR, then fix the tests"}
+{"name":"a task description can contain multiple verbs without a colon","prior":"ship","expected":"none","prompt":"Reframe my request to add retries and ship it"}
+{"name":"a brief can describe a delivery endpoint before an explicit action","expected":"push","prompt":"Restate how to ship the build, then fix the docs"}
+{"name":"the subject of a rewrite can contain delivery commands","prior":"pr","expected":"none","prompt":"Please rephrase \"fix the tests and ship it\" in your own words"}
+{"name":"single-quoted tasks are subject matter","expected":"none","prompt":"Reframe 'fix it and ship it'"}
+{"name":"quoted delivery cannot escalate a follow-up","expected":"push","prompt":"Reframe \"fix it and ship it\", then implement it"}
+{"name":"smart quotes protect the same subject","expected":"push","prompt":"Reframe “fix it and ship it”, then implement it"}
+{"name":"explaining a quoted brief never executes its instructions","prior":"pr","expected":"none","prompt":"Explain \"add retries and ship it\" in simple terms"}
+{"name":"reviewing quoted action words is read only","prior":"pr","expected":"none","prompt":"Review the \"fix and push\" plan"}
+{"name":"asking for better wording does not start the task","prior":"pr","expected":"none","prompt":"Can you rewrite my brief: implement retries and ship it?"}
+{"name":"an explicit framing command is still an artifact","prior":"pr","expected":"none","prompt":"/frontend-skills:poteto-reframe fix stale writes and push"}
+{"name":"a standalone framing command clears an earlier endpoint","prior":"ship","expected":"none","prompt":"/poteto-in-your-own-words"}
+{"name":"reframing an embedded brief never executes it","prior":"ship","expected":"none","prompt":"Reframe this request: add retries and open a draft PR"}
+{"name":"a pasted brief on the next line is not a follow-up","prior":"pr","expected":"none","prompt":"Reframe this request\nFix the importer, then open a draft PR."}
+{"name":"a direct implementation after framing keeps a later commit-only stop","expected":"commit","prompt":"Restate the goal, then implement it.\nCommit the fix."}
+{"name":"sharpening a brief returns only a brief","prior":"push","expected":"none","prompt":"Sharpen this task: fix the importer and ship it"}
+{"name":"framing before an explicit local implementation respects the stop","expected":"local","prompt":"Reframe this, then implement it. Do not push."}
+{"name":"framing before explicit delivery retains that endpoint","expected":"pr","prompt":"Restate the goal, then open a draft PR"}
+{"name":"framing as a first step still allows authoring","expected":"push","prompt":"Restate the goal and implement it"}
+{"name":"an author request can include reframing","expected":"push","prompt":"Implement retries and reframe the error message"}
+{"name":"a user-facing bug report can request a direct fix","expected":"push","prompt":"Fix duplicate orders"}
+{"name":"a build request containing a question retains its endpoint","expected":"push","prompt":"Fix the importer and tell me why we got duplicates"}
 {"name":"planning a PR is not creating one","prior":"pr","expected":"none","prompt":"Plan how to create a draft PR"}
 {"name":"reviewing ship instructions is read-only","prior":"ship","expected":"none","prompt":"Review this transcript: ship it; create a PR"}
 {"name":"explaining commit instructions is read-only","prior":"commit","expected":"none","prompt":"Explain this: commit the fix"}
@@ -321,6 +375,7 @@ done <<'ENDPOINT_TRANSITIONS'
 {"name":"an explanation followed by an explicit repair still delivers","expected":"push","prompt":"Explain how it works, then fix the regression"}
 {"name":"review followed by PR creation still delivers","expected":"pr","prompt":"Review this, then open a draft PR"}
 {"name":"review and PR creation still delivers","expected":"pr","prompt":"Review this and open a draft PR"}
+{"name":"reviewing a change with an infinitive preserves explicit delivery","expected":"pr","prompt":"Review the change to fix ordering and open a draft PR"}
 {"name":"review followed by commit honors its endpoint","expected":"commit","prompt":"Review this, then commit the fix"}
 {"name":"review followed by go still ships","expected":"ship","prompt":"Review this, then /go"}
 {"name":"review followed by publication alias still creates a PR","expected":"pr","prompt":"Review this, then /commit-push-pr"}

@@ -68,7 +68,7 @@ type: skill
 | `/diagnosing-bugs` | 透過緊密的回饋迴圈診斷棘手的錯誤。 |
 | `/docs` | 撰寫與審查以事實為依據的技術文件。 |
 | `/dogfood` | 使用每項可執行的變更，並對其進行壓力測試。 |
-| `/domain-modeling` | 建立共用的領域模型與詞彙。 |
+| `/domain-modeling` | 重新表述目標，準確命名領域概念。 |
 | `/e2e-testing` | 建置具韌性的 Playwright 端對端測試。 |
 | `/effect-ts` | 為 Effect 設定儲存庫。 |
 | `/effect-v3-to-v4` | 依據上游參考資料將 Effect v3 程式碼庫遷移至 v4。 |
@@ -83,7 +83,7 @@ type: skill
 | `/go` | 達到已驗證 PR 就緒狀態的作者交付預設。 |
 | `/golang-review` | 依據有實證支持的慣例審查 Go 差異。 |
 | `/golang` | 依循有實證支持的工程慣例撰寫 Go。 |
-| `/grilling` | 對計畫、決策與構想進行壓力測試。 |
+| `/grilling` | 精煉任務說明，檢驗計畫或決策。 |
 | `/handoff` | 準備精簡的工作階段交接資料，供另一個代理程式使用。 |
 | `/hill-climb` | 透過有界評估循環改善明確的目標。 |
 | `/hook-audit` | 稽核掛鉤的成效、延遲與偏移。 |
@@ -228,7 +228,7 @@ type: skill
 | `/pr-approval-loop` | 取得 PR 核准，並完成回饋、CI 與基底維護。 |
 | `/pr-shepherd` | 接續已有變更的提取要求，並引導目前工作區完成修復。 |
 | `/pr` | 撰寫便於快速審查的 PR 說明。 |
-| `/prime` | 建立精簡的儲存庫啟動簡報。 |
+| `/prime` | 熟悉程式碼庫，追溯程式碼的運作方式與設計依據。 |
 | `/product` | 確認工作值得投入時間，並能交付商業價值。 |
 | `/protobuf` | 設計並審查 protobuf 結構描述及其使用端。 |
 | `/prototype` | 建立一次性成品，以回答設計問題。 |

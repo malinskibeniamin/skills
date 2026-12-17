@@ -33,7 +33,7 @@ Automatyczne przeglądy i ich wstrzymywanie: [polityki](https://github.com/malin
 
 ## Kontrakt przeglądu [#review-contract]
 
-- **Cel**: ustal, czy diff osiąga oczekiwany wynik bez wiarygodnego defektu.
+- **Cel**: zweryfikuj, czy zmiana realizuje [cel użytkownika](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#framing).
 - **Ograniczenia**: zgłaszaj tylko problemy wprowadzone przez diff; oddziel standardy od luk produktu/specyfikacji;
   pliki generowane są dowodem.
 - **Weryfikacja**: prześledź źródło. Samodzielnie użyj każdej uruchamialnej zmiany przez prawdziwy punkt wejścia;

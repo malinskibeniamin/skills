@@ -1,6 +1,6 @@
 ---
 title: /domain-modeling
-description: 构建并完善项目的领域模型。适用于讨论代码库术语、编写或编辑 GLOSSARY.md，或记录或编辑 ADR。
+description: 复述目标，重新表述模糊的请求，澄清代码库中的术语。建立概念模型、编辑 GLOSSARY.md 或记录架构决策（ADR）。
 type: skill
 sidebar:
   label: /domain-modeling
@@ -9,9 +9,11 @@ sidebar:
 
 [打开可编辑的 Excalidraw 源文件](/diagrams/skills/domain-modeling.excalidraw)
 
+遇到“我想解决什么问题？”“这叫什么？”或含义模糊的请求时，先[界定问题](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#framing)。如果用户只需要答案或改写后的描述，直接返回，不编辑文件。设计时，先用实际调用方检验所选含义，再为抽象命名。
+
 更改接口、类型或共享状态时，请阅读 [Poteto 适配指南](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#design)。
 
-在设计过程中主动构建并完善项目的领域模型。这是一项*主动的*工作规范——质疑术语、构造边界场景，并在术语表和决策一经明确时立即将其记录下来。（仅仅为了查阅词汇而*阅读* `GLOSSARY.md` 并不算使用这项技能——那只是任何技能都能做到的一行式习惯。这项技能用于变更模型，而不仅仅是使用模型。）
+设计时，核实并明确术语的含义。仅在授权的编辑范围内记录术语。制定计划或审查时，在回答中提出措辞建议，不写入文件。
 
 ## 文件结构
 
@@ -65,7 +67,7 @@ sidebar:
 
 ### 即时更新 GLOSSARY.md
 
-术语一经明确，就立即更新 `GLOSSARY.md`。不要集中到最后处理——应在术语明确时随即记录。使用 [GLOSSARY-FORMAT.md](https://github.com/malinskibeniamin/skills/blob/main/domain-modeling/GLOSSARY-FORMAT.md) 中的格式。
+如果任务允许编辑术语表，术语一经明确就立即更新 `GLOSSARY.md`。不要集中到最后处理——应在术语明确时随即记录。使用 [GLOSSARY-FORMAT.md](https://github.com/malinskibeniamin/skills/blob/main/domain-modeling/GLOSSARY-FORMAT.md) 中的格式。
 
 `GLOSSARY.md` 应完全不包含实现细节。不要将 `GLOSSARY.md` 当作规范、草稿本或实现决策的存放处。它只是术语表，不作他用。
 

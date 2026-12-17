@@ -7,23 +7,66 @@ Load a full upstream workflow through its namespaced adapter only when the user
 requests it. Preserve the selected model, endpoint, read-only scope and permission
 boundaries; no section grants delegation, setup, tool installation or background work.
 
-The [lock](../vendor/pstack.lock.json) owns the current revision. Verify complete
-source coverage, section targets and reciprocal owner links with
-`python3 scripts/vendor-poteto.py --check-routing`. This checks instruction wiring,
-not whether a model followed it. Reuse guidance already loaded; skip unrelated sections.
+The [lock](../vendor/pstack.lock.json) owns the current revision. Run
+`python3 scripts/vendor-poteto.py --check-routing` to verify source coverage,
+registered owners and their links, not model adherence. Reuse loaded guidance.
+
+## Framing
+
+Owners: [lifecycle](../development-lifecycle/SKILL.md), [grilling](../grilling/SKILL.md),
+[domain modeling](../domain-modeling/SKILL.md), [review](../review/SKILL.md).
+
+Start from the user's words and a concrete example, failing input or caller. Separate
+the desired result from the proposed mechanism. For nontrivial work, put the problem,
+who it affects and the observable sign of success in the existing objective, plan or
+review hypothesis. Skip a separate recap, questionnaire or approval step.
+
+- **Clear goal:** keep the user's terms. If asked only for your understanding,
+  restate the goal and obstacle plainly and stop there.
+- **Ambiguous goal:** when different readings would change what gets built, name
+  the plausible meanings and one observation that distinguishes them. Check the
+  source or run a safe probe. Use the best-supported reading, labeling assumptions;
+  ask only about unresolved choices the user owns.
+- **Missing vocabulary:** introduce a term only if it changes the decision or the
+  user asks. Pair it with their words and show what it rules in or out. For a
+  requested reframe, explain the distinction and return the rewritten brief.
+  Verify external examples and say where a borrowed analogy breaks.
+- **Weak brief:** sharpen the success condition with a real input, constraint and
+  decisive check, not more deliverables. A request to improve a brief is not a
+  request to execute it.
+
+Example: "fix duplicate orders" could mean two clicks or a retry after a lost
+reply. Compare click, request and commit traces. Two submissions before either
+reply suggest a UI guard; one click followed by a commit, timeout and replay
+requires **idempotency**: retrying the same operation must not create another
+order. Disabling the button alone cannot fix that case.
+
+Carry that example into design, tests and review: replay the same operation
+after a lost reply and observe one order; a new operation must still place another.
+If the interpretation changes, reconcile it with the original request before
+revising the [expected behavior](verifiability.md#verify-against-the-original-contract).
+
+Sources: [in your own words](../vendor/pstack/skills/in-your-own-words/SKILL.md),
+[reframe](../vendor/pstack/skills/reframe/SKILL.md),
+[sharpen](../vendor/pstack/skills/sharpen/SKILL.md).
 
 ## Execution
 
 Owners: [lifecycle](../development-lifecycle/SKILL.md), [publication](../commit-push-pr/SKILL.md).
 
-For multi-step implementation, name the outcome and smallest independently verifiable
-unit. On an agent mistake, use the [correction tree](#harness-improvement) before repairing.
+For multi-step implementation, use the smallest independently verifiable unit.
+Choose [evidence by task](../development-lifecycle/REFERENCE.md#outcome-evidence-by-task)
+before edits. For an unfamiliar task, find a working example, state what would
+disprove the approach and try the cheapest discriminating step first. On an agent
+mistake, use the [correction tree](#harness-improvement) before repairing.
 Delete superseded work before adding scaffolding; use a repeatable tool when it
 does or proves the work more reliably than manual edits. Verify each unit before the
 next. For migrations, converge on the target without throwaway internal compatibility;
 preserve public contracts and a usable delivery sequence. Continue reversible choices
-within the requested endpoint. Keep long-run decisions, evidence and pause triggers in
-the existing local checkpoint, not a second mandatory log or a new approval gate.
+within the requested endpoint. On a long run, keep the decision, evidence and
+next check in the [existing checkpoint](progress-evidence.md#continuation).
+On resume, reuse still-valid results and recheck what changed. No second log or
+approval gate. For publication, follow [author delivery](delivery-workflow.md#exit-contract).
 
 Sources: [mode](../vendor/pstack/skills/poteto-mode/SKILL.md),
 [figure it out](../vendor/pstack/skills/figure-it-out/SKILL.md),
@@ -40,10 +83,15 @@ Owners: [codebase design](../codebase-design/SKILL.md), [domain modeling](../dom
 [frontend invariants](../frontend-invariants/SKILL.md), [resilience review](../resilience-review/SKILL.md).
 
 When interfaces, types or shared state change, sketch caller success and failure before
-implementation. Put domain rules in the owning data shape, parse external data at the
-seam, and trust validated internal types. Prefer deletion and fewer layers over a new
-wrapper. Migrate internal callers before deleting the old API; preserve required public
-compatibility. Isolate independent writers before introducing locks. For retryable writes,
+implementation. Ask what the API would look like if this requirement had always
+existed. Encode legal states in the owning type, parse external data at the seam
+and trust validated internal values. For example, narrow a TypeScript union by
+status instead of asserting an optional result exists. Prefer deletion and
+[fewer layers](POTETO-ENGINEERING.md#minimize-reader-load) over a new wrapper.
+Migrate internal callers before deleting the old API; preserve required public
+compatibility.
+
+Isolate independent writers before introducing locks. For retryable writes,
 derive the next action from observed state; probe a second run and recovery after a
 meaningful partial write. Leftover locks, claimed jobs and temporary files need a stale-state
 test that remains valid wherever the prior run stopped; their presence alone proves neither
@@ -71,18 +119,19 @@ Sources: [architect](../vendor/pstack/skills/architect/SKILL.md),
 
 Owners: [product](../product/SKILL.md), [grilling](../grilling/SKILL.md), [prototype](../prototype/SKILL.md).
 
-For a material product or design fork, name the beneficiary and the question whose answer
-changes the decision. For UI, apply [UI decisions](change-evidence.md#ui-decisions)
+For a material product or design fork, use [framing](#framing) to name the beneficiary
+and the question that changes the decision. For UI, apply [UI decisions](change-evidence.md#ui-decisions)
 before proposing options or asking preference questions. Include the resulting behavior
 and boundary case in the plan, not a separate research report.
-Resolve observable facts with the cheapest faithful probe. For novel
-interactions without precedent, compare a few distinct prototypes rather than polish the
-first idea. Tighten the central user or caller journey; do not grow scope merely to make
-the task sound deeper. Reserve genuine preference and irreversible decisions for their
-owner; a resolved reversible assumption does not need a planning pause.
 
-Sources: [sharpen](../vendor/pstack/skills/sharpen/SKILL.md),
-[experience first](../vendor/pstack/skills/principle-experience-first/SKILL.md),
+Resolve observable facts with the cheapest faithful probe. For a novel interaction
+or architecture, compare distinct sketches or disposable prototypes against the
+same user journey and failure case. Recommend the smallest option that works,
+citing the difference you observed.
+Keep scope fixed. Reserve preferences and irreversible decisions for their owner;
+a resolved reversible assumption needs no planning pause.
+
+Sources: [experience first](../vendor/pstack/skills/principle-experience-first/SKILL.md),
 [design space](../vendor/pstack/skills/principle-exhaust-the-design-space/SKILL.md).
 
 ## Verification
@@ -94,9 +143,14 @@ Owners: [TDD](../tdd/SKILL.md), [test audit](../test-audit/SKILL.md), [dogfood](
 Apply [proportionate verification](verifiability.md#proportionate-verification): reuse
 existing checks, adding a public-contract regression only for a credible uncovered risk.
 When added, it must fail for the intended reason and survive internal refactoring.
-Prove the result at the relevant entrypoint with the smallest decisive check; keep output
-temporary unless it has a concrete maintenance purpose. Missing runtime prerequisites are
-coverage gaps, not passing evidence. Prefer the existing project verifier.
+Replay the user's example and the nearest case that should behave differently.
+For retries, exercise [recovery after a partial write](#design), not just a clean rerun.
+Prove the result at the relevant entrypoint. If safety depends on an unchanged
+consumer, [test the decisive fact](POTETO-ENGINEERING.md#prove-the-decisive-fact)
+there. Prefer the project verifier and [replay](verification-replay.md#verifier-capability)
+its existing fixtures. If the route or model has drifted, distinguish product failure
+from stale proof before changing either. Missing prerequisites are coverage gaps.
+Keep output temporary unless it has a concrete maintenance purpose.
 When verification exposes an agent mistake, apply the [correction tree](#harness-improvement)
 before adding another test, warning or instruction.
 
@@ -105,6 +159,8 @@ existing tests can cover. If it does and the rule can be modeled faithfully,
 apply [Lean proofs](#lean-proofs) without a separate skill invocation. Keep a
 project's existing verification strategy. Use TLC for bounded event ordering,
 Bend for existing Bend laws, and tests for behavior best observed at runtime.
+For a failed invariant, reduce the counterexample to a short sequence of public
+actions. Replay it against shipped code before calling it a product bug.
 
 Sources: [TDD](../vendor/pstack/skills/tdd/SKILL.md),
 [blast radius](../vendor/pstack/skills/blast-radius/SKILL.md),
@@ -149,11 +205,21 @@ compatible toolchain and authorized rendering tools.
 
 Owners: [review](../review/SKILL.md), [diagnosis](../diagnosing-bugs/SKILL.md).
 
+For a bug report, preserve the original input, environment and observed failure.
+Group reports only when evidence supports a common cause. A request to diagnose
+or triage ends with the finding, not a patch, ticket or message.
+
+For a supplied trace, use the capture's own symbols to map the first divergence
+or hot path to source. Compare with a working capture when available; a lone
+profile suggests a cause, not a measured regression. Instrument a live process
+only when authorized and needed to distinguish the remaining explanations.
+
 For a changed invariant with a proof, verify that the theorem matches the intended
 behavior and that the conformance test reaches shipped code. See [Lean proofs](#lean-proofs).
-For a suspected defect, state the intended result and construct a counterexample through
-the real interface. Execute the check when safe and available; distinguish source-grounded
-findings from unexecuted hypotheses under the review owner's evidence rules. Deduplicate
+For a suspected defect, check the [intended result](#framing) against a working
+case and construct a counterexample through the real interface. Execute the check
+when safe and available; distinguish source-grounded findings from unexecuted
+hypotheses under the review owner's evidence rules. Deduplicate
 root causes and retain exact commands/results. Review stays read-only; fixes need author
 scope. Debug from the first incorrect transition rather than adding symptom guards.
 After two failed repairs sharing a premise, write it down and predict an observation that
@@ -165,19 +231,28 @@ For authorized repairs, use the [correction tree](#harness-improvement); a passi
 regression is not permission to keep the same mistake available in an unchecked caller.
 
 Sources: [interrogate](../vendor/pstack/skills/interrogate/SKILL.md),
+[trace analysis](../vendor/pstack/skills/poteto-mode/playbooks/trace-forensics.md),
+[runtime diagnosis](../vendor/pstack/skills/poteto-mode/playbooks/runtime-forensics.md),
+[report triage](../vendor/pstack/automations/benny/skills/triage-issue-reports/SKILL.md),
+[reproduction](../vendor/pstack/automations/benny/skills/reproduce-and-fix-issues/SKILL.md),
 [root causes](../vendor/pstack/skills/principle-fix-root-causes/SKILL.md),
 [attack the premise](../vendor/pstack/skills/principle-attack-the-premise/SKILL.md).
 
 ## Measurement
 
-Owner: [quantify impact](../quantify-impact/SKILL.md).
+Owners: [quantify impact](../quantify-impact/SKILL.md), [diagnosis](../diagnosing-bugs/SKILL.md).
 
-Before measuring or reporting a number, write the decision it could change and the noise
-floor. Identify the limiter with a profile or runtime counters, not a source-reading guess.
-Rule out errors, omitted work, caching, untuned comparisons and load-generator limits.
-Keep run count, spread and limiter with the result. For benchmarks apply the full validity
-checklist; model/eval claims also need representative trials. Preserve the impact owner's
-worthwhile-delta and suppression rules; an unexplained number is not an improvement claim.
+For "make it faster", [identify the wait](#framing) before choosing a metric:
+time until the user can act may differ from total job time. Before measuring or
+reporting a number, write the decision it could change and the noise floor.
+Identify the limiter with a profile or runtime counters, not a source-reading guess.
+Time equivalent, completed work. Count successes and errors, check the actual
+outputs, and separate profiling from [paired runs](../quantify-impact/REFERENCE.md#runtime-or-noisy).
+Check cache state, tuning and load-generator limits. If a step takes 10% of the
+journey, removing it alone cannot halve the wait. Investigate the discrepancy.
+Keep run count, spread and limiter with the result. For model/eval claims, freeze
+the inputs and checks, include a negative control and repeat representative trials.
+Keep the impact owner's worthwhile-delta and suppression rules.
 
 Sources: [benchmark checklist](../vendor/pstack/skills/benchmark-checklist/SKILL.md),
 [explain the number](../vendor/pstack/skills/principle-explain-the-number/SKILL.md).
@@ -187,21 +262,27 @@ Sources: [benchmark checklist](../vendor/pstack/skills/benchmark-checklist/SKILL
 Owners: [prime](../prime/SKILL.md), [research](../research/SKILL.md), [teach](../teach/SKILL.md),
 [show me](../show-me/SKILL.md).
 
-For a resume, explanation or design-history question, separate observed behavior, recorded
-rationale and inference. Recheck branch and live state before trusting earlier chat claims.
-Trace behavior from entrypoint to owner and cite decisive source/history, not plausible
-intent. Summarize what changed and genuine pending human decisions without inventing asks.
-Use bounded reads and durable pointers when context fills; bulk output alone never grants
-delegation. Keep teaching's existing exercises and the smallest useful visual.
-When teaching terminology, ground it in the user's actual problem and a verified example;
-distinguish what transfers from neighboring fields from where the analogy breaks.
+Answer the question asked; a focused explanation needs no startup report.
+
+- **How or where?** Follow one input from public entrypoint to state owner and
+  observable effect. Cite the deciding branch and the check that exercises it.
+- **Why?** Trace the choice to the introducing change, discussion or ADR and any
+  later reversal. Separate recorded intent from inference; say when unknown.
+- **What changed?** Reconcile the current thread with live branch, diff and PR.
+  Give the last verified outcome, unresolved decision and next step. On resume,
+  use the [continuation](progress-evidence.md#continuation), not unrelated transcripts.
+- **Teach me:** start with the user's example, predict what changes when one
+  input varies, then show the result. Keep exercises and visuals proportional.
+
+Use bounded reads and durable pointers when context fills; bulk output alone
+never grants delegation.
+For "what am I trying to solve?" or "what is this called?", answer with
+[framing](#framing), not a repository tour, glossary edit or research report.
 
 Sources: [how](../vendor/pstack/skills/how/SKILL.md),
 [why](../vendor/pstack/skills/why/SKILL.md),
 [recall](../vendor/pstack/skills/recall/SKILL.md),
 [ketchup](../vendor/pstack/skills/ketchup/SKILL.md),
-[in your own words](../vendor/pstack/skills/in-your-own-words/SKILL.md),
-[reframe](../vendor/pstack/skills/reframe/SKILL.md),
 [teach](../vendor/pstack/skills/teach/SKILL.md),
 [context window](../vendor/pstack/skills/principle-guard-the-context-window/SKILL.md).
 
@@ -209,8 +290,10 @@ Sources: [how](../vendor/pstack/skills/how/SKILL.md),
 
 Owners: [docs](../docs/SKILL.md), [UX copy](../ux-copy/SKILL.md), [agent writing](../writing-for-agents/SKILL.md).
 
-For prose, preserve intent, facts, uncertainty and exact identifiers while replacing jargon
-and filler with plain words. Match the document to the reader's task: tutorial, how-to,
+For a brief or a wording question, apply [framing](#framing) to the text, not the
+commands it describes. For "say that simply", restate the last answer, preserving
+its caveats and next action. Keep intent, facts, uncertainty and exact identifiers
+while replacing jargon and filler. Match the document to the reader's task: tutorial, how-to,
 reference or explanation. Agent instructions stay executable; UI copy stays accessible.
 Follow the existing [reader-attention contract](communication.md), not another reply format.
 Only an explicit video-recap request selects the `ketchup-video` adapter: use real captured

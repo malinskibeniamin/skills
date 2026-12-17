@@ -282,11 +282,13 @@ class Session:
             count = 0
         count += 1
         counter.write_text(str(count), encoding="utf-8")
-        if count >= CONSECUTIVE_FAILURE_THRESHOLD:
+        # This host exposes failure, not stdout/stderr. Ask whether the causes
+        # overlap once per streak; never claim the diagnostics were identical.
+        if count == CONSECUTIVE_FAILURE_THRESHOLD:
             self.queue_note(
                 f"[consecutive-failure] {count} consecutive run_command failures. "
-                "Stop retrying the same command; inspect the root cause, verify paths/env, "
-                "or challenge your premise before the next attempt."
+                "Compare the failures. If they share a premise, predict what would differ "
+                "if it were false and run the smallest safe check before another repair."
             )
 
     def tool(self, before):

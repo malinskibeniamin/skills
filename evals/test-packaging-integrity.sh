@@ -21,7 +21,7 @@ expected = {pathlib.Path(path).name: path.removeprefix("./").rstrip("/") for pat
 actual = {path.name for path in index.iterdir()}
 representative_descriptions = {
     "ask-ben": "Route work through Ben's frontend skill harness",
-    "grilling": "Stress-test plans, decisions, and ideas",
+    "grilling": "Sharpen a brief or stress-test a plan or decision",
     "to-spec": "Turn the conversation into a tracker-ready spec",
     "wayfinder": "Map huge, foggy work through decision tickets",
 }

@@ -1,11 +1,11 @@
 ---
 name: diagnosing-bugs
-description: Diagnosis loop for hard bugs and performance regressions. Use when asked to diagnose or debug, or when a hard bug needs a reproducible feedback loop.
+description: Use when diagnosing hard bugs, failed repairs or performance regressions. Build a reproducible feedback loop from tests or traces.
 ---
 
-For defects or failed repairs, read [Poteto](../shared/POTETO-NATIVE.md#review-and-diagnosis).
+Read [diagnosis](../shared/POTETO-NATIVE.md#review-and-diagnosis). For diagnosis alone, use read-only probes and report evidence and limits. Phases 5 and 6 require repair scope.
 
-Skip a phase only with reason. Use `GLOSSARY.md` (follow `GLOSSARY-MAP.md` when present) and ADRs; for third-party, API, or version drift, Call the Skill tool with "read-the-damn-docs" before ranking hypotheses.
+Justify skipped phases. Use `GLOSSARY.md` (via `GLOSSARY-MAP.md` if present) and ADRs; for third-party/API/version drift, Call the Skill tool with "read-the-damn-docs" before ranking hypotheses.
 Other hosts: [dependency loading](../writing-for-agents/SKILL-MECHANICS.md#loading-dependencies).
 
 ## Redact
@@ -75,9 +75,8 @@ Two repairs sharing a premise fail the same gate: return to Phase 3; run Poteto'
 2. Log only boundaries that distinguish hypotheses.
 3. Never log everything and grep.
 
-Prefix temporary logs, for example `[DEBUG-a4f2]`, so cleanup can grep every match. For
-performance, establish a measured baseline with a timing harness, profiler, or query plan,
-then bisect. Measure first, fix second.
+Prefix temporary logs, e.g. `[DEBUG-a4f2]`, for cleanup. For performance,
+[measure the baseline](../shared/POTETO-NATIVE.md#measurement) before bisection.
 
 ## Phase 5 -- Fix + regression test
 Write the regression test before the fix at the correct seam. It must exercise the real bug
@@ -90,7 +89,7 @@ exists, record that architecture gap. Otherwise:
 4. Call the Skill tool with "dogfood" for the identical user journey, then re-run the original unminimised Phase 1 loop.
 
 ## Phase 6 -- Cleanup
-Before declaring done:
+Before declaring a repair done:
 
 - `/dogfood` confirms the exact user reproduction no longer fails; the original loop passes.
 - The regression test passes, or the missing seam is documented.
