@@ -87,7 +87,7 @@ See the [mod README](plugins/frontend-skills-mods/README.md) for verification an
 brew upgrade --cask codex
 codex features enable plugins
 codex features enable hooks
-codex plugin marketplace add malinskibeniamin/skills --ref v4.45.17
+codex plugin marketplace add malinskibeniamin/skills --ref v4.45.18
 codex plugin marketplace upgrade skills
 codex plugin add frontend-skills@skills
 ```
@@ -700,7 +700,22 @@ and, when present, `git mv CONTEXT-MAP.md GLOSSARY-MAP.md`. Coordinate one commi
 the team to avoid creating a second, empty glossary. Released documentation snapshots retain
 their historical filenames.
 
-Nine focused skills from [Emil Kowalski](https://github.com/emilkowalski/skills) are adapted locally: `/animate`, `/remove-animations`, `/improve-animations`, `/animation-performance`, `/animation-vocabulary`, `/mobile-native`, `/break-ui`, `/ask-sonner`, and `/gestures`. Use `/remove-animations` -> `/improve-animations` -> `/animation-performance` to subtract unnecessary motion, plan improvements to what remains, then diagnose measured frame problems. `/gestures` adds direct tracking, rubber banding, release velocity, momentum and catch/cancel behavior. `/animate` owns implementation, diff review, opportunity searches and multi-element choreography; existing design/prototype workflows remain owners. Complete upstream sources are pinned offline with a repeatable importer, not fetched at runtime. The fixed library picker and native Swift/Expo skills are not installed. [Selection, pinned sources, compatibility changes, and refresh steps](shared/EMIL-SKILLS-CREDITS.md).
+Ten focused skills from [Emil Kowalski](https://github.com/emilkowalski/skills) are adapted locally:
+[`/ui-research`](ui-research/SKILL.md), `/animate`, `/remove-animations`, `/improve-animations`,
+`/animation-performance`, `/animation-vocabulary`, `/mobile-native`, `/break-ui`, `/ask-sonner`, and `/gestures`.
+
+Try `/ui-research What should our command menu show before someone types?` It compares
+real products, source code and accessibility guidance, then recommends one approach
+for your project. Ask for a handoff to get a standalone prompt instead. Use
+`/prototype` when you want to try variants.
+
+Use `/remove-animations` -> `/improve-animations` -> `/animation-performance` to subtract
+unnecessary motion, plan improvements to what remains, then diagnose measured frame
+problems. `/gestures` adds direct tracking, rubber banding, release velocity, momentum
+and catch/cancel behavior. `/animate` owns implementation, diff review, opportunity
+searches and multi-element choreography. The complete upstream skills are pinned offline,
+not fetched at runtime. The fixed library picker and native Swift/Expo skills are not
+installed. [Selection, pinned sources, compatibility changes, and refresh steps](shared/EMIL-SKILLS-CREDITS.md).
 
 `/package-my-work` automatically packages every authored UI change and requested clips with deliberate resolution, mouse/touch/keyboard
 cues, detail focus and readable pacing. It feeds `/demo` and UI PR recordings through

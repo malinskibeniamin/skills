@@ -1,0 +1,3 @@
+interface:
+  display_name: "UI Research"
+  short_description: "Compare real UI patterns and recommend what to build"

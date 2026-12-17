@@ -4,6 +4,10 @@ Generate **several radically different UI variations** on a single route, switch
 
 If the question is about logic/state rather than what something looks like -- wrong branch. Use [LOGIC.md](LOGIC.md).
 
+If the user wants to know how existing products solve the problem, use
+[/ui-research](../ui-research/SKILL.md) instead. Build variants when trying them
+is what will settle the decision.
+
 ## When this is the right shape
 
 - "What should this page look like?"

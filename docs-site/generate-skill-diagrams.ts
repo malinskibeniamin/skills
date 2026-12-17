@@ -1033,6 +1033,15 @@ const SKILL_DIAGRAMS: Record<string, DiagramSpec> = {
       "Ready for human / closed",
     ],
   },
+  "ui-research": {
+    kind: "system-context",
+    nodes: [
+      "One UI recommendation",
+      "Project constraints",
+      "Real interactions",
+      "Code + guidelines",
+    ],
+  },
   "upgrade-dependency": {
     kind: "transformation-map",
     nodes: [

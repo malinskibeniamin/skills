@@ -1,14 +1,14 @@
 # Emil Kowalski skills: selection and provenance
 
-Maintain nine focused web skills from [emilkowalski/skills](https://github.com/emilkowalski/skills),
-reviewed at [`17a34418ac3085aa806f09be5669100ad13117a5`](https://github.com/emilkowalski/skills/tree/17a34418ac3085aa806f09be5669100ad13117a5/skills).
-They fill motion subtraction, auditing, implementation, frame diagnosis, terminology,
-mobile-platform, data-stress, toast-library, and direct-manipulation gaps. Consolidate overlapping motion workflows;
+Maintain ten focused web skills from [emilkowalski/skills](https://github.com/emilkowalski/skills),
+reviewed at [`ea0f5d899893ac08b4ca2e6d7742366844f86882`](https://github.com/emilkowalski/skills/tree/ea0f5d899893ac08b4ca2e6d7742366844f86882/skills).
+They cover interface research, motion, frame diagnosis, terminology, mobile web,
+data stress, toasts and direct manipulation. Consolidate overlapping motion workflows;
 preserve existing design/prototype owners. Upstream defaults need adaptation to
 our accessibility, runtime, and endpoint contracts rather than wholesale installation.
 
 ```text
-Distinct web capability -> nine canonical skills -> Claude registration + generated Codex proxies
+Distinct web capability -> ten canonical skills -> Claude registration + generated Codex proxies
 Overlap/stack conflict -> existing owner or defer -> smaller discovery surface
 Both paths -> source/license retained -> offline distribution and repository checks
 ```
@@ -16,7 +16,7 @@ Both paths -> source/license retained -> offline distribution and repository che
 ## Documentation and local use
 
 [Official documentation](https://aiforui.dev/skills) supplies before/after demos,
-example prompts, when-to-use guidance and pairings for 18 skills. Use it for examples,
+example prompts, when-to-use guidance and pairings. Use it for examples,
 not as a runtime dependency or an instruction to install the full upstream suite.
 The selection table below maps those names to our existing owners; `write-swift`
 remains in the source snapshot but is not listed in the new docs.
@@ -36,6 +36,7 @@ Rows refer to `skills/<name>/SKILL.md` at the snapshot revision above, unless a 
 | Upstream skill | Decision | Reason/local owner |
 |---|---|---|
 | [`ask-emil`](../vendor/emil/skills/ask-emil/SKILL.md) | Consolidate | [Ask Ben](../ask-ben/SKILL.md) and [change evidence](change-evidence.md) select local design owners; no second assistant router |
+| [`ui-research`](https://aiforui.dev/skills/ui-research) | Add | Compare real interfaces before building; return one cited recommendation or a requested handoff, not a prototype |
 | [`gestures`](https://aiforui.dev/skills/gestures) | Add | Direct tracking, rubber banding, signed release velocity, momentum, snap points and catch/cancel behavior |
 | [`choreograph`](https://aiforui.dev/skills/choreograph) | Consolidate | Multi-element timing lives in `animate/REFERENCE.md`; no separate choreography router |
 | [`animate`](https://aiforui.dev/skills/animate) | Add | Purpose-first implementation; also owns scoped motion review, audit, and opportunities |
@@ -65,12 +66,15 @@ Rows refer to `skills/<name>/SKILL.md` at the snapshot revision above, unless a 
 input-specific cues/movement, detail zoom and presentation craft. Its source was not present
 in the public repository/catalog on November 17, 2026; [provenance](../package-my-work/PROVENANCE.md)
 distinguishes the supplied brief from unpublished course material. No upstream bytes or
-new license claims were added to the nine-skill snapshot. `/demo` and requested PR videos
+new license claims were added to the snapshot for that brief. `/demo` and requested PR videos
 reuse its craft layer. The owner requires a polished clip for every authored UI change;
 review-only requests stay read-only and publication retains its original scope.
 
 ## Adapted files
 
+- [`ui-research/SKILL.md`](../ui-research/SKILL.md): [upstream workflow](../vendor/emil/skills/ui-research/SKILL.md)
+  adapted for isolated, read-only research. Distinguish measured values from proposals;
+  a requested handoff is a prompt, not authorization to delegate.
 - `gestures/SKILL.md` and `REFERENCE.md`: upstream same-name entrypoint; separate
   tracking from release, retain existing primitives, make velocity units/direction explicit,
   and preserve cancellation, zoom, accessible alternatives and physical-device limits.
@@ -143,6 +147,9 @@ justifies separate subtraction and roadmap triggers without duplicating the craf
 
 Keep the existing front doors and load only the capability the task needs:
 
+- [Ask Ben](../ask-ben/SKILL.md), [research](../research/SKILL.md) and [UI prototypes](../prototype/UI.md)
+  route questions about existing interface patterns to `ui-research`. Use `prototype`
+  for runnable comparisons and `animation-vocabulary` to name effects.
 - `/work` and `/review` use [change evidence](change-evidence.md) to reach motion,
   mobile-web symptoms, data/layout stress and Sonner guidance conditionally.
 - [Visual review](../visual-review/REFERENCE.md#motion-decision-framework) uses
@@ -170,7 +177,7 @@ skills as reference material, not registered commands.
 SHA-256/mode of every file. The selection above accounts for the current source
 inventory; only the local owners register as skills. Sonner APIs still come
 from installed types/current docs, not the snapshot's prop table. Keep native/fixed-stack
-skills deferred and all nine registrations intact; `learn-taste` retains its existing owner.
+skills deferred and all ten registrations intact; `learn-taste` retains its existing owner.
 Instruction checks do not prove rendered behavior, frame rate or perceived feel.
 
 Refresh explicitly from a separate upstream checkout; nothing fetches on skill invocation:
@@ -182,7 +189,7 @@ python3 scripts/vendor-emil.py --check
 ```
 
 The importer reads committed Git blobs (not a dirty working tree), preserves resource
-bytes/modes, copies the upstream license into all nine host skills, and rejects
+bytes/modes, copies the upstream license into all ten host skills, and rejects
 snapshot/license drift before overwriting managed state. A same-pin rerun produces no
 diff. Review source/license changes first, then reconcile adaptations manually outside
 the snapshot; do not execute upstream greetings, delegation, worktree, forced feedback,
@@ -204,4 +211,4 @@ bun run type:check
 ```
 
 Each adapted skill includes the upstream MIT license, copyright 2026 Emil Kowalski,
-from [LICENSE at the reviewed revision](https://github.com/emilkowalski/skills/blob/17a34418ac3085aa806f09be5669100ad13117a5/LICENSE).
+from [LICENSE at the reviewed revision](https://github.com/emilkowalski/skills/blob/ea0f5d899893ac08b4ca2e6d7742366844f86882/LICENSE).

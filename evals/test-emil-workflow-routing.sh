@@ -8,9 +8,12 @@ import sys
 
 repo = pathlib.Path(sys.argv[1]).resolve()
 routes = {
+    "ask-ben/SKILL.md": ("ui-research", "prototype"),
+    "research/SKILL.md": ("ui-research",),
+    "ui-research/SKILL.md": ("prototype", "animation-vocabulary"),
     "shared/change-evidence.md": ("mobile-native", "break-ui", "ask-sonner", "remove-animations", "improve-animations", "gestures"),
     "visual-review/REFERENCE.md": ("animate", "animation-vocabulary", "mobile-native", "ask-sonner", "gestures"),
-    "prototype/UI.md": ("animate", "break-ui", "mobile-native", "gestures"),
+    "prototype/UI.md": ("ui-research", "animate", "break-ui", "mobile-native", "gestures"),
     "animate/SKILL.md": ("gestures", "animation-vocabulary", "remove-animations", "improve-animations", "animation-performance"),
     "animation-performance/SKILL.md": ("animate",),
     "mobile-native/SKILL.md": ("gestures",),

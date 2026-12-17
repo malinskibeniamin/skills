@@ -1,20 +1,21 @@
 # Distribution contract: selected Emil skills and their resources work offline
 # through both installed plugin surfaces, with the upstream license retained.
 
-if python3 - "$REPO_ROOT" <<'PY'
+emil_owners=(
+  animate remove-animations improve-animations animation-performance animation-vocabulary
+  mobile-native break-ui ask-sonner gestures ui-research
+)
+
+if python3 - "$REPO_ROOT" "${emil_owners[@]}" <<'PY'
 import json
 import pathlib
 import re
 import sys
 
 repo = pathlib.Path(sys.argv[1]).resolve()
-selected = (
-    "animate", "remove-animations", "improve-animations", "animation-performance", "animation-vocabulary",
-    "mobile-native", "break-ui", "ask-sonner", "gestures",
-)
 registered = json.loads((repo / ".claude-plugin/plugin.json").read_text())["skills"]
 catalog = (repo / "ask-ben/SKILL-CATALOG.md").read_text()
-for name in selected:
+for name in sys.argv[2:]:
     assert f"./{name}/" in registered, f"Claude cannot discover {name}"
     assert f"`/{name}`" in catalog, f"router cannot discover {name}"
     proxy = repo / "codex-skills" / name / "SKILL.md"
@@ -59,7 +60,7 @@ fi
 
 # The importer is the public refresh/check boundary. Exercise immutable Git reads,
 # offline repeatability and drift rejection without relying on the network.
-if python3 - "$REPO_ROOT" <<'PY'
+if python3 - "$REPO_ROOT" "${emil_owners[@]}" <<'PY'
 import pathlib
 import shutil
 import subprocess
@@ -87,11 +88,15 @@ with tempfile.TemporaryDirectory(prefix="emil-refresh-test-") as temporary:
     (source / "skills/remove-animations/SKILL.md").write_text("dirty working tree is not a reviewed input")
     target = root / "target"
     target.mkdir()
-    for name in ("animate", "remove-animations", "improve-animations", "animation-performance", "animation-vocabulary", "mobile-native", "break-ui", "ask-sonner", "gestures"):
+    owners = sys.argv[2:]
+    for name in owners:
         (target / name).mkdir()
     args = ("--repo-root", target, "--source", source, "--revision", revision)
     run(*args)
     assert (target / "vendor/emil/skills/remove-animations/SKILL.md").read_bytes() == original
+    license_bytes = (source / "LICENSE").read_bytes()
+    for name in owners:
+        assert (target / name / "LICENSE").read_bytes() == license_bytes, name
     lock_path = target / "vendor/emil.lock.json"
     first_lock = lock_path.read_bytes()
     run(*args)

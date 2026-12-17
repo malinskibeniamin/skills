@@ -10,6 +10,8 @@ Two everyday entry points: `/work <outcome + endpoint>` for authoring/delivery;
 PR presentation and delivery helpers; users do not sequence `/work` -> `/go`.
 Other commands are specialists or compatible presets. For open decisions use `/grilling`;
 for hard bugs `/diagnosing-bugs`; huge, foggy work `/wayfinder` -> `/to-spec` -> `/to-tickets` (parallel: `/implement-spec`); retro `/retro`.
+For "how do other apps solve this?" use [/ui-research](../ui-research/SKILL.md);
+to try competing designs use [/prototype](../prototype/SKILL.md).
 Parallel work still requires explicit delegation. [Phases](PHASE-BOUNDARIES.md).
 After a bug fix, recommend `/retro` to ask what would have prevented it; recommend `/improve-codebase-architecture` for a missing seam. Both are human-invoked, not automatic handoffs.
 For an intentionally smaller allowed API or import graph, recommend `/constrain`; it is explicit-only and confirms the fence before edits.

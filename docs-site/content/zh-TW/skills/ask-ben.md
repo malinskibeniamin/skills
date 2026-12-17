@@ -19,6 +19,7 @@ type: skill
 
 前端/React/TypeScript/Go 技能儲存庫；可安裝的外掛介面。
 兩個日常入口：`/work <結果 + 端點>` 用於撰寫和交付；`/review <分支或 PR>` 用於唯讀評估。作者自動選擇證據、視覺化、PR 展示和交付輔助步驟，使用者不需要串聯 `/work` -> `/go`。其他命令是專用能力或相容預設。平行任務使用 `/implement-spec`，但僅限明確授權委派後。回顧使用 `/retro`。開放決定用 `/grilling`，困難缺陷用 `/diagnosing-bugs`，龐大且模糊的工作用 `/wayfinder` -> `/to-spec` -> `/to-tickets`。 [階段](https://github.com/malinskibeniamin/skills/blob/main/ask-ben/PHASE-BOUNDARIES.md)
+想知道「其他應用程式如何解決這個問題？」時，請用 [/ui-research](https://github.com/malinskibeniamin/skills/blob/main/ui-research/SKILL.md)；想試用不同設計方案時，請用 [/prototype](https://github.com/malinskibeniamin/skills/blob/main/prototype/SKILL.md)。
 修正錯誤後，建議使用者執行 `/retro`，了解哪些措施本可預防該錯誤；若缺少測試接縫，則建議 `/improve-codebase-architecture`。兩者均由使用者呼叫，不是自動交接步驟。
 推薦或略過技能前，先閱讀其正式 `SKILL.md`；目錄僅供定位。
 需要刻意縮小可用 API 或匯入圖時，推薦 `/constrain`；只能由使用者明確呼叫，並在修改前確認限制範圍。
@@ -294,6 +295,7 @@ type: skill
 | `/modernize` | 重新評估並安全更新較舊的 PR。 |
 | `/sol-loop` | 執行明確要求且輪數受限的 Sol 審查循環。 |
 | `/takeover` | 完成接手的工作，同時保留原貢獻者署名。 |
+| `/ui-research` | 比較實際的介面模式，建議具體要建構什麼。 |
 | `/upgrade-dependency` | 升級相依套件，並調整所有受影響的呼叫端。 |
 | `/ux-copy` | 撰寫與審查簡潔、客觀的產品介面文案。 |
 | `/ux-performance` | 稽核並最佳化真實的 Web 使用者體驗效能。 |
