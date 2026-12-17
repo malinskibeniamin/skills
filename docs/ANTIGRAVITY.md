@@ -90,8 +90,9 @@ workspace bundle unless you need it for a different instance.
     `edit_file`) and IDE (`write_to_file`, `replace_file_content`,
     `multi_replace_file_content`) edit tools.
   - `PostToolUse`: runs `post-tool-batch.sh` on ACP and IDE edits (preserving
-    exact added lines) and tracks consecutive `run_command` errors (escalating
-    at 3 failures).
+    exact added lines) and tracks consecutive `run_command` errors. At the third
+    failure it asks once whether a [shared assumption](../shared/POTETO-NATIVE.md#review-and-diagnosis)
+    needs testing. Different failures can occur in one streak.
   - `PostInvocation`: drains queued edit and failure diagnostics into model
     context.
   - `Stop`: triggers on `"NO_TOOL_CALL"` (ACP/CLI/2.0) or `"model_stop"`, honors

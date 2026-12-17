@@ -9,6 +9,10 @@ from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/vendor-poteto.py"
 REVISION = "1234567890abcdef1234567890abcdef12345678"
+TDD_OWNER = (
+    "---\nname: tdd\ndescription: Test behavior through the public interface.\n---\n"
+    "Read [verification](../shared/POTETO-NATIVE.md#verification).\n"
+)
 
 
 class PotetoSyncTest(unittest.TestCase):
@@ -186,7 +190,7 @@ class PotetoSyncTest(unittest.TestCase):
             "[setup](../vendor/pstack/automations/benny/skills/setup-benny/SKILL.md).\n"
         )
         owner = self.repo / "tdd/SKILL.md"
-        owner.write_text("Read [verification](../shared/POTETO-NATIVE.md#verification).\n")
+        owner.write_text(TDD_OWNER)
         native.write_text(guidance)
         before = {p: p.read_bytes() for p in self.repo.rglob("*") if p.is_file()}
         result = self.sync("--check-routing")
@@ -204,11 +208,48 @@ class PotetoSyncTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("does not load", result.stderr)
 
-        owner.write_text("Read [verification](../shared/POTETO-NATIVE.md#verification).\n")
+        owner.write_text(TDD_OWNER)
         native.write_text(guidance.replace("../tdd/SKILL.md", "../missing/SKILL.md"))
         result = self.sync("--check-routing")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Broken Poteto reference", result.stderr)
+
+    def test_native_guidance_needs_a_discoverable_owner_not_an_example_or_manual_command(self):
+        self.install()
+        native = self.repo / "shared/POTETO-NATIVE.md"
+        native.parent.mkdir()
+        sources = ", ".join(
+            f"[{skill['name']}](../vendor/pstack/{skill['source']})"
+            for skill in json.loads((self.repo / "vendor/pstack.lock.json").read_text())["skills"]
+        )
+        guidance = (
+            "# Native composition\n\n## Verification\n\nOwner: [TDD](../tdd/SKILL.md).\n\n"
+            f"Sources: {sources}.\n"
+        )
+        native.write_text(guidance)
+        owner = self.repo / "tdd/SKILL.md"
+        owner.write_text(TDD_OWNER)
+        self.assertEqual(self.sync("--check-routing").returncode, 0)
+        header, link = TDD_OWNER.rsplit("Read ", 1)
+        for example in [f"`{link.strip()}`", f"```md\n{link}```"]:
+            owner.write_text(header + example)
+            self.assertIn("does not load", self.sync("--check-routing").stderr)
+        for invalid in (
+            TDD_OWNER.replace("name: tdd", "name: tdd\ndisable-model-invocation: true"),
+            TDD_OWNER.replace("name: tdd\n", ""),
+            TDD_OWNER.replace("Test behavior through the public interface.", '""'),
+        ):
+            owner.write_text(invalid)
+            self.assertIn("no automatic owner", self.sync("--check-routing").stderr)
+        owner.write_text(TDD_OWNER)
+        native.write_text(f"```md\n{guidance}```\n")
+        self.assertIn("Unrouted Poteto skills", self.sync("--check-routing").stderr)
+        native.write_text(guidance)
+        manifest = self.repo / ".claude-plugin/plugin.json"
+        plugin = json.loads(manifest.read_text())
+        plugin["skills"].remove("./tdd/")
+        manifest.write_text(json.dumps(plugin))
+        self.assertIn("Unregistered Poteto owner", self.sync("--check-routing").stderr)
 
     def test_native_routing_checks_section_targets_not_only_files(self):
         self.install()
@@ -228,9 +269,7 @@ class PotetoSyncTest(unittest.TestCase):
             f"Sources: {sources}.\n"
         )
         native.write_text(guidance)
-        (self.repo / "tdd/SKILL.md").write_text(
-            "Read [verification](../shared/POTETO-NATIVE.md#verification).\n"
-        )
+        (self.repo / "tdd/SKILL.md").write_text(TDD_OWNER)
         self.assertEqual(self.sync("--check-routing").returncode, 0)
         native.write_text(guidance.replace("#retry-safely", "#missing-section"))
         result = self.sync("--check-routing")

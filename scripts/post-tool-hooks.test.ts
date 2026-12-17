@@ -22,6 +22,7 @@ const outputSchema = z.object({
   hookSpecificOutput: z
     .object({
       hookEventName: z.string(),
+      additionalContext: z.string().optional(),
       updatedToolOutput: bashOutputSchema.optional(),
     })
     .optional(),
@@ -276,7 +277,7 @@ describe("post-tool-failure", () => {
       expect(outputs[0]).toHaveLength(1);
       expect(outputs[2]).toHaveLength(1);
       expect(outputs[4]).toHaveLength(1);
-      expect(outputs[4]?.join(" ")).not.toContain("consecutive");
+      expect(outputs[4]?.[0]?.systemMessage).not.toContain("consecutive");
     },
   );
 
@@ -294,7 +295,13 @@ describe("post-tool-failure", () => {
       expect(outputs.map((messages) => messages.length)).toEqual([
         1, 0, 1, 0, 0,
       ]);
-      expect(outputs[2]?.[0]).toContain("3rd consecutive");
+      expect(outputs[0]?.[0]?.systemMessage).toContain("[tool-fail:");
+      const escalation = outputs[2]?.[0]?.hookSpecificOutput;
+      expect(escalation?.hookEventName).toBe(failed.hook_event_name);
+      expect(escalation?.additionalContext).toContain("3rd consecutive");
+      expect(escalation?.additionalContext).toContain("premise");
+      expect(escalation?.additionalContext).toContain("predict");
+      expect(escalation?.additionalContext).not.toContain("script.py");
     },
   );
 
@@ -309,7 +316,8 @@ describe("post-tool-failure", () => {
       { ...failed, error: `Exit code 1\n${"x".repeat(600)} changed` },
     ]);
     expect(outputs[2]).toHaveLength(1);
-    expect(outputs[2]?.[0]).not.toContain("consecutive");
+    expect(outputs[2]?.[0]?.systemMessage).not.toContain("consecutive");
+    expect(outputs[2]?.[0]?.hookSpecificOutput).toBeUndefined();
   });
 
   test.each([
@@ -349,7 +357,9 @@ describe("post-tool-failure", () => {
       const outputs = failureSequence(host, [failed, failed, input, failed]);
       expect(outputs[2]).toEqual([]);
       expect(outputs[3]).toHaveLength(1);
-      expect(outputs[3]?.[0]).toContain("3rd consecutive");
+      expect(outputs[3]?.[0]?.hookSpecificOutput?.additionalContext).toContain(
+        "3rd consecutive",
+      );
     },
   );
 
@@ -448,7 +458,7 @@ function failureSequence(host: "claude" | "codex", inputs: unknown[]) {
             CODEX_SESSION_ID: "",
           },
         );
-        return output?.systemMessage ? [output.systemMessage] : [];
+        return output ? [output] : [];
       });
   });
 }

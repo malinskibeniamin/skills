@@ -29,7 +29,8 @@ Explicit local, commit-only, push-only, no-monitoring and publication-only stops
 | Ship / `/go` / full stop / `--no-merge` | Maintained PR with current verification/check/feedback evidence; no merge |
 | Explicit merge / full send | Policy-compliant hosted merge confirmed, or exact current blocker reported; use authorized host wakes for pending checks/reviews |
 
-Earlier narrower stops win. A request to discuss a command is not an invocation. Bare
+Earlier narrower stops win. A request to discuss a command or
+[rewrite a brief](POTETO-NATIVE.md#framing) is not an instruction to execute it. Bare
 `/work` resumes the current task or owned diff, defaulting to push under repository policy;
 if neither identifies an outcome, ask for the target. It grants no PR or merge permission.
 A review request alone returns findings without edits or hosted comments. When repairs are
@@ -62,7 +63,8 @@ automation within the active task. Read-only work proposes changes instead.
    repository naming rules. [ETHOS: Worktree Isolation]
    Preserve feature branch names and unrelated work. On an owned feature, routine repairs,
    rebases, commits, pushes and `--force-with-lease` need no extra prompt. Preserve default/shared/foreign/concurrent branches unless explicitly authorized.
-2. Select [proportionate verification](verifiability.md#proportionate-verification),
+2. Start from the [requested outcome](POTETO-NATIVE.md#framing), not the proposed
+   implementation. Select [proportionate verification](verifiability.md#proportionate-verification),
    using [TDD](../tdd/SKILL.md) for uncovered regressions and [check loops](check-loop.md).
    For a feature invariant, apply the [Lean fit check](POTETO-NATIVE.md#verification).
    Run repository-native focused tests, lint, types, build/integration checks;

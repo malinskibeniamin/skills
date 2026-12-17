@@ -1,5 +1,5 @@
 ---
-description: 针对棘手错误和性能回退的诊断循环。在收到诊断或调试请求时使用，或在棘手错误需要可复现的反馈循环时使用。
+description: 用于诊断疑难错误、失败的修复或性能回退。利用测试或执行轨迹建立可重复的反馈循环。
 related:
   - /skills/development-lifecycle
   - /skills/tdd
@@ -20,7 +20,7 @@ type: skill
 
 [打开可编辑的 Excalidraw 源文件](/diagrams/skills/diagnosing-bugs.excalidraw)
 
-调查具体缺陷或失败的修复时，请阅读 [Poteto 适配指南](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#review-and-diagnosis)。
+阅读[诊断指南](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#review-and-diagnosis)。如果用户只要求诊断，只做只读检查并报告证据和局限。仅在用户要求修复时执行第 5–6 阶段。
 
 当下文工作流需要模型可调用的技能时，请为每个依赖分别调用 Skill 工具。没有该工具的宿主应按[依赖加载规则](https://github.com/malinskibeniamin/skills/blob/main/writing-for-agents/SKILL-MECHANICS.md#loading-dependencies)完整读取规范 `SKILL.md`。仅供用户调用的技能应推荐给用户，不要自动调用。
 
@@ -121,8 +121,7 @@ UI 内容/布局故障：使用 Skill 工具调用 "break-ui"，准备符合数�
 
 为每条调试日志添加唯一前缀，例如 `[DEBUG-a4f2]`，然后移除所有匹配项。
 
-**性能分支。**使用计时工具、性能分析器或查询计划建立测量基线，
-然后进行二分查找。先测量，再修复。
+**性能问题。** 在二分查找之前[测量基线](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#measurement)。
 
 ## 阶段 5 -- 修复 + 回归测试
 
@@ -138,7 +137,7 @@ UI 内容/布局故障：使用 Skill 工具调用 "break-ui"，准备符合数�
 5. 运行 `/dogfood` 重放完全相同的用户复现步骤，然后重新运行阶段 1 中未经最小化的原始循环。
 
 ## 阶段 6 -- 清理
-在宣布诊断完成前完成每一项：
+在宣布修复完成前，逐项确认：
 
 - [ ] `/dogfood` 确认已无法再通过完全相同的用户复现步骤触发问题；阶段 1 的循环也已通过
 - [ ] 回归测试通过（或已记录缺少测试接缝的情况）

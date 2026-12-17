@@ -1,11 +1,17 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+description: Restate goals, reframe vague requests and clarify codebase terminology. Model concepts, edit GLOSSARY.md or record ADRs.
 ---
+
+For "what am I trying to solve?", "what is this called?" or a vague request,
+apply [problem framing](../shared/POTETO-NATIVE.md#framing). If the user wants
+only an answer or rewritten brief, return it without editing. For design, test
+the chosen meaning against a real caller before naming the abstraction.
 
 When changing interfaces, types or shared state, read the [Poteto adaptation](../shared/POTETO-NATIVE.md#design).
 
-Actively challenge, resolve, and record domain terms/decisions while designing. Merely reading `GLOSSARY.md` is not domain modeling.
+Challenge and resolve terms while designing. Record them only within authorized
+edit scope. In plans and reviews, propose the wording inline without writing files.
 
 ## Files
 
@@ -31,7 +37,7 @@ Check stated behavior against code; surface contradictions for resolution.
 
 ### Update GLOSSARY.md inline
 
-Record resolved terms immediately using [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md). Do not batch. `GLOSSARY.md` is a glossary only: no implementation detail, spec, scratch notes, or implementation decisions.
+When glossary edits are in scope, record resolved terms immediately using [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md). Do not batch. `GLOSSARY.md` is a glossary only: no implementation detail, spec, scratch notes, or implementation decisions.
 
 ### Offer ADRs sparingly
 

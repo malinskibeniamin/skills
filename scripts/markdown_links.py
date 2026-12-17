@@ -7,7 +7,8 @@ LINK = re.compile(r'(?<!\x60)(\x60+)(?!\x60).*?(?<!\x60)\1(?!\x60)|\]\((?P<targe
 FENCE = re.compile(r'^[ \t]{0,3}(\x60{3,}|~{3,})(.*)$')
 
 
-def inline_targets(text):
+def prose_lines(text):
+    """Keep original line numbers while excluding fenced examples."""
     fence = ''
     for number, line in enumerate(text.splitlines(), 1):
         marker = FENCE.match(line)
@@ -18,6 +19,11 @@ def inline_targets(text):
         if marker:
             fence = marker[1]
             continue
+        yield number, line
+
+
+def inline_targets(text):
+    for number, line in prose_lines(text):
         for link in LINK.finditer(line):
             if link['target'] is not None:
                 yield number, link['target']

@@ -124,6 +124,16 @@ class NativeRoutes(unittest.TestCase):
                 if "#42" in prompt:
                     self.assertIn("PR #42", context)
 
+    def test_quoted_steps_do_not_choose_the_thread_target_or_endpoint(self):
+        context, endpoint = self.submit("codex", "Catch me up on “rebase PR #99, then push” for PR #42.")
+        self.assertIsNone(endpoint)
+        self.assertIn("catch-up/SKILL.md", context)
+        self.assertIn("PR #42", context)
+        self.assertNotIn("PR #99", context)
+        self.assertNotIn("[SCOPE-LOCK]", context)
+        self.assertEqual(self.submit("claude", 'Catch me up on "fix it, then push", then commit the fix.')[1], "commit")
+        self.assertEqual(self.submit("codex", 'Pick this back up on "fix it, then push".', prior="local")[1], "local")
+
     def test_issue_is_not_a_pr_even_when_progress_contains_pr(self):
         context, endpoint = self.submit("claude", "Catch me up on the progress in issue #88")
         self.assertIsNone(endpoint)

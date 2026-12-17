@@ -10,6 +10,10 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote
 
+# Checks also run inside installed, read-only plugin caches.
+sys.dont_write_bytecode = True
+from markdown_links import inline_targets, prose_lines
+
 
 REPOSITORY = "https://github.com/cursor/plugins"
 SHORT_DESCRIPTIONS = {
@@ -228,16 +232,7 @@ def check(repo, *, allow_legacy_descriptions=False):
 def section_anchors(path):
     """Collect the harness's ATX section anchors outside fenced examples."""
     anchors = set()
-    fence = None
-    for line in path.read_text().splitlines():
-        if fence:
-            if re.fullmatch(rf" {{0,3}}{re.escape(fence[0])}{{{len(fence)},}}\s*", line):
-                fence = None
-            continue
-        opening = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
-        if opening:
-            fence = opening[1]
-            continue
+    for _, line in prose_lines(path.read_text()):
         heading = re.match(r"^ {0,3}#{1,6}\s+(.+?)(?:\s+#+)?$", line)
         if heading:
             slug = re.sub(r"[^\w -]", "", heading[1].lower()).replace(" ", "-")
@@ -249,10 +244,25 @@ def section_anchors(path):
     return anchors
 
 
+def automatic_owner(text):
+    """Check the canonical discovery fields used by the generated host catalogs."""
+    header = re.match(r"---\n(.*?)\n---", text, re.S)
+    if not header or re.search(r"^disable-model-invocation:[ \t]*true\b", header[1], re.M):
+        return False
+    for key in ("name", "description"):
+        field = re.search(rf"^{key}:[ \t]*(.*)$", header[1], re.M)
+        if not field or not field[1].strip().strip("\"'").strip():
+            return False
+    return True
+
+
 def check_routing(repo):
     """Validate the published instruction graph, not model adherence to it."""
     native = repo / "shared/POTETO-NATIVE.md"
-    sections = re.split(r"^## (.+)\n", native.read_text(), flags=re.M)
+    prose = "\n".join(line for _, line in prose_lines(native.read_text()))
+    sections = re.split(r"^## (.+)\n", prose, flags=re.M)
+    manifest = json.loads((repo / ".claude-plugin/plugin.json").read_text())
+    registered = {(repo / path / "SKILL.md").resolve() for path in manifest["skills"]}
     expected = {
         (repo / "vendor/pstack" / skill["source"]).resolve()
         for skill in json.loads((repo / "vendor/pstack.lock.json").read_text())["skills"]
@@ -261,9 +271,8 @@ def check_routing(repo):
     owners = set()
     for title, body in zip(sections[1::2], sections[2::2]):
         anchor = title.lower().replace(" ", "-")
-        links = re.findall(r"\[[^\]]+\]\(([^)]+)\)", body)
         paths = set()
-        for link in links:
+        for _, link in inline_targets(body):
             if "://" in link:
                 continue
             target, _, fragment = link.partition("#")
@@ -279,14 +288,20 @@ def check_routing(repo):
         branch_owners = {p for p in paths if p.name == "SKILL.md" and not p.is_relative_to(repo / "vendor")}
         if not branch_owners:
             raise ValueError(f"Poteto routing branch has no host owner: {title}")
-        for owner in branch_owners:
-            targets = re.findall(r"\[[^\]]+\]\(([^)]+)\)", owner.read_text())
+        automatic = False
+        for owner in sorted(branch_owners):
+            if owner not in registered:
+                raise ValueError(f"Unregistered Poteto owner: {owner.relative_to(repo)}")
+            text = owner.read_text()
             if not any(
                 (owner.parent / target.split("#", 1)[0]).resolve() == native
                 and target.endswith(f"#{anchor}")
-                for target in targets
+                for _, target in inline_targets(text)
             ):
                 raise ValueError(f"{owner.relative_to(repo)} does not load Poteto branch #{anchor}")
+            automatic = automatic or automatic_owner(text)
+        if not automatic and anchor not in {"delegation", "setup-and-automation"}:
+            raise ValueError(f"Poteto routing branch has no automatic owner: {title}")
         covered.update(sources)
         owners.update(branch_owners)
     if covered != expected:

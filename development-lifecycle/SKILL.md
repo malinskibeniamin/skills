@@ -1,17 +1,17 @@
 ---
 name: development-lifecycle
-description: "Run React, TypeScript, and UI implementation from a high-level outcome through self-verification."
+description: Build, fix or refactor React, TypeScript, UI and services from a high-level outcome through self-verification.
 ---
 
-For multi-step delivery, read [Poteto](../shared/POTETO-NATIVE.md#execution).
+For multi-step work, apply [execution](../shared/POTETO-NATIVE.md#execution).
 
 `/work`: one outcome. Before edits, read [author delivery](../shared/delivery-workflow.md).
 Use [communication](../shared/communication.md#admit-work-by-priority); [helpers](../writing-for-agents/SKILL-MECHANICS.md#loading-dependencies).
 
 ## Outcome contract
 
-State **Objective** (outcome), **Guardrails** (reserved bounds),
-**Verification** (observable behavior), **Stop** (endpoint/blockers).
+State **Objective** ([frame the problem](../shared/POTETO-NATIVE.md#framing)),
+**Guardrails**, **Verification** (observable behavior), **Stop** (endpoint/blockers).
 Before material edits, [derive checks from the original contract](../shared/verifiability.md#verify-against-the-original-contract); carry expectations through repairs/handoffs.
 
 Build/fix/implement: continue immediately; [auto-setup](../shared/review-enforcement.md) within endpoint.
@@ -22,15 +22,14 @@ Build/fix/implement: continue immediately; [auto-setup](../shared/review-enforce
 
 ### Inspect
 
-Read tickets/body/labels/comments; clarify refs. Resolve blind spot/volatile unknowns: lookup/probe/reversible assumption/pause. Match local idiom/demonstrated scale.
+Read ticket, labels, comments and refs. Resolve blind spot/volatile unknowns: lookup/probe/reversible assumption/pause. Match local idiom/demonstrated scale.
 
 Read rules/scripts/configs/CI; note baseline failures; keep tools.
 
 T3/Effect work: resolve [native context](../shared/T3CODE-NATIVE.md#resolve-context)
 (`work`); use target guidance/scoped checks.
 
-Load [change evidence](../shared/change-evidence.md) and owners; assess risk.
-Capture needed baselines; reuse checks.
+Load [change evidence](../shared/change-evidence.md) and relevant owners. Capture needed baselines.
 
 Fixed evals: [hill-climb](../hill-climb/SKILL.md).
 
@@ -49,7 +48,7 @@ Imports: [checks](../shared/check-loop.md).
 
 ### Verify
 
-Handoff: repo gates, not just scoped checks. Load [dogfood](../dogfood/SKILL.md): material behavior at the real entrypoint + failure/recovery. Review outcome, guardrails and credible risk; green checks do not prove intent. A failure becomes the next action; repair/repeat. Report unrelated baseline failures.
+Run repo gates. Load [dogfood](../dogfood/SKILL.md): replay the user's case at the real entrypoint + failure/recovery. Review outcome, guardrails and credible risk; green checks do not prove intent. A failure becomes the next action; repair/repeat. Report unrelated baseline failures.
 
 Fix causes, not gates; keep tests/strictness. Rule changes: tooling rationale + bad/valid controls. Missing entrypoint: disposable harness; recurring gap: `/create-verification-skill`.
 

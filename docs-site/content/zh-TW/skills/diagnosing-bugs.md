@@ -1,5 +1,5 @@
 ---
-description: 疑難錯誤與效能衰退的診斷迴圈。當使用者要求診斷或偵錯，或疑難錯誤需要可重現的回饋迴圈時使用。
+description: 用於診斷疑難錯誤、無效的修正或效能衰退。透過測試或執行軌跡建立可重現的回饋迴圈。
 related:
   - /skills/development-lifecycle
   - /skills/tdd
@@ -20,7 +20,7 @@ type: skill
 
 [開啟可編輯的 Excalidraw 原始檔](/diagrams/skills/diagnosing-bugs.excalidraw)
 
-調查具體缺陷或失敗的修復時，請閱讀 [Poteto 適配指南](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#review-and-diagnosis)。
+閱讀[診斷指南](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#review-and-diagnosis)。若使用者只要求診斷，僅進行唯讀檢查並回報證據與限制。只有在使用者要求修正時才執行第 5–6 階段。
 
 當下方工作流程需要模型可呼叫的技能時，請為每個相依技能分別呼叫 Skill 工具。沒有此工具的宿主應依[相依技能載入規則](https://github.com/malinskibeniamin/skills/blob/main/writing-for-agents/SKILL-MECHANICS.md#loading-dependencies)完整閱讀標準 `SKILL.md`。僅供使用者呼叫的技能應建議由使用者執行，不要自動呼叫。
 
@@ -122,8 +122,7 @@ UI 內容／版面配置故障：使用 Skill 工具呼叫 "break-ui"，準備�
 
 以唯一前綴標記每筆偵錯記錄，例如 `[DEBUG-a4f2]`，然後移除所有相符項目。
 
-**效能分支。**使用計時測試工具、分析器或查詢計畫建立實測基準，
-再進行二分搜尋。先測量，再修正。
+**效能問題。** 在二分搜尋前[量測基準](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#measurement)。
 
 ## 階段 5 -- 修正 + 迴歸測試
 
@@ -139,7 +138,7 @@ UI 內容／版面配置故障：使用 Skill 工具呼叫 "break-ui"，準備�
 5. 執行 `/dogfood` 以重播完全相同的使用者重現流程，再重新執行階段 1 原始且未最小化的迴圈。
 
 ## 階段 6 -- 清理
-在宣布診斷完成前，完成每一項：
+在宣布修正完成前，逐項確認：
 
 - [ ] `/dogfood` 確認完全相同的使用者重現流程不再重現問題；階段 1 的迴圈也通過
 - [ ] 迴歸測試通過（或已記錄缺少接縫）

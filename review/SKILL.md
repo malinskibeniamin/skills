@@ -11,7 +11,7 @@ Fixes: [delivery](../shared/delivery-workflow.md). Posting comments need intent.
 Read [depth/rules](OPERATING-MODEL.md); [auto](POLICIES.md).
 ## Review contract
 
-- **Objective**: achieve the outcome without credible defects.
+- **Objective**: verify the [user's goal](../shared/POTETO-NATIVE.md#framing).
 - **Guardrails**: diff-introduced only; standards separate from product/spec gaps;
   generated files are evidence.
 - **Verification**: Dogfood every runnable change yourself at its real entrypoint.
@@ -90,8 +90,7 @@ Prove dispositions; separate value from defects. Omit praise/unrelated bugs.
 
 ## Deep mode
 
-For `--deep`, read [DEEP-AUDIT.md](DEEP-AUDIT.md); use the same loop and a
-complete applicability ledger. Cover all surfaces; do not add automatic agents.
+For `--deep`, read [DEEP-AUDIT.md](DEEP-AUDIT.md); use the same loop and complete applicability ledger; do not add automatic agents.
 
 ## Output
 
