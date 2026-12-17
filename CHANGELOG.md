@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.16
+
+- Add an Obsidian vault context skill that works with the official connector.
+
 ## 4.45.15
 
 - Refresh five priority skill packs, connect their native workflows, and reject updates that break packaged links.
