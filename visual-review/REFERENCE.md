@@ -157,6 +157,11 @@ Accessibility lens: accessible names, DOM order, label association, color-only s
 
 ## Research-backed operating loop
 
+Replay the decision in the plan and its boundary case with the same task and input.
+For a menu that ranks recent commands, check both a returning user and a first visit.
+If the brief asks for a comparison, follow [UI decisions](../shared/change-evidence.md#ui-decisions).
+Otherwise judge the agreed behavior, not whether it resembles another product.
+
 Use Impeccable-style taste work as an operating loop, not as a replacement for evidence:
 
 1. **Context before taste**: read existing tokens, components, `PRODUCT.md`, `DESIGN.md`, voice notes, and anti-references before judging. If those files do not exist, infer the product register and say the assumption.
@@ -429,7 +434,7 @@ These belong here even when hooks exist:
 - `/go`: auto-run for frontend diffs + customer-facing surface diffs before PR.
 - `/commit-push-pr`: require current visual tests and embedded before/after evidence for every visible change; only the user can waive a named gap.
 - `/commit-push-pr --no-pr`: require local visual evidence before push; hosting/publication waits for a PR endpoint.
-- `/prototype`: compare alternatives pre-implementation.
+- [Prototype](../prototype/SKILL.md): reuse the tested states and verdict, not the prototype code.
 - `/triage`: use `regression` mode for user-visible bugs.
 - `self-reviewer` and `code-reviewer`: flag missing evidence for frontend/customer-facing surface diffs.
 - Browser/e2e tests, CLI snapshots, and visual regression tools complement the review;

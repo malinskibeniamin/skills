@@ -1,6 +1,6 @@
 ---
 name: research
-description: Research primary sources and save cited findings. Use when durable reports, documentation surveys, API fact sets, reading passes, or design-rationale archaeology are required.
+description: Use when you need cited reports, API fact sheets, reading notes, or design history.
 ---
 
 Recovery/explanation: [Poteto](../shared/POTETO-NATIVE.md#orientation-and-explanation).
@@ -14,6 +14,7 @@ Authorized agents: fresh contexts, task/source pointers; no chat forks.
 
 ## Routing
 
+- UI patterns before building -> load [/ui-research](../ui-research/SKILL.md) instead.
 - Immediate API/version fact -> `/read-the-damn-docs` inline, no artifact.
 - Why code or design exists -> read [DESIGN-RATIONALE.md](DESIGN-RATIONALE.md); trace
   source history and decision evidence without inventing intent.

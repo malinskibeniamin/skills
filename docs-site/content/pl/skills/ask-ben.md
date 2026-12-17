@@ -19,6 +19,8 @@ type: skill
 
 Repozytorium umiejętności frontend/React/TypeScript/Go; instalowalne interfejsy wtyczki.
 Dwa codzienne punkty wejścia: `/work <cel + punkt końcowy>` dla tworzenia i dostarczania; `/review <gałąź lub PR>` dla oceny bez zmian. Autor sam wybiera dowody, wizualizacje, prezentację PR i pomocnicze mechanizmy dostarczania; użytkownik nie musi łączyć `/work` -> `/go`. Pozostałe komendy to specjalizacje lub zgodne presety. Równoległe zadania: `/implement-spec`, wyłącznie po jawnej zgodzie na delegowanie. Retrospektywa: `/retro`. Otwarte decyzje: `/grilling`; trudne błędy: `/diagnosing-bugs`; wielka, niejasna praca: `/wayfinder` -> `/to-spec` -> `/to-tickets`. [Fazy](https://github.com/malinskibeniamin/skills/blob/main/ask-ben/PHASE-BOUNDARIES.md)
+Gdy użytkownik pyta „Jak rozwiązują to inne aplikacje?”, wczytaj [/ui-research](https://github.com/malinskibeniamin/skills/blob/main/ui-research/SKILL.md). Aby wypróbować różne projekty, wczytaj [/prototype](https://github.com/malinskibeniamin/skills/blob/main/prototype/SKILL.md).
+W większym zadaniu zastosuj [zasady podejmowania decyzji dotyczących interfejsu](https://github.com/malinskibeniamin/skills/blob/main/shared/change-evidence.md#ui-decisions). Zachowaj ustalony zakres pracy. Użytkownik nie musi wpisywać kolejnego polecenia.
 Po poprawieniu błędu poleć `/retro`, aby ustalić, co mogło mu zapobiec; przy brakującym punkcie testowania poleć `/improve-codebase-architecture`. Obie umiejętności uruchamia człowiek, nie jest to automatyczne przekazanie pracy.
 Przed poleceniem lub pominięciem umiejętności przeczytaj jej kanoniczny `SKILL.md`; katalog służy wyłącznie orientacji.
 Aby celowo zawęzić dostępne API lub graf importów, poleć `/constrain`; uruchamia je wyłącznie użytkownik, a ograniczenia wymagają potwierdzenia przed zmianami.
@@ -294,6 +296,7 @@ Aby sprawdzić postęp bez wprowadzania zmian, poleć [/prime](https://github.co
 | `/modernize` | Ponowna ocena i bezpieczne odświeżenie starszego PR-a. |
 | `/sol-loop` | Jawnie zamówiona, ograniczona pętla przeglądu przez Sol. |
 | `/takeover` | Kończenie odziedziczonej pracy z zachowaniem uznania dla współtwórców. |
+| `/ui-research` | Porównaj rzeczywiste wzorce interfejsu i zaproponuj, co zbudować. |
 | `/upgrade-dependency` | Aktualizowanie zależności i dostosowywanie wszystkich miejsc jej użycia. |
 | `/ux-copy` | Pisanie i recenzja zwięzłych, rzeczowych tekstów interfejsu produktu. |
 | `/ux-performance` | Audytowanie i optymalizowanie rzeczywistej wydajności UX aplikacji internetowych. |

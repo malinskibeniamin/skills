@@ -1,9 +1,17 @@
 ---
-title: /research
-description: 研究第一手資料並儲存附有引用的研究結果。適用於長期保存的報告、文件調查、API 事實集、通讀作業或設計理由考證。
-type: skill
+description: 需要附有來源的報告、API 資料、閱讀筆記或設計決策紀錄時使用。
+related:
+  - /skills/development-lifecycle
+  - /skills/tdd
+  - /skills/review
+search:
+  boost: 1
+  keywords:
+    - research
 sidebar:
   label: /research
+title: /research
+type: skill
 ---
 ![「/research」技能示意圖](/diagrams/skills/research.svg)
 
@@ -22,6 +30,7 @@ sidebar:
 
 ## 分流 [#routing]
 
+- 實作前比較介面模式 -> 改為載入 [/ui-research](https://github.com/malinskibeniamin/skills/blob/main/ui-research/SKILL.md)。
 - 立即取得 API／版本相關事實 -> 直接在目前工作流程中使用 `/read-the-damn-docs`，不產生文件。
 - 需要了解程式碼或設計為何存在 -> 閱讀 [DESIGN-RATIONALE.md](https://github.com/malinskibeniamin/skills/blob/main/research/DESIGN-RATIONALE.md)；追溯
   原始碼歷史與決策證據，不臆測意圖。

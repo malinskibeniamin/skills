@@ -4,6 +4,11 @@ Generate **several radically different UI variations** on a single route, switch
 
 If the question is about logic/state rather than what something looks like -- wrong branch. Use [LOGIC.md](LOGIC.md).
 
+For a question about existing products, load [/ui-research](../ui-research/SKILL.md)
+instead of building variants. When research already settled part of the design,
+hold it constant and vary the unresolved interaction. For example, keep the same
+recent commands and first-use fallback while testing how keyboard selection works.
+
 ## When this is the right shape
 
 - "What should this page look like?"

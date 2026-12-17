@@ -271,6 +271,37 @@ done <<'ENDPOINT_TRANSITIONS'
 {"name":"review entry point clears stale delivery","prior":"push","expected":"none","prompt":"/review the cache fix"}
 {"name":"deep review does not execute a defect description","expected":"none","prompt":"/review --deep fix missing cache invalidation"}
 {"name":"namespaced review remains read-only","prior":"pr","expected":"none","prompt":"/frontend-skills:review fix missing cache invalidation"}
+{"name":"a design question clears stale delivery","prior":"pr","expected":"none","prompt":"What should our command menu show before typing?"}
+{"name":"other products' actions are not a build request","expected":"none","prompt":"How do other apps add and remove team members?"}
+{"name":"a pattern choice is not an edit","expected":"none","prompt":"Which pattern should we use to add a team member?"}
+{"name":"a design question can describe a destructive action","expected":"none","prompt":"What is the best way to remove a workspace?"}
+{"name":"asking how to edit a toolbar is not an edit","prior":"push","expected":"none","prompt":"How can I add filters without cluttering this toolbar?"}
+{"name":"a sequence inside a question is not a delivery request","expected":"none","prompt":"How do other apps add tags then remove them?"}
+{"name":"researching a quoted prompt cannot authorize publication","prior":"pr","expected":"none","prompt":"Research this prompt: implement a menu, then open a draft PR."}
+{"name":"a transcript in a research task does not authorize edits","expected":"none","prompt":"Research this transcript: compare patterns. Then build and push our picker."}
+{"name":"research about publication does not create a PR","expected":"none","prompt":"Research how to commit and open a draft PR."}
+{"name":"handoff instructions do not create a PR","expected":"none","prompt":"/ui-research Give me a prompt to implement and open a draft PR."}
+{"name":"researching a flow does not implement it","prior":"push","expected":"none","prompt":"Please research how apps build a command palette."}
+{"name":"comparing UI patterns stays read-only","expected":"none","prompt":"Compare ways to add filters to a table."}
+{"name":"paired action labels are not instructions","expected":"none","prompt":"Compare the commit and push buttons."}
+{"name":"paired design actions remain research","expected":"none","prompt":"Research add and remove flows in team settings."}
+{"name":"research can refer to an edit without authorizing it","expected":"none","prompt":"/frontend-skills:ui-research Should we add a confirmation dialog?"}
+{"name":"a prompt for another agent is not implementation","prior":"pr","expected":"none","prompt":"/ui-research Give me a handoff prompt to implement a picker."}
+{"name":"a handoff needs no manual command","prior":"push","expected":"none","prompt":"Write a handoff prompt to build the menu."}
+{"name":"writing a handoff after comparing does not implement it","expected":"none","prompt":"Compare these menus, then write a prompt for another agent to implement ours."}
+{"name":"a sequence of operations within one question stays read-only","expected":"none","prompt":"How do other apps add tags, then remove them?"}
+{"name":"general research stays read-only","expected":"none","prompt":"/research How do I update the API client?"}
+{"name":"research can precede explicitly requested local implementation","expected":"local","prompt":"Research how apps handle empty states, then implement ours. Do not push."}
+{"name":"an explicit build survives research first","expected":"push","prompt":"Compare menu patterns and implement the best fit."}
+{"name":"a direct build after a how-to is not a list of steps","expected":"push","prompt":"Research how to handle the empty state and then build ours."}
+{"name":"research and a requested build share the same endpoint","expected":"push","prompt":"Research how apps handle invites and implement the best fit."}
+{"name":"a politely phrased compound request is still a build","expected":"push","prompt":"Could you compare these patterns and implement the best fit?"}
+{"name":"research plus an explicit update keeps a local stop","expected":"local","prompt":"Compare our menu with other apps and update ours. Do not commit."}
+{"name":"the research subject cannot escalate a build to a PR","expected":"push","prompt":"Research how to open a draft PR, then build the dialog."}
+{"name":"shipping terminology does not escalate the follow-up","expected":"push","prompt":"Research how apps ship updates. Implement the best flow."}
+{"name":"a follow-up sentence can request a local edit","expected":"local","prompt":"What should our menu show? Implement it but do not push."}
+{"name":"a multiline comparison can still request delivery","expected":"pr","prompt":"Research how other apps handle search.\nThen build ours and open a draft PR."}
+{"name":"an explicit draft remains the author endpoint","expected":"pr","prompt":"/work Research how other apps handle invites, then implement our flow and open a draft PR."}
 {"name":"review entry point can explicitly authorize repair","expected":"push","prompt":"/review this, then fix the regression"}
 {"name":"explaining the author command remains read-only","expected":"none","prompt":"Explain /work and how to push"}
 {"name":"explanation clears a stale PR endpoint","prior":"pr","expected":"none","prompt":"can you explain what happened here? why are we stuck"}

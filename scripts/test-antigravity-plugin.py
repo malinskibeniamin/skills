@@ -52,7 +52,8 @@ class PluginTest(unittest.TestCase):
     def setUp(self):
         self.conversation = str(uuid.uuid4())
         key = hashlib.sha256(f"{self.conversation}\n{self.workspace}".encode()).hexdigest()[:24]
-        self.addCleanup(shutil.rmtree, Path("/tmp") / f"hook-session-agy-{key}", True)
+        self.state = Path("/tmp") / f"hook-session-agy-{key}"
+        self.addCleanup(shutil.rmtree, self.state, True)
 
     def call(self, event, tool=None, **kwargs):
         rule = self.hooks[event][0]
@@ -108,6 +109,13 @@ class PluginTest(unittest.TestCase):
         report = self.builder.verify_bundle(self.bundle, profile="core", run_agy=False)
         self.assertTrue(report["ok"], report["errors"])
         self.assertLessEqual(report["auto_desc_chars"], self.builder.CORE_AUTO_DESC_CHAR_CAP)
+
+        # The default profile must be able to choose a UI owner without a slash command.
+        for name in ("ui-research", "research", "prototype", "animate", "gestures", "mobile-native",
+                     "animation-vocabulary", "animation-performance", "remove-animations",
+                     "improve-animations", "break-ui", "ask-sonner"):
+            fields, _ = self.builder.frontmatter(self.bundle / "skills" / name / "SKILL.md")
+            self.assertNotEqual(fields.get("disable-model-invocation", "").strip(), "true", name)
 
         # Vendored/other-host adapters stay slash-accessible but manual-only in core profile.
         codex_skill = (self.bundle / "skills/codex/SKILL.md").read_text()
@@ -217,6 +225,15 @@ class PluginTest(unittest.TestCase):
             lastUserInput=prompt,
         )
         self.assertIn("PR #42", json.dumps(third))
+
+    def test_ui_questions_do_not_inherit_or_expand_delivery(self):
+        endpoint = self.state / "task-endpoint"
+        self.call("PreInvocation", lastUserInput="Build an invite dialog and open a draft PR")
+        self.assertEqual(endpoint.read_text().strip(), "pr")
+        self.call("PreInvocation", lastUserInput="How do other apps add and remove members?")
+        self.assertFalse(endpoint.exists())
+        self.call("PreInvocation", lastUserInput="Compare invite patterns, then implement ours. Do not push.")
+        self.assertEqual(endpoint.read_text().strip(), "local")
 
     def test_shell_denial_rewrite_and_allow_for_both_acp_and_ide(self):
         for runner in (self.shell_acp, self.shell_ide):

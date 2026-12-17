@@ -42,16 +42,15 @@ if [ -z "$prompt" ]; then
 fi
 
 # Normalize only leading public workflow commands, after quoted/setup text is removed.
-# Work supplies author intent; review must stay an artifact even when its subject
-# contains action words such as "fix missing invalidation".
+# Review and research can describe an edit without requesting it.
 _work_request=false
 prompt=$(printf '%s\n' "$prompt" | sed '/[^[:space:]]/,$!d')
 _workflow_line=${prompt%%$'\n'*}
 if grep -qE '^[[:space:]]*/(frontend-skills:)?work([[:space:]]|$)' <<< "$_workflow_line"; then
   _work_request=true
   prompt=$(printf '%s\n' "$prompt" | sed -E '1s#^[[:space:]]*/(frontend-skills:)?work([[:space:]]+|$)##')
-elif grep -qE '^[[:space:]]*/(frontend-skills:)?review([[:space:]]|$)' <<< "$_workflow_line"; then
-  prompt=$(printf '%s\n' "$prompt" | sed -E '1s#^[[:space:]]*/(frontend-skills:)?review#review#')
+elif grep -qE '^[[:space:]]*/(frontend-skills:)?(review|(ui-)?research)([[:space:]]|$)' <<< "$_workflow_line"; then
+  prompt=$(printf '%s\n' "$prompt" | sed -E '1s#^[[:space:]]*/(frontend-skills:)?(ui-)?(review|research)#\3#')
 fi
 
 directives=""
@@ -79,7 +78,12 @@ _artifact_only=false
 _delivery_override=false
 _action_verbs='build|implement|fix|debug|refactor|update|change|add|remove|delete|write|wire|integrate|upgrade|migrate|rebase|correct|resolve|address'
 _artifact_verbs='answer|explain|plan|review|analy[sz]e|summarize|inspect|audit|evaluate'
-_delivery_verbs='push|commit|ship|/go|/commit-push-pr|(make|create|open)[[:space:]]+((a|the)[[:space:]]+)?(new[[:space:]]+|draft[[:space:]]+)?(pr|pull request)'
+_research_verbs='research|compare|recommend'
+_request_start='^[[:space:]]*(please[[:space:]]+)?((can|could|would)[[:space:]]+you[[:space:]]+(please[[:space:]]+)?)?'
+_decision_question='how|what|which|where|should[[:space:]]+(we|i)'
+_handoff='(give me|write|draft|prepare) ((a|the) )?(handoff prompt|prompt for (another|an) agent)'
+_pr_request='(make|create|open)[[:space:]]+((a|the)[[:space:]]+)?(new[[:space:]]+|draft[[:space:]]+)?(pr|pull request)'
+_delivery_verbs="push|commit|ship|/go|/commit-push-pr|$_pr_request"
 _first_line=$(awk 'NF { print; exit }' <<< "$prompt")
 grep -qiE '(^|[.!?;][[:space:]]*|please[[:space:]]+)unblock yourself|((do not|don.t|dont|never|stop)[^.;]{0,60}(ask|request)[^.;]{0,60}(permission|approval|prompt)[^.;]{0,100}(commit|push|rebase))' <<< "$prompt" && _delivery_override=true
 grep -qiE "(do not|don.t|dont|never|without)[^.;]{0,80}((make|create|open)[[:space:]]+(a[[:space:]]+)?)?(pr|pull request)" <<< "$prompt" && _negated_pr=true
@@ -87,16 +91,50 @@ grep -qiE "(do not|don.t|dont|never|without)[^.;]{0,80}push" <<< "$prompt" && _n
 grep -qiE "(do not|don.t|dont|never|without)[^.;]{0,80}commit" <<< "$prompt" && _negated_commit=true
 grep -qiE "(do not|don.t|dont|never|without)[^.;]{0,80}($_action_verbs)" <<< "$prompt" && _negated_action=true
 grep -qiE 'unblock yourself[^.;]{0,100}(((do not|don.t|dont|never)[^.;]{0,40}push)|keep[^.;]{0,30}local)' <<< "$prompt" && _delivery_override=false
-grep -qiE "^[[:space:]]*(please[[:space:]]+)?((can|could|would)[[:space:]]+you[[:space:]]+)?($_artifact_verbs)([[:space:][:punct:]]|$)" <<< "$_first_line" && _artifact_only=true
-# Explanations of how to deliver are still explanations. Otherwise preserve
-# explicit compound commands such as "review this, then open a draft PR".
 _compound_action=false
-if [ "$_artifact_only" = true ]; then
-  _compound_prompt=$prompt
+_context_prompt=$prompt
+_compound_prompt=$prompt
+_example_header='(transcript|report|prompt|instructions|example)[[:space:]]*:'
+if [[ $_first_line =~ $_example_header ]]; then
+  _compound_prompt=${_first_line%%:*}
+fi
+_question_request="${_request_start}($_research_verbs|$_decision_question|$_handoff)([[:space:][:punct:]]|$)"
+if [[ $_first_line =~ $_question_request ]]; then
+  # "How do apps add and remove members?" describes actions, not permission.
+  # Only a separate command sets the endpoint. Ignore delivery words in the
+  # subject ("Research how to open a PR, then build the dialog").
+  _artifact_only=true
+  _command="(please[[:space:]]+)?($_action_verbs|$_delivery_verbs|draft (pr|pull request))"
+  _boundary=$'[.?!;][[:space:]]+|\n[[:space:]]*'
+  _compound="($_boundary)(then[[:space:]]+)?$_command"
+  if grep -qiE "${_request_start}($_research_verbs)[[:space:]]" <<< "$_first_line"; then
+    _compound="$_compound|,[[:space:]]+then[[:space:]]+$_command"
+    # A how-to or paired labels can describe a sequence ("commit and push").
+    # In that case require a direct follow-up such as "then implement ours".
+    _join='(and|then)'
+    _directed="(build|implement|($_action_verbs) (ours?|it|the best)|$_pr_request)"
+    if grep -qiE "(^|[[:space:]])(how to |prompt|instructions|($_action_verbs|$_delivery_verbs) and )" <<< "$_first_line"; then
+      _join='then'
+      _directed='(build|implement) (ours?|it)'
+    fi
+    _compound="$_compound|[[:space:]]+${_join}[[:space:]]+(please[[:space:]]+)?$_directed"
+  fi
+  _compound="($_compound)([^[:alnum:]_]|$).*"
+  _handoff_clause="^[[:space:][:punct:]]*(then |and )?(please )?$_handoff"
+  if [[ $_compound_prompt =~ $_compound ]]; then
+    prompt=${BASH_REMATCH[0]}
+    if ! [[ $prompt =~ $_handoff_clause ]]; then
+      _artifact_only=false
+      _compound_action=true
+    fi
+  fi
+elif grep -qiE "${_request_start}($_artifact_verbs)([[:space:][:punct:]]|$)" <<< "$_first_line"; then
+  # Explanations of how to deliver are still explanations. Otherwise preserve
+  # explicit compound commands such as "review this, then open a draft PR".
+  _artifact_only=true
   _compound_prefix='([,;][[:space:]]*(then[[:space:]]+)?|[[:space:]]+(and|then)[[:space:]]+)'
-  if grep -qiE '(transcript|report|prompt|instructions|example)[[:space:]]*:' <<< "$_first_line"; then
-    _compound_prompt=${_first_line%%:*}
-  elif grep -qiE "^[[:space:]]*(please[[:space:]]+)?((can|could|would)[[:space:]]+you[[:space:]]+)?($_artifact_verbs)[[:space:]]+(how|why|what|whether)([[:space:][:punct:]]|$)" <<< "$_first_line"; then
+  if ! [[ $_first_line =~ $_example_header ]] \
+    && grep -qiE "${_request_start}($_artifact_verbs)[[:space:]]+(how|why|what|whether)([[:space:][:punct:]]|$)" <<< "$_first_line"; then
     _compound_prefix='[,;][[:space:]]*(then[[:space:]]+)?'
   fi
   if grep -qiE "$_compound_prefix(please[[:space:]]+)?($_action_verbs|$_delivery_verbs)([^[:alnum:]_]|$)" <<< "$_compound_prompt"; then
@@ -109,7 +147,7 @@ fi
 if printf '%s\n' "$prompt" | awk 'NF { line=$0 } END { print line }' \
   | grep -qiE '(^|[.!?][[:space:]]+)[[:space:]]*(can we do (this|that)|is (this|that) (possible|feasible)|would (this|that) work)[[:space:]]*\?[[:space:]]*$' \
   && [ "$_compound_action" = false ] \
-  && ! grep -qiE "^[[:space:]]*(please[[:space:]]+)?((can|could|would)[[:space:]]+you[[:space:]]+)?($_action_verbs|$_delivery_verbs)([[:space:][:punct:]]|$)" <<< "$_first_line"; then
+  && ! grep -qiE "${_request_start}($_action_verbs|$_delivery_verbs)([[:space:][:punct:]]|$)" <<< "$_first_line"; then
   _artifact_only=true
 fi
 
@@ -183,6 +221,7 @@ fi
 # ── PR-number auto-context ───────────────────────────────────────
 # When prompt references a PR number near action keywords, inject branch context.
 
+prompt=$_context_prompt
 _pr_number=$(echo "$prompt" | grep -oiE '(pr|pull request)[^#]*#([0-9]+)' | grep -oE '#[0-9]+' | head -1 | tr -d '#' || true)
 
 if [ -n "$_pr_number" ]; then

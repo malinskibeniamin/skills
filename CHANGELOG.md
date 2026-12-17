@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.18
+
+- Use /ui-research automatically for open design decisions, carry findings into prototypes and verification, and refresh the pinned Emil skills.
+
 ## 4.45.17
 
 - Verify that Codex lists the enabled frontend-skills:viewport-audit skill after an isolated plugin install.

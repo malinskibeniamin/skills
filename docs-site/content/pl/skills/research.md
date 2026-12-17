@@ -1,12 +1,19 @@
 ---
-title: /research
 description: >-
-  Badaj źródła pierwotne i zapisuj ustalenia z cytowaniami. Używaj do trwałych
-  raportów, przeglądów dokumentacji, zestawów faktów o API, lektury materiałów
-  lub archeologii uzasadnień projektowych.
-type: skill
+  Użyj, gdy potrzebujesz raportu, zestawienia faktów o API, notatek z lektury
+  lub historii decyzji projektowych z podaniem źródeł.
+related:
+  - /skills/development-lifecycle
+  - /skills/tdd
+  - /skills/review
+search:
+  boost: 1
+  keywords:
+    - research
 sidebar:
   label: /research
+title: /research
+type: skill
 ---
 ![Diagram umiejętności /research](/diagrams/skills/research.svg)
 
@@ -25,6 +32,7 @@ Domyślnie prowadź badania bezpośrednio w bieżącym kontekście. Praca w tle 
 
 ## Wybór ścieżki [#routing]
 
+- Porównanie wzorców interfejsu przed wdrożeniem -> zamiast tego wczytaj [/ui-research](https://github.com/malinskibeniamin/skills/blob/main/ui-research/SKILL.md).
 - Fakt dotyczący API lub wersji potrzebny od razu -> `/read-the-damn-docs` bezpośrednio w bieżącym kontekście, bez tworzenia artefaktu.
 - Dlaczego istnieje dany kod lub projekt -> przeczytaj [DESIGN-RATIONALE.md](https://github.com/malinskibeniamin/skills/blob/main/research/DESIGN-RATIONALE.md); prześledź
   historię źródła i dowody decyzji bez wymyślania intencji.

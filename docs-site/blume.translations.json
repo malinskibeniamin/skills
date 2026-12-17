@@ -16,9 +16,9 @@
       "zh-TW": "8185f820f83a1b8d"
     },
     "content/index.mdx": {
-      "pl": "c169981c7d54beb3",
-      "zh-CN": "c169981c7d54beb3",
-      "zh-TW": "c169981c7d54beb3"
+      "pl": "4b69e21eab87dd66",
+      "zh-CN": "4b69e21eab87dd66",
+      "zh-TW": "4b69e21eab87dd66"
     },
     "content/skills/accessibility.md": {
       "pl": "834a3f0bad573f6a",
@@ -61,9 +61,9 @@
       "zh-TW": "a0a86f307c61715f"
     },
     "content/skills/ask-ben.md": {
-      "pl": "dfdec298dfcf361b",
-      "zh-CN": "dfdec298dfcf361b",
-      "zh-TW": "dfdec298dfcf361b"
+      "pl": "cf0f3b7c6c24e8d0",
+      "zh-CN": "cf0f3b7c6c24e8d0",
+      "zh-TW": "cf0f3b7c6c24e8d0"
     },
     "content/skills/ask-sonner.md": {
       "pl": "9241334c08338154",
@@ -376,9 +376,9 @@
       "zh-TW": "1a7ea4e403291187"
     },
     "content/skills/prototype.md": {
-      "pl": "7fae06869425147c",
-      "zh-CN": "7fae06869425147c",
-      "zh-TW": "7fae06869425147c"
+      "pl": "ef61bcc4f60f0df0",
+      "zh-CN": "ef61bcc4f60f0df0",
+      "zh-TW": "ef61bcc4f60f0df0"
     },
     "content/skills/quantify-impact.md": {
       "pl": "633634571416b5ee",
@@ -411,9 +411,9 @@
       "zh-TW": "58f43005fada43ce"
     },
     "content/skills/research.md": {
-      "pl": "822533bfece94d71",
-      "zh-CN": "822533bfece94d71",
-      "zh-TW": "822533bfece94d71"
+      "pl": "1df80df7e1d41142",
+      "zh-CN": "1df80df7e1d41142",
+      "zh-TW": "1df80df7e1d41142"
     },
     "content/skills/resilience-review.md": {
       "pl": "a68adc1db3e669ef",
@@ -569,6 +569,11 @@
       "pl": "2eed45b84c139154",
       "zh-CN": "2eed45b84c139154",
       "zh-TW": "2eed45b84c139154"
+    },
+    "content/skills/ui-research.md": {
+      "pl": "af3ed9205a6e00ae",
+      "zh-CN": "af3ed9205a6e00ae",
+      "zh-TW": "af3ed9205a6e00ae"
     },
     "content/skills/upgrade-dependency.md": {
       "pl": "2282796c109e44fb",

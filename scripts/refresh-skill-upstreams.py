@@ -38,7 +38,7 @@ PRIORITY_TREES = {
 }
 PRIORITY_PATHS = tuple(tree for trees in PRIORITY_TREES.values() for tree in trees)
 EMIL = ('animate', 'remove-animations', 'improve-animations', 'animation-performance',
-        'animation-vocabulary', 'mobile-native', 'break-ui', 'ask-sonner', 'gestures')
+        'animation-vocabulary', 'mobile-native', 'break-ui', 'ask-sonner', 'gestures', 'ui-research')
 REPORT = 'reports/skill-updates.md'
 BRANCH = 'ben-malinski/maintenance/priority-skill-updates'
 

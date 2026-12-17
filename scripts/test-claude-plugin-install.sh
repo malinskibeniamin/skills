@@ -181,6 +181,8 @@ python3 "$installed_path/scripts/vendor-poteto.py" --check-routing
 bash "$installed_path/evals/run.sh" security-audit-vendored-skill
 python3 "$installed_path/scripts/vendor-t3code-skills.py" --check
 python3 "$installed_path/scripts/vendor-tstack.py" --check
+python3 "$installed_path/scripts/vendor-emil.py" --check
+bash "$installed_path/evals/run.sh" emil-workflow-routing
 python3 "$installed_path/scripts/vendor-jakubkrehel.py" --check
 python3 "$installed_path/scripts/vendor-mattpocock.py" --check
 bash "$installed_path/evals/run.sh" stack-diagram-vendored-skills

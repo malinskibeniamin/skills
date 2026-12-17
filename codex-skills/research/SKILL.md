@@ -1,6 +1,6 @@
 ---
 name: research
-description: Research primary sources and save cited findings. Use when durable reports, documentation surveys, API fact sets, reading passes, or design-rationale archaeology are required.
+description: Use when you need cited reports, API fact sheets, reading notes, or design history.
 ---
 
 Read and follow the complete [canonical skill instructions](../../research/SKILL.md) before acting.

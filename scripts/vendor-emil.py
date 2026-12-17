@@ -16,6 +16,7 @@ REPOSITORY = "https://github.com/emilkowalski/skills"
 ADAPTED = (
     "animate", "remove-animations", "improve-animations", "animation-performance",
     "animation-vocabulary", "mobile-native", "break-ui", "ask-sonner", "gestures",
+    "ui-research",
 )
 ROOT_FILES = {"LICENSE", "README.md", "performance-cheatsheet.md", "ui-cheatsheet.md"}
 
