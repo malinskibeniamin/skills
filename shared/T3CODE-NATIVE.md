@@ -54,6 +54,9 @@ host happens to expose Browser or Device tools. A resolver result is not a dogfo
 ## PR monitoring
 
 Host and repository are separate: a T3 host can watch a PR for another application.
+When the resolver returns [babysit-pr](../tstack-skills/babysit-pr/SKILL.md),
+use it in the existing maintenance loop, not a second watch. A one-time
+[status check](../tstack-skills/catch-up/SKILL.md) needs no watcher.
 For `pr_watch: native`, save repository/PR, verified head/base, evidence and pending work
 to the session checkpoint. If the local dispatcher is configured, first select this owner
 with `bun <plugin-root>/scripts/pr-review-auto.ts bind --agent <codex|claude> --session <original-uuid> --transport native`.
@@ -63,13 +66,15 @@ schema. Confirm registration before ending the turn for the host to wake it. Do 
 poll or sleep. A failed or uncertain registration requires readback/recovery from the tool
 contract; never report it as successful or register duplicate watchers blindly.
 
-On wake, refresh head/base, checks and all feedback, then run the
+On wake, refresh head/base, checks and all feedback. For owned delivery, run the
 [maintenance loop](delivery-workflow.md#automatic-pr-maintenance): fix, verify and push
-without another human trigger. The watch survives wakes; do not register it again.
+without another human trigger. Observation-only watches report changes without
+repairs. The watch survives wakes; do not register it again.
 Registration or pending CI is not completion, approval or merge permission. Unwatch on
-terminal handoff according to the host tool contract, not merely after a push. If native
-watch is unavailable, reuse an already configured local dispatcher or authorized foreground
-loop; report missing continuation rather than silently installing a daemon or changing hosts.
+terminal handoff according to the host tool contract, not merely after a push.
+In T3, report unavailable native watch; `foreground` is not permission to switch
+transports. Outside T3, reuse an already configured dispatcher or authorized
+foreground helper. Do not silently install a daemon or change hosts.
 
 [Upstream guidance reviewed at 96f09c65](https://github.com/pingdotgg/t3code/blob/96f09c6558b098f05ad0c027afa3846209c03d4f/AGENTS.md).
 The current target and exposed tool contracts remain authoritative, not this review date.

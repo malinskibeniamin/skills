@@ -181,6 +181,8 @@ python3 "$installed_path/scripts/vendor-poteto.py" --check-routing
 bash "$installed_path/evals/run.sh" security-audit-vendored-skill
 python3 "$installed_path/scripts/vendor-t3code-skills.py" --check
 python3 "$installed_path/scripts/vendor-tstack.py" --check
+python3 "$installed_path/evals/test-tstack-routing.py" \
+  NativeRoutes.test_installed_routes NativeRoutes.test_session_restoration_routes_only_existing_work
 python3 "$installed_path/scripts/vendor-emil.py" --check
 bash "$installed_path/evals/run.sh" emil-workflow-routing
 python3 "$installed_path/scripts/vendor-jakubkrehel.py" --check

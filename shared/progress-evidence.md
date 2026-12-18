@@ -15,6 +15,11 @@ for stable invariants/helpers and verification/recovery entrypoints. Keep transi
 and next actions here, so another operator can resume without reading every PR or replaying
 the conversation. A handoff transfers context, not new scope or execution permission.
 
+When picking up an existing thread, load [catch-up](../tstack-skills/catch-up/SKILL.md)
+for the live state check, not a second user-facing brief. A request for status
+alone ends with the answer; only a request to resume continues the original work.
+Do not treat a summary, compaction or a PR wake as a new task or permission grant.
+
 Re-read git and hosted state before trusting inherited receipts. Match their revision,
 fixture and environment; invalidate affected receipts after edits, pushes, rebases or base
 movement. Distinguish locally fixed, committed, pushed, reviewed, merged and deployed.

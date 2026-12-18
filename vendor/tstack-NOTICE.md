@@ -1,7 +1,7 @@
 # tstack skill snapshot
 
 All ten skills, every skill-local helper and agent metadata, README and MIT
-license are copied unchanged from [t3dotgg/tstack at 1a1d7b07](https://github.com/t3dotgg/tstack/tree/1a1d7b076a633d31a33b2f3b984b7f9a9351246d).
+license are copied unchanged from [t3dotgg/tstack at b4260d88](https://github.com/t3dotgg/tstack/tree/b4260d887cf22bd26617cdf86847138577d46414).
 The [lock](tstack.lock.json) records the full revision, source paths, SHA-256
 digests, executable modes and host registration for each skill.
 Retain the [MIT license](tstack/LICENSE), copyright 2026 Theo Browne.
@@ -11,6 +11,12 @@ Nine adapters extend discovery in Claude and Codex; `full-send` composes
 the existing `full-send` owner. This snapshot supersedes the earlier absence of
 canonical tstack sources, not the host's permissions or delivery endpoints.
 It does not install reviewers, watchers, credentials or a T3 runtime.
+
+The shared [prompt hook](../.claude/hooks/intent-detect.sh) selects one installed
+entry point for recognized requests. Workflow owners load later phases directly;
+they do not depend on a hook firing. Catch-up uses the host's read-only procedure,
+not the upstream actions. [Routing tests](../evals/test-tstack-routing.py) exercise
+the packaged hooks and check owner links against every locked skill.
 
 ## Refresh
 
@@ -23,7 +29,7 @@ refresh rather than erasing local work.
 ```sh
 python3 scripts/vendor-tstack.py \
   --source /path/to/tstack \
-  --revision 1a1d7b076a633d31a33b2f3b984b7f9a9351246d
+  --revision b4260d887cf22bd26617cdf86847138577d46414
 bash scripts/generate-skill-catalog.sh
 bash scripts/generate-hook-configs.sh
 python3 scripts/vendor-tstack.py --check

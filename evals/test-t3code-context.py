@@ -95,8 +95,12 @@ class ContextTest(unittest.TestCase):
         for t3 in (False, True):
             if t3:
                 self.t3()
-            self.assertEqual(self.result("full-send", "--tool", "watch_pull_request")["pr_watch"], "not-requested")
-            self.assertEqual(self.result("full-send", "--babysit")["pr_watch"], "foreground")
+            available = self.result("full-send", "--tool", "watch_pull_request")
+            self.assertEqual(available["pr_watch"], "not-requested")
+            self.assertNotIn("babysit-pr", available["skills"])
+            foreground = self.result("full-send", "--babysit")
+            self.assertEqual(foreground["pr_watch"], "foreground")
+            self.assertEqual(foreground["skills"], ["babysit-pr"])
             self.assertEqual(self.result("full-send", "--babysit", "--tool", "watch_pull_request")["pr_watch"], "foreground")
             self.assertEqual(self.result("full-send", "--babysit", "--allow-wake", "--tool", "watch_pull_request")["pr_watch"], "native")
 
@@ -106,6 +110,7 @@ class ContextTest(unittest.TestCase):
                 self.t3()
             result = self.result("work", "--babysit", "--allow-wake", "--tool", "watch_pull_request")
             self.assertEqual(result["pr_watch"], "native")
+            self.assertEqual(result["skills"], ["babysit-pr"])
             self.assertEqual(self.result("work", "--babysit")["pr_watch"], "foreground")
             # Ordinary work without a PR-maintenance selection never invents consent.
             self.assertEqual(self.result("work", "--tool", "watch_pull_request")["pr_watch"], "not-requested")

@@ -1,6 +1,6 @@
 {
   "name": "frontend-skills",
-  "version": "4.45.18",
+  "version": "4.45.19",
   "description": "React/TypeScript + Go enforcement harness. Hooks enforce accessibility, React/TypeScript correctness, styling, env/data rules, warning-free tests and CI, security, PR feedback completeness, worktree safety, and lockfile parity. Skills cover planning, TDD, review, dependency upgrades, resilience, PR reviewability, visual planning, status summaries, CI-green shipping, and handoff. Includes Builder.io and Cursor Team Kit workflows. POSIX-friendly.",
   "author": {
     "name": "Beniamin Malinski",
@@ -40,7 +40,7 @@
       "Review this PR and fix all findings"
     ]
   },
-  "x-updatedAt": "2026-12-17",
+  "x-updatedAt": "2026-12-18",
   "x-includes": {
     "instructions": ["CLAUDE.md", "AGENTS.md"],
     "settings": "settings.json"
@@ -109,6 +109,7 @@
     "4.45.15": "Refresh five priority skill packs, connect their native workflows, and reject updates that break packaged links.",
     "4.45.16": "Add an Obsidian vault context skill that works with the official connector.",
     "4.45.17": "Verify that Codex lists the enabled frontend-skills:viewport-audit skill after an isolated plugin install.",
-    "4.45.18": "Use /ui-research automatically for open design decisions, carry findings into prototypes and verification, and refresh the pinned Emil skills."
+    "4.45.18": "Use /ui-research automatically for open design decisions, carry findings into prototypes and verification, and refresh the pinned Emil skills.",
+    "4.45.19": "Refresh all ten tstack skills. Use read-only catch-up for thread updates and resumes, and load PR guidance as each delivery step begins."
   }
 }

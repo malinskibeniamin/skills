@@ -5,9 +5,10 @@ repair and redesign, not unrelated deletion, branch replacement, delegation, or 
 
 Load [tstack takeover](../../tstack-skills/takeover/SKILL.md) for contributor-credit
 and current-architecture checks. This procedure retains execution ownership and the
-requested endpoint; no automatic replacement PR or monitoring continuation.
+requested endpoint; do not create a replacement PR or a second watcher.
 
-1. Reconstruct the original acceptance criteria from the issue, PR, history, and failed
+1. Use [catch-up](../../tstack-skills/catch-up/SKILL.md) for the live state check.
+   Reconstruct the original acceptance criteria from the issue, PR, history, and failed
    attempts. Separate requirements from accumulated speculative scope. Record current
    HEAD, dirty paths, ownership, known-working behavior, and the requested delivery endpoint.
 2. Reproduce the blocker at the public entrypoint. Capture a failing contract test or

@@ -1,6 +1,6 @@
 ---
 name: modernize
-description: "Use when asked to modernize or rebase an older PR. Assess whether its goal remains useful before updating the owned branch."
+description: "Use before rebasing an owned branch or bringing a stale PR up to date. Check whether the original approach still fits the current base."
 ---
 
 Read and follow the complete [canonical skill instructions](../../tstack-skills/modernize/SKILL.md) before acting.

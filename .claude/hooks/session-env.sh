@@ -162,6 +162,16 @@ if [ -n "$_current_root" ]; then
   _harness_root=$(cd "$(dirname "$0")/../.." && pwd -P)
   _ctx="${_ctx:+$_ctx
 }[harness-setup] Automatically set up local review safeguards during authorized delivery. Follow $_harness_root/shared/delivery-workflow.md#automatic-pr-maintenance for owned-PR upkeep; preserve hosted policy unless the owner explicitly requests changes: read $_harness_root/shared/review-enforcement.md (Automatic setup). Preserve read-only/local-only and narrower endpoints; startup alone authorizes no hosted writes."
+  # Reconcile unfinished work after context loss, not on fresh starts or clears.
+  case "$(printf '%s' "$_input" | jq -r '.source // empty' 2>/dev/null)" in
+    resume|compact)
+      _catch_up="$_harness_root/tstack-skills/catch-up/SKILL.md"
+      if [ -f "$_catch_up" ] && [ ! -e "$_session_dir/task-completed" ]; then
+        _ctx="$_ctx
+[TASK-ROUTE] Before continuing unfinished work, use $_catch_up once for read-only context. Keep the original scope."
+      fi
+      ;;
+  esac
 fi
 
 # ── Capture typecheck baseline (opt-in, background) ──────────────

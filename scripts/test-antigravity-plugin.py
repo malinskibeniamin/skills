@@ -235,6 +235,14 @@ class PluginTest(unittest.TestCase):
         self.call("PreInvocation", lastUserInput="Compare invite patterns, then implement ours. Do not push.")
         self.assertEqual(endpoint.read_text().strip(), "local")
 
+    def test_thread_status_uses_bundled_guidance_without_expanding_the_core_menu(self):
+        status, _ = self.call("PreInvocation", lastUserInput="Catch me up on the fix for PR #42")
+        text = json.dumps(status)
+        self.assertIn(str(self.bundle / "source/tstack-skills/catch-up/SKILL.md"), text)
+        self.assertIn("read-only", text)
+        self.assertNotIn("[SCOPE-LOCK]", text)
+        self.assertIn("disable-model-invocation: true", (self.bundle / "skills/catch-up/SKILL.md").read_text())
+
     def test_shell_denial_rewrite_and_allow_for_both_acp_and_ide(self):
         for runner in (self.shell_acp, self.shell_ide):
             self.assertEqual(runner("pwd"), {"decision": "allow"})

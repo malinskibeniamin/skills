@@ -7,6 +7,7 @@ preserve the requested endpoint and native GitHub approval policy.
 
 ## Full stop
 
+For merge-ready delivery without merging, load [full-stop](../tstack-skills/full-stop/SKILL.md).
 Use `/full-send --no-merge <task or PR>` to publish and maintain verified work through
 CI/review/base repairs, retaining the human merge decision. "Full stop" means this
 no-merge endpoint, not permission to merge or deploy.
@@ -82,7 +83,8 @@ dispatch success is not proof that a repair landed or feedback was resolved.
 ## Sol loop -- only with explicit delegation
 
 This composes [codex](../codex/SKILL.md) and [review](../review/SKILL.md), not another model
-router. Read both when independent Sol review is explicitly requested. In native Codex,
+router. For explicitly delegated rounds, load [sol-loop](../tstack-skills/sol-loop/SKILL.md)
+with both owners. In native Codex,
 without delegation consent, apply the review axes inline and say **inline**.
 
 Give the read-only reviewer: original objective, exact head/base SHAs, diff, scope/exclusions,

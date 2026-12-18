@@ -87,7 +87,7 @@ See the [mod README](plugins/frontend-skills-mods/README.md) for verification an
 brew upgrade --cask codex
 codex features enable plugins
 codex features enable hooks
-codex plugin marketplace add malinskibeniamin/skills --ref v4.45.18
+codex plugin marketplace add malinskibeniamin/skills --ref v4.45.19
 codex plugin marketplace upgrade skills
 codex plugin add frontend-skills@skills
 ```
@@ -385,12 +385,20 @@ Delivery ownership: [diagram](docs/architecture/author-delivery.png) and
 ### tstack skills
 
 All ten [tstack](https://github.com/t3dotgg/tstack) skills ship as a
-[pinned, MIT-licensed snapshot](vendor/tstack-NOTICE.md). Nine entrypoints
-compose existing owners: `/full-stop`, `/file-pr`, `/babysit-pr`, `/takeover`,
-`/modernize`, `/council`, `/sol-loop`, `/leaving-pr-comments`, and read-only
-`/catch-up`. `/full-send` keeps its existing owner. Publication, monitoring,
-watchdog takeover and feedback
-load the matching guidance automatically, not a second workflow stack.
+[pinned, MIT-licensed snapshot](vendor/tstack-NOTICE.md). Ask for the outcome;
+there is no sequence of commands to remember.
+
+| Say | What happens |
+| --- | --- |
+| "Where did we leave off?" | [Catch-up](tstack-skills/catch-up/SKILL.md) checks the thread, branch and linked PR. You get the blocker and one next step, not edits or a new watch. |
+| "Pick this back up" | The same check restores context before work continues within the original scope. |
+| "Open a draft PR" | Publication uses `file-pr` and authorized upkeep uses `babysit-pr`. The draft stays a draft. |
+| "Bring this PR up to date" | `modernize` checks whether the change still fits its base before the owned branch is rebased. |
+| "Get it ready for me to merge" | `full-stop` leaves the merge to you. Asking *whether* it's ready only checks status. |
+
+Taking over work preserves contributor credit; authorized PR replies use the
+shared attribution rules. `full-send` keeps its existing owner. Neither a
+status check nor a routine review grants merge or delegation permission.
 
 [Host compatibility](shared/TSTACK.md) preserves requested drafts, narrower
 endpoints, ownership and protected review gates. With standing owner consent,
