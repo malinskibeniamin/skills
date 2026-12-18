@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.19
+
+- Refresh all ten tstack skills. Use read-only catch-up for thread updates and resumes, and load PR guidance as each delivery step begins.
+
 ## 4.45.18
 
 - Use /ui-research automatically for open design decisions, carry findings into prototypes and verification, and refresh the pinned Emil skills.

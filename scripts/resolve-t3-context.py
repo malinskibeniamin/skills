@@ -43,6 +43,7 @@ def resolve(args):
         else:
             result["missing"].append("installed Effect guide/source")
     if args.babysit:
+        result["skills"].append("babysit-pr")
         result["pr_watch"] = "native" if args.allow_wake and "watch_pull_request" in args.tool else "foreground"
     return result
 

@@ -24,7 +24,8 @@ protection does not report `BEHIND`, and even with no new review feedback.
    git operation or concurrent owner, and local HEAD equal to the published PR HEAD. Record
    that published SHA for the push lease. Defer unsafe ownership/worktree states visibly;
    never stash, reset, or switch another worktree to make them eligible.
-2. Fetch origin and run the pre-rebase check. Inspect relevant base changes since divergence
+2. Fetch origin and run the pre-rebase check. Load [modernize](../tstack-skills/modernize/SKILL.md)
+   before consolidation or rebase. Inspect relevant base changes since divergence
    for superseded intent or changed ownership/contracts, even without textual conflicts.
    Stop obsolete work before rewriting; a materially different product/architecture choice
    needs its owner, not a mechanical rebase. For a coherent linear branch whose commits

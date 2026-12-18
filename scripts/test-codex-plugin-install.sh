@@ -144,12 +144,16 @@ try:
             send("initialized")
             send("skills/list", id=2, params={"cwds": [cwd], "forceReload": True})
         elif message.get("id") in (1, 2):
-            skills = [skill for group in message.get("result", {}).get("data", []) for skill in group["skills"]]
-            for name in ("viewport-audit", "ui-research", "prototype", "research"):
+            enabled = {
+                (skill["name"], Path(skill["path"]).resolve())
+                for group in message.get("result", {}).get("data", [])
+                for skill in group["skills"]
+                if skill["enabled"] and skill.get("pluginId") == plugin_id
+            }
+            tstack = json.loads((Path(installed) / "vendor/tstack.lock.json").read_text())
+            for name in ["viewport-audit", "ui-research", "prototype", "research", *(skill["name"] for skill in tstack["skills"])]:
                 expected = Path(installed) / "codex-skills" / name / "SKILL.md"
-                if not any(skill["name"] == f"frontend-skills:{name}" and skill["enabled"]
-                           and skill.get("pluginId") == plugin_id and Path(skill["path"]).resolve() == expected
-                           for skill in skills):
+                if (f"frontend-skills:{name}", expected) not in enabled:
                     sys.exit(f"Codex native discovery did not expose the installed {name} skill")
             break
     else:
@@ -165,6 +169,8 @@ python3 "$installed_path/scripts/refresh-skill-upstreams.py" --check-routes
 python3 "$installed_path/scripts/vendor-poteto.py" --check-routing
 python3 "$installed_path/scripts/vendor-t3code-skills.py" --check
 python3 "$installed_path/scripts/vendor-tstack.py" --check
+python3 "$installed_path/evals/test-tstack-routing.py" \
+  NativeRoutes.test_installed_routes NativeRoutes.test_session_restoration_routes_only_existing_work
 python3 "$installed_path/scripts/vendor-emil.py" --check
 bash "$installed_path/evals/run.sh" emil-workflow-routing
 python3 "$installed_path/scripts/vendor-jakubkrehel.py" --check

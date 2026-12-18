@@ -1,6 +1,6 @@
 ---
 title: /prime
-description: 開始或恢復儲存庫工作，或以唯讀方式瞭解進度。適用於新對話、壓縮脈絡後或 /prime。
+description: 在新對話中、壓縮脈絡後或執行 /prime 時熟悉儲存庫。查看對話串進度時使用 catch-up。
 type: skill
 sidebar:
   label: /prime
@@ -10,14 +10,14 @@ sidebar:
 
 [開啟可編輯的 Excalidraw 原始檔](/diagrams/skills/prime.excalidraw)
 
-若要回顧脈絡與設計理由，請閱讀 [Poteto](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#orientation-and-explanation)。如果只是瞭解進度，請使用 [tstack 的唯讀流程](https://github.com/malinskibeniamin/skills/blob/main/shared/TSTACK.md#catch-up)；建議下一步，但只在使用者要求時恢復工作。
+閱讀 [Poteto](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#orientation-and-explanation)。若是既有的對話串，載入 [catch-up](https://github.com/malinskibeniamin/skills/blob/main/tstack-skills/catch-up/SKILL.md)。使用者只問進度時，回答後就停止。恢復工作時，沿用已查證的資訊，維持原本的範圍。
 
 用法：`/prime` 或 `/prime <seed>`（交接資料、議題/PR/Jira、Git 參照、網址或任務）。
 範例：`/prime #123`、`/prime /tmp/handoff.md`。
 
 ## 流程 [#flow]
 
-1. 檢查儲存庫的目前狀態並確認起始資料；驗證前不要信任這些資料。不需要指令碼。
+1. 查證儲存庫和未經確認的起始資料。不需要指令碼。
 2. 只閱讀最有用的檔案：適用的 AGENTS/CLAUDE、詞彙表及其索引、ADR、起始資料中的參照、差異與相關測試或審查。
 3. 回傳標題為 **Prime 簡報** 的啟動簡報：狀態、目標、規則、程式碼索引、風險、行動與後續閱讀材料。
 

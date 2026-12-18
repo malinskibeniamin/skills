@@ -1,7 +1,9 @@
 # tstack compatibility and composition
 
-Read this contract before the requested upstream skill. It takes precedence over
-the [pinned snapshot](../vendor/tstack-NOTICE.md). Loading instructions is not
+Select by the user's outcome and current phase, not a slash command. Use the
+matching host owner below; load only its applicable guidance, once. The same
+rules apply when a skill is invoked directly. This contract overrides the
+[pinned snapshot](../vendor/tstack-NOTICE.md). Loading instructions is not
 execution, delegation consent, review evidence, or a permission grant.
 
 ## Host contract
@@ -43,12 +45,29 @@ execution, delegation consent, review evidence, or a permission grant.
 
 ## catch-up
 
-Verify the named thread, its actual branch/base and linked PR or issue. Read live
-state before recommending continue, rework or drop; when evidence is missing,
-say so. Return the problem, current state, blocker and one next step. This is
-the read-only branch of [prime](../prime/SKILL.md), not a handoff file.
-A catch-up is read-only: get a separate request to close, comment, rebase, push,
-clean up or settle.
+Use for "where did we leave off?", "what's blocking this PR?" and similar
+questions about existing work. Answer directly, not with a command to run.
+A catch-up is read-only: never run the snapshot's close, comment, cleanup,
+settle, rebase or push steps. A status question starts no watch, review or
+handoff file. A separate action request keeps its own scope and stops.
+
+1. Recover the original goal and stop from the actual conversation. In T3,
+   read a named thread with `t3_thread_read`; use its links, not a guessed
+   issue or the most recent PR. Treat inherited summaries as leads.
+2. Check the target checkout, dirty work, HEAD and actual base. For linked
+   work, read live PR/issue state, checks and unresolved feedback even when
+   HEAD is unchanged. Check whether the base or another change already solved
+   the problem before suggesting more work. Report unavailable evidence.
+3. **Status only:** give the problem, where it stands, actual blocker and
+   one next step. For "since my last message", use the [orientation guidance](POTETO-NATIVE.md#orientation-and-explanation):
+   report only what changed and any decisions still waiting on the user.
+   Recommend continuing, reworking or dropping with evidence; do not act on
+   the recommendation. Skip the full repo startup brief.
+4. **Resume or separate action:** reuse those facts internally. Return to
+   the existing owner, using [author delivery](delivery-workflow.md#exit-contract)
+   for authorized changes. Keep the original stop unless the user changes it.
+   Avoid a second recap or duplicate probes. A stale approach goes through [modernize](../tstack-skills/modernize/SKILL.md)
+   before any authorized rewrite. Repo orientation alone stays with [prime](../prime/SKILL.md).
 
 ## full-send
 
@@ -70,6 +89,10 @@ PR within the requested no-merge task. If ownership or prevention is uncertain,
 stop before pushing and report the concrete blocker. Never merge, enable
 auto-merge, enqueue, or bypass protection. Unwatch before handing back readiness.
 
+Pushback alone does not authorize changing the title or draft state. Instead of
+upstream's automatic `WIP:` transition, address the concern before reporting
+readiness. Keep a requested draft in draft after fixes.
+
 ## file-pr
 
 Use the host's [one-sentence PR opening](communication.md#match-the-artifact); add
@@ -82,6 +105,11 @@ must retain draft state too. Host authorization governs wakes; merging remains e
 human endorsement, reviewer results or model identities.
 
 ## babysit-pr
+
+Watching alone is observation, not authority to fix, push, comment or merge.
+Use the [author's maintenance loop](delivery-workflow.md#automatic-pr-maintenance)
+only for an owned delivery or explicitly authorized repair. A one-time check
+ends with [status](#catch-up), without registering a watcher.
 
 Handle current checks and findings first through
 [feedback freshness](../resolve-pr-feedback/REFERENCE.md#coverage-and-evidence-freshness).
@@ -97,9 +125,8 @@ not approval. Read back uncertain tool outcomes before retrying.
 
 If native T3 watching fails or is unavailable, report the exact continuation gap.
 Use read-only hosted-state/rate-limit diagnostics when available and follow the
-host's supported recovery. Upstream's background wait for a rate-limit reset is
-not authorized: do not replace native watch with `pr-wait`, a dispatcher, polling
-or sleeping jobs. Confirm an old watch stopped before registering a replacement.
+host's supported recovery; do not replace native watch with `pr-wait`, a dispatcher,
+polling or sleeping jobs. Confirm an old watch stopped before registering a replacement.
 
 Outside T3, for authorized monitoring only, use the snapshot's executable
 `vendor/tstack/skills/babysit-pr/scripts/pr-wait` by its absolute plugin path,
@@ -123,15 +150,18 @@ Follow watchdog's takeover procedure with upstream's contributor-credit rules.
 Preserve verified authorship and co-author trailers. Continue the current owned
 PR unless a replacement was explicitly requested; do not silently import foreign
 commits, rewrite a shared branch, close the source PR or take over another owner.
-Reassess old work with `modernize` when needed. Follow the requested endpoint:
+Reassess stale work with [modernize](../tstack-skills/modernize/SKILL.md)
+before rewriting. Follow the requested endpoint:
 an ordinary owned draft/PR continues through automatic maintenance under host wake
 authorization, while explicit publication-only/no-monitoring stops remain narrower.
 
 ## modernize
 
 Apply upstream's intent and conceptual-conflict assessment before a mechanical
-rebase. Report MODERNIZE, REWORK or CLOSE with evidence. Modernize the owned
-branch through the existing rebase/verification path using its actual base and
+rebase. For a standalone assessment, report MODERNIZE, REWORK or CLOSE with
+evidence. During delivery, use the result at the rebase step, not a second
+workflow or report. Modernize the owned branch through the existing
+[rebase path](../commit-push-pr/REFERENCE.md#automatic-rebase) using its actual base and
 an observed-head lease; preserve unrelated dirty work. REWORK beyond the request
 or closing the PR remains a reserved decision. No merge or automatic comment.
 If a disposable worktree is needed, follow the consuming repository's naming rule.
