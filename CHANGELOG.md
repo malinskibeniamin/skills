@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.20
+
+- Bring Poteto guidance into everyday planning, coding, diagnosis and review without extra commands. Keep wording requests read-only and challenge repeated failures.
+
 ## 4.45.19
 
 - Refresh all ten tstack skills. Use read-only catch-up for thread updates and resumes, and load PR guidance as each delivery step begins.

@@ -87,7 +87,7 @@ See the [mod README](plugins/frontend-skills-mods/README.md) for verification an
 brew upgrade --cask codex
 codex features enable plugins
 codex features enable hooks
-codex plugin marketplace add malinskibeniamin/skills --ref v4.45.19
+codex plugin marketplace add malinskibeniamin/skills --ref v4.45.20
 codex plugin marketplace upgrade skills
 codex plugin add frontend-skills@skills
 ```
@@ -776,9 +776,11 @@ host adapter is registered; no browser, runtime dependency or connector is insta
 
 `/cli-for-agents` adds Cursor's guidance for non-interactive, composable CLIs through a host-safe adapter. [Pinned sources, licenses, selection, and refresh](shared/CURSOR-SKILLS-CREDITS.md) cover the Cursor recheck; provider-specific integrations and duplicate workflows remain unregistered.
 
-The **complete [Poteto/pstack](https://github.com/cursor/plugins/tree/main/pstack) stack** is vendored: all **63 skills** from pstack **0.15.51**, including the 3 Benny skills, plus mode playbooks, references, agents, scripts, templates, guide assets, and the MIT license. The byte-exact source is pinned to [`d618077ddf2fa8e8f35e0616b18c8692677a4efb`](https://github.com/cursor/plugins/tree/d618077ddf2fa8e8f35e0616b18c8692677a4efb/pstack) in [`vendor/pstack.lock.json`](vendor/pstack.lock.json).
+The **complete [Poteto/pstack](https://github.com/cursor/plugins/tree/main/pstack) stack** is vendored: all **63 skills** from pstack **0.15.51**, including the 3 Benny skills, plus mode playbooks, references, agents, scripts, templates, guide assets, and the MIT license. The byte-exact source is pinned to [`21fd23b108e61ccfbc99f48a07a3168dbec8e052`](https://github.com/cursor/plugins/tree/21fd23b108e61ccfbc99f48a07a3168dbec8e052/pstack) in [`vendor/pstack.lock.json`](vendor/pstack.lock.json).
 
-Use `/poteto-in-your-own-words` to hear the agent's understanding of your goal and problem before work starts. Use `/poteto-reframe` to learn the terms experts use for your problem and get a rewritten description backed by real examples. Both are explicit-only in Claude Code and Codex.
+**Describe the problem, not a list of skills.** "Fix duplicate orders" gives the agent a case to investigate: did the user click twice, or did a retry follow a lost reply? If the write succeeded before the timeout, the agent should name the requirement (idempotency), replay the request and check that a genuinely new order still works. Planning, implementation and review use [the same example](shared/POTETO-NATIVE.md#framing).
+
+"What am I trying to solve?" returns a plain restatement. "What do you call this?" or "Sharpen this brief" gets you precise wording without executing the brief. "Why was this built this way?" looks for the decision in project history. No slash command is required. The full upstream `/poteto-in-your-own-words` and `/poteto-reframe` formats remain available on explicit request in Claude Code and Codex.
 
 The packaged stack includes `/poteto-statechart` and `/poteto-ketchup-video`, including statechart scripts and fixtures. Both remain explicit-only; importing them runs nothing. The native Lean proof path above does not require invoking a Poteto skill.
 

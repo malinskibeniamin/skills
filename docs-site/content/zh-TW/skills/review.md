@@ -31,7 +31,7 @@ type: skill
 
 ## 審查約定 [#review-contract]
 
-- **目標**：判斷差異是否實現預期結果且沒有可信缺陷。
+- **目標**：驗證變更是否達成[使用者的目標](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#framing)。
 - **約束**：僅限差異引入的問題；將標準問題與產品/規格缺口分開；
   產生的檔案是證據。
 - **驗證**：追溯來源。親自透過真實入口試用每項可執行變更；

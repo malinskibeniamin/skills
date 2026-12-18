@@ -114,7 +114,9 @@ installed_skill_count="$(
 [ "$installed_skill_count" -eq "$expected_skill_count" ] ||
   fail "installed Codex skill count does not match the source"
 
-# A file in the cache is not proof that the native skill picker can discover it.
+# Check the whole installed catalog, including automatic owners and manual adapters.
+# skills/list verifies discovery, not implicit invocation; the catalog check below
+# validates invocation policy against canonical frontmatter.
 HOME="$test_home" CODEX_HOME="$codex_home" python3 - "$codex_bin" "$test_root" "$plugin_id" "$installed_path" <<'PYTHON'
 import json
 import signal
@@ -148,13 +150,18 @@ try:
                 (skill["name"], Path(skill["path"]).resolve())
                 for group in message.get("result", {}).get("data", [])
                 for skill in group["skills"]
-                if skill["enabled"] and skill.get("pluginId") == plugin_id
+                if skill.get("pluginId") == plugin_id and skill["enabled"] and skill["description"]
             }
+            catalog = Path(installed) / "codex-skills"
+            names = {path.parent.name for path in catalog.glob("*/SKILL.md")}
+            # A missing adapter must not disappear from the expected set with its file.
             tstack = json.loads((Path(installed) / "vendor/tstack.lock.json").read_text())
-            for name in ["viewport-audit", "ui-research", "prototype", "research", *(skill["name"] for skill in tstack["skills"])]:
-                expected = Path(installed) / "codex-skills" / name / "SKILL.md"
+            names.update(skill["name"] for skill in tstack["skills"])
+            for name in sorted(names):
+                expected = catalog / name / "SKILL.md"
                 if (f"frontend-skills:{name}", expected) not in enabled:
                     sys.exit(f"Codex native discovery did not expose the installed {name} skill")
+            print(f"Codex native discovery: {len(names)} installed skills")
             break
     else:
         sys.exit("Codex app server closed before native skill discovery completed")
@@ -183,7 +190,7 @@ bash "$installed_path/scripts/generate-skill-catalog.sh" --check
 python3 "$installed_path/evals/test-agent-browser-vendoring.py" AgentBrowserVendoring.test_official_modern_web_guidance_payload
 bash "$installed_path/evals/run.sh" security-audit-vendored-skill
 
-for skill in development-lifecycle tdd review; do
+for skill in development-lifecycle tdd review viewport-audit ui-research prototype research; do
   [ -f "$installed_path/codex-skills/$skill/SKILL.md" ] ||
     fail "installed plugin is missing the $skill skill"
   [ -f "$installed_path/codex-skills/$skill/agents/openai.yaml" ] ||

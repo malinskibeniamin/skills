@@ -190,6 +190,30 @@ class PluginTest(unittest.TestCase):
                 self.assertEqual(sentinel.read_text(), "keep me")
                 self.assertEqual(output.is_symlink(), symlink)
 
+    def test_core_profile_reaches_native_poteto_without_enabling_upstream_commands(self):
+        # The compact profile rewrites canonical links and hides vendor adapters.
+        # Ordinary entry points must still reach the right section from that bundle.
+        for branch, owners in {
+            "framing": ("development-lifecycle", "grilling", "domain-modeling", "review"),
+            "execution": ("development-lifecycle", "commit-push-pr"),
+            "design": ("codebase-design", "resilience-review"),
+            "product-and-planning": ("product", "prototype"),
+            "verification": ("tdd", "dogfood", "blast-radius"),
+            "review-and-diagnosis": ("review", "diagnosing-bugs"),
+            "measurement": ("quantify-impact", "diagnosing-bugs"),
+            "orientation-and-explanation": ("prime", "research"),
+            "writing": ("docs", "ux-copy"),
+            "harness-improvement": ("writing-for-agents", "resolve-pr-feedback"),
+        }.items():
+            for owner in owners:
+                with self.subTest(branch=branch, owner=owner):
+                    fields, body = self.builder.frontmatter(self.bundle / "skills" / owner / "SKILL.md")
+                    self.assertNotEqual(fields.get("disable-model-invocation", "").strip(), "true")
+                    self.assertIn(f"](../../source/shared/POTETO-NATIVE.md#{branch})", body)
+        for adapter in (self.bundle / "skills").glob("poteto-*/SKILL.md"):
+            fields, _ = self.builder.frontmatter(adapter)
+            self.assertEqual(fields["disable-model-invocation"].strip(), "true", adapter)
+
     def test_session_start_injects_gemini_calibration(self):
         started, _ = self.call("SessionStart", modelName="gemini-4-neon")
         text = json.dumps(started)
@@ -242,6 +266,16 @@ class PluginTest(unittest.TestCase):
         self.assertIn("read-only", text)
         self.assertNotIn("[SCOPE-LOCK]", text)
         self.assertIn("disable-model-invocation: true", (self.bundle / "skills/catch-up/SKILL.md").read_text())
+
+    def test_framing_clears_delivery_but_explicit_work_preserves_the_stop(self):
+        endpoint = self.state / "task-endpoint"
+        for prompt, expected in (
+            ("Fix duplicate orders and open a draft PR", "pr"),
+            ("Reframe this request: fix the checkout and ship it", None),
+            ("Restate the goal, then implement it. Do not push.", "local"),
+        ):
+            self.call("PreInvocation", cwd=str(self.workspace), lastUserInput=prompt)
+            self.assertEqual(endpoint.read_text().strip() if endpoint.exists() else None, expected)
 
     def test_shell_denial_rewrite_and_allow_for_both_acp_and_ide(self):
         for runner in (self.shell_acp, self.shell_ide):
@@ -367,6 +401,11 @@ class PluginTest(unittest.TestCase):
             self.call("PostToolUse", cmd, error="exit status 1")
         note = json.dumps(self.call("PostInvocation")[0])
         self.assertIn("consecutive-failure", note)
+        self.assertIn("predict", note)
+        self.assertIn("premise", note)
+        self.assertNotIn("bun test", note)
+        self.call("PostToolUse", cmd, error="exit status 1")
+        self.assertEqual(self.call("PostInvocation")[0], {})
         # Success resets the streak.
         self.call("PostToolUse", cmd)
         self.call("PostToolUse", cmd, error="exit status 1")

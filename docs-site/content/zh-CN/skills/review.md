@@ -31,7 +31,7 @@ type: skill
 
 ## 审查约定 [#review-contract]
 
-- **目标**：判断差异是否实现预期结果且没有可信缺陷。
+- **目标**：验证变更是否实现了[用户的目标](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#framing)。
 - **约束**：只报告差异引入的问题；将标准问题与产品/规格缺口分开；
   生成文件是证据。
 - **验证**：追溯来源。亲自通过真实入口试用每项可运行变更；

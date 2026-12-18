@@ -51,7 +51,8 @@ A catch-up is read-only: never run the snapshot's close, comment, cleanup,
 settle, rebase or push steps. A status question starts no watch, review or
 handoff file. A separate action request keeps its own scope and stops.
 
-1. Recover the original goal and stop from the actual conversation. In T3,
+1. Use [context recovery](POTETO-NATIVE.md#orientation-and-explanation) to verify
+   the original goal and stop against the actual conversation. In T3,
    read a named thread with `t3_thread_read`; use its links, not a guessed
    issue or the most recent PR. Treat inherited summaries as leads.
 2. Check the target checkout, dirty work, HEAD and actual base. For linked
@@ -59,8 +60,8 @@ handoff file. A separate action request keeps its own scope and stops.
    HEAD is unchanged. Check whether the base or another change already solved
    the problem before suggesting more work. Report unavailable evidence.
 3. **Status only:** give the problem, where it stands, actual blocker and
-   one next step. For "since my last message", use the [orientation guidance](POTETO-NATIVE.md#orientation-and-explanation):
-   report only what changed and any decisions still waiting on the user.
+   one next step. For "since my last message", report only what changed
+   and any decisions still waiting on the user.
    Recommend continuing, reworking or dropping with evidence; do not act on
    the recommendation. Skip the full repo startup brief.
 4. **Resume or separate action:** reuse those facts internally. Return to

@@ -1,5 +1,5 @@
 ---
-description: 將 React、TypeScript 與 UI 實作從高階成果一路推進至自行驗證。
+description: 從整體目標出發，開發、修正或重構 React 元件、TypeScript 程式碼、使用者介面與服務，並自行驗證結果。
 related:
   - /skills/tdd
   - /skills/review
@@ -19,13 +19,13 @@ type: skill
 
 [開啟可編輯的 Excalidraw 原始檔](/diagrams/skills/development-lifecycle.excalidraw)
 
-進行多步驟實作或發佈時，請閱讀 [Poteto 適配指南](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#execution)。
+處理多步驟任務時，請遵循[執行原則](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#execution)。
 
 作者入口：`/work`。負責一個結果。編輯前閱讀[作者交付](https://github.com/malinskibeniamin/skills/blob/main/shared/delivery-workflow.md)，明確歸屬、隔離和端點。遵循[溝通約定](https://github.com/malinskibeniamin/skills/blob/main/shared/communication.md#admit-work-by-priority)及[相依載入規則](https://github.com/malinskibeniamin/skills/blob/main/writing-for-agents/SKILL-MECHANICS.md#loading-dependencies)。
 
 ## 成果契約 [#outcome-contract]
 
-陳述**目標**（成果）、**護欄**（保留的界線）、**驗證**（可觀察的行為）及**停止條件**（端點或阻礙）。
+說明**目標**（[界定問題](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#framing)）、**限制**、**驗證方式**（可觀察的行為）及**停止條件**（約定的交付階段或阻礙）。
 
 對於實質的行為變更，編輯前先依據[原始契約](https://github.com/malinskibeniamin/skills/blob/main/shared/verifiability.md#verify-against-the-original-contract)訂出驗證標準。修正與交接時保留原本的預期結果。
 
@@ -63,7 +63,7 @@ type: skill
 
 ### 驗證 [#verify]
 
-交回每個實作回合前，針對受影響範圍執行儲存庫要求的格式化、lint、型別、測試、建置與靜態檢查關卡；內部迴圈的局部檢查絕不取代必要的最終關卡。對實質且可執行的行為載入 [dogfood](https://github.com/malinskibeniamin/skills/blob/main/dogfood/SKILL.md)；測試其實際進入點及一條可信的失敗或復原路徑。審查目標、護欄與可信風險：檢查通過不代表建置了正確的東西。失敗成為下一步行動；修正並重複。另行回報無關的基準失敗，絕不將其描述為全部通過。
+交回每個實作回合前，針對受影響範圍執行儲存庫要求的格式化、lint、型別、測試、建置與靜態檢查關卡；內部迴圈的局部檢查絕不取代必要的最終關卡。對實質且可執行的行為載入 [dogfood](https://github.com/malinskibeniamin/skills/blob/main/dogfood/SKILL.md)；透過實際進入點重現使用者的情境，驗證結果及一條可信的失敗或復原路徑。審查目標、護欄與可信風險：檢查通過不代表建置了正確的東西。失敗成為下一步行動；修正並重複。另行回報無關的基準失敗，絕不將其描述為全部通過。
 
 修正原因，而不是更動關卡來掩蓋問題。絕不透過型別逃生通道、抑制檢查、略過或削弱測試、擴大排除範圍、降低嚴格程度或隱藏失敗結束碼來取得通過結果。有問題的檢查需要證據與明確的工具變更理由，並以應失敗及應通過的案例證明修正後的規則仍能偵測目標缺陷。
 

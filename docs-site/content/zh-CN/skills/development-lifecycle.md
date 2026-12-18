@@ -1,5 +1,5 @@
 ---
-description: 从高级目标出发，完成 React、TypeScript 和 UI 实现，并进行自我验证。
+description: 从总体目标出发，开发、修复或重构 React 组件、TypeScript 代码、用户界面和服务，并自行验证结果。
 related:
   - /skills/tdd
   - /skills/review
@@ -19,13 +19,13 @@ type: skill
 
 [打开可编辑的 Excalidraw 源文件](/diagrams/skills/development-lifecycle.excalidraw)
 
-进行多步骤实现或发布时，请阅读 [Poteto 适配指南](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#execution)。
+处理多步骤任务时，请遵循[执行原则](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#execution)。
 
 作者入口：`/work`。负责一个结果。编辑前阅读[作者交付](https://github.com/malinskibeniamin/skills/blob/main/shared/delivery-workflow.md)，明确归属、隔离和终点。遵循[沟通约定](https://github.com/malinskibeniamin/skills/blob/main/shared/communication.md#admit-work-by-priority)及[依赖加载规则](https://github.com/malinskibeniamin/skills/blob/main/writing-for-agents/SKILL-MECHANICS.md#loading-dependencies)。
 
 ## 结果契约 [#outcome-contract]
 
-说明**目标**（结果）、**约束**（保留的边界）、**验证**（可观察的行为）和**停止条件**（终点或阻碍）。
+说明**目标**（[界定问题](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#framing)）、**约束**、**验证方式**（可观察的行为）和**停止条件**（约定的交付阶段或阻碍）。
 
 对于实质性行为变更，编辑前根据[原始契约](https://github.com/malinskibeniamin/skills/blob/main/shared/verifiability.md#verify-against-the-original-contract)确定验证标准。修复和交接时保留原有预期结果。
 
@@ -63,7 +63,7 @@ type: skill
 
 ### 验证 [#verify]
 
-交回每个实现回合前，针对受影响范围运行仓库要求的格式化、lint、类型、测试、构建和静态检查门禁；内循环的局部检查绝不替代必需的最终门禁。对重要的可运行行为加载 [dogfood](https://github.com/malinskibeniamin/skills/blob/main/dogfood/SKILL.md)；验证其实际入口以及一个可信的失败或恢复路径。审查目标、约束和可信风险：检查通过并不证明构建了正确的东西。失败成为下一步操作；修复并重复。单独报告无关的基线失败，绝不将其描述为全部通过。
+交回每个实现回合前，针对受影响范围运行仓库要求的格式化、lint、类型、测试、构建和静态检查门禁；内循环的局部检查绝不替代必需的最终门禁。对重要的可运行行为加载 [dogfood](https://github.com/malinskibeniamin/skills/blob/main/dogfood/SKILL.md)；通过实际入口重现用户的场景，验证结果以及一个可信的失败或恢复路径。审查目标、约束和可信风险：检查通过并不证明构建了正确的东西。失败成为下一步操作；修复并重复。单独报告无关的基线失败，绝不将其描述为全部通过。
 
 修复原因，而不是修改门禁来掩盖问题。绝不通过类型逃生舱、抑制检查、跳过或削弱测试、扩大排除范围、降低严格程度或隐藏失败退出码来获得通过结果。错误的检查需要证据和明确的工具变更理由，并用应失败和应通过的案例证明修正后的规则仍能检测目标缺陷。
 

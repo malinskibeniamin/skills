@@ -1,8 +1,5 @@
 ---
-description: >-
-  Pętla diagnostyczna dla trudnych błędów i regresji wydajności. Używaj na
-  prośbę o diagnozę lub debugowanie albo gdy trudny błąd wymaga powtarzalnej
-  pętli informacji zwrotnej.
+description: Diagnozuj trudne błędy, nieskuteczne poprawki i spadki wydajności. Zbuduj powtarzalną procedurę weryfikacji na podstawie testów lub śladów wykonania.
 related:
   - /skills/development-lifecycle
   - /skills/tdd
@@ -23,7 +20,7 @@ type: skill
 
 [Otwórz edytowalne źródło Excalidraw](/diagrams/skills/diagnosing-bugs.excalidraw)
 
-Przy badaniu konkretnego błędu lub nieskutecznej poprawki przeczytaj [adaptację Poteto](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#review-and-diagnosis).
+Przeczytaj [zasady diagnozy](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#review-and-diagnosis). Jeśli użytkownik prosi tylko o diagnozę, wykonuj wyłącznie próby w trybie odczytu i przedstaw dowody oraz ograniczenia. Fazy 5–6 dotyczą tylko zleconej naprawy.
 
 Gdy poniższy przepływ wymaga umiejętności wywoływanej przez model, wywołaj narzędzie Skill osobno dla każdej z nich. Na hostach bez tego narzędzia przeczytaj pełny kanoniczny `SKILL.md`, zgodnie z [zasadami ładowania zależności](https://github.com/malinskibeniamin/skills/blob/main/writing-for-agents/SKILL-MECHANICS.md#loading-dependencies). Umiejętności wywoływane tylko przez użytkownika polecaj człowiekowi; nie uruchamiaj ich automatycznie.
 
@@ -125,8 +122,7 @@ Gdy dwie poprawki oparte na tej samej przesłance nie przejdą tej samej bramki,
 
 Oznacz każdy log debugowania unikatowym prefiksem, takim jak `[DEBUG-a4f2]`, a następnie usuń wszystkie jego wystąpienia.
 
-**Ścieżka wydajnościowa.** Ustal zmierzony poziom bazowy za pomocą środowiska do pomiaru czasu, profilera lub planu zapytania,
-a następnie wykonaj bisekcję. Najpierw zmierz, potem naprawiaj.
+**Wydajność.** Przed bisekcją [zmierz poziom bazowy](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#measurement).
 
 ## Faza 5 -- Poprawka + test regresji
 
@@ -143,7 +139,7 @@ nie istnieje, udokumentuj tę lukę architektoniczną na potrzeby fazy 6. W prze
 5. Uruchom `/dogfood`, aby odtworzyć identyczny scenariusz użytkownika, a następnie ponownie uruchom pierwotną, niezminimalizowaną pętlę z fazy 1.
 
 ## Faza 6 -- Porządki
-Wykonaj wszystkie punkty przed uznaniem diagnozy za zakończoną:
+Przed uznaniem naprawy za zakończoną:
 
 - [ ] `/dogfood` potwierdza, że dokładnego scenariusza użytkownika nie można już odtworzyć; pętla z fazy 1 również kończy się powodzeniem
 - [ ] Test regresji przechodzi (lub udokumentowano brak odpowiedniego punktu testowania)
