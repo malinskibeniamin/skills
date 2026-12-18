@@ -1,6 +1,6 @@
 ---
 name: commit-push-pr
-description: Commit, push, and open a reviewable PR, or execute an explicitly authorized merge. Use for delivery requests; --no-pr stops after push.
+description: Commit/push/PR delivery or explicitly authorized merge; --no-pr stops after push.
 argument-hint: "[--no-pr]"
 ---
 
@@ -32,26 +32,28 @@ With Changesets, load [changesets](../t3code-skills/changesets/SKILL.md) after c
 
 ## Pull request
 
-`--no-pr` never creates a PR. After push: [existing PR upkeep](../pr/SKILL.md#existing-pr), then check tree. Prepare evidence.
+`--no-pr` never creates a PR. After push: [existing PR upkeep](../pr/SKILL.md#existing-pr); check tree.
 
 1. Base: `"${CLAUDE_PLUGIN_ROOT:-.}/scripts/resolve-pr-base.sh"`. Keep follow-up in current PR and [metadata](references/metadata.md), including draft state. Draft PRs open without approval; stacks: `/stacked-prs`.
 2. Every PR: load [PR](../tstack-skills/file-pr/SKILL.md), [impact](../quantify-impact/SKILL.md) and [body](../pr/SKILL.md) separately; keep drafts/value.
 3. Require [visual evidence](REFERENCE.md#frontendcustomer-facing-detection--screenshot-table-phase-5)
    or a scoped exception.
 4. Public repo (`gh repo view --json visibility`): scrub internal org, repo, product, person names and private links from commits, title, body, and evidence before push.
-5. Summarize checks/limits and dogfood inline; read back body/media access.
+5. Report checks/limits/dogfood inline; read back body/media access.
    Refresh invalidated evidence; no separate evidence file.
 
-Upkeep: [maintenance owner](../shared/delivery-workflow.md#automatic-pr-maintenance),
-select native transport before watching; no duplicate dispatcher.
+Upkeep: [maintenance](../shared/delivery-workflow.md#automatic-pr-maintenance);
+native transport before watching, no duplicate dispatcher.
 
 Do not run `/visual-recap` or `/make-pr-easy-to-review` unless the user explicitly requests.
 
 ## Completion
+
+PR/draft: load [approval loop](../pr-approval-loop/SKILL.md).
 
 1. Read CI: `gh pr checks <number>`; absent/pending/skipped is not green.
 2. Automatically fix applicable feedback/CI/conflicts; verify/push; continue one authorized transport.
 3. Report head/PR/checks/review gaps and continuation/blocker; honor narrower stops.
 4. Follow CLAUDE.md: intent/impact/status and full PR URL on final status line, including updates.
 
-Preserve unrelated work; expose failures/recovery.
+Preserve unrelated work; report failures/recovery.

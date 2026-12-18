@@ -368,6 +368,10 @@ const run = (cmd, args, { input, shell = false, inherit = false } = {}) =>
     const p = spawn(cmd, args, { shell, stdio: ["pipe", "ignore", inherit ? "inherit" : "pipe"] });
     let err = "";
     p.stderr?.on("data", (d) => (err += d));
+    // Commands may use text arguments and close stdin; their exit still owns success.
+    p.stdin.on("error", (error) => {
+      if (error.code !== "EPIPE") reject(error);
+    });
     p.stdin.end(input ?? "");
     p.on("error", reject);
     p.on("close", (code) => (code === 0 ? resolve() : reject(new Error(`${cmd} exited ${code}: ${err.slice(0, 400)}`))));

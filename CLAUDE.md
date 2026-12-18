@@ -26,8 +26,8 @@ secrets/types/generated files; use `exemplars/`.
 uncertainty. Above 200 words: <=120-word brief, then detail.
 Tool-count word limits; never invent human endorsement.
 
-Substantial artifacts: `shared/intent-map.md` maps objective, assumptions, references,
-risks, implementation, verification and superseded choices. Trivial/single-path output stays linear.
+Substantial artifacts: `shared/intent-map.md`: objective, assumptions, references, risks,
+implementation, verification, superseded choices. Trivial/single-path output stays linear.
 
 ## Execution contract
 
@@ -37,7 +37,7 @@ Endpoint owns scope:
 - Build, fix, implement: plan, continue, verify, commit, push the user-owned
   feature branch unless explicitly told to stop earlier.
 - Commit: commit only. Push: commit, push. PR: verify, commit, push, open via `/commit-push-pr`.
-  PR/draft: automatic upkeep via `shared/delivery-workflow.md`; publication is not readiness.
+  PR/draft: load `pr-approval-loop/SKILL.md`; final-HEAD approval + feedback/CI/base; keep drafts.
 
 Earlier stop wins. Ask for reserved/irreversible production, legal/privacy, destructive
 or high-security decisions; otherwise proceed reversibly.

@@ -57,6 +57,10 @@ sys.exit(1 if attempts <= int(os.environ['FAIL_UNTIL']) else 0)
         self.assertEqual(list((self.root / "build/voice").iterdir()), [], "Failed output must not become cached narration")
 
     def test_command_failure_discards_partial_take_then_recovers_and_caches_success(self):
+        # Force a pending stdin write while the command closes its input. This
+        # makes the macOS EPIPE race deterministic without timing sleeps.
+        self.voice.write_text("import os; os.close(0)\n" + self.voice.read_text())
+        self.storyboard.write_text(json.dumps([{"say": "Narration. " * 32768, "image": "image.png"}]))
         command = f"{shlex.quote(sys.executable)} {shlex.quote(str(self.voice))} {{out}}"
         flags = ("--tts-command", command)
         self.assert_failed_without_cached_audio(self.speak(*flags))
