@@ -85,13 +85,13 @@
 | `/make-pr-easy-to-review` | Make pull request history and guidance easier to review. |
 | `/matt-animatic` | Matt Pocock source: animatic guidance. |
 | `/matt-ask-matt` | Matt Pocock source: ask matt guidance. |
-| `/matt-chief-of-staff` | Matt Pocock source: chief of staff guidance. |
 | `/matt-claude-handoff` | Matt Pocock source: claude handoff guidance. |
 | `/matt-code-review` | Matt Pocock source: code review guidance. |
 | `/matt-codebase-design` | Matt Pocock source: codebase design guidance. |
 | `/matt-constrain` | Matt Pocock source: constrain guidance. |
 | `/matt-diagnosing-bugs` | Matt Pocock source: diagnosing bugs guidance. |
 | `/matt-domain-modeling` | Matt Pocock source: domain modeling guidance. |
+| `/matt-ea` | Matt Pocock source: ea guidance. |
 | `/matt-git-guardrails-claude-code` | Matt Pocock source: git guardrails claude code guidance. |
 | `/matt-grill-me` | Matt Pocock source: grill me guidance. |
 | `/matt-grill-with-docs` | Matt Pocock source: grill with docs guidance. |
@@ -110,7 +110,6 @@
 | `/matt-scaffold-exercises` | Matt Pocock source: scaffold exercises guidance. |
 | `/matt-setup-animatic` | Matt Pocock source: setup animatic guidance. |
 | `/matt-setup-matt-pocock-skills` | Matt Pocock source: setup matt pocock skills guidance. |
-| `/matt-setup-pre-commit` | Matt Pocock source: setup pre commit guidance. |
 | `/matt-setup-ts-deep-modules` | Matt Pocock source: setup ts deep modules guidance. |
 | `/matt-software-factory` | Matt Pocock source: software factory guidance. |
 | `/matt-tdd` | Matt Pocock source: tdd guidance. |
