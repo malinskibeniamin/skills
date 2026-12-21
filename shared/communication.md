@@ -58,6 +58,9 @@ If required evidence cannot fit, name the conflict rather than silently dropping
   paraphrasing the comment is not an answer. Keep value judgments separate from defects.
 - **Status:** result or blocker, decisive verification, and next action. Omit tool chronology,
   repeated conclusions, and claims of checks not run.
+- **Rewrite or simplify:** use [plain language](POTETO-NATIVE.md#writing). A request
+  to explain a decision calls for [its evidence](POTETO-NATIVE.md#orientation-and-explanation),
+  not a new decision or a longer report.
 
 Use an existing diagram, focused diff, or concrete example only when it clarifies the decision.
 Keep the same first-read budget across prose and an intent map; do not double the explanation.

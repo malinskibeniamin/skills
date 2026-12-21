@@ -76,7 +76,7 @@ case "$command" in
     ;;
   *"vitest"*|*"bun test"*|*"test"*)
     _rule="test-fail"
-    _hint="Test fail. Read output, fix assertion. If pre-existing failure, note it — don't silence."
+    _hint="Test failed. Compare the first divergence with the requested behavior. Preserve valid assertions and report baseline failures."
     ;;
   *"biome"*|*"lint"*)
     _rule="lint-fail"
@@ -123,7 +123,10 @@ mv -f "$_state_tmp" "$_fail_file"
 _hook_log_entry "info" "$_rule" post-tool-failure
 case "$_count" in
   1) ;;
-  3) _hint="$_hint [3rd consecutive $_rule with unchanged command/output — try a different hypothesis.]" ;;
+  3)
+    # An unchanged result is a signal, not proof that a repair was attempted.
+    hook_context "[tool-fail:$_rule] 3rd consecutive $_rule with unchanged command/output. Before another repair, name the shared premise, predict what would differ if it were false, and run the smallest safe probe that distinguishes the causes." "$event"
+    ;;
   *) exit 0 ;;
 esac
 echo "{\"suppressOutput\":true,\"systemMessage\":\"[tool-fail:$_rule] $_hint\"}"

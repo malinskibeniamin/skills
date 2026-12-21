@@ -1,9 +1,6 @@
 ---
 title: /domain-modeling
-description: >-
-  Buduj i dopracowuj model domeny projektu. Używaj podczas omawiania
-  terminologii bazy kodu, pisania lub edytowania pliku GLOSSARY.md albo
-  rejestrowania lub edytowania ADR-u.
+description: Opisz cel własnymi słowami, doprecyzuj niejasne prośby i wyjaśnij terminologię używaną w kodzie. Modeluj pojęcia, edytuj GLOSSARY.md lub zapisuj decyzje w ADR-ach.
 type: skill
 sidebar:
   label: /domain-modeling
@@ -12,9 +9,11 @@ sidebar:
 
 [Otwórz edytowalne źródło Excalidraw](/diagrams/skills/domain-modeling.excalidraw)
 
+Gdy użytkownik pyta „Jaki problem próbuję rozwiązać?” lub „Jak to się nazywa?” albo prośba jest niejasna, [doprecyzuj problem](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#framing). Jeśli chodzi tylko o odpowiedź lub poprawiony opis, zwróć go bez edytowania plików. Przy projektowaniu sprawdź wybrane znaczenie na rzeczywistym użyciu, zanim nazwiesz abstrakcję.
+
 Przy zmianach interfejsów, typów lub współdzielonego stanu przeczytaj [adaptację Poteto](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#design).
 
-Podczas projektowania aktywnie buduj i precyzuj model domeny projektu. To *aktywna* praktyka — kwestionowanie terminów, tworzenie scenariuszy przypadków brzegowych oraz zapisywanie glosariusza i decyzji, gdy tylko nabiorą ostatecznego kształtu. (Samo *czytanie* `GLOSSARY.md`, aby poznać słownictwo, nie jest tą umiejętnością — to prosty nawyk, który można stosować przy każdej umiejętności. Ta umiejętność służy do zmieniania modelu, a nie tylko korzystania z niego).
+Podczas projektowania sprawdzaj i uzgadniaj znaczenie pojęć. Zapisuj je tylko wtedy, gdy upoważnienie do edycji obejmuje te pliki. W planach i przeglądach proponuj sformułowania w odpowiedzi, bez zapisywania plików.
 
 ## Struktura plików
 
@@ -68,7 +67,7 @@ Gdy użytkownik opisuje sposób działania czegoś, sprawdź, czy kod jest z tym
 
 ### Aktualizuj GLOSSARY.md na bieżąco
 
-Po uzgodnieniu terminu od razu zaktualizuj `GLOSSARY.md`. Nie odkładaj takich zmian na później — zapisuj je na bieżąco. Użyj formatu opisanego w [GLOSSARY-FORMAT.md](https://github.com/malinskibeniamin/skills/blob/main/domain-modeling/GLOSSARY-FORMAT.md).
+Jeśli zadanie obejmuje edycję słownika, po uzgodnieniu terminu od razu zaktualizuj `GLOSSARY.md`. Nie odkładaj takich zmian na później — zapisuj je na bieżąco. Użyj formatu opisanego w [GLOSSARY-FORMAT.md](https://github.com/malinskibeniamin/skills/blob/main/domain-modeling/GLOSSARY-FORMAT.md).
 
 Plik `GLOSSARY.md` nie powinien zawierać żadnych szczegółów implementacyjnych. Nie traktuj `GLOSSARY.md` jako specyfikacji, notatnika roboczego ani miejsca do przechowywania decyzji implementacyjnych. To wyłącznie glosariusz.
 

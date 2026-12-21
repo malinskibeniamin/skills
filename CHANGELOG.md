@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.21
+
+- Bring Poteto guidance into everyday planning, coding, diagnosis and review without extra commands. Keep wording requests read-only and challenge repeated failures.
+
 ## 4.45.20
 
 - Require final-head PR approval through a shared draft-safe review loop, preserve human queue decisions, and wake the owner on empty review decisions and CI completion.

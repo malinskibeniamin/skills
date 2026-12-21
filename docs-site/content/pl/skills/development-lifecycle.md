@@ -1,7 +1,5 @@
 ---
-description: >-
-  Prowadź implementację w React, TypeScript i interfejsie użytkownika od
-  ogólnego celu aż po samodzielną weryfikację.
+description: Wdrażaj, naprawiaj i refaktoryzuj komponenty React, kod TypeScript, interfejsy i usługi, od ogólnego celu po samodzielną weryfikację.
 related:
   - /skills/tdd
   - /skills/review
@@ -21,13 +19,13 @@ type: skill
 
 [Otwórz edytowalne źródło Excalidraw](/diagrams/skills/development-lifecycle.excalidraw)
 
-Przy wieloetapowej implementacji lub publikacji przeczytaj [adaptację Poteto](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#execution).
+Przy pracy wieloetapowej zastosuj [zasady realizacji](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#execution).
 
 Główny punkt wejścia autora: `/work`. Odpowiadaj za jeden rezultat. Przed edycją przeczytaj [dostarczanie autora](https://github.com/malinskibeniamin/skills/blob/main/shared/delivery-workflow.md) dla własności, izolacji i punktów końcowych. Korzystaj z [komunikacji](https://github.com/malinskibeniamin/skills/blob/main/shared/communication.md#admit-work-by-priority) i [ładowania zależności](https://github.com/malinskibeniamin/skills/blob/main/writing-for-agents/SKILL-MECHANICS.md#loading-dependencies).
 
 ## Kontrakt rezultatu [#outcome-contract]
 
-Określ **cel** (rezultat), **ograniczenia** (zastrzeżone granice), **weryfikację** (obserwowalne zachowanie) i **zatrzymanie** (punkt końcowy lub blokady).
+Określ **cel** ([nazwij problem](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#framing)), **ograniczenia**, **sposób weryfikacji** (obserwowalne zachowanie) i **warunek zakończenia** (uzgodniony etap lub blokady).
 
 Gdy zmiana istotnie wpływa na zachowanie, przed edycją wyprowadź kryteria weryfikacji z [pierwotnego kontraktu](https://github.com/malinskibeniamin/skills/blob/main/shared/verifiability.md#verify-against-the-original-contract). Zachowaj oczekiwany wynik podczas napraw i przekazywania pracy.
 
@@ -65,7 +63,7 @@ Przy zmianach krawędzi importów lub diagnozowaniu cykli i plików zbiorczych (
 
 ### Zweryfikuj [#verify]
 
-Przed zakończeniem tury implementacji uruchom wymagane przez repozytorium kontrole formatowania, lintowania, typów, testów, kompilacji i analizy statycznej dla dotkniętego zakresu; kontrole wąskiego zakresu w wewnętrznej pętli nigdy nie zastępują wymaganych kontroli końcowych. Dla istotnego, uruchamialnego zachowania załaduj [dogfood](https://github.com/malinskibeniamin/skills/blob/main/dogfood/SKILL.md); sprawdź rzeczywisty punkt wejścia oraz jedną wiarygodną ścieżkę błędu lub odzyskiwania. Oceń cel, ograniczenia i wiarygodne ryzyko: pomyślne kontrole nie dowodzą, że zbudowano właściwą rzecz. Niepowodzenie wyznacza następne działanie; naprawiaj i powtarzaj. Niezwiązane błędy stanu wyjściowego zgłaszaj osobno, nigdy jako pełne powodzenie.
+Przed zakończeniem tury implementacji uruchom wymagane przez repozytorium kontrole formatowania, lintowania, typów, testów, kompilacji i analizy statycznej dla dotkniętego zakresu; kontrole wąskiego zakresu w wewnętrznej pętli nigdy nie zastępują wymaganych kontroli końcowych. Dla istotnego, uruchamialnego zachowania załaduj [dogfood](https://github.com/malinskibeniamin/skills/blob/main/dogfood/SKILL.md); odtwórz przypadek użytkownika w rzeczywistym punkcie wejścia i sprawdź go oraz jedną wiarygodną ścieżkę błędu lub odzyskiwania. Oceń cel, ograniczenia i wiarygodne ryzyko: pomyślne kontrole nie dowodzą, że zbudowano właściwą rzecz. Niepowodzenie wyznacza następne działanie; naprawiaj i powtarzaj. Niezwiązane błędy stanu wyjściowego zgłaszaj osobno, nigdy jako pełne powodzenie.
 
 Naprawiaj przyczynę, nie bramkę. Nigdy nie uzyskuj zielonego wyniku przez obejścia typowania, wyciszenia, pomijanie lub osłabianie testów, rozszerzanie wykluczeń, łagodzenie rygoru ani ukrywanie kodów zakończenia oznaczających błąd. Wadliwa kontrola wymaga dowodów i jawnego uzasadnienia zmiany narzędzia, wraz z przypadkami odrzucanymi i akceptowanymi, które potwierdzają, że poprawiona reguła nadal wykrywa zamierzony defekt.
 

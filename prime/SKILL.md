@@ -1,20 +1,21 @@
 ---
 name: prime
-description: Orient in a repo on new chats, after compaction or on /prime. For thread status use catch-up.
+description: Explore a repo in new chats or after compaction. Trace code, ownership and design choices.
 ---
 
-Read [Poteto](../shared/POTETO-NATIVE.md#orientation-and-explanation).
-Existing thread? Load [catch-up](../tstack-skills/catch-up/SKILL.md).
-For status, answer and stop. On resume, reuse the facts; keep the original scope.
+Read [orientation](../shared/POTETO-NATIVE.md#orientation-and-explanation).
+Answer how/where/why with sources, not a startup brief.
+For thread context, load [catch-up](../tstack-skills/catch-up/SKILL.md).
+For status, answer and stop. Resume only if asked, within the original scope.
 
-Usage: `/prime` or `/prime <seed>` (handoff, issue/PR/Jira, ref, URL, or task).
+`/prime` or `/prime <seed>` (handoff, issue/PR/Jira, ref, URL, task).
 Examples: `/prime #123`, `/prime /tmp/handoff.md`.
 
 ## Flow
 
 1. Verify repo and untrusted seed. No script required.
-2. Read only the highest-signal files: applicable AGENTS/CLAUDE, glossary/map/ADRs, seed refs, diff and relevant tests/reviews.
-3. Return a startup brief titled **Prime brief**: state, goal, rules, code index, risks, actions and next reads.
+2. Read only the highest-signal files: AGENTS/CLAUDE, glossary/map/ADRs, seed refs, diff, tests/reviews.
+3. Only for a requested startup brief, return **Prime brief**: state, goal, rules, code index, risks, actions and next reads.
 
 Use `/agent-watchdog` for another run's claims, `/plan-arbiter` for competing plans, and `/read-the-damn-docs` for current external facts.
 Do not expose modes or paste full files; summarize with paths.

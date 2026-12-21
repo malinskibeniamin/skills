@@ -1,7 +1,5 @@
 ---
-description: >-
-  Analizuj i poddawaj próbie plany, decyzje, pomysły, metody burzy mózgów oraz
-  układy interfejsu, gdy istotna kwestia pozostaje otwarta.
+description: Dopracuj opis zadania lub poddaj próbie plany, decyzje, pomysły, metody burzy mózgów i układy interfejsu, gdy wybór pozostaje otwarty.
 related:
   - /skills/development-lifecycle
   - /skills/tdd
@@ -21,6 +19,8 @@ type: skill
 
 Przy jawnej zgodzie na delegowanie używaj świeżych kontekstów agentów i samodzielnych opisów dowodów; w przeciwnym razie zbieraj fakty w bieżącym kontekście.
 
+[Doprecyzuj problem](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#framing). Jeśli użytkownik chce tylko opisu zadania, zwróć go i na tym zakończ.
+
 Przy istotnym wyborze dotyczącym produktu lub projektu przeczytaj [adaptację Poteto](https://github.com/malinskibeniamin/skills/blob/main/shared/POTETO-NATIVE.md#product-and-planning).
 
 
@@ -31,7 +31,7 @@ W przypadku planów, RFC i odpowiedzi przeczytaj [zasady komunikacji](https://gi
 
 ## 1. Przygotuj pakiet dowodów [#1-build-evidence]
 
-Przeczytaj zgłoszenie, plan, repozytorium, testy, dokumentację, materiały referencyjne i decyzje. Pytaj wyłącznie o preferencje, zakres, akceptowalny poziom ryzyka i decyzje należące do użytkownika, których nie można rozstrzygnąć na podstawie dowodów. Wskaż największą lukę w wiedzy. Zbuduj prototyp, gdy obserwacja działania pozwoli wyjaśnić ją szybciej niż opis.
+Zanim zapytasz, sprawdź repozytorium, testy, dokumentację, środowisko, system plików i narzędzia. Wskaż lukę w wiedzy. Gdy obserwacja działania daje więcej niż opis, zbuduj prototyp.
 
 `/brain-dump` jest opcjonalny. Zachowaj wszystkie ścieżki możliwości i zacznij od jego **Rejestru odpowiedzi**: nigdy nie pytaj ponownie o wpisy **Rozstrzygnięte**; kwestionuj wpisy **Wstępne** tylko wtedy, gdy ryzyko ma znaczenie; pytaj o **Nieznane** wyłącznie wtedy, gdy mogą unieważnić ścieżkę lub zmienić jej priorytet.
 
@@ -63,7 +63,7 @@ Odpowiedź **Rekomendacja:**, co do której masz pewność i którą można odwr
 
 Formułuj pytania tak, aby odpowiedź „tak” oznaczała przyjęcie rekomendacji.
 
-Nierozstrzygnięty warunek wstępny opóźnia tylko swoją gałąź. Po każdej serii odpowiedzi wyznacz front ponownie. Ustalaj fakty na bieżąco, chyba że użytkownik wyraźnie zezwoli na delegowanie; przeszukuj środowisko, system plików, narzędzia i źródła. Decyzje użytkownika należą do niego.
+Nierozstrzygnięty warunek wstępny opóźnia tylko swoją gałąź. Po każdej serii odpowiedzi wyznacz front ponownie. Ustalaj fakty samodzielnie. Tylko za wyraźną zgodą deleguj zadania w nowych kontekstach z kompletnymi instrukcjami. Decyzje użytkownika należą do niego.
 
 ## 3. Zakończ [#3-exit]
 

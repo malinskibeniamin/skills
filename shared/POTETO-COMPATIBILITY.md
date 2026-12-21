@@ -8,7 +8,10 @@ keep their current behavior. [Inventory and source pin](../vendor/pstack.lock.js
 ## Apply in the current host
 
 - Existing owners automatically load the applicable [native adaptation](POTETO-NATIVE.md)
-  through scoped links in their own skills. Structural design retains the
+  through scoped links in their own skills. [Framing](POTETO-NATIVE.md#framing)
+  belongs in the existing objective or answer. Carry the user's example into
+  verification and review without requiring a command, a separate vocabulary
+  report or approval. Structural design retains the
   [curated engineering rules](POTETO-ENGINEERING.md). Source links are provenance;
   adaptations do not invoke explicit-only `poteto-*` workflows. Keep those user-invoked.
 - Follow the user's requested endpoint, repository instructions, permissions, and
