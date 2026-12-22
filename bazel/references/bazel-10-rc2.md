@@ -8,6 +8,8 @@ update. rc1 is `649a7bed0cfa`; rc2 is `e6042f9c2260`. The release page's
 `Baseline` identifies rc1, but its body is cumulative major-line documentation,
 not a complete rc2 changelog. Many candidate fixes have `RELNOTES: None`.
 
+rc4 has since replaced rc2 as the newest candidate. Use this page to diagnose rc1 or rc2,
+and [the later changes](bazel-10-migration.md#what-rc3-and-rc4-changed) to choose a new pin.
 Read [major-line migration](bazel-10-migration.md) for default flips, API additions
 and removals. The source-derived changes below do not establish consumer
 compatibility or justify treating a prerelease as stable.

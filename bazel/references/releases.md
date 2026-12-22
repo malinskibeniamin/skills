@@ -1,28 +1,41 @@
 # Release-aware upgrades
 
 Use for Bazel upgrades, bundled-JDK trust failures or Bazel 10 migration tests.
-Checked 2026-10-28 against these exact upstream releases; this is not a moving
+Checked 2026-12-22 against these exact upstream releases; this is not a moving
 latest-version policy. Preserve the repository pin until its upgrade is in scope.
 
 ## Choose the release line before changing flags
 
 | Release | Upstream status | Decision |
 |---|---|---|
-| [9.3.1](https://github.com/bazelbuild/bazel/releases/tag/9.3.1) | Patch LTS; compatible with 9.x starting at 9.0.1 | Evaluate the same-line patch for a 9.x repository; check the 9.0.1 compatibility caveat for 9.0.0 |
-| [8.8.2](https://github.com/bazelbuild/bazel/releases/tag/8.8.2) | Patch LTS; compatible with 8.0 | Evaluate the same-line patch for an 8.x repository |
-| [7.7.2](https://github.com/bazelbuild/bazel/releases/tag/7.7.2) | Patch LTS; compatible with 7.0 | Evaluate the same-line patch for a 7.x repository |
-| [10.0.0rc2](https://github.com/bazelbuild/bazel/releases/tag/10.0.0rc2) | Prerelease candidate for a major LTS release | Test separately; do not turn an RC into the stable default |
+| [9.4.0](https://github.com/bazelbuild/bazel/releases/tag/9.4.0) | Minor LTS; compatible with 9.x from 9.0.1 | Default target for a 9.x repository. Read [9.4.0 upgrade](bazel-9.4.md) first: it rejects some fetches and rules that 9.3.3 accepted |
+| [9.3.3](https://github.com/bazelbuild/bazel/releases/tag/9.3.3) | Patch LTS; compatible with 9.x from 9.0.1 | Smallest step for a 9.x repository that needs the JDK fix now |
+| [8.9.0](https://github.com/bazelbuild/bazel/releases/tag/8.9.0) | Minor LTS; compatible with 8.0 | Evaluate for an 8.x repository |
+| [7.7.3](https://github.com/bazelbuild/bazel/releases/tag/7.7.3) | Patch LTS; compatible with 7.0 | Evaluate for a 7.x repository |
+| [10.0.0rc4](https://github.com/bazelbuild/bazel/releases/tag/10.0.0rc4) | Prerelease candidate for a major LTS | Test separately; do not turn an RC into the stable default |
+
+For 9.0.0, check the 9.0.1 compatibility caveat below before any of these.
+
+## Bundled JDK security update
+
+All five releases update the bundled JDK for CVE-2026-114938, which upstream describes
+as an [x86-64 AVX-512 intrinsic bug](https://github.com/bazelbuild/bazel/pull/32796):
+25.0.5.1 in 9.3.3, 9.4.0 and 8.9.0, 21.0.13.1 in 7.7.3, and 27.0.1.1 in 10.0.0rc4. Versions
+9.3.2, 8.8.2, 7.7.2 and earlier in those lines do not have it. The update covers only the
+JVM that runs the Bazel server. A custom `--server_javabase`, a `nojdk` build and the
+Java toolchains used by actions need their own check.
 
 ## Bundled JDK trust store
 
-All four remove distrusted eMudhra and Sectigo AAA root certificates from the
-bundled JDK after reported private-key leakage. Prefer an applicable same-line
-patch over a major migration just to obtain this trust-store update. Inspect
-`bazel info java-runtime` and startup overrides: a custom server JVM or `nojdk`
-distribution needs its own trust-store assessment. The Bazel patch does not update
-every action's Java toolchain or the host trust store. Exercise authenticated
-repository downloads and cache/executor TLS after updating; repair certificate
-chains at their owner instead of disabling verification or restoring distrusted roots.
+Starting with 9.3.1, 8.8.2, 7.7.2 and 10.0.0rc2, releases remove distrusted eMudhra and
+Sectigo AAA root certificates from the bundled JDK after reported private-key leakage.
+Prefer an applicable same-line patch over a major migration just to obtain this
+trust-store update. Inspect `bazel info java-runtime` and startup overrides: a custom
+server JVM or `nojdk` distribution needs its own trust-store assessment. The Bazel patch
+does not update every action's Java toolchain or the host trust store. Exercise
+authenticated repository downloads and cache/executor TLS after updating; repair
+certificate chains at their owner instead of disabling verification or restoring
+distrusted roots.
 
 The implementation runs `keytool` **after `jlink`** against the reduced runtime's
 `lib/security/cacerts`, matching six SHA-256 certificate fingerprints rather
@@ -35,6 +48,19 @@ regression test. The backports are [9.3.1](https://github.com/bazelbuild/bazel/p
 Custom packagers should inspect the final packaged keystore, not only the source
 JDK or a successful minimization step. Actual service certificate-chain acceptance
 still needs a TLS replay with the selected JVM.
+
+## 9.3.2: hangs and lost cache reuse
+
+Prefer at least 9.3.2 over 9.3.0 or 9.3.1. It fixes a server
+[deadlock during external repository fetches](https://github.com/bazelbuild/bazel/issues/32159)
+([fix](https://github.com/bazelbuild/bazel/pull/32199))
+and `linux-sandbox` actions being [killed early](https://github.com/bazelbuild/bazel/pull/32342).
+It also reverts a 9.3.0 change that reran cached actions whenever the remote endpoint or
+`--remote_instance_name` changed ([#32254](https://github.com/bazelbuild/bazel/pull/32254)).
+Switching between local and CI cache endpoints no longer discards action results.
+
+9.4.0 branched from 9.3.0, so `git` shows the 9.3.1 to 9.3.3 commits as missing from it.
+Each of their fixes is present as a separate backport.
 
 ## 9.3.1: four fixes, not a new feature train
 
@@ -80,6 +106,18 @@ assuming every 9.0.0 build survives a patch unchanged.
 `--rewind_lost_inputs` already defaults true in 9.3.1. The late-output fix does
 not establish inclusion of rc2's separate tree-template/symlink recovery or
 experimental changed-output consistency guard; check those backports explicitly.
+9.4.0 does include the [tree-template recovery](https://github.com/bazelbuild/bazel/pull/31868).
+
+## 8.9.0: selected 9.4 fixes for the 8.x line
+
+Beyond the JDK, 8.9.0 backports the 9.3.1 alias and lock fixes, treats disk-cache entries
+deleted by a concurrent cleanup as [misses instead of failures](https://github.com/bazelbuild/bazel/pull/32579),
+and stops a restarted fetch from [uploading an incomplete repository](https://github.com/bazelbuild/bazel/pull/32577)
+to the remote repository-contents cache. It also resolves `bazel info` labels like
+`build` and stops serializing `exclusive-if-local` tests remotely. Its
+[34 commits](https://github.com/bazelbuild/bazel/compare/8.8.2...8.9.0) do not include 9.4.0's
+stricter redirect, credential-helper, cache-certificate or symlink checks.
+7.7.3 changes [only the JDK](https://github.com/bazelbuild/bazel/compare/7.7.2...7.7.3).
 
 ## 8.8.2: narrowly scoped trust-store maintenance
 
@@ -131,7 +169,8 @@ notes and the candidate-to-candidate diff answer different questions.
 Prioritize explicit source exports/test-only edges, exec-setting propagation,
 strict lock/vendor closure, platform selection, host tool/locale assumptions and
 cache-output correctness. Then evaluate new rule/query/coverage APIs and backend
-capabilities. The major guide records exact 9.3.1 versus rc2 defaults; the rc2
+capabilities. The major guide records exact 9.3.1 versus rc2 defaults and what rc3
+and rc4 changed since; the rc2
 guide covers repository materialization, connection-pool recovery, ECDSA mTLS,
 the off-by-default rewind consistency guard and smaller correctness fixes.
 
