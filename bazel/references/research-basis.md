@@ -108,6 +108,8 @@ covers all 27 commits from rc1 to rc2, including changes omitted from release pr
 This supersedes the earlier release-summary-only treatment without expanding
 the private-history audit window.
 
+The [9.4.0 refresh](#bazel-940-refresh) below supersedes the release table from this pass.
+
 ### Method and source boundaries
 
 Comparisons inspected: `10.0.0rc1...10.0.0rc2`, `9.3.0...9.3.1`,
@@ -178,3 +180,42 @@ matrix, concurrent lost-output workload or long-lived heap benchmark was run.
 The experimental rewind consistency guard was source/help-inspected, not exercised
 against nondeterministic remote regeneration. No consumer compatibility,
 performance improvement or complete security coverage is claimed.
+
+## Bazel 9.4.0 refresh
+
+Public-source refresh: 2026-12-22. It covers the 178 commits in `9.3.0..9.4.0` by title,
+the pull requests linked from [the 9.4.0 guide](bazel-9.4.md), source diffs for five of
+the stricter checks (#33259, #33469, #33484, #33486 and #33508), and commit titles for
+8.9.0, 7.7.3, 10.0.0rc3 and 10.0.0rc4. It corrected one claim here: changing a remote
+endpoint no longer invalidates cached actions, although the rc4 notes still say so.
+
+The absence of three checks from rc4 was confirmed by reading `HttpUtils`,
+`PathContainment` and `ActionConstructionContext` at the tag, not from its notes.
+
+### Executed probes
+
+Official macOS arm64 binaries matching their published SHA-256, fresh workspaces,
+`--ignore_all_rc_files`, and local HTTPS servers signed by a temporary CA:
+
+| Contract | 9.3.3 | 9.4.0 |
+|---|---|---|
+| `declare_symlink("../name")` | Builds | Fails analysis; an in-package symlink builds |
+| `rctx.symlink(dir)` then `rctx.file` below it | Writes into the linked source directory | Fails; nothing written |
+| HTTPS download redirected to HTTP | Succeeds | Refused |
+| Same download, already in the repository cache | Succeeds | Succeeds with `build` and `fetch --force`; refused with `--repository_cache=` |
+| Credential helper exits 2 | Warns, downloads anonymously | Fails with the helper's error |
+| HTTPS cache whose certificate names another host | Remote cache hit | Warning, exit 0, action runs locally; a correct certificate still hits |
+| Two-file native patch without `diff --git` | `one\nTWO\n`, exit 0 | `ONE\nTWO\n` |
+| Subrule tool visible only to the subrule's package | Visibility error | Builds; a tool visible only to the rule's package also still builds |
+| Fallback XML for a timed-out test | No status properties | `bazel.test.status=TIMEOUT` and `type="timeout"` |
+| Three HTTPS downloads through a Basic-auth HTTP proxy, with and without a 407 challenge | Origin receives no `Proxy-Authorization` | Same; the leak described in #33257 was not reproduced |
+| `actions.run(stdout=)`, `rctx.copy`, `rlocation_path`, `--inject_module`, `mod show_toolchains`, `mod show_execution_platforms`, `info external_directory`, `query --cache_computed_file_digests` | Rejected | Accepted |
+
+Both bundled runtimes report JDK 25.0.5.1 and contain none of the six distrusted root
+fingerprints. Comparing `help build --long` and `help mod --long` between the versions
+showed added options and wording, with no changed default. Undocumented options are
+outside that comparison.
+
+Not run: Linux or Windows, remote execution, gRPC caches, private registries, streamed
+remote tests, lock recovery after a killed client, `--watch_registry`, the new
+file-write strategies, rewinding, or any real monorepo. No speedup is claimed.

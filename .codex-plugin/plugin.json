@@ -1,6 +1,6 @@
 {
   "name": "frontend-skills",
-  "version": "4.45.21",
+  "version": "4.45.22",
   "description": "React/TypeScript + Go enforcement harness. Hooks enforce accessibility, React/TypeScript correctness, styling, env/data rules, warning-free tests and CI, security, PR feedback completeness, worktree safety, and lockfile parity. Skills cover planning, TDD, review, dependency upgrades, resilience, PR reviewability, visual planning, status summaries, CI-green shipping, and handoff. Includes Builder.io and Cursor Team Kit workflows. POSIX-friendly.",
   "author": {
     "name": "Beniamin Malinski",
@@ -40,7 +40,7 @@
       "Review this PR and fix all findings"
     ]
   },
-  "x-updatedAt": "2026-12-21",
+  "x-updatedAt": "2026-12-22",
   "x-includes": {
     "instructions": ["CLAUDE.md", "AGENTS.md"],
     "settings": "settings.json"
@@ -112,6 +112,7 @@
     "4.45.18": "Use /ui-research automatically for open design decisions, carry findings into prototypes and verification, and refresh the pinned Emil skills.",
     "4.45.19": "Refresh all ten tstack skills. Use read-only catch-up for thread updates and resumes, and load PR guidance as each delivery step begins.",
     "4.45.20": "Require final-head PR approval through a shared draft-safe review loop, preserve human queue decisions, and wake the owner on empty review decisions and CI completion.",
-    "4.45.21": "Bring Poteto guidance into everyday planning, coding, diagnosis and review without extra commands. Keep wording requests read-only and challenge repeated failures."
+    "4.45.21": "Bring Poteto guidance into everyday planning, coding, diagnosis and review without extra commands. Keep wording requests read-only and challenge repeated failures.",
+    "4.45.22": "Add a Bazel 9.4.0 upgrade guide with tested behavior changes, and refresh the 8.9.0, 7.7.3 and 10.0.0rc4 guidance."
   }
 }

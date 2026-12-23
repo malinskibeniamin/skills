@@ -69,6 +69,9 @@ output trees. Cap aggregate CPU/RAM and queued work at the wrapper/orchestrator;
 many individually reasonable job limits can still overload one host. Record
 active servers, peak memory, disk use and queue time under representative load.
 Remote execution moves actions, not the client's loading/analysis heap.
+Before 9.4.0, a killed client can leave its server holding the output-base lock. If the
+next command waits on a client that no longer exists, confirm the owner is gone, then
+stop that server; do not delete the output base.
 
 Use [state-discarding memory flags](https://bazel.build/advanced/performance/memory)
 only for a measured memory constraint: they trade away incremental analysis reuse.
@@ -135,6 +138,8 @@ PR code must not receive secrets or poison trusted cache entries. Downloads also
 need confidentiality controls. Separate cache namespaces where trust requires it;
 avoid per-commit namespaces that destroy reuse. Bound disk retention and inspect
 miss reasons, transferred bytes and retrieval latency, not just hit percentages.
+Alert on a sudden drop to zero hits: cache connection and certificate errors are
+warnings, so the build stays green while every action runs locally.
 See [remote caching](https://bazel.build/remote/caching).
 
 Add [remote execution](https://bazel.build/remote/rbe) when measured uncached

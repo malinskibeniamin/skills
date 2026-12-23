@@ -1,11 +1,34 @@
 # Bazel 10: migration and new capabilities
 
-Use when evaluating 10.0.0rc2 against an existing build. This is a candidate,
-not authorization to replace a stable pin. The [cumulative release notes](https://github.com/bazelbuild/bazel/releases/tag/10.0.0rc2)
+Use when evaluating Bazel 10 against an existing build. The newest candidate checked is
+10.0.0rc4 (2026-11-19); a candidate is not authorization to replace a stable pin.
+Details below were verified on rc2. Read [what rc3 and rc4 changed](#what-rc3-and-rc4-changed)
+before relying on them. The [cumulative release notes](https://github.com/bazelbuild/bazel/releases/tag/10.0.0rc2)
 describe the major line; [rc2-specific fixes](bazel-10-rc2.md) describe the later
 27-commit delta. Check both, including ruleset compatibility and the effective rc.
 The guidance below selects migration decisions, not a promise that every new
-feature is absent from every 9.x patch.
+feature is absent from every 9.x release: [9.4.0](bazel-9.4.md) already has
+`ctx.actions.run(stdout=...)`, `strip_components` link handling and strict credential helpers.
+
+## What rc3 and rc4 changed
+
+The [rc2 to rc3](https://github.com/bazelbuild/bazel/compare/10.0.0rc2...10.0.0rc3) and
+[rc3 to rc4](https://github.com/bazelbuild/bazel/compare/10.0.0rc3...10.0.0rc4) comparisons hold
+62 and 20 commits. These affect a migration:
+
+- `http_archive` and `archive_override` now [copy `files` instead of linking them](https://github.com/bazelbuild/bazel/pull/32217),
+  and `symlink_files` is gone from `utils.bzl`. Replace custom loads of it with `rctx.copy`.
+- `--test_env==NAME` and `--action_env==NAME` also [unset variables Bazel sets itself](https://github.com/bazelbuild/bazel/pull/32008),
+  such as `HOME`. The 9.4.0 backport was [reverted as incompatible](https://github.com/bazelbuild/bazel/pull/32680):
+  remote tests and `bazel run` see a different `HOME`. Test both.
+- `--experimental_use_hermetic_linux_sandbox` [fails when `linux-sandbox` is unavailable](https://github.com/bazelbuild/bazel/pull/32198)
+  instead of using a weaker sandbox. Fix the runner rather than dropping the flag.
+- Changing remote endpoints [no longer invalidates cached actions](https://github.com/bazelbuild/bazel/pull/32257).
+  The rc4 notes still list the older, reverted behavior.
+- `--delete_output_base_on_shutdown` is a [new startup option](https://github.com/bazelbuild/bazel/pull/31996)
+  for disposable worktrees and CI. It deletes that output base; never set it in a shared rc file.
+- `--inject_module`, `--watch_registry`, `copy` and `external_directory` match 9.4.0.
+- rc4 lacks [three 9.4.0 safety checks](bazel-9.4.md#bazel-10-is-not-a-superset-yet).
 
 ## Rehearse the actual default changes
 
@@ -37,7 +60,7 @@ incompatible flips for a 9.x rehearsal using
 ```bash
 TARGET=//path/to:existing_test # Replace with a discovered repository target.
 BAZELISK_INCOMPATIBLE_FLAGS=--incompatible_no_implicit_file_export,--incompatible_check_testonly_for_output_files,--incompatible_exclude_starlark_flags_from_exec_config \
-  USE_BAZEL_VERSION=9.3.1 bazelisk --migrate test "$TARGET"
+  USE_BAZEL_VERSION=9.4.0 bazelisk --migrate test "$TARGET"
 ```
 
 Exercise the two experimental coverage options separately on the same target.
@@ -170,7 +193,7 @@ need action-level tests, not a blanket host-environment rollback:
   binding a socket is not proof of external connectivity. Test processes receive
   the full local termination-grace period for cleanup after timeout.
 
-The bundled server runtime moves to JDK 27; custom `--server_javabase` and `nojdk`
+The bundled server runtime moves to JDK 27 (27.0.1.1 in rc4); custom `--server_javabase` and `nojdk`
 builds can use JREs. This does not upgrade Java compilation/runtime toolchains.
 Startup now prefers system IPv6 address ordering, so diagnose IPv4-only failures
 at that layer. Platform-specific `startup:linux`, `startup:macos` and
@@ -191,8 +214,7 @@ behavior is intended. [General changes](https://github.com/bazelbuild/bazel/rele
   verification. Retain trust/integrity policy and exercise partial cache eviction.
 - Empty values can clear remote endpoint/auth/TLS/scrubbing settings inherited
   from rc files. Verify effective credentials and endpoint changes; an empty override
-  can remove required authentication. Changing endpoints or instance names now
-  invalidates cached execution results. HTTP cache 408/429 retries and default gRPC
+  can remove required authentication. HTTP cache 408/429 retries and default gRPC
   keepalive change failure timing, not backend availability guarantees.
 - CDC has selectable chunking algorithms and bounded per-blob transfers but still
   needs server split/splice support. Keep [patch-level integrity checks](monorepo-scale.md#large-artifacts-and-content-defined-chunking)

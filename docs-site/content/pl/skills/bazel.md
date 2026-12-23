@@ -80,6 +80,7 @@ Dobierz graf do pytania ([semantyka zapytań](https://bazel.build/query/cquery),
 | Jakie testy lub komponenty korzystające z pliku istnieją albo do niego docierają? | `query`, `tests(...)`, ograniczone `rdeps(...)` |
 | Która gałąź `select()`, platforma lub zależność jest aktywna? | `cquery` z konfiguracją błędnej kompilacji |
 | Jaki kompilator, flagi, wejścia i wyjścia tworzą akcję? | `aquery` z tą samą konfiguracją |
+| Który moduł zarejestrował toolchain lub platformę wykonawczą? | `mod show_toolchains`, `mod show_execution_platforms` (od 9.4.0) |
 
 `query` obejmuje możliwe gałęzie konfiguracji; nie dowodzi wykonania celu.
 `aquery` opisuje akcje; nie materializuje ich wygenerowanych wejść. Częściowy wynik
@@ -119,7 +120,8 @@ lub błąd oznacza niepełne dowody, nigdy pusty zbiór dotkniętych celów.
 - Oddziel pamięć pobranych repozytoriów, pamięć akcji i zdalne wykonanie.
   Zdalna pamięć podręczna nie jest zdalnym wykonawcą. Przestrzegaj zapisanej
   w repozytorium polityki pamięci podręcznej i wysyłania wyników; nie zapisuj
-  prywatnych endpointów ani poświadczeń w śledzonej konfiguracji.
+  prywatnych endpointów ani poświadczeń w śledzonej konfiguracji. Awaria pamięci
+  podręcznej może wywołać tylko ostrzeżenie: sprawdzaj liczbę trafień, nie sam kod wyjścia 0.
 - Na początku zachowaj rozgrzane pamięci podręczne. `clean`, `expunge`, usuwanie
   lockfile lub nowy katalog wyjściowy nie są pierwszym sposobem naprawy.
   Jeśli potrzebna jest izolacja, określ hipotezę i ogranicz reset do własnej próby.

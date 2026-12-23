@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.22
+
+- Add a Bazel 9.4.0 upgrade guide with tested behavior changes, and refresh the 8.9.0, 7.7.3 and 10.0.0rc4 guidance.
+
 ## 4.45.21
 
 - Bring Poteto guidance into everyday planning, coding, diagnosis and review without extra commands. Keep wording requests read-only and challenge repeated failures.

@@ -16,9 +16,8 @@ wrappers, macros, pins and CI policy outrank this general guidance.
 - For version upgrades, bundled-JDK trust failures or Bazel 10 compatibility,
   read [release guidance](references/releases.md). Keep same-line patch updates
   separate from opt-in release-candidate testing.
-- Distinguish **what has BUILD files** from **what Bazel owns today**. Generated
-  targets do not prove CI adoption. Check merged source, not an intermediate
-  commit, draft rollout or predecessor repository.
+- Distinguish **what has BUILD files** from **what Bazel owns today**. Generated targets do not prove
+  CI adoption. Check merged source, not an intermediate commit, draft rollout or predecessor repository.
 - Preserve a monorepo's one-root-module boundary. Consolidate dependency/toolchain declarations at that root;
   a new nested `MODULE.bazel` can hide a subtree from wildcard discovery. Treat an intentionally separate
   workspace as a separate build, not something to merge opportunistically.
@@ -52,6 +51,7 @@ Choose the graph for the question ([query semantics](https://bazel.build/query/c
 | Which tests/consumers exist or reach a file? | `query`, `tests(...)`, bounded `rdeps(...)` |
 | Which `select()` branch/platform/dependency is active? | `cquery` with the failing build's configs |
 | Which compiler, flags, inputs or outputs form the action? | `aquery` with those same configs |
+| Which module registered a toolchain or execution platform? | `mod show_toolchains`, `mod show_execution_platforms` (9.4.0+) |
 
 `query` includes possible configuration branches; it is not proof a target ran.
 `aquery` describes actions; it does not materialize their generated inputs.
@@ -79,15 +79,14 @@ Treat partial/error output as incomplete evidence, never an empty impact set.
 - Replay exact labels/configs and target/execution platforms with `--announce_rc`
   and `--verbose_failures`. Add `--sandbox_debug` only to the failing reproduction;
   inspect merged rc options and action inputs before changing flags.
-- Separate analysis/label errors, repository fetch/auth failures, toolchain or
-  platform mismatch, sandbox/runfiles failures, cache transport and test failures.
-  Fix the responsible layer rather than globally disabling sandboxing, warnings,
-  sanitizers or compatibility constraints.
+- Separate analysis/label errors, repository fetch/auth failures, toolchain or platform mismatch,
+  sandbox/runfiles failures, cache transport and test failures. Fix the responsible layer rather than
+  globally disabling sandboxing, warnings, sanitizers or compatibility constraints.
 - For macOS symlink escapes, native-tool path resolution, sandbox setup cost or
   local VM execution through REAPI, read [local execution](references/local-execution.md).
 - Keep repository-download caches, action caches and remote execution distinct.
-  A remote cache is not a remote executor. Follow the checked-in cache/upload
-  policy; do not copy private endpoints or credentials into tracked config.
+  A remote cache is not a remote executor. Follow the checked-in cache/upload policy; do not copy private
+  endpoints or credentials into tracked config. A broken cache can only warn: check cache hits, not just exit 0.
 - Preserve warm caches initially. `clean`, `expunge`, deleting lockfiles or adding
   a fresh output base are not first-line fixes. If isolation becomes necessary,
   state the hypothesis and limit the reset to the owned reproduction.
