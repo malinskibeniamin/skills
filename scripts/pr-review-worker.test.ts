@@ -47,6 +47,12 @@ test("rejects unsupported providers before launching any worker", () => {
   const spawn = spyOn(Bun, "spawnSync");
   try {
     expect(() =>
+      runIsolatedReview({ ...fixture(), model: "gpt-6.1-sol" }),
+    ).toThrow("Unsupported isolated review provider");
+    expect(() => runIsolatedReview({ ...fixture(), effort: "high" })).toThrow(
+      "Unsupported isolated review reasoning effort",
+    );
+    expect(() =>
       runIsolatedReview({ ...fixture(), model: "claude-opus-5-6" }),
     ).toThrow("Unsupported isolated review provider");
     expect(spawn).not.toHaveBeenCalled();

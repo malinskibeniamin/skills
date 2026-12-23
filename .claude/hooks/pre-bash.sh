@@ -37,6 +37,7 @@ _hooks=(
   "bash-verbose-guard.sh|git commit|gh |curl|wget|taskw|bun run|--json|--jq"
   "pr-evidence-nudge.sh|gh|git"
   "bend-laws-guard.sh|\.bend"
+  "subagent-model-guard.sh|(codex|claude) "
   # Universal by design: RTK's registry is the command allowlist.
   "rtk-rewrite.sh|.+"
 )

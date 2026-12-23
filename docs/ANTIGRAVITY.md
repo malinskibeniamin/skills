@@ -84,7 +84,9 @@ workspace bundle unless you need it for a different instance.
      a new prompt, not on each tool-loop invocation. A final idle `Stop`
      resets deduplication so the next turn can repeat the same prompt.
   - `PreToolUse`: enforces `pre-bash.sh` (resolving `cwd` from either ACP
-    top-level `cwd` or IDE `args.Cwd`), fast-allows `mcp_t3-code_*` while
+    top-level `cwd` or IDE `args.Cwd`), checks the model and effort of
+    delegated T3 agents with `subagent-model-guard.sh`, fast-allows other
+    `mcp_t3-code_*` tools while
     routing bloated MCP servers through `mcp-ban.sh`, and fast-gates
     `copyright-check.sh` and `bend-laws-guard.sh` on both ACP (`write_file`,
     `edit_file`) and IDE (`write_to_file`, `replace_file_content`,

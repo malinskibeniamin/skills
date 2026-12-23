@@ -142,3 +142,8 @@ Agent model/effort inheritance follows the
 [Claude Code subagent reference](https://code.claude.com/docs/en/sub-agents).
 Owner policy deliberately sets these efforts, Opus UI ownership and Astra review;
 smaller worker models are not enabled.
+
+Delegated agents follow the same policy. `subagent-model-guard.sh` checks the model and
+effort of native subagents, workflow stages, T3 children and CLI launches, and pins
+Claude subagents that name no model to Opus. In this repository `.claude/settings.json`
+and `.codex/config.toml` also set the host defaults.

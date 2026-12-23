@@ -36,6 +36,7 @@ set -euo pipefail
 MODE="${1:---apply}"
 MODE="${MODE#--}"
 
+ROUTING="$(cd "$(dirname "$0")/.." && pwd)/config/model-routing.json"
 ROOT=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
 cd "$ROOT"
 
@@ -217,6 +218,13 @@ if [ -f ".claude/settings.json" ]; then
     NEW_SETTINGS=$(echo "$NEW_SETTINGS" | jq --argjson s "$_skill_overrides" '. + {skillOverrides: $s}')
   fi
 fi
+# The allowlist also covers subagents, workflow agents, skills and the advisor.
+# The small-model alias is what Claude Code uses for its own background calls.
+NEW_SETTINGS=$(echo "$NEW_SETTINGS" | jq --slurpfile routing "$ROUTING" '. + {
+  availableModels: [$routing[0].selection.preferred_models[] | select(startswith("claude-"))],
+  maxEffortLevel: "xhigh",
+  env: {ANTHROPIC_DEFAULT_HAIKU_MODEL: $routing[0].quality_first.default.model}
+}')
 
 case "$MODE" in
   check)

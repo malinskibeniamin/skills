@@ -86,8 +86,9 @@ _retired_models=$(git -C "$REPO_ROOT" grep -nIiE \
   -- . ':!vendor' ':!CHANGELOG.md' ':!*plugin.json' ':!*marketplace.json' ':!plugins/frontend-skills' \
   ':!docs-site/content/v4.*' ':!docs-site/public' ':!docs/harness-audit-2026-07-07.md' \
   ':!postgresql/references' ':!bun.lock' ':!full-send/SOURCES.md' ':!*.svg' \
-  ':!evals/test-*' ':!*.test.ts' ':!docs-site/e2e' ':!.claude/settings.json' \
-  | grep -vE '^(shared/TSTACK.md|scripts/vendor-tstack.py):.*sol-loop' || true)
+  ':!evals/test-*' ':!scripts/test-*' ':!*.test.ts' ':!docs-site/e2e' ':!.claude/settings.json' \
+  | grep -vE '^(shared/TSTACK.md|scripts/vendor-tstack.py):.*sol-loop' \
+  | grep -vE '^scripts/generate-hook-configs.sh:.*ANTHROPIC_DEFAULT_HAIKU_MODEL: \$routing' || true)
 if [ -z "$_retired_models" ]; then
   echo "  PASS  live guidance names only permitted models"
   PASS=$((PASS + 1))

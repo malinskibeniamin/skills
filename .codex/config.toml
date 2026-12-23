@@ -1,0 +1,5 @@
+# Project default for Codex sessions, `codex exec` and the subagents that inherit
+# from them. Overrides ~/.codex/config.toml once the project is trusted.
+# Keep in step with config/model-routing.json.
+model = "gpt-6.3-astra"
+model_reasoning_effort = "xhigh"

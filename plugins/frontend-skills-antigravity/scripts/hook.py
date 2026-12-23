@@ -26,6 +26,7 @@ CHECK_TIMEOUT = {
     "PostToolBatch": 25,
     "Stop": 110,
 }
+DELEGATION_TOOLS = ("delegate_task", "create_threads", "t3_thread_launch", "t3_thread_configure")
 COPYRIGHT_TRIGGER = re.compile(
     r"(copyright|spdx-filecopyrighttext|spdx-license-identifier|licensed under)",
     re.IGNORECASE,
@@ -295,7 +296,15 @@ class Session:
         tool = self.payload["toolCall"]
         name, args = tool["name"], tool.get("args") or {}
 
-        # Fast-allow T3 Code host MCP tools without spawning Bash.
+        # Delegated agents must use an approved model and effort.
+        if before and name.startswith("mcp") and name.endswith(DELEGATION_TOOLS):
+            result = self.run("subagent-model-guard.sh", self.roots[0], "PreToolUse",
+                              tool_name="mcp__t3-code__delegate_task", tool_input=args)
+            if result.status:
+                return {"decision": "deny", "reason": result.message or "Delegated model blocked"}
+            return {"decision": "allow"}
+
+        # Fast-allow other T3 Code host MCP tools without spawning Bash.
         if name.startswith("mcp_t3-code_") or name.startswith("mcp__t3-code__"):
             return {"decision": "allow"} if before else {}
 

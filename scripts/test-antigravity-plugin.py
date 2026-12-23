@@ -293,6 +293,17 @@ class PluginTest(unittest.TestCase):
             {"name": "mcp_t3-code_preview_open", "args": {"url": "http://localhost:3000"}},
         )[0]
         self.assertEqual(t3, {"decision": "allow"})
+        for model, effort, decision in (
+            ("gemini-4-neon", "high", "allow"),
+            ("gemini-4-neon", "low", "deny"),
+            ("gemini-4-carbon", "high", "deny"),
+        ):
+            child = self.call(
+                "PreToolUse",
+                {"name": "mcp_t3-code_delegate_task", "args": {
+                    "task": "x", "target": {"model": model, "options": {"effort": effort}}}},
+            )[0]
+            self.assertEqual(child["decision"], decision, (model, effort))
         playwright = self.call(
             "PreToolUse",
             {"name": "mcp_playwright_click", "args": {"selector": "button"}},
