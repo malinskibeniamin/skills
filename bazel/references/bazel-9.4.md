@@ -9,7 +9,14 @@ comes from the linked pull requests.
 Upstream calls 9.4.0 fully compatible with 9.0.1 and later, and no documented `build`
 or `mod` option changed its default since 9.3.3. It still rejects unsafe behavior that
 9.3.3 accepted. Rehearse those cases first; they surface in fetches and rulesets, not
-in ordinary compile targets. If only the JDK security update is needed, 9.3.3 has it.
+in ordinary compile targets. If only the JDK security update is needed, 9.3.3 has it,
+unless downloads go through a proxy that needs a password.
+
+**Authenticated proxies:** upstream says 9.1.0 and later 9.x releases could
+[send the proxy password to HTTPS download hosts](https://github.com/bazelbuild/bazel/pull/33257).
+9.4.0 and the Bazel 10 candidates restrict that header to plain HTTP; the 8.6.0 to 8.9.0
+source still does not. A local 9.3.3 probe with a Basic-auth HTTP proxy did **not**
+reproduce the leak, so treat this as a reason to upgrade, not as proof of exposure.
 
 ## Rehearse without a warm cache
 
@@ -117,6 +124,27 @@ keep a fallback in published rulesets that support older versions.
   unknown Starlark flag now fails `bazel info bazel-bin`.
 - Shutdown removes stashed sandboxes, `--watchfs` notices case-only directory renames,
   and an empty disk cache [no longer forces repeat remote uploads](https://github.com/bazelbuild/bazel/pull/31987).
+
+## Failures that 9.4.0 fixes
+
+If one of these is the reported symptom, upgrade before building a workaround. These
+come from the linked pull requests; only the row marked **observed** was reproduced here.
+
+| Symptom on an older version | Fix |
+|---|---|
+| Windows: every Starlark test fails analysis when Bash is missing | [Bash is needed only for coverage](https://github.com/bazelbuild/bazel/pull/32289) |
+| Windows: DNS fails inside repository rules under `--experimental_strict_repo_env` | [`SYSTEMROOT` and `SYSTEMDRIVE` are kept](https://github.com/bazelbuild/bazel/pull/32879) |
+| Windows: the end of `test.log` or `test.xml` is missing | [The wrapper waits for all output](https://github.com/bazelbuild/bazel/pull/32383) |
+| `git_repository`: `mismatched algorithms: client sha1; server sha256` | [SHA-256 repositories work](https://github.com/bazelbuild/bazel/pull/33272) |
+| `CPU/Platform descriptor ... must not contain /` | [Platform names may contain `/`](https://github.com/bazelbuild/bazel/pull/31705) |
+| A path-mapped action gets `bazel-out/cfg` for `ctx.info_file` or `ctx.version_file` | [Status files are no longer mapped](https://github.com/bazelbuild/bazel/pull/33457) |
+| A subrule's private tool must be made visible to every rule that uses it | [Visibility is checked from the subrule's package](https://github.com/bazelbuild/bazel/pull/32018) (**observed**) |
+| `--keep_going` crashes when a `genquery` scope depends on a failing extension | [Reported as an error](https://github.com/bazelbuild/bazel/pull/31819) |
+| A remote build crashes on a pruned runfiles tree after rewinding | [Handled](https://github.com/bazelbuild/bazel/pull/32260) |
+| `bazel version` fails outside a workspace when `--downloader_config` is set | [Works](https://github.com/bazelbuild/bazel/pull/32881) |
+
+9.4.0 also [rejects remote server-log paths](https://github.com/bazelbuild/bazel/pull/33485) that would
+escape the local log directory.
 
 ## Bazel 10 is not a superset yet
 

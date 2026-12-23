@@ -9,7 +9,7 @@ latest-version policy. Preserve the repository pin until its upgrade is in scope
 | Release | Upstream status | Decision |
 |---|---|---|
 | [9.4.0](https://github.com/bazelbuild/bazel/releases/tag/9.4.0) | Minor LTS; compatible with 9.x from 9.0.1 | Default target for a 9.x repository. Read [9.4.0 upgrade](bazel-9.4.md) first: it rejects some fetches and rules that 9.3.3 accepted |
-| [9.3.3](https://github.com/bazelbuild/bazel/releases/tag/9.3.3) | Patch LTS; compatible with 9.x from 9.0.1 | Smallest step for a 9.x repository that needs the JDK fix now |
+| [9.3.3](https://github.com/bazelbuild/bazel/releases/tag/9.3.3) | Patch LTS; compatible with 9.x from 9.0.1 | Smallest step for a 9.x repository that needs the JDK fix now; with a password-protected proxy, prefer 9.4.0 |
 | [8.9.0](https://github.com/bazelbuild/bazel/releases/tag/8.9.0) | Minor LTS; compatible with 8.0 | Evaluate for an 8.x repository |
 | [7.7.3](https://github.com/bazelbuild/bazel/releases/tag/7.7.3) | Patch LTS; compatible with 7.0 | Evaluate for a 7.x repository |
 | [10.0.0rc4](https://github.com/bazelbuild/bazel/releases/tag/10.0.0rc4) | Prerelease candidate for a major LTS | Test separately; do not turn an RC into the stable default |

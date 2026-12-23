@@ -208,6 +208,7 @@ Official macOS arm64 binaries matching their published SHA-256, fresh workspaces
 | Two-file native patch without `diff --git` | `one\nTWO\n`, exit 0 | `ONE\nTWO\n` |
 | Subrule tool visible only to the subrule's package | Visibility error | Builds; a tool visible only to the rule's package also still builds |
 | Fallback XML for a timed-out test | No status properties | `bazel.test.status=TIMEOUT` and `type="timeout"` |
+| Three HTTPS downloads through a Basic-auth HTTP proxy, with and without a 407 challenge | Origin receives no `Proxy-Authorization` | Same; the leak described in #33257 was not reproduced |
 | `actions.run(stdout=)`, `rctx.copy`, `rlocation_path`, `--inject_module`, `mod show_toolchains`, `mod show_execution_platforms`, `info external_directory`, `query --cache_computed_file_digests` | Rejected | Accepted |
 
 Both bundled runtimes report JDK 25.0.5.1 and contain none of the six distrusted root
@@ -215,6 +216,6 @@ fingerprints. Comparing `help build --long` and `help mod --long` between the ve
 showed added options and wording, with no changed default. Undocumented options are
 outside that comparison.
 
-Not run: Linux or Windows, remote execution, gRPC caches, authenticated proxies, private
-registries, streamed remote tests, lock recovery after a killed client, `--watch_registry`,
-the new file-write strategies, rewinding, or any real monorepo. No speedup is claimed.
+Not run: Linux or Windows, remote execution, gRPC caches, private registries, streamed
+remote tests, lock recovery after a killed client, `--watch_registry`, the new
+file-write strategies, rewinding, or any real monorepo. No speedup is claimed.
