@@ -56,7 +56,7 @@ context_parts+=("$branch_context")
 harness_root=$(cd "$(dirname "$0")/../.." && pwd)
 source "$harness_root/shared/model-prompting.sh"
 # Explore and other host agents can use a different model from their parent.
-# Give the conditional reference without claiming they inherited Fable.
+# Give the conditional reference without claiming they inherited its model.
 context_parts+=("$(harness_model_prompting_context)")
 case "$agent_type" in
   self-reviewer|code-reviewer|adversarial-reviewer|interface-reviewer|integration-reviewer|runtime-reviewer|contracts-data-reviewer|performance-reviewer)

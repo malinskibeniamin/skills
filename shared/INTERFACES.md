@@ -6,7 +6,7 @@ workflow. This contract overrides conflicting snapshot instructions.
 
 ## Host contract
 
-- For Fable work or model handoffs, read [model prompting](model-prompting.md).
+- For prompt edits or model handoffs, read [model prompting](model-prompting.md).
   Host routing and scoped ownership override source model defaults, delegation
   suggestions and older prompting recipes; preserve the selected session model.
 - Preserve target, scope, ownership, endpoint and requested draft state. Reviews

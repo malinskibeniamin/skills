@@ -1,6 +1,6 @@
 ---
 description: >-
-  Deleguj zadania do GPT-6.1 Sol za pomocą Codex CLI. Używaj do implementacji na
+  Deleguj zadania do GPT-6.3 Astra za pomocą Codex CLI. Używaj do implementacji na
   podstawie jasnej specyfikacji, niezależnych przeglądów, obsługi komputera,
   analizy problemów i danych oraz mechanicznych prac wymagających dużej liczby
   tokenów.
@@ -25,14 +25,15 @@ type: skill
 wyraźnie poprosi o delegowanie lub równoległych agentów. Nie uruchamiaj rekurencyjnie `codex exec`;
 zachowaj wybrany model i poziom wnioskowania; nie zmieniaj konfiguracji Codex.
 
-Sprawdź dostępność tylko po zatwierdzeniu delegacji: `codex exec -m gpt-6.1-sol -c 'model_reasoning_effort="xhigh"' "reply OK"`. Jeśli Sol jest niedostępny, użyj wyraźnie oznaczonego przeglądu Opus 5.5 `xhigh` z czystym kontekstem i ujawnij brak sprawdzenia przez inną rodzinę modeli. Używaj wyłącznie Opus 5.5, Fable 5.2 i GPT-6.1 Sol zgodnie z przypisanymi im rolami; zgłaszaj niedostępne ścieżki.
+Sprawdź dostępność tylko po zatwierdzeniu delegacji: `codex exec -m gpt-6.3-astra -c 'model_reasoning_effort="xhigh"' "reply OK"`. Jeśli Astra jest niedostępna, użyj wyraźnie oznaczonego przeglądu Opus 5.6 `xhigh` z czystym kontekstem i ujawnij brak sprawdzenia przez inną rodzinę modeli. Używaj wyłącznie Opus 5.6 i GPT-6.3 Astra zgodnie z przypisanymi im rolami; zgłaszaj niedostępne ścieżki.
 
 ## Warianty routingu [#route]
 
 | Wariant | Zastosowanie |
 |---|---|
-| Sol, `xhigh` (`gpt-6.1-sol`; nigdy `max`) | preferowany recenzent PR; wykonanie, obsługa komputera i analiza po jawnym wyborze |
-| Opus 5.5, `xhigh` (`claude-opus-5-5`) | codzienna praca, UI, plany, kod, drobne prace; oznaczony przegląd zapasowy z czystym kontekstem |
+| Astra, `xhigh` (`gpt-6.3-astra`; nigdy `max`) | preferowany recenzent PR; wykonanie, obsługa komputera i analiza po jawnym wyborze |
+| Astra, `persistent` | jawnie wybrane, długotrwałe i trudne zadanie; może działać do 24 godzin |
+| Opus 5.6, `high` lub `xhigh` (`claude-opus-5-6`) | codzienna praca, UI, plany, kod, drobne prace; oznaczony przegląd zapasowy z czystym kontekstem |
 
 Przed wyborem przeczytaj `config/model-routing.json`. Nie oceniaj jakości na podstawie ceny ani nazwy. [REFERENCE.md](https://github.com/malinskibeniamin/skills/blob/main/codex/REFERENCE.md) określa warunki użycia między dostawcami i mechanizmy CLI.
 
@@ -47,9 +48,9 @@ kontekst związany z zadaniem; pomijaj dane poufne i niepowiązane pliki.
 
 ## Tryby [#modes]
 
-- **Implementacja:** `codex exec -m gpt-6.1-sol -c 'model_reasoning_effort="xhigh"'`;
+- **Implementacja:** `codex exec -m gpt-6.3-astra -c 'model_reasoning_effort="xhigh"'`;
   izoluj równoległe zapisy w osobnych drzewach roboczych.
-- **Przegląd:** Sol `xhigh`: `codex exec -s read-only -m gpt-6.1-sol -c 'model_reasoning_effort="xhigh"'`; dowody P0–P3. Nie zmieniaj wybranego poziomu na podstawie zgadywanego progu zużycia.
+- **Przegląd:** Astra `xhigh`: `codex exec -s read-only -m gpt-6.3-astra -c 'model_reasoning_effort="xhigh"'`; dowody P0–P3. Nie zmieniaj wybranego poziomu na podstawie zgadywanego progu zużycia.
 - **Wymiana kontradyktoryjna:** tylko w środowisku Claude i po zatwierdzeniu; jedna ścieżka, nie ostateczny werdykt.
 - **Obsługa komputera:** określ adres URL lub aplikację, stany i dowody.
 - **Badanie/analiza:** użyj `-s read-only` i przygotuj zwięzły raport.
@@ -65,4 +66,4 @@ Domyślnie zapisuj raport lokalnie; publikacja wymaga wyraźnej prośby użytkow
 4. Uruchom zadanie z jawnym limitem czasu lub zgodnie z referencyjnym wzorcem działania w tle.
 5. Przed integracją zweryfikuj wskazane pliki, polecenia i wnioski wysokiego ryzyka.
 
-Architektura, synteza, produkt, bezpieczeństwo i ostateczna ocena pozostają po stronie koordynatora. Domyślnie modele Codex nie odpowiadają za UI, teksty ani projekt API. Te obszary należą do Opus 5.5; jeśli jest niedostępny, zgłoś blokadę tej ścieżki.
+Architektura, synteza, produkt, bezpieczeństwo i ostateczna ocena pozostają po stronie koordynatora. Domyślnie modele Codex nie odpowiadają za UI, teksty ani projekt API. Te obszary należą do Opus 5.6; jeśli jest niedostępny, zgłoś blokadę tej ścieżki.

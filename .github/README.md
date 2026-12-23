@@ -70,7 +70,7 @@ to curate human-validated incident cases, disposition findings and compare repai
 That guidance does not add a collector, scheduled agent, or measured quality result.
 
 The separate [review-workflow experiment](../agent-evals/experiments/review-workflows.ts)
-replays supplied council histories and Sol finding triage through the real host
+replays supplied council histories and Astra finding triage through the real host
 adapters. It checks stale approval, repair-delta scope, clean stopping, disputed
 budget exhaustion and consequence-based severity without launching child reviewers.
 These decision cases do not measure live orchestration, defect detection or model

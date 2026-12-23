@@ -1,0 +1,3 @@
+interface:
+  display_name: "Astra Loop"
+  short_description: "Run an explicitly requested bounded Astra review loop"

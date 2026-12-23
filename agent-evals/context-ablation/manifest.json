@@ -33,21 +33,17 @@
     "codex": {
       "models": [
         {
-          "id": "gpt-6.1-sol",
+          "id": "gpt-6.3-astra",
           "efforts": ["xhigh"]
         }
       ]
     },
     "claude-code": {
-      "minimum_cli_version": "2.1.321",
+      "minimum_cli_version": "2.1.354",
       "models": [
         {
-          "id": "claude-opus-5-5",
-          "efforts": ["xhigh"]
-        },
-        {
-          "id": "claude-fable-5-2",
-          "efforts": ["xhigh"]
+          "id": "claude-opus-5-6",
+          "efforts": ["high", "xhigh"]
         }
       ]
     }
@@ -60,14 +56,6 @@
         {
           "id": "gemini-4-neon",
           "efforts": ["xhigh", "high"]
-        },
-        {
-          "id": "gemini-4-carbon",
-          "efforts": ["xhigh", "high"]
-        },
-        {
-          "id": "gemini-4-hydrogen",
-          "efforts": ["high"]
         }
       ]
     }

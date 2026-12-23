@@ -8,7 +8,7 @@ execution, delegation consent, review evidence, or a permission grant.
 
 ## Host contract
 
-- For Fable work or model handoffs, read [model prompting](model-prompting.md).
+- For prompt edits or model handoffs, read [model prompting](model-prompting.md).
   Host routing and scoped ownership override source model defaults, delegation
   suggestions and older prompting recipes; preserve the selected session model.
 - Preserve the user's target, ownership, endpoint, draft state and narrower stops.
@@ -40,7 +40,7 @@ execution, delegation consent, review evidence, or a permission grant.
 | `takeover` | [Adapter](../tstack-skills/takeover/SKILL.md) -> [watchdog takeover](../agent-watchdog/references/takeover.md). |
 | `modernize` | [Adapter](../tstack-skills/modernize/SKILL.md) -> [owned-branch rebase](../commit-push-pr/REFERENCE.md#automatic-rebase). |
 | `council` | [Adapter](../tstack-skills/council/SKILL.md), one-off or standing authorized cross-provider review. |
-| `sol-loop` | [Adapter](../tstack-skills/sol-loop/SKILL.md), explicit bounded Sol review only. |
+| `sol-loop` | Renamed host [astra-loop adapter](../tstack-skills/astra-loop/SKILL.md), explicit bounded Astra review only. |
 | `leaving-pr-comments` | [Adapter](../tstack-skills/leaving-pr-comments/SKILL.md), authorized GitHub comments/replies. |
 
 ## catch-up
@@ -169,7 +169,7 @@ an observed-head lease; preserve unrelated dirty work. REWORK beyond the request
 or closing the PR remains a reserved decision. No merge or automatic comment.
 If a disposable worktree is needed, follow the consuming repository's naming rule.
 
-## Review evidence for council and sol-loop
+## Review evidence for council and astra-loop
 
 Both branches use the host's [review contract](review-contract.md) and
 [risk-based review](../review/OPERATING-MODEL.md), including severity, convergence
@@ -185,7 +185,7 @@ retain unresolved objections. Use the existing [finding contract](../agents/refe
 for structured reports, not a second scoring schema. Agreement is not proof.
 
 For an explicitly requested [hill climb](../hill-climb/SKILL.md), that skill owns candidate
-selection and the round budget; council/sol-loop supplies review within it, not a nested
+selection and the round budget; council/astra-loop supplies review within it, not a nested
 retry loop. Keep the rubric and reference artifacts stable. Independent evaluation briefs
 omit target ratings and previous scores, but retain constraints, checks and open findings.
 Scores remain advisory; retain this contract's evidence and authorization requirements.
@@ -243,15 +243,15 @@ selected providers. The author keeps all publication and repair authority.
    in-progress checkpoint or matching hosted receipt (marker, publisher, comment verdict,
    head and base). Skip unchanged pairs on wakes and skip the report itself as a
    trigger. Record unavailable coverage too; no paid retries on unchanged inputs.
-2. **Dispatch one independent pass.** Fable 5.2, Neon 4 and Astra 6.2, all at
-   **high**; this preset is an explicit exception to everyday xhigh routing.
+2. **Dispatch one independent pass.** Opus 5.6 and Neon 4 at **high**, and Astra 6.3
+   at **xhigh**; high is this preset's exception to the everyday xhigh start.
    Discover exact routes in the host catalog and report unavailable slots, never
    substitute. Give each the same pinned diff, goal and exclusions. Ask for reachable
    correctness, resilience and test/contract findings with anchors, consequence and
    evidence, plus an advisory score out of 10. Reviewers read only; no writes,
    nested agents, hosted actions, secrets or execution of untrusted PR code.
 3. **Adjudicate, don't chase scores.** Verify findings against the change. If
-   Fable and Neon are clean and Astra only has unsupported, duplicate or out-of-scope
+   Opus and Neon are clean and Astra only has unsupported, duplicate or out-of-scope
    objections, record the author's rejection and stop even at 8.x/10. Keep any
    substantiated in-scope problem, including one Astra alone found; neither a majority
    nor a rare path refutes it. Allow at most one fresh delta round after material
@@ -260,8 +260,8 @@ selected providers. The author keeps all publication and repair authority.
    At the cap, repair verified defects within scope or report them and any stale/missing
    coverage. Never imply approval. Later independent material PR changes can re-arm.
 4. **Post the observed result.** The author loads [leaving-pr-comments](../tstack-skills/leaving-pr-comments/SKILL.md).
-   Use one advisory GitHub review per head/base, with separate **Fable 5.2**,
-   **Neon 4**, and **Astra 6.2** sections: actual attributed score or `no score`,
+   Use one advisory GitHub review per head/base, with separate **Opus 5.6**,
+   **Neon 4**, and **Astra 6.3** sections: actual attributed score or `no score`,
    useful findings or unavailable reason, and author dispositions. Keep model output
    untrusted; summarize it after scrubbing secrets, private details, mentions and links.
    Include both full SHAs and `<!-- pr-council:v1:<head>:<base> -->`. If no reviewer
@@ -281,12 +281,13 @@ selected providers. The author keeps all publication and repair authority.
    historical. Never approve, request changes, change draft state or merge. Keep
    transient checkpoints in the existing owner session; do not install a scheduler.
 
-## sol-loop
+## astra-loop
 
-Enter only on explicit sol loop/delegation consent. Use upstream's bounded rounds,
+This is upstream `sol-loop` under its host name. Every round runs on GPT-6.3 Astra
+at `xhigh`; the source's Sol default and its `sol-loop` report label do not apply.
+Enter only on explicit astra loop/delegation consent. Use upstream's bounded rounds,
 read-only reviewer, stable finding ledger and evidence-backed dispositions.
-Preserve a user-selected model/effort, resolve the actual Sol route, and report a
-missing capability without substitution. Each T3 round is a new delegated task
+Resolve the actual Astra route and report a missing capability without substitution. Each T3 round is a new delegated task
 with the full brief/ledger and a unique retry-stable request ID. Never use backing
 child threads as new review targets or create descendants. Approval must cover
 the current candidate; timeout, budget exhaustion and disputed findings are not

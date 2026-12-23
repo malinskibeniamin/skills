@@ -234,7 +234,7 @@ if(args[0]==='api') {
     paths: ["ui/**"],
     publish: ["P0", "P1"],
     autoApprove: true,
-    model: "gpt-6.1-sol",
+    model: "gpt-6.3-astra",
     effort: "xhigh",
     enabled: true,
   };
@@ -376,7 +376,7 @@ test("five-minute sweeps review an eligible PR once and re-review every new cand
   expect(state.runs).toHaveLength(2);
   expect(state.runs[1]).toMatchObject({
     status: "published",
-    requestedModel: "gpt-6.1-sol",
+    requestedModel: "gpt-6.3-astra",
     actualModel: null,
     nextCheckSeconds: 300,
   });
@@ -520,7 +520,7 @@ test.each([
         pr: 43,
         head: "a".repeat(40),
         base: "b".repeat(40),
-        requestedModel: "claude-opus-5-5",
+        requestedModel: "claude-opus-5-6",
         effort: "high",
       }[fault];
     writeFileSync(file, JSON.stringify(state));
@@ -793,7 +793,7 @@ test("explanation and dry-run expose eligibility without modifying policy state 
   expect(JSON.parse(explained.out)).toMatchObject({
     eligible: true,
     pollSeconds: 300,
-    model: "gpt-6.1-sol",
+    model: "gpt-6.3-astra",
   });
   expect(f.run("tick", "--dry-run").code).toBe(0);
   expect(readFileSync(join(f.home, "policies.json"), "utf8")).toBe(before);
@@ -1013,7 +1013,7 @@ test("repository aliases compile to one case-insensitive scope", () => {
 
 test("unsupported review providers are rejected without changing authority or launching a model", () => {
   const f = fixture();
-  f.policy.model = "claude-opus-5-5";
+  f.policy.model = "claude-opus-5-6";
   const result = f.set();
   expect(result.code).not.toBe(0);
   expect(result.err).toContain("Unsupported isolated review provider");

@@ -4,7 +4,7 @@ import type { ExperimentConfig, Sandbox } from "@vercel/agent-eval";
 // Preserve the actual adapters and their relative host/snapshot references.
 const paths = [
   "tstack-skills/council/SKILL.md",
-  "tstack-skills/sol-loop/SKILL.md",
+  "tstack-skills/astra-loop/SKILL.md",
   "vendor/tstack/skills/council/SKILL.md",
   "vendor/tstack/skills/sol-loop/SKILL.md",
   "shared/TSTACK.md",
@@ -22,7 +22,7 @@ const guidance = Object.fromEntries(
 
 export default {
   agent: "claude-code",
-  model: "opus",
+  model: "claude-opus-5-6",
   agentOptions: { effort: "xhigh" },
   runs: 3,
   earlyExit: false,

@@ -130,21 +130,22 @@ def discover(source, files):
 
 def model_rule(repo):
     config = json.loads((repo / "config/model-routing.json").read_text())
-    allowed = {"claude-opus-5-5", "claude-fable-5-2", "gpt-6.1-sol"}
+    allowed = {"claude-opus-5-6", "gpt-6.3-astra"}
     preferred = config["selection"]["preferred_models"]
-    if set(config["models"]) != allowed or set(preferred) != allowed or len(preferred) != 3:
-        raise ValueError("Only Opus 5.5, Fable 5.2 and GPT-6.1 Sol are allowed in pstack routing")
+    if set(config["models"]) != allowed or set(preferred) != allowed or len(preferred) != len(allowed):
+        raise ValueError("Only Opus 5.6 and GPT-6.3 Astra are allowed in pstack routing")
     policy = config["quality_first"]
 
     def route(value):
         if not isinstance(value, dict) or value.get("model") not in allowed or value.get("effort") != "xhigh":
-            raise ValueError("Unsupported pstack model route; use the host's Opus 5.5 / Fable 5.2 / GPT-6.1 Sol xhigh routes")
+            raise ValueError("Unsupported pstack model route; use the host's Opus 5.6 / GPT-6.3 Astra xhigh routes")
         return f'{value["model"]}-{value["effort"]}'
 
     default = route(policy["default"])
     hard_policy = policy["hard"]
-    if hard_policy["efforts"] != ["xhigh"]:
-        raise ValueError("Unsupported pstack model route; hardest tasks must use xhigh")
+    # Role rules start at xhigh; persistent runs stay a per-task owner choice.
+    if hard_policy["efforts"] != ["persistent", "xhigh"]:
+        raise ValueError("Unsupported pstack model route; hardest tasks must use persistent or xhigh")
     hard = route({"model": hard_policy["model"], "effort": "xhigh"})
     review = route(policy["review"]["primary"])
     fallback = route(policy["review"]["secondary"])
@@ -380,7 +381,7 @@ def main():
     actions = parser.add_mutually_exclusive_group()
     actions.add_argument("--check", action="store_true", help="check the local snapshot and complete registrations")
     actions.add_argument("--check-routing", action="store_true", help="check the snapshot and native instruction links; execute no skills")
-    actions.add_argument("--model-rule", action="store_true", help="print a pstack rule using only the host's Opus/Fable/Sol routes; write nothing")
+    actions.add_argument("--model-rule", action="store_true", help="print a pstack rule using only the host's Opus/Astra routes; write nothing")
     args = parser.parse_args()
     if args.model_rule:
         if args.source or args.revision:

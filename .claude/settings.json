@@ -559,7 +559,9 @@
       "Bash(git checkout .)",
       "Bash(git restore .)",
       "Bash(sleep *)",
-      "Agent(model:haiku)"
+      "Agent(model:haiku)",
+      "Agent(model:sonnet)",
+      "Agent(model:fable)"
     ]
   },
   "skillOverrides": {}

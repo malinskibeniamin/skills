@@ -8,7 +8,7 @@ not hosted approvals, delegation, background work, or merge permission.
 
 Only with applicable delegation consent: for a requested cross-provider panel,
 load [council](../tstack-skills/council/SKILL.md); for repeated independent
-Sol review, load [sol-loop](../tstack-skills/sol-loop/SKILL.md). Use the same
+Astra review, load [astra-loop](../tstack-skills/astra-loop/SKILL.md). Use the same
 candidate and finding ledger, not nested review loops. Depth alone selects
 neither. A review request does not authorize fixes or posting.
 

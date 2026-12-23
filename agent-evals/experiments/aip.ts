@@ -12,7 +12,8 @@ const reference = readFileSync(
 
 export default {
   agent: "claude-code",
-  model: "sonnet",
+  model: "claude-opus-5-6",
+  agentOptions: { effort: "high" },
   runs: 3,
   earlyExit: false,
   timeout: 900,

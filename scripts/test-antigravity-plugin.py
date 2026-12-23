@@ -217,7 +217,7 @@ class PluginTest(unittest.TestCase):
     def test_session_start_injects_gemini_calibration(self):
         started, _ = self.call("SessionStart", modelName="gemini-4-neon")
         text = json.dumps(started)
-        self.assertIn("model-prompting.md#gemini-4-on-antigravity", text)
+        self.assertIn("model-prompting.md#gemini-4-neon-on-antigravity", text)
         self.assertIn("antigravity-model-routing.json", text)
 
     def test_pre_invocation_context_and_dedup(self):

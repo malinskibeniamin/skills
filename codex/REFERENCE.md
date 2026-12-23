@@ -8,8 +8,8 @@
   conversation, secrets, or unrelated files.
 - **Budget:** Claude and Codex quotas are separate. Unknown capacity is not a reason to
   guess or lower the quality gate; never substitute `ccusage` or session tokens.
-- **Diversity:** for an authorized independent review, prefer Sol for Opus/Fable work and Opus
-  for Sol work. Label clean-context fallbacks and disclose missing different-family coverage.
+- **Diversity:** for an authorized independent review, prefer Astra for Opus work and Opus
+  for Astra work. Label clean-context fallbacks and disclose missing different-family coverage.
 
 ## Background execution
 
@@ -29,8 +29,8 @@ needs structured results:
 2. Run `codex exec`.
 3. Map the report into the requested schema.
 
-Label wrappers `gpt-6.1-sol: <task>`; label unavailable-family review fallbacks
-`claude-opus-5-5: <task>`. Parallel implementation requires
+Label wrappers `gpt-6.3-astra: <task>`; label unavailable-family review fallbacks
+`claude-opus-5-6: <task>`. Parallel implementation requires
 `isolation: "worktree"`. Workflow budgets count Claude wrapper tokens; Codex work is
 invisible to them.
 
@@ -73,19 +73,20 @@ publishing a report grants no approval, merge, or future polling authority.
 
 ## Routing notes
 
-Read `config/model-routing.json`. Opus 5.5 `xhigh` is the daily/UI owner; Sol `xhigh`
+Read `config/model-routing.json`. Opus 5.6 is the daily/UI owner at `high` or `xhigh`; Astra `xhigh`
 is the preferred reviewer and explicitly selected Codex execution lane. Keep chores on
-Opus. If Sol is unavailable, use a labeled clean-context Opus `xhigh` review and disclose
+Opus. If Astra is unavailable, use a labeled clean-context Opus `xhigh` review and disclose
 missing different-family coverage. If Opus is unavailable for UI, report the lane blocked.
-Fable 5.2 `xhigh` owns the hard-task role in `quality_first.hard`, not the review
-fallback or Codex CLI. Route only Opus/Fable/Sol; never silently lower effort or
-substitute another model. Report unavailable role-specific lanes. The owner's preference does not authorize delegation.
+Astra `persistent` owns the authorized long-running role in `quality_first.hard`, not
+reviews: it can work up to 24 hours, so give it one bounded task and a check it can run.
+Pass `-c 'model_reasoning_effort="persistent"'` only when the installed CLI's model catalog
+lists it; otherwise use `xhigh` and say so. Route only Opus/Astra; never silently lower
+effort or substitute another model. Report unavailable role-specific lanes. The owner's preference does not authorize delegation.
 
-`ultra` is an agent team, so it needs explicit delegation. Pro mode, persisted reasoning,
-programmatic tool calling, and explicit cache controls are API-only unless the current
-harness exposes them.
+`ultra` is an agent team, so it needs explicit delegation. Programmatic tool
+calling and explicit cache controls are API-only unless the current harness exposes them.
 
 ## Adversarial exchange
 
 Adversarial exchange uses a different family whenever authorized. The fallback is a
-labeled clean-context pass within the Opus/Sol pair, with missing different-family coverage disclosed.
+labeled clean-context pass within the Opus/Astra pair, with missing different-family coverage disclosed.

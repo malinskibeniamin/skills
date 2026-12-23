@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.23
+
+- Restrict model routing to Opus 5.6, GPT-6.3 Astra and Gemini 4 Neon; rename /sol-loop to /astra-loop
+
 ## 4.45.22
 
 - Add a Bazel 9.4.0 upgrade guide with tested behavior changes, and refresh the 8.9.0, 7.7.3 and 10.0.0rc4 guidance.

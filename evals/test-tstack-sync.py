@@ -10,8 +10,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/vendor-tstack.py"
-NAMES = {"full-send", "full-stop", "council", "sol-loop", "file-pr", "takeover",
+NAMES = {"full-send", "full-stop", "council", "astra-loop", "file-pr", "takeover",
          "babysit-pr", "modernize", "leaving-pr-comments", "catch-up"}
+UPSTREAM_NAMES = (NAMES - {"astra-loop"}) | {"sol-loop"}
 
 
 class TstackSyncTest(unittest.TestCase):
@@ -27,7 +28,7 @@ class TstackSyncTest(unittest.TestCase):
         self.write(self.repo, "tdd/SKILL.md", "Existing TDD owner\n")
         self.write(self.source, "LICENSE", "MIT License\nCopyright tstack fixture\n")
         self.write(self.source, "README.md", "Fixture source\n")
-        for name in sorted(NAMES):
+        for name in sorted(UPSTREAM_NAMES):
             self.write(self.source, f"skills/{name}/SKILL.md",
                        f"---\nname: {name}\ndescription: Fixture.\n---\nInstructions.\n")
         self.write(self.source, "skills/full-stop/agents/openai.yaml", "interface:\n  display_name: Full stop\n")
@@ -80,6 +81,9 @@ class TstackSyncTest(unittest.TestCase):
                          {f"./tstack-skills/{name}/" for name in NAMES - {"full-send"}})
         self.assertEqual(len(manifest), len(NAMES) + 1)
         self.assertEqual({p.name for p in (self.repo / "tstack-skills").iterdir()}, NAMES - {"full-send"})
+        renamed = (self.repo / "tstack-skills/astra-loop/SKILL.md").read_text()
+        self.assertIn("name: astra-loop\n", renamed)
+        self.assertIn("vendor/tstack/skills/sol-loop/SKILL.md", renamed)
         helper = self.repo / "vendor/tstack/skills/babysit-pr/scripts/pr-wait"
         self.assertEqual(subprocess.check_output([str(helper)], text=True), "fixture-event\n")
         self.assertTrue((self.repo / "vendor/tstack/skills/full-stop/agents/openai.yaml").is_file())

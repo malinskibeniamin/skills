@@ -15,7 +15,11 @@ from pathlib import Path, PurePosixPath
 
 REPOSITORY = "https://github.com/t3dotgg/tstack"
 PRE_CATCH_UP_REVISION = "11e37a74d0a6868c121cd0910ab2b3bd9873b92a"
+# Host names that differ from upstream. The snapshot keeps its original paths.
+UPSTREAM_NAMES = {"astra-loop": "sol-loop"}
+HOST_NAMES = {upstream: host for host, upstream in UPSTREAM_NAMES.items()}
 METADATA = {
+    "astra-loop": ("Run an explicitly requested bounded Astra review loop", "Use when explicitly asked to delegate repeated review to GPT-6.3 Astra. Bounded read-only rounds, never automatic delegation."),
     "babysit-pr": ("Monitor a PR through current CI and review feedback", "Use for authorized PR upkeep or a request to watch checks and feedback. A status question is read-only catch-up, not monitoring."),
     "catch-up": ("Summarize an existing thread and recommend its next step", "Use for thread or PR status, blockers, what's left, where we left off, or catching up before resuming work. Read-only; not repo orientation or a handoff file."),
     "council": ("Review with explicitly requested cross-provider delegates", "Run three read-only cross-provider reviewers for an explicit council request or standing authorized PR review."),
@@ -24,7 +28,6 @@ METADATA = {
     "full-stop": ("Deliver verified PR readiness without merging", "Use for requests to get a PR merge-ready but leave the merge to the user, or full stop. Not a status check. Earlier narrower stops win."),
     "leaving-pr-comments": ("Post concise GitHub comments with verified attribution", "Use before posting GitHub PR comments, reviews, or replies on the user's behalf. Loading grants no posting permission."),
     "modernize": ("Reassess and safely refresh an older PR", "Use before rebasing an owned branch or bringing a stale PR up to date. Check whether the original approach still fits the current base."),
-    "sol-loop": ("Run an explicitly requested bounded Sol review loop", "Use when explicitly asked to delegate repeated review to Sol. Bounded read-only rounds, never automatic delegation."),
     "takeover": ("Finish inherited work while preserving contributor credit", "Use when asked to take over a PR, branch, or agent thread. Preserve authorship and the requested delivery endpoint."),
 }
 
@@ -54,16 +57,17 @@ def discover(payload, *, pre_catch_up=False):
     for path, (data, _) in payload.items():
         if PurePosixPath(path).name != "SKILL.md":
             continue
-        name = PurePosixPath(path).parent.name
-        if name not in METADATA or path != f"skills/{name}/SKILL.md":
+        upstream = PurePosixPath(path).parent.name
+        name = HOST_NAMES.get(upstream, upstream)
+        if name not in METADATA or upstream in UPSTREAM_NAMES or path != f"skills/{upstream}/SKILL.md":
             raise ValueError(f"Unadapted upstream skill: {path}")
-        if not re.match(rf"---\nname: {re.escape(name)}\n", data.decode("utf-8")):
+        if not re.match(rf"---\nname: {re.escape(upstream)}\n", data.decode("utf-8")):
             raise ValueError(f"Invalid upstream frontmatter: {path}")
         names.add(name)
     required = set(METADATA) - ({"catch-up"} if pre_catch_up else set())
     if names != required or not {"LICENSE", "README.md"} <= payload.keys():
         raise ValueError("All reviewed skills, LICENSE and README.md are required")
-    return [{"name": name, "source": f"skills/{name}/SKILL.md",
+    return [{"name": name, "source": f"skills/{UPSTREAM_NAMES.get(name, name)}/SKILL.md",
              "registration": "./full-send/" if name == "full-send" else f"./tstack-skills/{name}/",
              "short_description": METADATA[name][0], "description": METADATA[name][1]}
             for name in sorted(names)]

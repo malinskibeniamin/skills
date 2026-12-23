@@ -27,7 +27,7 @@ mkdir -p "$_ablation_bin"
 
 cat > "$_ablation_bin/claude" <<'STUB'
 #!/bin/bash
-printf '%s (Claude Code)\n' "${FAKE_CLAUDE_VERSION:-2.1.321}"
+printf '%s (Claude Code)\n' "${FAKE_CLAUDE_VERSION:-2.1.354}"
 STUB
 cat > "$_ablation_bin/bunx" <<'STUB'
 #!/bin/bash
@@ -40,7 +40,7 @@ chmod +x "$_ablation_bin/claude" "$_ablation_bin/bunx"
 : > "$_ablation_log"
 _ablation_output="$_ablation_tmp/output"
 if PATH="$_ablation_bin:$PATH" CELL_LOG="$_ablation_log" \
-  FAKE_CLAUDE_VERSION=2.1.321 "$RUNNER" --dry >"$_ablation_output" 2>&1; then
+  FAKE_CLAUDE_VERSION=2.1.354 "$RUNNER" --dry >"$_ablation_output" 2>&1; then
   echo "  PASS  context-ablation runner accepts a supported Claude Code"
   PASS=$((PASS + 1))
 else
@@ -53,12 +53,12 @@ _expected_cells="$_ablation_tmp/expected.log"
 : > "$_expected_cells"
 for _variant in bare guardrails lean current; do
   for _effort in xhigh; do
-    printf 'codex|gpt-6.1-sol|%s|@vercel/agent-eval@1.4.0 --dry agent-evals/context-ablation/%s.ts\n' \
+    printf 'codex|gpt-6.3-astra|%s|@vercel/agent-eval@1.4.0 --dry agent-evals/context-ablation/%s.ts\n' \
       "$_effort" "$_variant" >> "$_expected_cells"
   done
-  for _model in claude-opus-5-5 claude-fable-5-2; do
-    printf 'claude-code|%s|xhigh|@vercel/agent-eval@1.4.0 --dry agent-evals/context-ablation/%s.ts\n' \
-      "$_model" "$_variant" >> "$_expected_cells"
+  for _effort in high xhigh; do
+    printf 'claude-code|claude-opus-5-6|%s|@vercel/agent-eval@1.4.0 --dry agent-evals/context-ablation/%s.ts\n' \
+      "$_effort" "$_variant" >> "$_expected_cells"
   done
 done
 
@@ -75,22 +75,22 @@ fi
 : > "$_ablation_log"
 _ablation_rc=0
 PATH="$_ablation_bin:$PATH" CELL_LOG="$_ablation_log" \
-  FAKE_CLAUDE_VERSION=2.1.320 "$RUNNER" --dry >"$_ablation_output" 2>&1 || _ablation_rc=$?
+  FAKE_CLAUDE_VERSION=2.1.353 "$RUNNER" --dry >"$_ablation_output" 2>&1 || _ablation_rc=$?
 if [ "$_ablation_rc" -ne 0 ] && [ ! -s "$_ablation_log" ] \
-  && grep -q 'Claude Code 2.1.321 or newer' "$_ablation_output"; then
+  && grep -q 'Claude Code 2.1.354 or newer' "$_ablation_output"; then
   echo "  PASS  context-ablation fails before any cell on an incompatible Claude Code"
   PASS=$((PASS + 1))
 else
-  echo "  FAIL  context-ablation did not fail fast for Claude Code 2.1.320"
+  echo "  FAIL  context-ablation did not fail fast for Claude Code 2.1.353"
   FAIL=$((FAIL + 1))
   ERRORS="$ERRORS\n  FAIL: context-ablation version preflight"
 fi
 
-if ABLATION_AGENT=claude-code ABLATION_MODEL=claude-opus-5-5 \
+if ABLATION_AGENT=claude-code ABLATION_MODEL=claude-opus-5-6 \
   ABLATION_EFFORT=xhigh bun -e '
     const { createExperiment } = await import("./agent-evals/context-ablation/create-experiment.ts");
     const config = createExperiment(null);
-    if (config.model !== "claude-opus-5-5" || config.agentOptions?.effort !== "xhigh") process.exit(1);
+    if (config.model !== "claude-opus-5-6" || config.agentOptions?.effort !== "xhigh") process.exit(1);
   ' >/dev/null 2>&1; then
   echo "  PASS  experiment receives the runner's exact Claude model and effort"
   PASS=$((PASS + 1))
@@ -100,59 +100,63 @@ else
   ERRORS="$ERRORS\n  FAIL: context-ablation experiment model propagation"
 fi
 
-if ABLATION_AGENT=codex ABLATION_MODEL=gpt-6.1-sol \
+if ABLATION_AGENT=codex ABLATION_MODEL=gpt-6.3-astra \
   ABLATION_EFFORT=xhigh bun -e '
     const { createExperiment } = await import("./agent-evals/context-ablation/create-experiment.ts");
     const config = createExperiment(null);
-    if (config.model !== "gpt-6.1-sol?reasoningEffort=xhigh") process.exit(1);
+    if (config.model !== "gpt-6.3-astra?reasoningEffort=xhigh") process.exit(1);
   ' >/dev/null 2>&1; then
-  echo "  PASS  experiment preserves the exact GPT-6.1 Sol model and effort"
+  echo "  PASS  experiment preserves the exact GPT-6.3 Astra model and effort"
   PASS=$((PASS + 1))
 else
-  echo "  FAIL  experiment drops the GPT-6.1 Sol model or effort"
+  echo "  FAIL  experiment drops the GPT-6.3 Astra model or effort"
   FAIL=$((FAIL + 1))
-  ERRORS="$ERRORS\n  FAIL: GPT-6.1 Sol experiment model propagation"
+  ERRORS="$ERRORS\n  FAIL: GPT-6.3 Astra experiment model propagation"
 fi
 
 if env -u ABLATION_MODEL -u ABLATION_EFFORT ABLATION_AGENT=codex bun -e '
     const { createExperiment: ablation } = await import("./agent-evals/context-ablation/create-experiment.ts");
     const { createExperiment: retrieval } = await import("./agent-evals/retrieval-policy/create-experiment.ts");
     const { strict: assert } = await import("node:assert");
-    assert.equal(ablation(null).model, "gpt-6.1-sol?reasoningEffort=xhigh");
+    assert.equal(ablation(null).model, "gpt-6.3-astra?reasoningEffort=xhigh");
     process.env.ABLATION_AGENT = "claude-code";
     const owner = ablation(null);
-    assert.equal(owner.model, "claude-opus-5-5");
+    assert.equal(owner.model, "claude-opus-5-6");
     assert.equal(owner.agentOptions?.effort, "xhigh");
     for (const variant of ["baseline", "selective"]) {
-      assert.equal(retrieval(variant).model, "gpt-6.1-sol?reasoningEffort=xhigh");
+      assert.equal(retrieval(variant).model, "gpt-6.3-astra?reasoningEffort=xhigh");
     }
   ' >/dev/null 2>&1; then
-  echo "  PASS  experiment defaults preserve the owner's Opus/Sol xhigh choices"
+  echo "  PASS  experiment defaults preserve the owner's Opus/Astra xhigh choices"
   PASS=$((PASS + 1))
 else
-  echo "  FAIL  experiment defaults lower the owner's Opus/Sol xhigh choices"
+  echo "  FAIL  experiment defaults lower the owner's Opus/Astra xhigh choices"
   FAIL=$((FAIL + 1))
   ERRORS="$ERRORS\n  FAIL: owner-selected experiment defaults"
 fi
 
 rm -rf "$_ablation_tmp"
 
-if ABLATION_AGENT=claude-code ABLATION_MODEL=claude-fable-5-2 \
-  ABLATION_EFFORT=xhigh bun -e '
-    const { createExperiment } = await import("./agent-evals/context-ablation/create-experiment.ts");
-    const config = createExperiment(null);
-    if (config.model !== "claude-fable-5-2" || config.agentOptions?.effort !== "xhigh") process.exit(1);
-  ' >/dev/null 2>&1; then
-  echo "  PASS  Fable xhigh reaches the model-backed experiment without changing defaults"
-  PASS=$((PASS + 1))
-else
-  echo "  FAIL  Fable xhigh cannot reach the experiment"
-  FAIL=$((FAIL + 1))
-  ERRORS="$ERRORS\n  FAIL: Fable experiment route"
-fi
+for _route in 'claude-code|claude-opus-5-6|high' 'codex|gpt-6.3-astra|persistent'; do
+  IFS='|' read -r _agent _model _effort <<< "$_route"
+  if ABLATION_AGENT="$_agent" ABLATION_MODEL="$_model" ABLATION_EFFORT="$_effort" bun -e '
+      const { createExperiment } = await import("./agent-evals/context-ablation/create-experiment.ts");
+      const { model, agentOptions } = createExperiment(null);
+      const { ABLATION_AGENT: agent, ABLATION_MODEL: id, ABLATION_EFFORT: effort } = process.env;
+      const ok = agent === "codex" ? model === `${id}?reasoningEffort=${effort}` : model === id && agentOptions?.effort === effort;
+      if (!ok) process.exit(1);
+    ' >/dev/null 2>&1; then
+    echo "  PASS  permitted alternate effort reaches the experiment: $_route"
+    PASS=$((PASS + 1))
+  else
+    echo "  FAIL  permitted alternate effort cannot reach the experiment: $_route"
+    FAIL=$((FAIL + 1))
+    ERRORS="$ERRORS\n  FAIL: alternate effort route $_route"
+  fi
+done
 
 # Reject overrides before creating a model-backed experiment; no inference runs here.
-for _case in 'codex|gpt-6-astra|xhigh' 'codex|gpt-6.1-sol|high' 'codex|gpt-6.1-sol|max' 'claude-code|claude-sonnet-5-5|xhigh' 'claude-code|claude-opus-5-5|high' 'claude-code|claude-fable-5-2|high' 'claude-code|claude-fable-5-2|max' 'codex|claude-fable-5-2|xhigh' 'claude-code|gpt-6.1-sol|xhigh'; do
+for _case in 'codex|gpt-6.1-sol|xhigh' 'codex|gpt-6.2-astra|xhigh' 'codex|gpt-6.3-astra|high' 'codex|gpt-6.3-astra|max' 'claude-code|claude-sonnet-5-6|xhigh' 'claude-code|claude-fable-5-2|xhigh' 'claude-code|claude-opus-5-5|xhigh' 'claude-code|claude-opus-5-6|medium' 'claude-code|claude-opus-5-6|persistent' 'codex|claude-opus-5-6|xhigh' 'claude-code|gpt-6.3-astra|xhigh'; do
   IFS='|' read -r _agent _model _effort <<< "$_case"
   if ABLATION_AGENT="$_agent" ABLATION_MODEL="$_model" ABLATION_EFFORT="$_effort" bun -e '
     try { const {createExperiment}=await import("./agent-evals/context-ablation/create-experiment.ts"); createExperiment(null); process.exit(1); }

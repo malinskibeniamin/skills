@@ -80,9 +80,9 @@ pair status with the next action, not recaps/offers/non-blocking options.
 No extra gates/ceremonies. Correct via [tree](shared/POTETO-NATIVE.md#harness-improvement);
 reuse local notes for long-run checkpoints, not routine evidence/checklist files.
 
-Quality-first: `config/model-routing.json`, `/efficient-frontier`; xhigh only.
-Opus daily/UI, Fable hardest, Sol reviews. Fable/handoffs: `shared/model-prompting.md`.
-Unrequested promotions: `agent-evals/context-ablation/`.
+Quality-first: `config/model-routing.json`, `/efficient-frontier`.
+Only Opus 5.6 daily/UI, Astra 6.3 reviews/long tasks, Neon 4 Antigravity.
+Handoffs: `shared/model-prompting.md`; promotions: `agent-evals/context-ablation/`.
 
 Before done: `bun run lint:fix` + `bun run type:check`. Never hand-edit generated files
 (`*.gen.*`, `*_pb.*`, `*_connectquery.*`, or an `@generated`/`DO NOT EDIT` header).

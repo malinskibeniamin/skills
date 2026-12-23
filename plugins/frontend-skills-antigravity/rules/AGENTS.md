@@ -1,8 +1,8 @@
 # Frontend Skills on Antigravity
 
 Follow workspace instructions and the user's requested endpoint. On Antigravity,
-keep the explicitly selected Gemini 4 Neon, Carbon, or Hydrogen model and Extra
-(`xhigh`) or High effort when offered; never switch models or effort silently.
+use only Gemini 4 Neon at Extra (`xhigh`) or High effort; never switch models or
+effort silently. Report any other selected Gemini model as unsupported.
 Claude and Codex routing sections in shared skills or `AGENTS.md` apply only to
 those hosts, not Antigravity.
 

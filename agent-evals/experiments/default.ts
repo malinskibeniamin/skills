@@ -2,7 +2,8 @@ import type { ExperimentConfig, Sandbox } from "@vercel/agent-eval";
 
 export default {
   agent: "claude-code",
-  model: "sonnet",
+  model: "claude-opus-5-6",
+  agentOptions: { effort: "high" },
   runs: 1,
   timeout: 300,
   sandbox: "docker",

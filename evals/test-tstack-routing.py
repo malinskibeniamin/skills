@@ -37,7 +37,7 @@ class NativeRoutes(unittest.TestCase):
             "shared/delivery-workflow.md": ["full-stop", "full-send", "babysit-pr", "council"],
             "commit-push-pr/SKILL.md": ["file-pr"],
             "commit-push-pr/REFERENCE.md": ["modernize"],
-            "review/OPERATING-MODEL.md": ["council", "sol-loop"],
+            "review/OPERATING-MODEL.md": ["council", "astra-loop"],
             "agent-watchdog/references/takeover.md": ["takeover"],
             "resolve-pr-feedback/SKILL.md": ["leaving-pr-comments"],
         }

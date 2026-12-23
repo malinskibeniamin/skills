@@ -46,7 +46,7 @@ Policy input (replace example identity, repository, checkout and paths):
   "publish": ["P0", "P1"],
   "autoApprove": true,
   "enabled": true,
-  "model": "gpt-6.1-sol",
+  "model": "gpt-6.3-astra",
   "effort": "xhigh"
 }
 ```
