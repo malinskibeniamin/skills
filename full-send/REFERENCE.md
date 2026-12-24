@@ -80,10 +80,10 @@ job still requires explicit setup consent.
 Reuse its ownership, deduplication, pagination, stale-event recheck and failed-dispatch pause;
 dispatch success is not proof that a repair landed or feedback was resolved.
 
-## Sol loop -- only with explicit delegation
+## Astra loop -- only with explicit delegation
 
 This composes [codex](../codex/SKILL.md) and [review](../review/SKILL.md), not another model
-router. For explicitly delegated rounds, load [sol-loop](../tstack-skills/sol-loop/SKILL.md)
+router. For explicitly delegated rounds, load [astra-loop](../tstack-skills/astra-loop/SKILL.md)
 with both owners. In native Codex,
 without delegation consent, apply the review axes inline and say **inline**.
 

@@ -36,75 +36,75 @@ mkdir -p "$_eval_session_dir"
 
 # Model guidance must also reach fresh sessions and direct skill invocations in
 # consuming repositories, not only sessions that emitted PostModelSwitch.
-_fable_fixture=$(mktemp -d)
-_fable_session="eval-fable-profile-$$"
-_fable_session_dir="/tmp/hook-session-${_fable_session}"
-git -C "$_fable_fixture" init -q
-mkdir -p "$_fable_fixture/bin"
-printf '#!/bin/sh\nexit 1\n' > "$_fable_fixture/bin/gh"
-chmod +x "$_fable_fixture/bin/gh"
-_fable_start=$(cd "$_fable_fixture" && env -u CLAUDE_SESSION_ID -u CODEX_SESSION_ID \
+_neon_fixture=$(mktemp -d)
+_neon_session="eval-neon-profile-$$"
+_neon_session_dir="/tmp/hook-session-${_neon_session}"
+git -C "$_neon_fixture" init -q
+mkdir -p "$_neon_fixture/bin"
+printf '#!/bin/sh\nexit 1\n' > "$_neon_fixture/bin/gh"
+chmod +x "$_neon_fixture/bin/gh"
+_neon_start=$(cd "$_neon_fixture" && env -u CLAUDE_SESSION_ID -u CODEX_SESSION_ID \
   HOOK_SESSION_SWEEP_DISABLED=1 CLAUDE_ENV_FILE= \
   "$HOOKS_DIR/session-env.sh" <<JSON
-{"hook_event_name":"SessionStart","model":"claude-fable-5-2","session_id":"$_fable_session"}
+{"hook_event_name":"SessionStart","model":"gemini-4-neon","session_id":"$_neon_session"}
 JSON
 )
-if printf '%s' "$_fable_start" | jq -e --arg root "$REPO_ROOT" '
+if printf '%s' "$_neon_start" | jq -e --arg root "$REPO_ROOT" '
     .hookSpecificOutput.hookEventName == "SessionStart"
     and (.hookSpecificOutput.additionalContext | contains($root + "/shared/model-prompting.md"))
     and (.hookSpecificOutput.additionalContext | contains("selected model"))' >/dev/null 2>&1; then
-  echo "  PASS  fresh Fable sessions load installed prompting guidance outside this checkout"
+  echo "  PASS  fresh Neon sessions load installed prompting guidance outside this checkout"
   PASS=$((PASS + 1))
 else
-  echo "  FAIL  fresh Fable session omits its prompting guidance: $_fable_start"
-  FAIL=$((FAIL + 1)); ERRORS="$ERRORS\n  FAIL: fresh Fable prompting"
+  echo "  FAIL  fresh Neon session omits its prompting guidance: $_neon_start"
+  FAIL=$((FAIL + 1)); ERRORS="$ERRORS\n  FAIL: fresh Neon prompting"
 fi
-printf 'local\n' > "$_fable_session_dir/task-endpoint"
-_fable_compact=$(cd "$_fable_fixture" && env -u CLAUDE_SESSION_ID -u CODEX_SESSION_ID \
+printf 'local\n' > "$_neon_session_dir/task-endpoint"
+_neon_compact=$(cd "$_neon_fixture" && env -u CLAUDE_SESSION_ID -u CODEX_SESSION_ID \
   "$HOOKS_DIR/post-compact-context.sh" <<JSON
-{"hook_event_name":"SessionStart","source":"compact","session_id":"$_fable_session"}
+{"hook_event_name":"SessionStart","source":"compact","session_id":"$_neon_session"}
 JSON
 )
-if printf '%s' "$_fable_compact" | jq -e '
+if printf '%s' "$_neon_compact" | jq -e '
     .hookSpecificOutput.hookEventName == "SessionStart"
-    and (.hookSpecificOutput.additionalContext | contains("model-prompting.md"))
+    and (.hookSpecificOutput.additionalContext | contains("model-prompting.md#gemini-4-neon-on-antigravity"))
     and (.hookSpecificOutput.additionalContext | contains("Endpoint: local"))' >/dev/null 2>&1; then
-  echo "  PASS  compaction restores the Fable profile pointer without losing the endpoint"
+  echo "  PASS  compaction restores the Neon profile pointer without losing the endpoint"
   PASS=$((PASS + 1))
 else
-  echo "  FAIL  compacted Fable session loses its profile or endpoint: $_fable_compact"
-  FAIL=$((FAIL + 1)); ERRORS="$ERRORS\n  FAIL: compacted Fable prompting"
+  echo "  FAIL  compacted Neon session loses its profile or endpoint: $_neon_compact"
+  FAIL=$((FAIL + 1)); ERRORS="$ERRORS\n  FAIL: compacted Neon prompting"
 fi
-_fable_child=$(cd "$_fable_fixture" && PATH="$_fable_fixture/bin:$PATH" \
+_neon_child=$(cd "$_neon_fixture" && PATH="$_neon_fixture/bin:$PATH" \
   "$HOOKS_DIR/subagent-start.sh" <<JSON
-{"hook_event_name":"SubagentStart","session_id":"$_fable_session","agent_type":"Explore"}
+{"hook_event_name":"SubagentStart","session_id":"$_neon_session","agent_type":"Explore"}
 JSON
 )
-if printf '%s' "$_fable_child" | jq -e '
+if printf '%s' "$_neon_child" | jq -e '
     .hookSpecificOutput.hookEventName == "SubagentStart"
     and (.hookSpecificOutput.additionalContext | contains("model-prompting.md"))
     and (.hookSpecificOutput.additionalContext | contains("selected model"))' >/dev/null 2>&1; then
-  echo "  PASS  authorized child context carries the conditional Fable profile, not a parent-model assumption"
+  echo "  PASS  authorized child context carries the conditional handoff profile, not a parent-model assumption"
   PASS=$((PASS + 1))
 else
-  echo "  FAIL  child context loses the model profile: $_fable_child"
-  FAIL=$((FAIL + 1)); ERRORS="$ERRORS\n  FAIL: child Fable prompting"
+  echo "  FAIL  child context loses the model profile: $_neon_child"
+  FAIL=$((FAIL + 1)); ERRORS="$ERRORS\n  FAIL: child handoff prompting"
 fi
-_opus_start=$(cd "$_fable_fixture" && env -u CLAUDE_SESSION_ID -u CODEX_SESSION_ID \
+_opus_start=$(cd "$_neon_fixture" && env -u CLAUDE_SESSION_ID -u CODEX_SESSION_ID \
   HOOK_SESSION_SWEEP_DISABLED=1 CLAUDE_ENV_FILE= \
   "$HOOKS_DIR/session-env.sh" <<JSON
-{"hook_event_name":"SessionStart","model":"claude-opus-5-5","session_id":"$_fable_session"}
+{"hook_event_name":"SessionStart","model":"claude-opus-5-6","session_id":"$_neon_session"}
 JSON
 )
 if printf '%s' "$_opus_start" | jq -e '
     (.hookSpecificOutput.additionalContext | contains("model-prompting.md") | not)' >/dev/null 2>&1; then
-  echo "  PASS  ordinary Opus startup avoids the Fable-only profile load"
+  echo "  PASS  ordinary Opus startup avoids the Neon-only profile load"
   PASS=$((PASS + 1))
 else
-  echo "  FAIL  ordinary Opus startup loads unnecessary Fable context"
-  FAIL=$((FAIL + 1)); ERRORS="$ERRORS\n  FAIL: unconditional Fable prompting"
+  echo "  FAIL  ordinary Opus startup loads unnecessary Neon context"
+  FAIL=$((FAIL + 1)); ERRORS="$ERRORS\n  FAIL: unconditional Neon prompting"
 fi
-rm -rf "$_fable_fixture" "$_fable_session_dir"
+rm -rf "$_neon_fixture" "$_neon_session_dir"
 
 # SessionStart is the only ordinary hook event that carries the active model.
 # Persist it so later skill/session telemetry stays model-qualified.
@@ -240,13 +240,13 @@ if [ -x "$HOOKS_DIR/model-switch-router.sh" ]; then
 
   _out=$(MODEL_ROUTING_FILE="$REPO_ROOT/config/model-routing.json" \
     "$HOOKS_DIR/model-switch-router.sh" <<'JSON'
-{"hook_event_name":"PostModelSwitch","from_model":"claude-fable-5-1","to_model":"claude-opus-5-5","effort":{"level":"xhigh"},"requested_model":"opus","source":"picker"}
+{"hook_event_name":"PostModelSwitch","from_model":"claude-fable-5-1","to_model":"claude-opus-5-6","effort":{"level":"xhigh"},"requested_model":"opus","source":"picker"}
 JSON
   )
   if printf '%s' "$_out" | jq -e '
       .hookSpecificOutput.hookEventName == "PostModelSwitch"
       and (.hookSpecificOutput.additionalContext | contains("/efficient-frontier"))
-      and (.hookSpecificOutput.additionalContext | contains("claude-opus-5-5"))
+      and (.hookSpecificOutput.additionalContext | contains("claude-opus-5-6"))
       and (.hookSpecificOutput.additionalContext | contains("primary"))
       and (.hookSpecificOutput.additionalContext | contains("review"))
       and (.hookSpecificOutput.additionalContext | contains("supersedes earlier model-switch notices"))' \
@@ -260,11 +260,11 @@ JSON
   fi
 
   _routing_fixture=$(mktemp)
-  jq 'del(.efforts.allowed) | .models["gpt-6.1-sol"].status = "eval-gated"' \
+  jq '.models["gpt-6.3-astra"].status = "eval-gated"' \
     "$REPO_ROOT/config/model-routing.json" > "$_routing_fixture"
   _out=$(HOOK_METRICS_DISABLED=1 MODEL_ROUTING_FILE="$_routing_fixture" \
     "$HOOKS_DIR/model-switch-router.sh" <<'JSON'
-{"hook_event_name":"PostModelSwitch","from_model":"claude-fable-5-1","to_model":"gpt-6.1-sol","effort":{"level":"xhigh"},"requested_model":"gpt-6.1-sol","source":"picker"}
+{"hook_event_name":"PostModelSwitch","from_model":"claude-fable-5-1","to_model":"gpt-6.3-astra","effort":{"level":"xhigh"},"requested_model":"gpt-6.3-astra","source":"picker"}
 JSON
   )
   if printf '%s' "$_out" | jq -e '
@@ -317,7 +317,7 @@ JSON
     ERRORS="$ERRORS\n  FAIL: resumed model switch prime guidance"
   fi
 
-  for _model in gpt-5.6 gpt-5.6-sol gpt-5.6-terra gpt-5.6-luna gpt-5.6-sol-2026-07-09 openai/gpt-5.6-luna GPT-5.6-SOL gpt-6-astra gpt-6-luna claude-sonnet-5-5 custom-gateway-model gpt-5.60-fixture; do
+  for _model in gpt-5.6 gpt-5.6-sol gpt-5.6-terra gpt-5.6-luna gpt-5.6-sol-2026-07-09 openai/gpt-5.6-luna GPT-5.6-SOL gpt-6-astra gpt-6-luna gpt-6.1-sol gpt-6.2-astra claude-sonnet-5-6 claude-haiku-5-5 claude-fable-5-2 claude-opus-5-5 gemini-4-carbon custom-gateway-model gpt-5.60-fixture; do
     for _source in picker command sdk; do
       _out=$(jq -cn --arg model "$_model" --arg source "$_source" \
         '{hook_event_name:"PreModelSwitch",to_model:$model,source:$source,prompt_cache_warm:true,estimated_cache_write_usd:2.5}' \
@@ -338,7 +338,7 @@ JSON
     done
   done
 
-  for _transition in 'claude-opus-5-5|claude-fable-5-2' 'claude-fable-5-2|claude-opus-5-5'; do
+  for _transition in 'claude-opus-5-6|gpt-6.3-astra' 'gpt-6.3-astra|claude-opus-5-6'; do
     IFS='|' read -r _from _to <<< "$_transition"
     _out=$(jq -cn --arg from "$_from" --arg to "$_to" \
       '{hook_event_name:"PostModelSwitch",from_model:$from,to_model:$to,source:"picker",effort:{level:"xhigh"}}' \
@@ -348,46 +348,54 @@ JSON
         (.hookSpecificOutput.additionalContext | contains("/shared/model-prompting.md"))
         and (.hookSpecificOutput.additionalContext | contains("short summary"))
         and (.hookSpecificOutput.additionalContext | contains("delivery endpoint"))' >/dev/null 2>&1; then
-      echo "  PASS  $_transition carries the Fable prompting and handoff contract"
+      echo "  PASS  $_transition carries the prompting and handoff contract"
       PASS=$((PASS + 1))
     else
-      echo "  FAIL  $_transition omits the Fable handoff: $_out"
+      echo "  FAIL  $_transition omits the handoff: $_out"
       FAIL=$((FAIL + 1))
-      ERRORS="$ERRORS\n  FAIL: Fable handoff $_transition"
+      ERRORS="$ERRORS\n  FAIL: model handoff $_transition"
     fi
   done
 
-  for _model in claude-opus-5-5 claude-fable-5-2 gpt-6.1-sol; do
-    _out=$(jq -cn --arg model "$_model" \
-      '{hook_event_name:"PreModelSwitch",to_model:$model,source:"picker",effort:{level:"xhigh"}}' \
-      | HOOK_METRICS_DISABLED=1 MODEL_ROUTING_FILE="$REPO_ROOT/config/model-routing.json" \
-        "$HOOKS_DIR/model-switch-router.sh")
-    if [ -z "$_out" ]; then
-      echo "  PASS  Exact model allowlist admits $_model unchanged"
-      PASS=$((PASS + 1))
-    else
-      echo "  FAIL  Exact model allowlist rejects $_model: $_out"
-      FAIL=$((FAIL + 1))
-      ERRORS="$ERRORS\n  FAIL: Exact model allowlist rejects $_model"
-    fi
-  done
-
-  for _model in claude-opus-5-5 claude-fable-5-2 gpt-6.1-sol; do
-    for _effort in low medium high max ultra ''; do
+  # Each model admits exactly its owner-selected efforts.
+  for _model in claude-opus-5-6 gpt-6.3-astra; do
+    case "$_model" in
+      claude-opus-5-6) _permitted=" high xhigh " ;;
+      *) _permitted=" xhigh persistent " ;;
+    esac
+    for _effort in low medium high xhigh max ultra persistent ''; do
       _out=$(jq -cn --arg model "$_model" --arg effort "$_effort" \
         '{hook_event_name:"PreModelSwitch",to_model:$model,source:"sdk",effort:{level:$effort}}' \
         | HOOK_METRICS_DISABLED=1 CLAUDE_EFFORT= MODEL_ROUTING_FILE="$REPO_ROOT/config/model-routing.json" \
           "$HOOKS_DIR/model-switch-router.sh")
-      if printf '%s' "$_out" | jq -e '.hookSpecificOutput.permissionDecision == "deny"' >/dev/null 2>&1; then
-        echo "  PASS  $_model rejects non-xhigh or missing effort: ${_effort:-missing}"
+      _decision=$(printf '%s' "$_out" | jq -r '.hookSpecificOutput.permissionDecision // empty')
+      _expected=deny
+      if [ -n "$_effort" ] && [[ "$_permitted" == *" $_effort "* ]]; then _expected=""; fi
+      if [ "$_decision" = "$_expected" ] && { [ -n "$_expected" ] || [ -z "$_out" ]; }; then
+        echo "  PASS  $_model at ${_effort:-missing effort}: ${_expected:-admitted}"
         PASS=$((PASS + 1))
       else
-        echo "  FAIL  $_model permits effort ${_effort:-missing}: $_out"
+        echo "  FAIL  $_model at ${_effort:-missing effort}: expected ${_expected:-admission}, got $_out"
         FAIL=$((FAIL + 1))
         ERRORS="$ERRORS\n  FAIL: $_model effort ${_effort:-missing}"
       fi
     done
   done
+
+  # A permitted model without an effort list must not be admitted.
+  _routing_fixture=$(mktemp)
+  jq 'del(.models["claude-opus-5-6"].efforts)' "$REPO_ROOT/config/model-routing.json" > "$_routing_fixture"
+  _out=$(jq -cn '{hook_event_name:"PreModelSwitch",to_model:"claude-opus-5-6",source:"sdk",effort:{level:"xhigh"}}' \
+    | HOOK_METRICS_DISABLED=1 MODEL_ROUTING_FILE="$_routing_fixture" "$HOOKS_DIR/model-switch-router.sh")
+  rm -f "$_routing_fixture"
+  if printf '%s' "$_out" | jq -e '.hookSpecificOutput.permissionDecision == "deny"' >/dev/null 2>&1; then
+    echo "  PASS  a route without permitted efforts fails closed"
+    PASS=$((PASS + 1))
+  else
+    echo "  FAIL  a route without permitted efforts is admitted: $_out"
+    FAIL=$((FAIL + 1))
+    ERRORS="$ERRORS\n  FAIL: missing effort list admission"
+  fi
 
   _out=$(env -u CLAUDE_SESSION_ID -u CODEX_SESSION_ID HOOK_METRICS_DISABLED=1 \
     MODEL_ROUTING_FILE="$REPO_ROOT/config/model-routing.json" "$HOOKS_DIR/model-switch-router.sh" <<'JSON'
@@ -403,8 +411,8 @@ JSON
     ERRORS="$ERRORS\n  FAIL: model admission without session"
   fi
 
-  for _input in '{"effort": {"level":"high"}}' '{"effort":"xhigh"}' '{"effort":{"level":false}}' '{"effort":{"level":12}}'; do
-    _out=$(printf '%s' "$_input" | jq -c '. + {hook_event_name:"PreModelSwitch",to_model:"claude-opus-5-5",source:"sdk"}' \
+  for _input in '{"effort": {"level":"medium"}}' '{"effort":"xhigh"}' '{"effort":{"level":false}}' '{"effort":{"level":12}}'; do
+    _out=$(printf '%s' "$_input" | jq -c '. + {hook_event_name:"PreModelSwitch",to_model:"claude-opus-5-6",source:"sdk"}' \
       | HOOK_METRICS_DISABLED=1 CLAUDE_EFFORT=xhigh MODEL_ROUTING_FILE="$REPO_ROOT/config/model-routing.json" \
         "$HOOKS_DIR/model-switch-router.sh")
     if printf '%s' "$_out" | jq -e '.hookSpecificOutput.permissionDecision == "deny"' >/dev/null 2>&1; then
@@ -419,7 +427,7 @@ JSON
 
   _out=$(HOOK_METRICS_DISABLED=1 CLAUDE_EFFORT=xhigh \
     MODEL_ROUTING_FILE="$REPO_ROOT/config/model-routing.json" "$HOOKS_DIR/model-switch-router.sh" <<'JSON'
-{"hook_event_name":"PreModelSwitch","to_model":"claude-opus-5-5","source":"sdk"}
+{"hook_event_name":"PreModelSwitch","to_model":"claude-opus-5-6","source":"sdk"}
 JSON
   )
   if [ -z "$_out" ]; then
@@ -433,7 +441,7 @@ JSON
 
   _out=$(HOOK_METRICS_DISABLED=1 CLAUDE_EFFORT=xhigh MODEL_ROUTING_FILE="/tmp/missing-model-policy-$$.json" \
     "$HOOKS_DIR/model-switch-router.sh" <<'JSON'
-{"hook_event_name":"PreModelSwitch","to_model":"claude-opus-5-5","source":"sdk"}
+{"hook_event_name":"PreModelSwitch","to_model":"claude-opus-5-6","source":"sdk"}
 JSON
   )
   if printf '%s' "$_out" | jq -e '.hookSpecificOutput.permissionDecision == "deny"' >/dev/null 2>&1; then
@@ -468,7 +476,7 @@ JSON
 
   _out=$(MODEL_ROUTING_FILE="$REPO_ROOT/config/model-routing.json" \
     "$HOOKS_DIR/model-switch-router.sh" <<'JSON'
-{"hook_event_name":"PreModelSwitch","from_model":"claude-fable-5-1","to_model":"claude-opus-5-5","effort":{"level":"xhigh"},"requested_model":"opus","source":"picker","context_tokens":180000,"prompt_cache_warm":true,"cache_ttl":"5m","estimated_cache_write_usd":1.25}
+{"hook_event_name":"PreModelSwitch","from_model":"claude-fable-5-1","to_model":"claude-opus-5-6","effort":{"level":"xhigh"},"requested_model":"opus","source":"picker","context_tokens":180000,"prompt_cache_warm":true,"cache_ttl":"5m","estimated_cache_write_usd":1.25}
 JSON
   )
   if printf '%s' "$_out" | jq -e '
@@ -486,7 +494,7 @@ JSON
 
   _out=$(MODEL_ROUTING_FILE="$REPO_ROOT/config/model-routing.json" \
     "$HOOKS_DIR/model-switch-router.sh" <<'JSON'
-{"hook_event_name":"PreModelSwitch","from_model":"claude-fable-5-1","to_model":"claude-opus-5-5","effort":{"level":"xhigh"},"requested_model":"opus","source":"command","context_tokens":180000,"prompt_cache_warm":true,"cache_ttl":"5m","estimated_cache_write_usd":1.25}
+{"hook_event_name":"PreModelSwitch","from_model":"claude-fable-5-1","to_model":"claude-opus-5-6","effort":{"level":"xhigh"},"requested_model":"opus","source":"command","context_tokens":180000,"prompt_cache_warm":true,"cache_ttl":"5m","estimated_cache_write_usd":1.25}
 JSON
   )
   if printf '%s' "$_out" | jq -e '
@@ -760,12 +768,12 @@ _deny_missing=""
 for _rule in "Bash(npm *)" "Bash(npx *)" "Bash(tsgo)" "Bash(tsgo *)" \
   "Bash(eslint *)" "Bash(prettier *)" "Bash(git reset --hard*)" \
   "Bash(git checkout .)" "Bash(git restore .)" "Bash(sleep *)" \
-  "Agent(model:haiku)"; do
+  "Agent(model:haiku)" "Agent(model:sonnet)" "Agent(model:fable)"; do
   jq -e --arg r "$_rule" '.permissions.deny | index($r)' "$REPO_ROOT/.claude/settings.json" >/dev/null 2>&1 \
     || _deny_missing="$_deny_missing $_rule"
 done
 if [ -z "$_deny_missing" ]; then
-  echo "  PASS  full permissions.deny floor intact (10 Bash rules + never-Haiku)"
+  echo "  PASS  full permissions.deny floor intact (10 Bash rules + removed Claude models)"
   PASS=$((PASS + 1))
 else
   echo "  FAIL  permissions.deny floor missing:$_deny_missing"

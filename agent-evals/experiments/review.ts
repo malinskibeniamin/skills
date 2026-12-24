@@ -24,7 +24,7 @@ const reviewContract = readFileSync(
 
 export default {
   agent: "claude-code",
-  model: "opus",
+  model: "claude-opus-5-6",
   agentOptions: { effort: "xhigh" },
   runs: 3,
   earlyExit: false,

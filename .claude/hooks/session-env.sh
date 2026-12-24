@@ -99,7 +99,7 @@ if [ -n "$_input_model" ]; then
   printf '%s\n' "$_input_model" > "$_session_dir/current-model" 2>/dev/null || true
 fi
 case "$_input_model" in
-  claude-fable-5-2|gemini-4-*|*neon*|*carbon*|*hydrogen*)
+  *neon*)
     source "$(dirname "$0")/../../shared/model-prompting.sh"
     _ctx="${_ctx:+$_ctx
 }$(harness_model_prompting_context "$_input_model")"

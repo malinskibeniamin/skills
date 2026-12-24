@@ -31,7 +31,7 @@ function fixture() {
   writeFileSync(join(root, "guidance/SKILL.md"), "Review source only.\n");
   writeFileSync(join(root, "review.diff"), "diff fixture\n");
   return {
-    model: "gpt-6.1-sol",
+    model: "gpt-6.3-astra",
     effort: "xhigh",
     prompt: "Review the source.",
     checkout: join(root, "checkout"),
@@ -47,7 +47,13 @@ test("rejects unsupported providers before launching any worker", () => {
   const spawn = spyOn(Bun, "spawnSync");
   try {
     expect(() =>
-      runIsolatedReview({ ...fixture(), model: "claude-opus-4-6" }),
+      runIsolatedReview({ ...fixture(), model: "gpt-6.1-sol" }),
+    ).toThrow("Unsupported isolated review provider");
+    expect(() => runIsolatedReview({ ...fixture(), effort: "high" })).toThrow(
+      "Unsupported isolated review reasoning effort",
+    );
+    expect(() =>
+      runIsolatedReview({ ...fixture(), model: "claude-opus-5-6" }),
     ).toThrow("Unsupported isolated review provider");
     expect(spawn).not.toHaveBeenCalled();
   } finally {

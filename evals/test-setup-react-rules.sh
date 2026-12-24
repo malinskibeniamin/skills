@@ -143,7 +143,7 @@ run_hook_eval "$SCRIPT" \
   0 "allow: <a> tag (not banned)"
 
 # Raw elements delegated to Biome noRestrictedElements -- hook stays silent.
-echo '<code>meta-llama/Llama-3.1-8B</code>' > "$tmpfile"
+echo '<code>example-org/Model-3.1-8B</code>' > "$tmpfile"
 run_hook_eval "$SCRIPT" \
   "{\"tool_name\":\"Write\",\"tool_input\":{\"file_path\":\"$tmpfile\"}}" \
   0 "delegated to Biome: raw <code> (noRestrictedElements)"

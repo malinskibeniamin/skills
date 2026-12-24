@@ -17,9 +17,10 @@ agent-evals/capability-probes/run.sh --smoke
 agent-evals/capability-probes/run.sh --force
 ```
 
-The runner compares GPT-6.1 Sol, Opus 5.5 and Fable 5.2 at `xhigh`, including
-benchmarks. Claude Code 2.1.321+ is required for the Fable cells. The Fable role is
-owner-selected; these trials do not establish a general quality or savings claim.
+The runner compares GPT-6.3 Astra and Opus 5.6 at `xhigh`. Claude Code 2.1.354+ is
+required for the Opus cells. Astra's `persistent` effort is not benchmarked: a run can
+last 24 hours, past the 15-minute task limit. These trials do not establish a general
+quality or savings claim.
 Experiment constructors reject other model/effort overrides before inference. It runs
 three repetitions of the research/data synthesis task and the existing evergreen debugging
 task. Keep raw results out of Git and complete `scorecard-template.md` before using a result.

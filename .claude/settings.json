@@ -424,6 +424,19 @@
         ]
       },
       {
+        "matcher": "^(Agent|Task|Workflow|spawn_agent|mcp__.*(delegate_task|create_threads|t3_thread_launch|t3_thread_configure))$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/bash",
+            "args": [
+              "-c",
+              "root=$(git rev-parse --show-toplevel 2>/dev/null || printf %s \"${CLAUDE_PROJECT_DIR:-}\"); [ -n \"$root\" ] && exec \"$root/.claude/hooks/run-hook.sh\" 'subagent-model-guard.sh'; exit 0"
+            ]
+          }
+        ]
+      },
+      {
         "matcher": "^(Agent|Task|spawn_agent|mcp__.*delegate_task)$",
         "hooks": [
           {
@@ -559,8 +572,17 @@
       "Bash(git checkout .)",
       "Bash(git restore .)",
       "Bash(sleep *)",
-      "Agent(model:haiku)"
+      "Agent(model:haiku)",
+      "Agent(model:sonnet)",
+      "Agent(model:fable)"
     ]
   },
-  "skillOverrides": {}
+  "skillOverrides": {},
+  "availableModels": [
+    "claude-opus-5-6"
+  ],
+  "maxEffortLevel": "xhigh",
+  "env": {
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-opus-5-6"
+  }
 }

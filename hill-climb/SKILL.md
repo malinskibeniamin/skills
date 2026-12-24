@@ -12,7 +12,7 @@ Load only applicable [owners](../writing-for-agents/SKILL-MECHANICS.md#loading-d
 - [Development lifecycle](../development-lifecycle/SKILL.md) owns implementation/delivery; [improve](../improve/SKILL.md) stays advisory. Report/plan/review requests authorize no implementation edits.
 - [Quantify impact](../quantify-impact/SKILL.md) owns metrics, worthwhile deltas and noise.
 - For UI, [visual review](../visual-review/SKILL.md) owns rendered evidence/specialist routing; [dogfood](../dogfood/SKILL.md) owns behavior/recovery checks.
-- Explicitly authorized [council](../tstack-skills/council/SKILL.md) or [sol-loop](../tstack-skills/sol-loop/SKILL.md) supplies read-only rounds under [host compatibility](../shared/TSTACK.md#review-evidence-for-council-and-sol-loop).
+- Explicitly authorized [council](../tstack-skills/council/SKILL.md) or [astra-loop](../tstack-skills/astra-loop/SKILL.md) supplies read-only rounds under [host compatibility](../shared/TSTACK.md#review-evidence-for-council-and-astra-loop).
   Otherwise review inline, never as independent. No implicit delegation; [efficient frontier](../efficient-frontier/SKILL.md) owns routing/capacity. Helpers share the budget.
 
 ## Define the hill before editing

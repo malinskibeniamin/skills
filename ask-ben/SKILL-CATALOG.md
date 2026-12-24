@@ -258,6 +258,7 @@
 | `/to-spec` | Turn the conversation into a tracker-ready spec. |
 | `/to-tickets` | Split a plan into tracer-bullet tickets with blockers. |
 | `/triage` | Prepare issues for reliable agent or human execution. |
+| `/astra-loop` | Run an explicitly requested bounded Astra review loop. |
 | `/babysit-pr` | Monitor a PR through current CI and review feedback. |
 | `/catch-up` | Summarize an existing thread and recommend its next step. |
 | `/council` | Review with explicitly requested cross-provider delegates. |
@@ -265,7 +266,6 @@
 | `/full-stop` | Deliver verified PR readiness without merging. |
 | `/leaving-pr-comments` | Post concise GitHub comments with verified attribution. |
 | `/modernize` | Reassess and safely refresh an older PR. |
-| `/sol-loop` | Run an explicitly requested bounded Sol review loop. |
 | `/takeover` | Finish inherited work while preserving contributor credit. |
 | `/ui-research` | Compare real UI patterns and recommend what to build. |
 | `/upgrade-dependency` | Upgrade a dependency and adapt every affected call site. |

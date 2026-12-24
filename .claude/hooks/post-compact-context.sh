@@ -20,11 +20,13 @@ branch=$(git branch --show-current 2>/dev/null || echo detached)
 context="[POST-COMPACTION] Branch: $branch"
 add() { context="$context"$'\n'"$1"; }
 
-if [ -f "$session_dir/current-model" ] \
-  && [ "$(head -1 "$session_dir/current-model")" = "claude-fable-5-2" ]; then
-  source "$(dirname "$0")/../../shared/model-prompting.sh"
-  add "$(harness_model_prompting_context)"
-fi
+current_model=$(head -1 "$session_dir/current-model" 2>/dev/null || true)
+case "$current_model" in
+  *neon*)
+    source "$(dirname "$0")/../../shared/model-prompting.sh"
+    add "$(harness_model_prompting_context "$current_model")"
+    ;;
+esac
 
 if [ -f "$session_dir/task-endpoint" ]; then
   add "Endpoint: $(head -1 "$session_dir/task-endpoint")"

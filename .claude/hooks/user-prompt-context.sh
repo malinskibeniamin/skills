@@ -6,7 +6,7 @@ trap 'exit 0' ERR
 # Target: <200ms total. Claude starts each response knowing the project state
 # without wasting tool calls on git status, file reads, or config checks.
 #
-# Turn-aware output (Opus 4.7 caching optimization):
+# Turn-aware output (prompt-cache optimization):
 #   First turn of session:  full dynamic context (config + paths + state)
 #   Subsequent turns:       delta only (git state + new violations)
 #   Rationale: stable rules/config in CLAUDE.md already; re-injecting per-turn

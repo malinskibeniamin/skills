@@ -218,7 +218,9 @@ def display_name(skill_name):
             words.append(word.capitalize())
     return " ".join(words)
 
-allowed_efforts = set(json.loads((repo / "config/model-routing.json").read_text())["efforts"]["allowed"])
+# Skills load on every host, so pinned effort must be valid for every permitted model.
+routed_models = json.loads((repo / "config/model-routing.json").read_text())["models"]
+allowed_efforts = set.intersection(*(set(m["efforts"]) for m in routed_models.values()))
 
 
 def validate_execution_metadata(path, header):

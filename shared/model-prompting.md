@@ -1,8 +1,7 @@
-# Claude model prompting and handoffs
+# Model prompting and handoffs
 
-Load for Fable work, Claude prompt changes, or a model handoff.
-[Routing](../config/model-routing.json) owns roles and the owner-selected `xhigh`
-effort. This guidance changes neither the active host model nor delegation consent.
+Load for prompt changes or a model handoff.
+[Routing](../config/model-routing.json) owns roles and the owner-selected efforts. This guidance changes neither the active host model nor delegation consent.
 
 ## Task contract
 
@@ -25,59 +24,67 @@ expose internal reasoning. Keep source documents/logs separate from instructions
   tool calls, then a self-contained result with evidence and limits. Status is not
   completion. Reuse [communication](communication.md), not a second report template.
 
-## Fable-specific calibration
+## Opus 5.6 calibration
 
-Use `xhigh` because the owner chose it, not because it is proven optimal. The official
-guide starts at `high`; compare efforts only through an authorized evaluation.
+The owner allows `high` and `xhigh`, starting at `xhigh`. That is a preference, not a
+measured optimum: the official guide starts at `medium` and says a level does not think
+as much as it did on the previous Opus. Compare efforts only through an authorized evaluation.
 Give outcomes and checks rather than a prescribed reasoning script. Keep actual
 user budgets, but omit invented token allowances or large budget reminders.
-Keep earlier answers open to correction; Opus chat advice to treat them as finished
-does not transfer safely to Fable. Control reply length with the output contract,
-not commands to suppress thinking. Trim obsolete cautions instead of stacking more.
+Control reply length with the output contract, not commands to suppress thinking.
+Trim obsolete cautions and drop-the-grammar brevity rules instead of stacking more.
 
-At `xhigh`, Fable may start review subagents readily: keep the explicit-consent gate
-in the brief. Authorized delegation needs independent value beyond the setup,
-context and integration cost; one dependent chain stays with one owner.
-For an authorized cross-model agent, pass `xhigh` through the host's explicit effort
-control and verify the actual model/effort. Claude Code inherits session effort only
-on the same model; built-in Explore can use Opus under a Fable parent. A profile
-pointer does not pin a runtime model. Report unsupported controls rather than
-silently changing environment defaults or forcing every worker onto Fable.
+Ask for a short plan before tool calls when the host does not already show one. Treat
+another agent's warning as a claim to check, not a new stop. For slow suites, run
+independent parts at the same time without skipping checks.
+
+## GPT-6.3 Astra calibration
+
+Use `xhigh` for reviews and requested Codex work. `persistent` suits one bounded, hard
+task with a check Astra can rerun; it may work up to 24 hours and can use more tokens
+than a standard run, so name the stop condition first. In the API, persistent reasoning
+is its own setting and takes no effort value; the Codex CLI lists it as an effort level.
+
+Authorized delegation needs independent value beyond the setup, context and integration
+cost; one dependent chain stays with one owner. For an authorized cross-model agent, pass
+the permitted effort through the host's explicit control and verify the actual
+model/effort. A profile pointer does not pin a runtime model. Report unsupported controls
+rather than silently changing environment defaults.
 
 ## Handoff and compatibility
 
 - Switch at a verified checkpoint. Carry objective, constraints, decisions, exact
   paths/revisions, passing/failing checks and remaining work in a compact summary.
   Preserve the endpoint; do not depend on another model reading private thinking.
-- Confirm host/provider access before selection. Claude Code needs **2.1.321+** for
-  Fable 5.2; use `claude-fable-5-2`, then verify `xhigh` explicitly. Aliases and saved
-  effort defaults can differ. Usage-credit consent remains a separate decision.
+- Confirm host/provider access before selection. Claude Code needs **2.1.354+** for
+  Opus 5.6; use `claude-opus-5-6`, then verify `high` or `xhigh` explicitly. Aliases and
+  saved effort defaults can differ. Usage-credit consent remains a separate decision.
 - For a large existing Claude Code session, compact before an authorized switch or
   use a summarized fresh session when authorized. Switching models does not reuse
   the old model's cache. Do not create a session merely because a route exists.
-- Apply system/tool prompt edits to new API conversations. For a live Fable history,
+- Apply system/tool prompt edits to new API conversations. For a live Claude history,
   append new instructions in the newest turn; preserve prior system, tools, messages
   and thinking blocks. Use supported compaction/context editing, not rewritten
   prefixes. A generic retry cannot repair a prefix mismatch.
 - **Custom API harnesses only:** keep history append-only, allow adaptive thinking,
   use `tool_choice: auto` with strict tools, and dispatch response blocks by `type`.
-  Fable/Opus do not accept disabled thinking or forced tool choice. Progress display
+  Progress display
   requires provider-supported thinking updates; text-only rendering can look silent.
   This repository ships guidance, not an API client or a renderer. Confirm SDK and
   platform support before adding beta controls; preserve refusal/access boundaries.
 
-## Gemini 4 on Antigravity
+## Gemini 4 Neon on Antigravity
 
-Load when running Gemini 4 Neon, Carbon, or Hydrogen on Antigravity (ACP, CLI,
+Load when running Gemini 4 Neon on Antigravity (ACP, CLI,
 IDE, or Antigravity 2.0). [Antigravity routing](../config/antigravity-model-routing.json)
 owns the Gemini host lane without modifying the Claude/Codex routes in
 `config/model-routing.json`.
 
-- **Preserve model and effort:** Keep the explicitly selected Gemini model and
+- **Preserve model and effort:** Keep Gemini 4 Neon and the selected
   Extra (`xhigh`) or High effort. Ignore Claude/Codex-only model switches and
   Codex-only sections in `AGENTS.md`; use [GEMINI.md](../GEMINI.md) and the
   Antigravity plugin rules as host overrides.
-- **Parallel tool batching:** Gemini 4 performs best when independent file
+- **Parallel tool batching:** Gemini 4 Neon performs best when independent file
   reads, searches, and non-overlapping edits are issued in parallel in one turn
   rather than serial single-call turns.
 - **Direct output verification:** Antigravity's `PostToolUse` hook receives tool
@@ -89,8 +96,8 @@ owns the Gemini host lane without modifying the Claude/Codex routes in
   comparisons. Treat `PostInvocation` edit diagnostics as candidates to verify
   and resolve within scope.
 - **Cross-family handoffs:** An inherited Gemini subagent is not a cross-family
-  review. When handing off between Gemini 4 Neon and Claude Opus/Fable or
-  GPT-6.1 Sol, pass the same compact checkpoint (objective, constraints, paths,
+  review. When handing off between Gemini 4 Neon and Claude Opus 5.6 or
+  GPT-6.3 Astra, pass the same compact checkpoint (objective, constraints, paths,
   revisions, checks run, residual gaps) without relying on private reasoning.
 
 ## Evidence and sources
@@ -98,9 +105,8 @@ owns the Gemini host lane without modifying the Claude/Codex routes in
 ### Skill coverage
 
 The live inventory is `.claude-plugin/plugin.json`, not a second model catalog.
-Skills inherit the selected host model; Fable is the demanding-work role, not a
-mandatory replacement for every skill. Fresh Fable sessions, compaction and model
-switches receive the installed profile pointer. Authorized children receive a
+Skills inherit the selected host model. Fresh and compacted Neon sessions, and switches
+between approved models, receive the installed profile pointer. Authorized children receive a
 conditional pointer: built-in agents such as Explore need not use their parent's model.
 
 | Skill family                                                            | Configuration owner                                                                                                              |
@@ -108,7 +114,7 @@ conditional pointer: built-in agents such as Explore need not use their parent's
 | Curated workflows, specialists and the model-neutral Cursor CLI adapter | Session context, this profile and [efficient frontier](../efficient-frontier/SKILL.md); retain each skill's outcome and endpoint |
 | Poteto adapters                                                         | [Compatibility](POTETO-COMPATIBILITY.md) and generated role assignments; pinned source defaults do not select models             |
 | Matt Pocock adapters                                                    | [Compatibility](MATT-POCOCK.md); preserve explicit-only invocations and scoped ownership                                         |
-| Interface adapters                                                      | [Compatibility](INTERFACES.md); Opus keeps UI taste ownership, even in a larger Fable-led task                                   |
+| Interface adapters                                                      | [Compatibility](INTERFACES.md); Opus keeps UI taste ownership, even in a larger Astra-led task                                   |
 | tstack adapters                                                         | [Compatibility](TSTACK.md); no automatic review panel, session switch or hidden fallback                                         |
 | T3/Effect adapters                                                      | [Compatibility](T3CODE-SKILLS.md); use the target's verifier rather than repeated generic test reminders                         |
 
@@ -128,12 +134,16 @@ Hold tasks, effort, acceptance checks and session setup fixed; include hard-tail
 failures and observed task cost. Missing paid trials mean behavior and savings are
 unmeasured, not a demonstrated improvement or subscription-capacity estimate.
 
-Verified 2026-11-10 against the official
-[selection playbook](https://claude.dev/blog/which-claude-model-should-you-build-with/),
-[Fable prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2),
-[Opus prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5),
+Verified 2026-12-23 against the official
+[Opus prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6),
+[Astra guide](https://developers.openai.com/api/docs/guides/latest-model),
 and [Claude Code configuration](https://code.claude.com/docs/en/model-config).
 Agent model/effort inheritance follows the
 [Claude Code subagent reference](https://code.claude.com/docs/en/sub-agents).
-Owner policy deliberately retains xhigh, Opus UI ownership and Sol review; the
-playbook's smaller workers and advisor pattern are not enabled.
+Owner policy deliberately sets these efforts, Opus UI ownership and Astra review;
+smaller worker models are not enabled.
+
+Delegated agents follow the same policy. `subagent-model-guard.sh` checks the model and
+effort of native subagents, workflow stages, T3 children and CLI launches, and pins
+Claude subagents that name no model to Opus. In this repository `.claude/settings.json`
+and `.codex/config.toml` also set the host defaults.

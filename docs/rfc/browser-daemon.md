@@ -83,7 +83,7 @@ Cookie import via SQLite read of `~/Library/Application Support/Google/Chrome/De
 | Auth bootstrap | ~8k (re-login tree dump) | ~0 (cookies preserved) |
 | **Total** | **~273k** | **~24k** |
 
-~91% reduction. At Sonnet input pricing this is material per-session; multiplier over a week of QA is a full-context-window/day savings.
+~91% reduction. At input-token pricing this is material per-session; multiplier over a week of QA is a full-context-window/day savings.
 
 ## 7. Migration Path
 

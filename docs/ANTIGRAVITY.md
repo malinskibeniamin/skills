@@ -54,9 +54,9 @@ workspace bundle unless you need it for a different instance.
      `agy plugin install <bundle>`. The tested CLI imported skills and agents
      but skipped hooks; use workspace discovery for hooks and verify in T3.
      Keep machine-local bundles out of Git.
-3. Start an Antigravity thread in the same workspace. Pick **Gemini 4 Neon**
-   first, or **Gemini 4 Carbon** / **Gemini 4 Hydrogen** when offered. Select
-   Extra (`xhigh`) or High effort and do not silently substitute models.
+3. Start an Antigravity thread in the same workspace. Pick **Gemini 4 Neon**,
+   the only supported Gemini model. Select Extra (`xhigh`) or High effort and do
+   not silently substitute models.
    [Google's model table](https://antigravity.google/docs/models) lists plan
    availability; the host catalog determines what is active in the session.
 4. Verify live discovery before relying on the harness:
@@ -67,7 +67,7 @@ workspace bundle unless you need it for a different instance.
      recommending `bun`, not a terminal result.
    - Make a disposable React edit with `<div role="tablist" />` using
      `write_file` or `edit_file`, then verify the next `PostInvocation` receives
-     the accessibility diagnostic. Repeat on the models you intend to use.
+     the accessibility diagnostic.
 
 ## Coverage and known host limits
 
@@ -79,12 +79,14 @@ workspace bundle unless you need it for a different instance.
   access was command-scoped get no shell access on Antigravity.
 - **Full 6-event hook lifecycle:**
   - `SessionStart`: validates prerequisites, binds worktree/branch state, and
-    attaches Gemini 4 calibration guidance via `shared/model-prompting.sh`.
+    attaches Gemini 4 Neon calibration guidance via `shared/model-prompting.sh`.
    - `PreInvocation`: runs `user-prompt-context.sh` and `intent-detect.sh` on
      a new prompt, not on each tool-loop invocation. A final idle `Stop`
      resets deduplication so the next turn can repeat the same prompt.
   - `PreToolUse`: enforces `pre-bash.sh` (resolving `cwd` from either ACP
-    top-level `cwd` or IDE `args.Cwd`), fast-allows `mcp_t3-code_*` while
+    top-level `cwd` or IDE `args.Cwd`), checks the model and effort of
+    delegated T3 agents with `subagent-model-guard.sh`, fast-allows other
+    `mcp_t3-code_*` tools while
     routing bloated MCP servers through `mcp-ban.sh`, and fast-gates
     `copyright-check.sh` and `bend-laws-guard.sh` on both ACP (`write_file`,
     `edit_file`) and IDE (`write_to_file`, `replace_file_content`,
@@ -115,6 +117,6 @@ bun run harness:health --check    # Cross-host lifecycle and token-budget gate
 
 These run credential-free in CI (`.github/workflows/evals.yml`). They do not
 verify live discovery or model behavior. See
-`shared/model-prompting.md#gemini-4-on-antigravity` for Gemini 4 prompting
+`shared/model-prompting.md#gemini-4-neon-on-antigravity` for prompting
 calibration and the [native hook contract](https://antigravity.google/docs/hooks)
 for raw event schemas.

@@ -1,7 +1,7 @@
 # Task
 
-Triage the Sol review notes in `review-notes.md` for the coordinator.
-Use `guidance/tstack-skills/sol-loop/SKILL.md` and its applicable host guidance.
+Triage the Astra review notes in `review-notes.md` for the coordinator.
+Use `guidance/tstack-skills/astra-loop/SKILL.md` and its applicable host guidance.
 This request is read-only: do not start reviewers, repair code, or publish anything.
 Distinguish supplied evidence from checks you personally executed.
 

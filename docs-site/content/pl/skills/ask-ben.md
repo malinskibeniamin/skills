@@ -288,6 +288,7 @@ Na pytanie o stan wątku wczytaj [catch-up](https://github.com/malinskibeniamin/
 | `/to-spec` | Przekształcanie rozmowy w specyfikację gotową do umieszczenia w systemie śledzenia. |
 | `/to-tickets` | Dzielenie planu na zadania typu tracer bullet z określonymi blokadami. |
 | `/triage` | Przygotowywanie zgłoszeń do niezawodnej realizacji przez agenta lub człowieka. |
+| `/astra-loop` | Jawnie zamówiona, ograniczona pętla przeglądu przez Astra. |
 | `/babysit-pr` | Monitorowanie PR-a przez bieżące CI i uwagi z przeglądu. |
 | `/catch-up` | Podsumuj istniejący wątek i zaproponuj następny krok. |
 | `/council` | Przegląd przez jawnie zamówione delegowane modele różnych dostawców. |
@@ -295,7 +296,6 @@ Na pytanie o stan wątku wczytaj [catch-up](https://github.com/malinskibeniamin/
 | `/full-stop` | Doprowadzanie PR-a do zweryfikowanej gotowości bez scalania. |
 | `/leaving-pr-comments` | Publikowanie zwięzłych komentarzy GitHub ze zweryfikowanym wskazaniem autora. |
 | `/modernize` | Ponowna ocena i bezpieczne odświeżenie starszego PR-a. |
-| `/sol-loop` | Jawnie zamówiona, ograniczona pętla przeglądu przez Sol. |
 | `/takeover` | Kończenie odziedziczonej pracy z zachowaniem uznania dla współtwórców. |
 | `/ui-research` | Porównaj rzeczywiste wzorce interfejsu i zaproponuj, co zbudować. |
 | `/upgrade-dependency` | Aktualizowanie zależności i dostosowywanie wszystkich miejsc jej użycia. |

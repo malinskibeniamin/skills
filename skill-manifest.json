@@ -1,6 +1,6 @@
 {
   "$comment": "Source of truth for all hook configurations. Generates .claude/settings.json, hooks/hooks.json, .claude-plugin/plugin.json counts, .codex-plugin/plugin.json counts, .agents/plugins/marketplace.json, .claude-plugin/marketplace.json. Run scripts/generate-hook-configs.sh to regenerate. Entries are either a script filename string or an object {script, if, async, statusMessage, timeout}; asyncRewake is prohibited by the completion contract. Extra fields are Claude-only (Codex configs keep the bare command; `if` gating falls back to the script's own input guard there).",
-  "version": "4.45.22",
+  "version": "4.45.23",
   "hooks": {
     "SessionStart": {
       "": [
@@ -93,6 +93,9 @@
           "script": "pr-review-auto-hook.sh",
           "codex_script": "codex-pr-review-auto-hook.sh"
         }
+      ],
+      "^(Agent|Task|Workflow|spawn_agent|mcp__.*(delegate_task|create_threads|t3_thread_launch|t3_thread_configure))$": [
+        "subagent-model-guard.sh"
       ],
       "^(Agent|Task|spawn_agent|mcp__.*delegate_task)$": [
         {

@@ -75,7 +75,7 @@ We already address token costs through:
 | JSON | 75.0% | 4,587 | 16.4 |
 | XML | 72.1% | 5,221 | 13.8 |
 
-Source: Official benchmarks across Claude Haiku, Gemini 3 Flash, GPT-5 Nano, Grok 4.1 (209 questions, 5,016 evaluations).
+Source: Official vendor benchmarks across four small models (209 questions, 5,016 evaluations).
 
 ## When to Revisit
 

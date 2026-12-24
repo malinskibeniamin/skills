@@ -1,6 +1,6 @@
 ---
 name: efficient-frontier
-description: Select Opus for daily work, Fable for demanding technical work, and Sol for reviews; preserve selected models and explicit delegation.
+description: Select Opus for daily work and Astra for reviews and long hard tasks; preserve selected models and explicit delegation.
 ---
 
 Delegation: read [Poteto](../shared/POTETO-NATIVE.md#delegation).
@@ -8,16 +8,16 @@ Use [tool choice](../shared/communication.md#protect-attention-while-working).
 
 Roles: `config/model-routing.json`; omit subjective prompt scores.
 
-1. Opus 5.5 `xhigh`: daily/plans/code/UI. Fable 5.2 `xhigh`: `quality_first.hard`. Fix context/tools/checks first; length or a failed test alone is not escalation.
-2. Sol `xhigh` reviews via `/codex`; unavailable: labeled clean-context Opus `xhigh`, disclose missing different-family coverage.
-3. Opus owns UI/copy/API design (taste >= 8); unavailable: report blocked.
-4. Chores: inline Opus; user-selected Codex execution/computer use/investigation: Sol.
-5. Only Opus/Fable/Sol; never `max`. Report unavailable Fable; Opus replaces it only by owner choice.
-6. The user explicitly authorizes a different-family pass; routing is not spawning consent.
+1. Opus 5.6 `xhigh` (or `high`): daily/plans/code/UI. Authorized Astra `persistent`: `quality_first.hard`; otherwise Opus `xhigh` inline. Fix context/tools/checks first; length or a failed test alone is not escalation.
+2. Astra `xhigh` reviews via `/codex`; unavailable: labeled clean-context Opus `xhigh`, disclose missing different-family coverage.
+3. Opus owns UI/copy/API design; unavailable: report blocked.
+4. Chores: inline Opus; user-selected Codex execution/computer use/investigation: Astra.
+5. Only Opus 5.6 and GPT-6.3 Astra; Antigravity: Gemini 4 Neon; never `max`. Report unavailable.
+6. User explicitly authorizes a different-family pass; routing is not consent.
 7. `ultra`: explicit delegation or `/swarm`; API-only features: [reference](../codex/REFERENCE.md#routing-notes).
 
-Preserve selected model/endpoint; discover host IDs/access. Routing grants no recursion, threads, credits or silent switches. Without delegation, work inline. Briefs bound objective, inputs, exclusions, evidence, stop; owner keeps acceptance.
-Fable/handoffs/prompt edits: read [model prompting](../shared/model-prompting.md).
+Preserve selected model/endpoint; discover IDs/access. Routing grants no recursion, threads, credits or silent switches. Without delegation, work inline. Briefs bound objective, inputs, exclusions, evidence, stop; owner keeps acceptance.
+Handoffs/prompt edits: read [model prompting](../shared/model-prompting.md).
 
 ## Capacity
 
@@ -25,6 +25,6 @@ Fable/handoffs/prompt edits: read [model prompting](../shared/model-prompting.md
 
 ## Promotion
 
-Owner-selected `xhigh` is not an eval win. Unrequested changes: `agent-evals/context-ablation/`; vary one context group, fix tasks/scoring, prefer cost only at equal quality; record winner in routing config.
+Owner-selected efforts are not eval wins. Unrequested changes: `agent-evals/context-ablation/`; vary one context group, fix tasks/scoring, prefer cost only at equal quality; record winner in routing config.
 
 Delegation [packet](references/builder-upstream.md).

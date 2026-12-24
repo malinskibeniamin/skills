@@ -1,4 +1,4 @@
-# Opus 5.5 playbook: keep long runs moving, keep task state in a file, name design
+# Opus playbook: keep long runs moving, keep task state in a file, name design
 # exclusions, and mark unconfirmed research.
 
 run_content_eval "$REPO_ROOT/CLAUDE.md" "not recaps/offers/non-blocking options" \
@@ -37,7 +37,7 @@ else
 fi
 rm -rf "$_pc_tmp" "/tmp/hook-session-opus-playbook-eval-$$"
 
-# Opus 5.5 always thinks and effort is the control. Instruction surfaces must not
+# Opus always thinks and effort is the control. Instruction surfaces must not
 # ask for deliberation or for internal reasoning reproduced in the reply.
 _deliberation_hits=$(
   grep -nEi \

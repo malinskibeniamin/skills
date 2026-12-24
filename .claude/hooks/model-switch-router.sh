@@ -34,9 +34,10 @@ route_work=""
 deny_reason=""
 if [ ! -f "$routing_file" ] || ! jq -e '
     (.selection.preferred_models | type == "array" and length > 0)
-    and (.efforts.allowed // [.quality_first.default.effort]) == ["xhigh"]
+    and (.models as $models | all(.selection.preferred_models[];
+      $models[.].efforts | type == "array" and length > 0 and all(.[]; type == "string" and length > 0)))
   ' "$routing_file" >/dev/null 2>&1; then
-  deny_reason="Model policy: cannot verify the approved models and xhigh effort in config/model-routing.json."
+  deny_reason="Model policy: cannot verify the approved models and efforts in config/model-routing.json."
 else
   route_status=$(jq -r --arg model "$to_model" '.models[$model].status // empty' "$routing_file" 2>/dev/null || true)
   route_work=$(jq -r --arg model "$to_model" '.models[$model].work // [] | join(", ")' "$routing_file" 2>/dev/null || true)
@@ -48,8 +49,10 @@ else
     '.selection.preferred_models | index($model) != null' \
     "$routing_file" >/dev/null 2>&1; then
     deny_reason="Model $to_model is prohibited; only selection.preferred_models in config/model-routing.json is allowed."
-  elif [ "$effort" != "xhigh" ]; then
-    deny_reason="Model $to_model requires xhigh effort; reported effort is ${effort:-unknown}."
+  elif ! jq -e --arg model "$to_model" --arg effort "$effort" \
+    '.models[$model].efforts | index($effort) != null' "$routing_file" >/dev/null 2>&1; then
+    allowed_efforts=$(jq -r --arg model "$to_model" '.models[$model].efforts | join(" or ")' "$routing_file")
+    deny_reason="Model $to_model requires $allowed_efforts effort; reported effort is ${effort:-unknown}."
   fi
 fi
 
@@ -140,7 +143,7 @@ fi
 if [ "$event" = "PostModelSwitch" ] && [ -n "$to_model" ]; then
   context="Active model changed from ${from_model:-unknown} to $to_model (source: $source). This supersedes earlier model-switch notices."
   if [ -n "$deny_reason" ]; then
-    context="$context $deny_reason Select an approved model at xhigh before continuing."
+    context="$context $deny_reason Select an approved model and effort before continuing."
   elif [ -n "$route_status" ]; then
     work_label="qualified work"
     [ "$route_status" = "eval-gated" ] && work_label="candidate work"
@@ -149,7 +152,9 @@ if [ "$event" = "PostModelSwitch" ] && [ -n "$to_model" ]; then
     context="$context No routing record exists for this model; do not infer a ban."
   fi
   context="$context Use /efficient-frontier to validate the active model against config/model-routing.json for the current lifecycle phase; preserve the current owner and delivery endpoint."
-  if [ -z "$deny_reason" ] && { [ "$to_model" = "claude-fable-5-2" ] || [ "$from_model" = "claude-fable-5-2" ]; }; then
+  # A switch between two approved models is a cross-family handoff.
+  if [ -z "$deny_reason" ] && [ "$from_model" != "$to_model" ] && jq -e --arg model "$from_model" \
+    '.selection.preferred_models | index($model) != null' "$routing_file" >/dev/null 2>&1; then
     source "$(dirname "$0")/../../shared/model-prompting.sh"
     context="$context $(harness_model_prompting_context)"
   fi

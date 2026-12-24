@@ -1,0 +1,12 @@
+#!/bin/bash
+# `blume translate --codex` ignores user config and cannot name a model, so pin
+# the only approved one here. See config/model-routing.json.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+PATH=$(printf '%s' "$PATH" | tr ':' '\n' | grep -vxF "$here" | paste -sd: -)
+export PATH
+if [ "${1:-}" = "exec" ]; then
+  shift
+  set -- exec -m gpt-6.3-astra -c 'model_reasoning_effort="xhigh"' "$@"
+fi
+exec codex "$@"

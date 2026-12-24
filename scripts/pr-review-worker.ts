@@ -11,6 +11,7 @@ import {
 } from "node:fs";
 import { homedir, release, tmpdir } from "node:os";
 import { basename, dirname, join, resolve, sep } from "node:path";
+import routing from "../config/model-routing.json";
 
 type ReviewInput = {
   model: string;
@@ -89,13 +90,11 @@ function sourceFile(root: string): string | undefined {
 
 /** Trusted CLI keeps provider authentication; model tools receive no publisher env. */
 export function runIsolatedReview(input: ReviewInput) {
-  if (!/^gpt-[a-z0-9][a-z0-9.-]*$/.test(input.model))
+  if (input.model !== routing.quality_first.secondary.model)
     throw new Error(
-      "Unsupported isolated review provider: only explicit GPT models are verified",
+      `Unsupported isolated review provider: requires ${routing.quality_first.secondary.model}`,
     );
-  if (
-    !["low", "medium", "high", "xhigh", "max", "ultra"].includes(input.effort)
-  )
+  if (!routing.models["gpt-6.3-astra"].efforts.includes(input.effort))
     throw new Error("Unsupported isolated review reasoning effort");
   if (process.platform !== "darwin" || release().split(".")[0] !== "27")
     throw new Error(

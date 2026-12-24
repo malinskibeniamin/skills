@@ -3,99 +3,70 @@
   "policy": "quality-first",
   "quality_first": {
     "default": {
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "effort": "xhigh"
     },
     "secondary": {
-      "model": "gpt-6.1-sol",
+      "model": "gpt-6.3-astra",
       "effort": "xhigh",
-      "use": "GPT-6.1 Sol xhigh for reviews; clear-spec execution, computer use, and investigation only when the user chooses the Codex lane."
+      "use": "GPT-6.3 Astra xhigh for reviews; clear-spec execution, computer use, and investigation only when the user chooses the Codex lane."
     },
     "hard": {
-      "model": "claude-fable-5-2",
-      "efforts": ["xhigh"],
-      "selection": "Owner-authorized hard-task specialist, not the daily default. Select for the triggers below or an observed Opus capability shortfall after checking the verification loop. Preserve an explicitly selected session model; routing is not delegation consent.",
-      "owner_named": "Run any session or delegated lane the owner names Fable 5.2 for, including audits outside these triggers. Naming one lane is not consent for more.",
+      "model": "gpt-6.3-astra",
+      "efforts": ["persistent", "xhigh"],
+      "selection": "Owner-authorized Codex lane for long-running hard tasks, not the daily default. Without that authorization, keep the work on the selected session model; Opus xhigh covers hard tasks inline. Routing is not delegation consent.",
+      "owner_named": "Run any session or delegated lane the owner names GPT-6.3 Astra for, including audits outside these triggers. Naming one lane is not consent for more.",
       "when": [
         "Major cross-cutting refactors or migrations with coupled invariants.",
         "Architecture decisions with substantial unresolved technical trade-offs.",
         "Deep scientific, quantitative or technical research requiring demanding reasoning.",
         "Long-horizon technical work with many dependent decisions, or a verified Opus capability shortfall."
       ],
+      "persistent": "Use persistent only for one bounded task that needs many rounds of testing; it can run up to 24 hours. Confirm the Codex host offers it, otherwise use xhigh and say so.",
       "not_for": "Routine fixes, chores, UI/copy/API taste decisions, or a long prompt alone. Repair missing context, tools or verification before treating a failed check as a model limitation.",
-      "unavailable": "Report the Fable hard-task lane unavailable; keep the selected session intact. Use Opus for this lane only when the owner explicitly chooses it."
+      "unavailable": "Report the Astra hard-task lane unavailable and continue on the selected session model."
     },
-    "ui_owners": ["claude-opus-5-5"],
+    "ui_owners": ["claude-opus-5-6"],
     "ultra": {
       "requires_explicit_delegation": true,
       "use": "Independent lanes only; never silently create an agent team."
     },
     "ui_policy": {
-      "min_taste": 8,
       "prefer_family": "anthropic",
       "fallback_rule": "Opus owns user-facing UI, copy, and API design. If unavailable, report the UI lane blocked."
     },
     "chores": {
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "effort": "xhigh",
       "use": "Keep tiny edits, clean rebases, mechanical CI fixes, and read-only listing inline on the daily driver."
     },
     "review": {
       "primary": {
-        "model": "gpt-6.1-sol",
+        "model": "gpt-6.3-astra",
         "effort": "xhigh"
       },
       "secondary": {
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "effort": "xhigh"
       },
-      "secondary_use": "If Sol is unavailable, use a labeled clean-context Opus xhigh review and disclose the missing different-family coverage; do not automatically add a second pass."
+      "secondary_use": "If Astra is unavailable, use a labeled clean-context Opus xhigh review and disclose the missing different-family coverage; do not automatically add a second pass."
     }
   },
   "efforts": {
-    "allowed": ["xhigh"],
     "never": ["max"],
-    "reason": "Owner rule: xhigh only, including benchmarks. Historical score evidence is not routing permission."
+    "reason": "Owner rule: each model runs only at the efforts in its models entry, including benchmarks."
   },
   "model_switch": {
     "deny_statuses": ["retired", "unsupported"],
     "warm_cache_confirmation_usd": 1
   },
   "models": {
-    "claude-opus-5-5": {
+    "claude-opus-5-6": {
       "status": "primary",
       "work": ["planning", "implementation", "review", "ui"],
+      "efforts": ["high", "xhigh"],
       "starting_effort": "xhigh",
-      "effort_selection": "Explicit owner choice: xhigh for the daily driver, plans, implementation, and UI. Validate unrequested changes with context-ablation.",
-      "scores": {
-        "cost": null,
-        "intelligence": 10,
-        "speed": 7,
-        "taste": 9,
-        "review": 9,
-        "allowance": 9
-      },
-      "score_evidence": {
-        "cost": {
-          "effort": "high",
-          "score": 2,
-          "status": "Historical high-effort rating; xhigh task cost is unmeasured."
-        }
-      }
-    },
-    "claude-fable-5-2": {
-      "status": "specialist",
-      "work": [
-        "hard-reasoning",
-        "architecture",
-        "major-refactor",
-        "migration",
-        "research",
-        "long-horizon-implementation"
-      ],
-      "starting_effort": "xhigh",
-      "effort_selection": "Explicit owner choice: xhigh for the hardest tasks. This is not an eval-backed claim that xhigh beats high; validate unrequested effort changes with context-ablation.",
-      "unavailable": "Report the Fable hard-task lane unavailable; keep the selected session intact. Use Opus for this lane only when the owner explicitly chooses it.",
+      "effort_selection": "Explicit owner choice: high or xhigh; start at xhigh. Validate unrequested changes with context-ablation.",
       "scores": {
         "cost": null,
         "intelligence": null,
@@ -105,72 +76,54 @@
         "allowance": null
       }
     },
-    "gpt-6.1-sol": {
+    "gpt-6.3-astra": {
       "status": "secondary",
-      "work": ["review", "implementation", "computer-use", "investigation"],
+      "work": [
+        "review",
+        "implementation",
+        "computer-use",
+        "investigation",
+        "long-horizon-implementation"
+      ],
+      "efforts": ["xhigh", "persistent"],
       "starting_effort": "xhigh",
-      "effort_selection": "Explicit owner choice: xhigh for reviews and the requested Codex lane. Validate unrequested changes with context-ablation.",
-      "unavailable": "Use claude-opus-5-5 at xhigh for a labeled clean-context review; disclose unavailable different-family coverage. If neither review model is available, report the lane blocked.",
+      "effort_selection": "Explicit owner choice: xhigh for reviews and the requested Codex lane, persistent for long-running hard tasks. Validate unrequested changes with context-ablation.",
+      "unavailable": "Use claude-opus-5-6 at xhigh for a labeled clean-context review; disclose unavailable different-family coverage. If neither review model is available, report the lane blocked.",
       "scores": {
         "cost": null,
-        "intelligence": 8,
+        "intelligence": null,
         "speed": null,
         "taste": null,
         "review": null,
         "allowance": null
-      },
-      "score_evidence": {
-        "measured": "2026-10-01",
-        "source": "https://artificialanalysis.ai/models/releases/gpt-6-1-sol",
-        "cost": {
-          "effort": "medium",
-          "usd_per_task": 0.21,
-          "min_usd_per_task": 0.03,
-          "max_usd_per_task": 3.91,
-          "score": 6,
-          "status": "Historical medium-effort measurement; xhigh task cost is unmeasured."
-        },
-        "intelligence": {
-          "effort": "max",
-          "index": 52
-        },
-        "taste": "Owner prefers Opus 5.5 for UI; no numeric GPT-6.1 Sol taste rating supplied.",
-        "review": "Owner prefers GPT-6.1 Sol xhigh for reviews; no numeric GPT-6.1 Sol audit rating supplied."
       }
     }
   },
   "selection": {
     "single_owner": true,
     "cross_family_review_for_non_trivial_pr": false,
-    "fallback": "Keep one owner on the configured role. Sol reviews fall back to a labeled clean-context Opus xhigh pass; unavailable Opus UI or Fable hard-task lanes are reported, not silently substituted. Any agent pass still requires explicit delegation.",
-    "promotion_rule": "These three xhigh routes are explicit owner choices, not benchmark promotions. Promote unrequested model, effort, or context changes only after the versioned ablation gate.",
-    "preferred_models": ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.1-sol"],
-    "owner_preference": "Opus 5.5 xhigh is the daily/UI driver; Fable 5.2 xhigh handles the most demanding technical work; GPT-6.1 Sol xhigh is preferred for reviews and user-selected Codex execution. These are the only catalog models; preserve the explicitly selected session model."
+    "fallback": "Keep one owner on the configured role. Astra reviews fall back to a labeled clean-context Opus xhigh pass; an unavailable Opus UI lane is reported, not silently substituted. Any agent pass still requires explicit delegation.",
+    "promotion_rule": "These routes are explicit owner choices, not benchmark promotions. Promote unrequested model, effort, or context changes only after the versioned ablation gate.",
+    "preferred_models": ["claude-opus-5-6", "gpt-6.3-astra"],
+    "owner_preference": "Opus 5.6 high or xhigh is the daily/UI driver; GPT-6.3 Astra xhigh or persistent handles reviews, user-selected Codex execution and long-running hard tasks. Gemini 4 Neon high or xhigh is the only other permitted model and is routed in config/antigravity-model-routing.json. Preserve the explicitly selected session model."
   },
   "api_only": {
-    "pro_mode": "Available through the API; do not imply that a local CLI session uses it.",
-    "persistence_and_ptc": "Use persisted reasoning or programmatic tool calling only in an API harness that exposes them.",
+    "pro_mode": "GPT-6.3 Astra does not support Pro mode.",
+    "persistence_and_ptc": "The API selects persistent reasoning with its own setting and no effort value; the Codex CLI lists persistent as an effort level. Use programmatic tool calling only in an API harness that exposes it.",
     "explicit_prompt_cache": "Use only in API integrations that expose cache controls."
   },
   "sources": [
-    "https://artificialanalysis.ai/models/releases/gpt-6-1-sol",
     "https://platform.claude.com/docs/en/about-claude/pricing",
-    "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+    "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
     "https://developers.openai.com/api/docs/guides/latest-model",
     "https://learn.chatgpt.com/docs/pricing",
-    "https://claude.dev/blog/which-claude-model-should-you-build-with/",
     "https://platform.claude.com/docs/en/models/overview",
-    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2"
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6"
   ],
   "scoring": {
-    "scale": "1-10, higher is better; null means unmeasured.",
-    "cost": "Artificial Analysis cost per Intelligence Index task at the routed effort. Historical log bands: floor(10 - 9 * ln(cost / 0.03) / ln(3.91 / 0.03)), clamped to 1-10. Current xhigh costs are unmeasured; historical measurements at other efforts stay in score_evidence.",
-    "intelligence": "Peak Artificial Analysis Intelligence Index: round(1 + 9 * (index - 30) / (58 - 30)), clamped to 1-10; 58 is 10 and 30 is 1. Benchmark effort is not routing authorization.",
-    "speed": "Median output tokens per second relative to the fastest model.",
+    "scale": "1-10, higher is better; null means unmeasured. No score is recorded for the current models.",
     "taste": "Owner judgment for UI/UX, code quality, API design, and copy.",
-    "measured": "2026-09-25",
     "order": "First satisfy the requested outcome, guardrails, endpoint, and verified completion. Among intent-equivalent choices, weigh intelligence, then taste, then observed cost; cost only breaks ties. Use the context-ablation scorecard's manual review, not subjective model rankings, for unrequested promotions.",
-    "review": "Historical audit rating for Opus 5.5; GPT-6.1 Sol has no numeric audit rating. Current review routing follows the explicit owner preference, not historical rankings.",
-    "allowance": "How long the $200 plan lasts before a limit hits (Claude Max 20x, ChatGPT Pro 20x). GPT-6.1 Sol allowance is unmeasured. Claude publishes no counts: the Opus 5.5 rating is owner-observed, not inferred from tokens."
+    "allowance": "How long the $200 plan lasts before a limit hits (Claude Max 20x, ChatGPT Pro 20x)."
   }
 }

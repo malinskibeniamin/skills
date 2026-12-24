@@ -4,26 +4,20 @@
   "claim_status": "hypothesis",
   "routing_effect": "none-until-gate",
   "runs_per_cell": 3,
-  "minimum_claude_version": "2.1.321",
+  "minimum_claude_version": "2.1.354",
   "automated_tasks": ["research-data-synthesis", "evergreen-project-recovery"],
   "models": [
     {
       "agent": "codex",
-      "id": "gpt-6.1-sol",
+      "id": "gpt-6.3-astra",
       "effort": "xhigh",
       "role": "current-codex-baseline"
     },
     {
       "agent": "claude-code",
-      "id": "claude-opus-5-5",
+      "id": "claude-opus-5-6",
       "effort": "xhigh",
       "role": "cross-family-baseline"
-    },
-    {
-      "agent": "claude-code",
-      "id": "claude-fable-5-2",
-      "effort": "xhigh",
-      "role": "owner-selected-hard-task-specialist"
     }
   ],
   "probes": [

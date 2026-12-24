@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 /**
  * Executable harness health report and CI budget check across Claude Code,
- * Codex, and Antigravity (Gemini 4 Neon/Carbon/Hydrogen).
+ * Codex, and Antigravity (Gemini 4 Neon).
  *
  * Usage:
  *   bun run scripts/harness-health.ts [--json] [--check]

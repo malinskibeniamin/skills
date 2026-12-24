@@ -19,7 +19,7 @@ type: "skill"
 - [開發生命週期](https://github.com/malinskibeniamin/skills/blob/main/development-lifecycle/SKILL.md)負責實作與交付。報告、計畫及審查請求維持唯讀，僅允許寫入明確要求的計畫成品；[improve](https://github.com/malinskibeniamin/skills/blob/main/improve/SKILL.md) 可以建議爬坡，但不能自行啟動。
 - [Quantify impact](https://github.com/malinskibeniamin/skills/blob/main/quantify-impact/SKILL.md) 負責指標、最低有價值改善幅度與雜訊。
 - 對於 UI，[視覺審查](https://github.com/malinskibeniamin/skills/blob/main/visual-review/SKILL.md)負責實際畫面證據與專項指引路由；[dogfood](https://github.com/malinskibeniamin/skills/blob/main/dogfood/SKILL.md) 負責真實行為以及失敗與復原檢查。
-- 僅在明確授權後，[council](https://github.com/malinskibeniamin/skills/blob/main/tstack-skills/council/SKILL.md) 或 [sol-loop](https://github.com/malinskibeniamin/skills/blob/main/tstack-skills/sol-loop/SKILL.md) 才能依[主機相容約定](https://github.com/malinskibeniamin/skills/blob/main/shared/TSTACK.md#review-evidence-for-council-and-sol-loop)提供唯讀審查輪次。僅載入 hill-climb 不授予委派權限。否則應在主要脈絡中審查，並明確標註。[Efficient frontier](https://github.com/malinskibeniamin/skills/blob/main/efficient-frontier/SKILL.md) 負責已授權的模型路由與可用容量。
+- 僅在明確授權後，[council](https://github.com/malinskibeniamin/skills/blob/main/tstack-skills/council/SKILL.md) 或 [astra-loop](https://github.com/malinskibeniamin/skills/blob/main/tstack-skills/astra-loop/SKILL.md) 才能依[主機相容約定](https://github.com/malinskibeniamin/skills/blob/main/shared/TSTACK.md#review-evidence-for-council-and-astra-loop)提供唯讀審查輪次。僅載入 hill-climb 不授予委派權限。否則應在主要脈絡中審查，並明確標註。[Efficient frontier](https://github.com/malinskibeniamin/skills/blob/main/efficient-frontier/SKILL.md) 負責已授權的模型路由與可用容量。
 
 ## 編輯前定義爬坡目標 [#define-the-hill-before-editing]
 

@@ -217,7 +217,7 @@ class PluginTest(unittest.TestCase):
     def test_session_start_injects_gemini_calibration(self):
         started, _ = self.call("SessionStart", modelName="gemini-4-neon")
         text = json.dumps(started)
-        self.assertIn("model-prompting.md#gemini-4-on-antigravity", text)
+        self.assertIn("model-prompting.md#gemini-4-neon-on-antigravity", text)
         self.assertIn("antigravity-model-routing.json", text)
 
     def test_pre_invocation_context_and_dedup(self):
@@ -293,6 +293,17 @@ class PluginTest(unittest.TestCase):
             {"name": "mcp_t3-code_preview_open", "args": {"url": "http://localhost:3000"}},
         )[0]
         self.assertEqual(t3, {"decision": "allow"})
+        for model, effort, decision in (
+            ("gemini-4-neon", "high", "allow"),
+            ("gemini-4-neon", "low", "deny"),
+            ("gemini-4-carbon", "high", "deny"),
+        ):
+            child = self.call(
+                "PreToolUse",
+                {"name": "mcp_t3-code_delegate_task", "args": {
+                    "task": "x", "target": {"model": model, "options": {"effort": effort}}}},
+            )[0]
+            self.assertEqual(child["decision"], decision, (model, effort))
         playwright = self.call(
             "PreToolUse",
             {"name": "mcp_playwright_click", "args": {"selector": "button"}},

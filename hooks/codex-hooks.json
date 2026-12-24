@@ -118,6 +118,15 @@
         ]
       },
       {
+        "matcher": "^(Agent|Task|Workflow|spawn_agent|mcp__.*(delegate_task|create_threads|t3_thread_launch|t3_thread_configure))$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/subagent-model-guard.sh\"; [ -x \"$f\" ] && exec \"$f\"; exit 0"
+          }
+        ]
+      },
+      {
         "matcher": "^(Agent|Task|spawn_agent|mcp__.*delegate_task)$",
         "hooks": [
           {

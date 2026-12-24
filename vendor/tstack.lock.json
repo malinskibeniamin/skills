@@ -3,6 +3,13 @@
   "revision": "b4260d887cf22bd26617cdf86847138577d46414",
   "skills": [
     {
+      "name": "astra-loop",
+      "source": "skills/sol-loop/SKILL.md",
+      "registration": "./tstack-skills/astra-loop/",
+      "short_description": "Run an explicitly requested bounded Astra review loop",
+      "description": "Use when explicitly asked to delegate repeated review to GPT-6.3 Astra. Bounded read-only rounds, never automatic delegation."
+    },
+    {
       "name": "babysit-pr",
       "source": "skills/babysit-pr/SKILL.md",
       "registration": "./tstack-skills/babysit-pr/",
@@ -57,13 +64,6 @@
       "registration": "./tstack-skills/modernize/",
       "short_description": "Reassess and safely refresh an older PR",
       "description": "Use before rebasing an owned branch or bringing a stale PR up to date. Check whether the original approach still fits the current base."
-    },
-    {
-      "name": "sol-loop",
-      "source": "skills/sol-loop/SKILL.md",
-      "registration": "./tstack-skills/sol-loop/",
-      "short_description": "Run an explicitly requested bounded Sol review loop",
-      "description": "Use when explicitly asked to delegate repeated review to Sol. Bounded read-only rounds, never automatic delegation."
     },
     {
       "name": "takeover",

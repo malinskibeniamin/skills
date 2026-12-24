@@ -288,6 +288,7 @@ type: skill
 | `/to-spec` | 將對話轉換為可放入追蹤系統的規格。 |
 | `/to-tickets` | 將計畫拆分為包含阻礙事項的曳光彈式工作單。 |
 | `/triage` | 整理問題，使代理程式或人員能可靠執行。 |
+| `/astra-loop` | 執行明確要求且輪數受限的 Astra 審查循環。 |
 | `/babysit-pr` | 跟進 PR 目前的 CI 與審查意見。 |
 | `/catch-up` | 摘要既有的對話串並建議下一步。 |
 | `/council` | 使用明確要求的跨供應商委派模型進行審查。 |
@@ -295,7 +296,6 @@ type: skill
 | `/full-stop` | 驗證 PR 已就緒，但不合併。 |
 | `/leaving-pr-comments` | 發布精簡的 GitHub 留言，並標示已驗證的作者身分。 |
 | `/modernize` | 重新評估並安全更新較舊的 PR。 |
-| `/sol-loop` | 執行明確要求且輪數受限的 Sol 審查循環。 |
 | `/takeover` | 完成接手的工作，同時保留原貢獻者署名。 |
 | `/ui-research` | 比較實際的介面模式，建議具體要建構什麼。 |
 | `/upgrade-dependency` | 升級相依套件，並調整所有受影響的呼叫端。 |

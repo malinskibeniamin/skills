@@ -23,8 +23,8 @@ pass. This reviewer never starts a recursive model call. Review the supplied evi
 and include any coordinator-supplied independent findings under
 `cross_model_findings`. Call out meaningful divergence in `divergence_notes`.
 
-Routing follows `config/model-routing.json`: Sol `xhigh` is preferred for reviews;
-use clean-context Opus 5.5 `xhigh` for GPT work or a labeled fallback when Sol is
+Routing follows `config/model-routing.json`: Astra `xhigh` is preferred for reviews;
+use clean-context Opus 5.6 `xhigh` for GPT work or a labeled fallback when Astra is
 unavailable. Disclose missing different-family coverage; if neither is available, report
 the review lane blocked. Keep the owner-selected effort without a guessed usage threshold.
 

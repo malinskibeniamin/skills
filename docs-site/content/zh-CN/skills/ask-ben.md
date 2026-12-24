@@ -288,6 +288,7 @@ type: skill
 | `/to-spec` | 将对话转换为可录入跟踪系统的规格。 |
 | `/to-tickets` | 将计划拆分为带阻塞关系的曳光弹式工单。 |
 | `/triage` | 整理问题，使智能体或人员能够可靠执行。 |
+| `/astra-loop` | 执行明确请求且轮数受限的 Astra 审查循环。 |
 | `/babysit-pr` | 跟进 PR 当前的 CI 和审查反馈。 |
 | `/catch-up` | 总结现有对话并建议下一步。 |
 | `/council` | 使用明确请求的跨提供商委派模型进行审查。 |
@@ -295,7 +296,6 @@ type: skill
 | `/full-stop` | 验证 PR 已就绪，但不合并。 |
 | `/leaving-pr-comments` | 发布简洁的 GitHub 评论，并注明经核实的作者身份。 |
 | `/modernize` | 重新评估并安全更新较旧的 PR。 |
-| `/sol-loop` | 执行明确请求且轮数受限的 Sol 审查循环。 |
 | `/takeover` | 完成接手的工作，同时保留原贡献者署名。 |
 | `/ui-research` | 比较真实的界面模式，建议具体要构建什么。 |
 | `/upgrade-dependency` | 升级依赖项并调整每个受影响的调用位置。 |

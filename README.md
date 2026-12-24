@@ -87,7 +87,7 @@ See the [mod README](plugins/frontend-skills-mods/README.md) for verification an
 brew upgrade --cask codex
 codex features enable plugins
 codex features enable hooks
-codex plugin marketplace add malinskibeniamin/skills --ref v4.45.22
+codex plugin marketplace add malinskibeniamin/skills --ref v4.45.23
 codex plugin marketplace upgrade skills
 codex plugin add frontend-skills@skills
 ```
@@ -97,7 +97,7 @@ Track `main` instead of the pin with `--ref main`. Restart Codex after adding or
 Optional: [review/fix presets](docs/CODEX-PRESETS.md) for Codex CLI 0.164.0.
 Export reusable prompts and a review-model shortcut from this checkout without changing personal configuration or permissions.
 
-**Gemini 4 in T3 Code (Antigravity ACP)** - build the opt-in [Antigravity plugin](docs/ANTIGRAVITY.md) for Neon, Carbon, or Hydrogen. See the guide for setup, coverage, and the live verification checklist.
+**Gemini 4 Neon in T3 Code (Antigravity ACP)** - build the opt-in [Antigravity plugin](docs/ANTIGRAVITY.md). See the guide for setup, coverage, and the live verification checklist.
 
 ### Lean for feature verification
 
@@ -403,7 +403,7 @@ status check nor a routine review grants merge or delegation permission.
 [Host compatibility](shared/TSTACK.md) preserves requested drafts, narrower
 endpoints, ownership and protected review gates. With standing owner consent,
 [owned PR delivery runs council automatically](shared/TSTACK.md#automatic-pr-council)
-and posts model-attributed advisory feedback. Other council and sol-loop runs need
+and posts model-attributed advisory feedback. Other council and astra-loop runs need
 explicit consent. This does not install a watcher or review PRs outside the owner loop.
 
 ### Interface craft and workbenches
