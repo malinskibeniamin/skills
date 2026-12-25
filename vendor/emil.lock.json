@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/emilkowalski/skills",
-  "revision": "ea0f5d899893ac08b4ca2e6d7742366844f86882",
+  "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
   "files": {
     "LICENSE": {
       "sha256": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
@@ -139,7 +139,7 @@
       "mode": 420
     },
     "skills/ui-research/SKILL.md": {
-      "sha256": "43907292734144c68423d54d12ca460df6d5ed6c85a44ebc1bb77ce99bea2f55",
+      "sha256": "1b1694284005af7a90751904d1e2710964b83d8694d67c64b89e5eb13499bb89",
       "mode": 420
     },
     "skills/write-swift/SKILL.md": {
