@@ -1,5 +1,5 @@
-import { afterEach, expect, test } from "bun:test";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { afterAll, afterEach, beforeAll, expect, test } from "bun:test";
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -12,21 +12,35 @@ afterEach(() => {
   }
 });
 
-function fixture() {
-  const root = mkdtempSync(join(tmpdir(), "pr-maintenance-squash-"));
-  directories.push(root);
-  const git = (...args: string[]) => {
+function gitAt(root: string) {
+  return (...args: string[]) => {
     const result = Bun.spawnSync(["git", ...args], { cwd: root });
     expect(result.exitCode).toBe(0);
     return result.stdout.toString().trim();
   };
+}
+
+// Seed once, then give each test independent refs, index and working files.
+let template: string;
+let base: string;
+beforeAll(() => {
+  template = mkdtempSync(join(tmpdir(), "pr-maintenance-template-"));
+  const git = gitAt(template);
   git("init", "-b", "main");
   git("config", "user.name", "Test owner");
   git("config", "user.email", "owner@example.com");
   git("config", "commit.gpgSign", "false");
   git("commit", "--allow-empty", "-m", "feat(test): initial");
-  const base = git("rev-parse", "HEAD");
+  base = git("rev-parse", "HEAD");
   git("switch", "-c", "ben-malinski/T-1/feature");
+});
+afterAll(() => rmSync(template, { recursive: true, force: true }));
+
+function fixture() {
+  const root = mkdtempSync(join(tmpdir(), "pr-maintenance-squash-"));
+  directories.push(root);
+  cpSync(template, root, { recursive: true });
+  const git = gitAt(root);
   const commit = (body: string, author?: string) => {
     writeFileSync(join(root, "feature.txt"), body);
     git("add", "feature.txt");

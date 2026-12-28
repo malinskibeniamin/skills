@@ -34,8 +34,10 @@ guard() {
   [ "$(git symbolic-ref --quiet --short HEAD)" = "$branch" ] || fail 'Branch changed'
   [ "$(git rev-parse HEAD)" = "$expected" ] || fail 'HEAD changed'
   [ -z "$(git status --porcelain --untracked-files=normal)" ] || fail 'Dirty worktree; preserve user work'
+  # These markers are worktree-local. Resolve the private Git directory once per guard.
+  git_dir=$(git rev-parse --git-path .)
   for marker in MERGE_HEAD CHERRY_PICK_HEAD REVERT_HEAD rebase-apply rebase-merge sequencer BISECT_LOG; do
-    [ ! -e "$(git rev-parse --git-path "$marker")" ] || fail 'An active git operation must finish first'
+    [ ! -e "$git_dir/$marker" ] || fail 'An active git operation must finish first'
   done
   worktrees=$(git worktree list --porcelain)
   count=$(printf '%s\n' "$worktrees" | grep -F -x -c "branch refs/heads/$branch" || true)
