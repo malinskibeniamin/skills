@@ -94,6 +94,26 @@ _handoff='(give me|write|draft|prepare) ((a|the) )?(handoff prompt|prompt for (a
 _question_request="$_research_verbs|$_decision_question|$_handoff"
 _pr_request='(make|create|open)[[:space:]]+((a|the)[[:space:]]+)?(new[[:space:]]+|draft[[:space:]]+)?(pr|pull request)'
 _delivery_verbs="push|commit|ship|/go|/commit-push-pr|$_pr_request"
+
+# Only unwrap /ask-ben and /teach for practice. Other workspace requests keep
+# their endpoint. A named tutor's arguments and saved state are entirely data.
+_lesson=false
+_lesson_text=$prompt
+if [[ "$_workflow_line" =~ ${_request_start}[/$](frontend-skills:)?(ask-ben|teach)[[:space:]]+ ]]; then
+  _lesson_text=${prompt#"${BASH_REMATCH[0]}"}
+fi
+_tutor_command="${_request_start}"'(use[[:space:]]+)?[/$](frontend-skills:)?socratic-tutor([[:space:]:]|$)'
+_practice='(teach|tutor|quiz|drill)[[:space:]]+(me|us)|help[[:space:]]+(me|us)[[:space:]]+master'
+_practice="${_request_start}(i (want|need) you to[[:space:]]+)?($_practice)([[:space:][:punct:]]|$)"
+if [[ "$_lesson_text" =~ $_tutor_command ]] ||
+   [[ "$_lesson_text" =~ ^[[:space:]]*resume[[:space:]]+from:[[:space:]]*socratic-tutor([[:space:][:punct:]]|$) ]]; then
+  _lesson=true
+  prompt="tutor me"
+elif [[ "$_lesson_text" =~ $_practice ]]; then
+  _lesson=true
+  prompt=$_lesson_text
+fi
+
 _first_line=$(awk 'NF { print; exit }' <<< "$prompt")
 request_starts() {
   local pattern="${_request_start}($1)([[:space:][:punct:]]|$)"
@@ -121,7 +141,7 @@ elif request_starts "$_resume"; then
 elif request_starts "$_watch"; then
   _thread_mode=watch
   _artifact_only=true
-elif request_starts "$_readback|$_artifact_verbs|$_question_request"; then
+elif [ "$_lesson" = true ] || request_starts "$_readback|$_artifact_verbs|$_question_request"; then
   _artifact_only=true
 fi
 if [ "$_artifact_only" = true ] || [ "$_thread_mode" = resume ]; then
@@ -170,12 +190,18 @@ if [ -n "$_thread_mode" ]; then
       _compound_action=true
     fi
   fi
-elif request_starts "$_question_request"; then
+elif [ "$_lesson" = true ] || request_starts "$_question_request"; then
   # "How do apps add and remove members?" describes actions, not permission.
   # Only a separate command sets the endpoint. Ignore delivery words in the
   # subject ("Research how to open a PR, then build the dialog").
   _command="(please[[:space:]]+)?($_action_verbs|$_delivery_verbs|draft (pr|pull request))"
   _boundary=$'[.?!;][[:space:]]+|\n[[:space:]]*'
+  if [ "$_lesson" = true ]; then
+    # Ignore pasted examples and numbered steps ("1. Build"). An explicit
+    # ". Then" can still follow a versioned topic ("React 19. Then fix ...").
+    _compound_prompt=${_first_line%%:*}
+    _boundary='([?!]|[^[:digit:]][.]|[.][[:space:]]+then)[[:space:]]+'
+  fi
   _compound="($_boundary)(then[[:space:]]+)?$_command"
   if grep -qiE "${_request_start}($_research_verbs)[[:space:]]" <<< "$_first_line"; then
     _compound="$_compound|,[[:space:]]+then[[:space:]]+$_command"
@@ -239,6 +265,8 @@ if [ "$_thread_mode" = resume ] && [ "$_compound_action" = false ]; then
 elif [ "$_artifact_only" = true ] \
   || grep -qiE '^[[:space:]]*(stop|cancel|never mind|nevermind)([[:space:][:punct:]]|$)' <<< "$prompt"; then
   [ -n "$_session_dir" ] && rm -f "$_session_dir/task-endpoint" "$_session_dir/last-injected-endpoint" 2>/dev/null || true
+  # Do not send the learner to a live PR or branch mentioned in an exercise.
+  if [ "$_lesson" = true ]; then exit 0; fi
 elif [ "$_delivery_override" = true ] && [ "$_artifact_only" = false ]; then
   _endpoint="push"
 elif grep -qiE '(^|[[:space:]])(/go|ship( it)?|plow ahead|do not stop|keep going until done|use your best judgment)([[:space:][:punct:]]|$)' <<< "$prompt" \

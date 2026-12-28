@@ -19,6 +19,7 @@ type: skill
 
 Repozytorium umiejętności frontend/React/TypeScript/Go; instalowalne interfejsy wtyczki.
 Dwa codzienne punkty wejścia: `/work <cel + punkt końcowy>` dla tworzenia i dostarczania; `/review <gałąź lub PR>` dla oceny bez zmian. Autor sam wybiera dowody, wizualizacje, prezentację PR i pomocnicze mechanizmy dostarczania; użytkownik nie musi łączyć `/work` -> `/go`. Pozostałe komendy to specjalizacje lub zgodne presety. Równoległe zadania: `/implement-spec`, wyłącznie po jawnej zgodzie na delegowanie. Retrospektywa: `/retro`. Otwarte decyzje: `/grilling`; trudne błędy: `/diagnosing-bugs`; wielka, niejasna praca: `/wayfinder` -> `/to-spec` -> `/to-tickets`. [Fazy](https://github.com/malinskibeniamin/skills/blob/main/ask-ben/PHASE-BOUNDARIES.md)
+Na prośbę „naucz mnie” lub „przepytaj mnie” wczytaj [/socratic-tutor](https://github.com/malinskibeniamin/skills/blob/main/socratic-tutor/SKILL.md). Na pojedyncze pytania odpowiadaj wprost. Polecaj `/teach` tylko do tworzenia lekcji i zapisywania postępów w obszarze roboczym.
 Gdy użytkownik pyta „Jak rozwiązują to inne aplikacje?”, wczytaj [/ui-research](https://github.com/malinskibeniamin/skills/blob/main/ui-research/SKILL.md). Aby wypróbować różne projekty, wczytaj [/prototype](https://github.com/malinskibeniamin/skills/blob/main/prototype/SKILL.md).
 W większym zadaniu zastosuj [zasady podejmowania decyzji dotyczących interfejsu](https://github.com/malinskibeniamin/skills/blob/main/shared/change-evidence.md#ui-decisions). Zachowaj ustalony zakres pracy. Użytkownik nie musi wpisywać kolejnego polecenia.
 Po poprawieniu błędu poleć `/retro`, aby ustalić, co mogło mu zapobiec; przy brakującym punkcie testowania poleć `/improve-codebase-architecture`. Obie umiejętności uruchamia człowiek, nie jest to automatyczne przekazanie pracy.
@@ -252,6 +253,7 @@ Na pytanie o stan wątku wczytaj [catch-up](https://github.com/malinskibeniamin/
 | `/show-me` | Wyjaśnianie bieżącego tematu za pomocą zwięzłych artefaktów wizualnych. |
 | `/skeleton-loaders` | Twórz dostępne szkielety ładowania dopasowane do układu. |
 | `/snyk-ux-security` | Audytowanie bezpieczeństwa zależności za pomocą Snyk i bramek wydania. |
+| `/socratic-tutor` | Ćwiczenie jednego zagadnienia pytanie po pytaniu i śledzenie postępów. |
 | `/software-factory` | Ocenianie przydatności fabryki i planowanie bezpiecznej infrastruktury automatyzacji. |
 | `/stack-diagram` | Rysowanie diagramów stosu z logo w jasnym i ciemnym motywie. |
 | `/stack-registry` | Zarządzanie bieżącym i zabronionym stosem technologicznym w regułach zestawu. |
@@ -281,7 +283,7 @@ Na pytanie o stan wątku wczytaj [catch-up](https://github.com/malinskibeniamin/
 | `/tanstack-router` | Stosowanie typowanych wzorców danych i wyszukiwania TanStack Router. |
 | `/tanstack-table` | Stosowanie lokalnych kontroli Table po wczytaniu oficjalnych wskazówek. |
 | `/tdd` | Tworzenie istotnych zachowań w cyklu czerwony-zielony-refaktoryzacja. |
-| `/teach` | Nauczanie koncepcji obszaru roboczego poprzez trwałą praktykę. |
+| `/teach` | Tworzenie lekcji i prowadzenie zapisów nauki w obszarze roboczym. |
 | `/test-audit` | Audytowanie przydatności testów i usuwanie mało wartościowych testów. |
 | `/thermo-nuclear-code-quality-review` | Przeprowadzanie dogłębnego przeglądu jakości kodu blokującego wydanie. |
 | `/to-questionnaire` | Tworzenie ukierunkowanych kwestionariuszy rozpoznawczych dla interesariuszy. |

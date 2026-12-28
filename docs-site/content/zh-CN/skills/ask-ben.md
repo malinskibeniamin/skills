@@ -19,6 +19,7 @@ type: skill
 
 前端/React/TypeScript/Go 技能仓库；可安装的插件接口。
 两个日常入口：`/work <结果 + 终点>` 用于编写和交付；`/review <分支或 PR>` 用于只读评估。作者自动选择证据、可视化、PR 展示和交付辅助步骤，用户不需要串联 `/work` -> `/go`。其他命令是专用能力或兼容预设。并行任务使用 `/implement-spec`，但仅限明确授权委派后。回顾使用 `/retro`。开放决定用 `/grilling`，困难缺陷用 `/diagnosing-bugs`，庞大且模糊的工作用 `/wayfinder` -> `/to-spec` -> `/to-tickets`。 [阶段](https://github.com/malinskibeniamin/skills/blob/main/ask-ben/PHASE-BOUNDARIES.md)
+用户说“教我”或“考考我”时，加载 [/socratic-tutor](https://github.com/malinskibeniamin/skills/blob/main/socratic-tutor/SKILL.md)。单个问题直接回答。只有在需要把课程和学习记录存入工作区时，才推荐 `/teach`。
 如果用户问“其他应用如何解决这个问题？”，加载 [/ui-research](https://github.com/malinskibeniamin/skills/blob/main/ui-research/SKILL.md)；要试用不同设计方案，加载 [/prototype](https://github.com/malinskibeniamin/skills/blob/main/prototype/SKILL.md)。
 在更大的任务中，遵循[界面决策指南](https://github.com/malinskibeniamin/skills/blob/main/shared/change-evidence.md#ui-decisions)。按原定范围完成任务，不要让用户再输入一条命令。
 修复错误后，推荐用户运行 `/retro`，了解什么措施本可预防该错误；若缺少测试接缝，则推荐 `/improve-codebase-architecture`。两者均由用户调用，不是自动交接步骤。
@@ -252,6 +253,7 @@ type: skill
 | `/show-me` | 使用简洁的可视化产物解释当前主题。 |
 | `/skeleton-loaders` | 构建匹配布局且无障碍的骨架加载状态。 |
 | `/snyk-ux-security` | 使用 Snyk 和发布门禁审计依赖项安全性。 |
+| `/socratic-tutor` | 每次练习一个问题，跟踪对主题的掌握程度。 |
 | `/software-factory` | 评估工厂适用性并规划安全的自动化基础设施。 |
 | `/stack-diagram` | 绘制带有标志的浅色和深色技术栈图。 |
 | `/stack-registry` | 管理框架规则中当前使用和禁用的技术栈。 |
@@ -281,7 +283,7 @@ type: skill
 | `/tanstack-router` | 应用类型安全的 TanStack Router 数据和搜索模式。 |
 | `/tanstack-table` | 加载官方指南后应用本地 Table 检查。 |
 | `/tdd` | 通过红灯—绿灯—重构开发有意义的行为。 |
-| `/teach` | 通过可持续的实践讲授工作区概念。 |
+| `/teach` | 在工作区创建课程并保留学习记录。 |
 | `/test-audit` | 审计测试的价值，并精简低价值的测试覆盖。 |
 | `/thermo-nuclear-code-quality-review` | 执行阻止发布的深度代码质量审查。 |
 | `/to-questionnaire` | 为利益相关者创建聚焦的调研问卷。 |

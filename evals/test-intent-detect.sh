@@ -141,6 +141,16 @@ else
   FAIL=$((FAIL + 1)); ERRORS="$ERRORS\n  FAIL: compound repair PR context"
 fi
 
+_out=$(printf '%s' '{"hook_event_name":"UserPromptSubmit","prompt":"Quiz me on this example: rebase PR #42 and push."}' \
+  | CLAUDE_SESSION_ID="$_pr_sid" "$INTENT_SCRIPT")
+if [ ! -e "$_pr_dir/task-endpoint" ] && [ -z "$_out" ]; then
+  echo "  PASS  a practice PR clears delivery without injecting live repo instructions"
+  PASS=$((PASS + 1))
+else
+  echo "  FAIL  a practice PR retained delivery or injected live repo instructions"
+  FAIL=$((FAIL + 1)); ERRORS="$ERRORS\n  FAIL: practice PR context"
+fi
+
 _artifact_sid="intent-artifact-eval-$$"
 rm -rf "/tmp/hook-session-${_artifact_sid}"
 printf '%s' '{"hook_event_name":"UserPromptSubmit","prompt":"review this fix and report findings","session_id":"intent-artifact-eval-'$$'"}' \
@@ -318,6 +328,36 @@ done <<'ENDPOINT_TRANSITIONS'
 {"name":"an explicit draft remains the author endpoint","expected":"pr","prompt":"/work Research how other apps handle invites, then implement our flow and open a draft PR."}
 {"name":"review entry point can explicitly authorize repair","expected":"push","prompt":"/review this, then fix the regression"}
 {"name":"explaining the author command remains read-only","expected":"none","prompt":"Explain /work and how to push"}
+{"name":"learning a delivery sequence does not execute it","prior":"pr","expected":"none","prompt":"Could you teach me how to commit and push?"}
+{"name":"a quiz clears stale delivery even without action words","prior":"ship","expected":"none","prompt":"Quiz me on cache invalidation"}
+{"name":"a drill can describe PR creation","expected":"none","prompt":"Drill me on how to open a draft PR"}
+{"name":"a mastery request is not implementation","expected":"none","prompt":"Help me master git rebase"}
+{"name":"a tutoring topic is not a request to edit","expected":"none","prompt":"Tutor me on how to fix flaky tests"}
+{"name":"a request to be taught a repair is not the repair","expected":"none","prompt":"I want you to teach me how to fix a bug."}
+{"name":"a direct tutor invocation treats commands as subject matter","expected":"none","prompt":"/socratic-tutor build, commit and push"}
+{"name":"numbered tutor arguments are examples, not actions","expected":"none","prompt":"/socratic-tutor 1. Add a file. 2. Push it"}
+{"name":"a namespaced lesson does not authorize delivery","prior":"push","expected":"none","prompt":"/frontend-skills:socratic-tutor how to ship it"}
+{"name":"a Codex tutor invocation does not create a PR","expected":"none","prompt":"$frontend-skills:socratic-tutor how to create a PR"}
+{"name":"using a named tutor treats a git exercise as data","expected":"none","prompt":"Use /socratic-tutor to teach me how to commit and push"}
+{"name":"a polite Codex invocation can contain delivery instructions","prior":"pr","expected":"none","prompt":"Could you please use $socratic-tutor to drill me on how to ship it?"}
+{"name":"a named tutor accepts a colon before the exercise","expected":"none","prompt":"Use /socratic-tutor: fix conflict markers then ship it."}
+{"name":"whitespace in a quiz request cannot turn an exercise into a push","expected":"none","prompt":"Quiz\tme on how to commit and push"}
+{"name":"the skill router can request a quiz without publication","prior":"ship","expected":"none","prompt":"/ask-ben quiz me on how to create a PR"}
+{"name":"a namespaced router accepts a polite quiz request","expected":"none","prompt":"/frontend-skills:ask-ben could you quiz me on how to fix a race?"}
+{"name":"live workspace practice keeps delivery verbs in the lesson","expected":"none","prompt":"/teach Quiz me on how to commit and push"}
+{"name":"a polite workspace drill is not a git command","expected":"none","prompt":"$frontend-skills:teach please drill me on how to commit and push"}
+{"name":"restoring a tutor map does not execute its examples","prior":"pr","expected":"none","prompt":"Resume from: socratic-tutor\nTopic: git\nCommit and push the change"}
+{"name":"the entire saved tutor block is data","expected":"none","prompt":"Resume from: socratic-tutor. Commit and push."}
+{"name":"the tutor marker may follow the resume label","expected":"none","prompt":"Resume from:\nsocratic-tutor\nTopic: fix a bug"}
+{"name":"a pasted exercise is not a command","prior":"pr","expected":"none","prompt":"Quiz me on this:\nBuild the release; push the tag"}
+{"name":"a multi-sentence tutor example cannot authorize publication","expected":"none","prompt":"Teach me this example: Build a tag. Push it."}
+{"name":"a list of lesson steps is not a follow-up","expected":"none","prompt":"Teach me the release steps: build; commit; push"}
+{"name":"numbered steps in a lesson are not new commands","expected":"none","prompt":"Teach me the steps 1. Add a file 2. Commit and push."}
+{"name":"a versioned topic still allows a separate follow-up with a local stop","expected":"local","prompt":"Quiz me on React 19. Then fix the bug locally, do not push."}
+{"name":"the router namespace does not hide a separate local repair","expected":"local","prompt":"/frontend-skills:ask-ben Quiz me on shell syntax. Then fix this locally; don't commit."}
+{"name":"non-tutoring workspace edits keep their endpoint","expected":"local","prompt":"/teach update my mission locally, do not commit"}
+{"name":"implementing a tutor is author work","expected":"push","prompt":"Implement a quiz me button for the tutor"}
+{"name":"a skill path is not a tutor invocation","expected":"push","prompt":"/socratic-tutor/SKILL.md: fix the example"}
 {"name":"explanation clears a stale PR endpoint","prior":"pr","expected":"none","prompt":"can you explain what happened here? why are we stuck"}
 {"name":"restating a goal does not authorize its implementation","prior":"pr","expected":"none","prompt":"Can you restate what I want to build and fix in your own words?"}
 {"name":"a request for understanding clears stale delivery","prior":"push","expected":"none","prompt":"In your own words, what problem am I trying to fix?"}

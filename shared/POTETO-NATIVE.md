@@ -260,7 +260,7 @@ Sources: [benchmark checklist](../vendor/pstack/skills/benchmark-checklist/SKILL
 ## Orientation and explanation
 
 Owners: [prime](../prime/SKILL.md), [research](../research/SKILL.md), [teach](../teach/SKILL.md),
-[show me](../show-me/SKILL.md).
+[Socratic tutor](../socratic-tutor/SKILL.md), [show me](../show-me/SKILL.md).
 
 Answer the question asked; a focused explanation needs no startup report.
 
@@ -271,8 +271,9 @@ Answer the question asked; a focused explanation needs no startup report.
 - **What changed?** Reconcile the current thread with live branch, diff and PR.
   Give the last verified outcome, unresolved decision and next step. On resume,
   use the [continuation](progress-evidence.md#continuation), not unrelated transcripts.
-- **Teach me:** start with the user's example, predict what changes when one
-  input varies, then show the result. Keep exercises and visuals proportional.
+- **Teach me:** for a lesson in chat or a quiz, load `/socratic-tutor`.
+  Vary one input in the user's example and wait for their prediction before showing the result.
+  Answer one-off questions directly. Keep workspace lessons with explicit `/teach`.
 
 Use bounded reads and durable pointers when context fills; bulk output alone
 never grants delegation.

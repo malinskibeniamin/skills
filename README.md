@@ -87,7 +87,7 @@ See the [mod README](plugins/frontend-skills-mods/README.md) for verification an
 brew upgrade --cask codex
 codex features enable plugins
 codex features enable hooks
-codex plugin marketplace add malinskibeniamin/skills --ref v4.45.23
+codex plugin marketplace add malinskibeniamin/skills --ref v4.45.24
 codex plugin marketplace upgrade skills
 codex plugin add frontend-skills@skills
 ```
@@ -505,10 +505,18 @@ an explicit artifact command.
 | Workflow | Build, ship, review, value-check, debug, iterate against an evaluator | `/work`, `/review`, `/hill-climb` (specialists and delivery presets selected as needed) |
 | Kits | Bundles that install groups | `/frontend-starter-kit` (profiles: `full`, `minimal`, `redpanda`, per-tool), `/work-automation-kit`, `/codex-compat` |
 | Guidance | Auto-load on matching files | `/accessibility`, `/tanstack-router`, `/connect-query`, `/e2e-testing`, `/registry-workflow`, `/ux-copy` |
+| Learning | In-chat practice, workspace lessons, or a visual explanation | [`/socratic-tutor`](socratic-tutor/SKILL.md), [`/teach`](teach/SKILL.md), [`/eli5`](eli5/SKILL.md) |
 | Infra | Slash-only setup | `/setup-routines` (cloud automation), `/setup-atlassian-workflow` (Jira via acli) |
 | Agents | Optional, explicit delegation | `code-reviewer` (PR correctness), `verifier` (read-only verification) |
 
 The router [ask-ben/SKILL.md](ask-ben/SKILL.md) discloses the generated [complete skill catalog](ask-ben/SKILL-CATALOG.md) on demand.
+
+Try **"Quiz me on Git rebasing"** or `/socratic-tutor Git rebasing`. The tutor checks
+what you know, asks one question at a time and revisits weak spots before a mixed
+assessment. Say **show progress** or **save state** to get a map or a block you
+can paste into a new chat. "Explain rebasing" still gets a direct answer. Only
+explicit `/teach` sessions create workspace lessons and learning records.
+Adapted from [Jane Street's Socratic Tutor](https://github.com/janestreet/agent_skills/tree/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor) ([MIT](socratic-tutor/LICENSE)).
 
 After a design session, run [`/learn-taste`](learn-taste/SKILL.md) to turn your corrections
 into strict, scoped rules with reasoning and evidence for the next agent. This experimental
