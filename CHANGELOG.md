@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.25
+
+- Show failed requests and page changes together by default when verifying browser actions with skills-browser.sh.
+
 ## 4.45.24
 
 - Add Jane Street's Socratic tutor for in-chat practice and live /teach exercises. Keep lesson topics and saved progress separate from delivery requests.

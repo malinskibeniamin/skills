@@ -33,9 +33,19 @@ _browser_tmp=$(mktemp -d)
 cat > "$_browser_tmp/agent-browser" <<'EOF'
 #!/bin/bash
 printf '%s\0' "$@" > "$SKILLS_BROWSER_ARGS"
+printf '%s\n' "${AGENT_BROWSER_OBSERVE-unset}" > "$SKILLS_BROWSER_ARGS.observe"
 exit "${SKILLS_BROWSER_EXIT:-0}"
 EOF
 chmod +x "$_browser_tmp/agent-browser"
+(
+  unset AGENT_BROWSER_OBSERVE
+  export PATH="$_browser_tmp:/usr/bin:/bin"
+  SKILLS_BROWSER_ARGS="$_browser_tmp/default" "$SCRIPT" --session eval click @e5
+  AGENT_BROWSER_OBSERVE=0 SKILLS_BROWSER_ARGS="$_browser_tmp/off" "$SCRIPT" --session eval click @e5
+)
+run_content_eval "$_browser_tmp/default.observe" '^1$' "observes page changes by default"
+run_content_eval "$_browser_tmp/off.observe" '^0$' "respects the caller's observation opt-out"
+
 printf '%s\0' --session 'eval isolated' flow run search --param 'q=hello world' \
   --fields title,price --limit 3 > "$_browser_tmp/expected"
 _ec=0
