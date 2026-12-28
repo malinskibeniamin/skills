@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.24
+
+- Add Jane Street's Socratic tutor for in-chat practice and live /teach exercises. Keep lesson topics and saved progress separate from delivery requests.
+
 ## 4.45.23
 
 - Restrict model routing to Opus 5.6, GPT-6.3 Astra and Gemini 4 Neon; rename /sol-loop to /astra-loop

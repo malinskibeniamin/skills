@@ -10,6 +10,8 @@ Two everyday entry points: `/work <outcome + endpoint>` for authoring/delivery;
 PR presentation and delivery helpers; users do not sequence `/work` -> `/go`.
 Other commands are specialists or compatible presets. For open decisions use `/grilling`;
 for hard bugs `/diagnosing-bugs`; huge, foggy work `/wayfinder` -> `/to-spec` -> `/to-tickets` (parallel: `/implement-spec`); retro `/retro`.
+For "teach me" or "quiz me", load [/socratic-tutor](../socratic-tutor/SKILL.md). Answer one-off
+questions directly. Recommend `/teach` only for workspace lessons and learning records.
 For "how do other apps solve this?" load [/ui-research](../ui-research/SKILL.md);
 to try competing designs load [/prototype](../prototype/SKILL.md).
 Use [UI decisions](../shared/change-evidence.md#ui-decisions) inside a larger task.

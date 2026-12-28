@@ -897,6 +897,15 @@ const SKILL_DIAGRAMS: Record<string, DiagramSpec> = {
       "Upgrade + release gate",
     ],
   },
+  "socratic-tutor": {
+    kind: "state-machine",
+    nodes: [
+      "Find starting level",
+      "Practice and review",
+      "Mixed assessment",
+      "Final skill map",
+    ],
+  },
   "software-factory": {
     kind: "pipeline",
     nodes: [

@@ -7,7 +7,7 @@ argument-hint: "What would you like to learn?"
 
 For context recovery, behavior or rationale explanations, read the [Poteto adaptation](../shared/POTETO-NATIVE.md#orientation-and-explanation).
 
-Learning paths resolve from the invocation workspace; only `*-FORMAT.md` links are skill-relative.
+Learning paths start in the invocation workspace; links are skill-relative.
 
 ## Files
 
@@ -26,6 +26,8 @@ If mission is missing/vague, interview before teaching: turn abstract goal into 
 Build `RESOURCES.md` from trusted resources before lessons. Never rely only on parametric memory; cite sources and deeper-study paths.
 
 ## Lessons
+
+For live practice, load [/socratic-tutor](../socratic-tutor/SKILL.md). Use the mission and records to choose questions, not to award levels. Let missed reviews guide the next lesson.
 
 Teach one mission-linked concept at the user's zone of proximal development: quick, tangible win through interactive practice and tight feedback. Build storage strength through retrieval, spacing, interleaving, not fluency. Avoid answer tells: same number of words where possible, no formatting clues, varied correct-answer positions. Link lessons and reference docs with HTML anchors; recommend one primary source and invite questions. Save clean, printable `lessons/NNNN-dash-case.html`.
 
