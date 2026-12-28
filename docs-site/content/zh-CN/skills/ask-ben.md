@@ -18,7 +18,7 @@ type: skill
 [打开可编辑的 Excalidraw 源文件](/diagrams/skills/ask-ben.excalidraw)
 
 前端/React/TypeScript/Go 技能仓库；可安装的插件接口。
-两个日常入口：`/work <结果 + 终点>` 用于编写和交付；`/review <分支或 PR>` 用于只读评估。作者自动选择证据、可视化、PR 展示和交付辅助步骤，用户不需要串联 `/work` -> `/go`。其他命令是专用能力或兼容预设。并行任务使用 `/implement-spec`，但仅限明确授权委派后。回顾使用 `/retro`。开放决定用 `/grilling`，困难缺陷用 `/diagnosing-bugs`，庞大且模糊的工作用 `/wayfinder` -> `/to-spec` -> `/to-tickets`。 [阶段](https://github.com/malinskibeniamin/skills/blob/main/ask-ben/PHASE-BOUNDARIES.md)
+两个日常入口：`/work <结果 + 终点>` 用于编写和交付；`/review <分支或 PR>` 用于只读评估。作者自动选择证据、可视化、PR 展示和交付辅助步骤，用户不需要串联 `/work` -> `/go`。其他命令是专用能力或兼容预设。并行任务使用 `/implement-spec`，但仅限明确授权委派后。回顾使用 `/retro`。开放决定用 `/grilling`（或用 `/branch-brief` 直接审订基于代码库的 `BRANCH.md` 契约，替代问答），困难缺陷用 `/diagnosing-bugs`，庞大且模糊的工作用 `/wayfinder` -> `/to-spec` -> `/to-tickets`。 [阶段](https://github.com/malinskibeniamin/skills/blob/main/ask-ben/PHASE-BOUNDARIES.md)
 用户说“教我”或“考考我”时，加载 [/socratic-tutor](https://github.com/malinskibeniamin/skills/blob/main/socratic-tutor/SKILL.md)。单个问题直接回答。只有在需要把课程和学习记录存入工作区时，才推荐 `/teach`。
 如果用户问“其他应用如何解决这个问题？”，加载 [/ui-research](https://github.com/malinskibeniamin/skills/blob/main/ui-research/SKILL.md)；要试用不同设计方案，加载 [/prototype](https://github.com/malinskibeniamin/skills/blob/main/prototype/SKILL.md)。
 在更大的任务中，遵循[界面决策指南](https://github.com/malinskibeniamin/skills/blob/main/shared/change-evidence.md#ui-decisions)。按原定范围完成任务，不要让用户再输入一条命令。
@@ -54,6 +54,7 @@ type: skill
 | `/blast-radius` | 使用可执行证据证明非局部变更的安全性。 |
 | `/bloat-detector` | 找出安全的 PR 删减，保留价值和性能。 |
 | `/brain-dump` | 将原始想法转化为可执行的机会地图。 |
+| `/branch-brief` | 起草并审订基于代码库事实的 BRANCH.md 契约。 |
 | `/break-ui` | 使用真实可信的最坏情况数据压力测试 UI。 |
 | `/ci-fixes` | 在不削弱测试信号的前提下加快 CI 并提高可靠性。 |
 | `/codebase-design` | 设计具有清晰接口的深层模块。 |

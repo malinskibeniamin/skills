@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.26
+
+- Add /branch-brief draft-and-redline BRANCH.md workflow and conditional session hooks.
+
 ## 4.45.25
 
 - Show failed requests and page changes together by default when verifying browser actions with skills-browser.sh.

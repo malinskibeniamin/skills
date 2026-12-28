@@ -23,6 +23,7 @@
 | `/blast-radius` | Prove non-local change safety with executable evidence. |
 | `/bloat-detector` | Find safe PR cuts that preserve value and performance. |
 | `/brain-dump` | Turn raw thoughts into actionable opportunity maps. |
+| `/branch-brief` | Draft and redline a repo-grounded BRANCH.md contract. |
 | `/break-ui` | Stress-test UI with realistic worst-case data. |
 | `/ci-fixes` | Make CI faster and reliable without weakening test signal. |
 | `/codebase-design` | Design deeper modules with clear interfaces. |

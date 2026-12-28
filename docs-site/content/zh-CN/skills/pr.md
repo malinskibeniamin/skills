@@ -82,6 +82,7 @@ UI 变更按照[视觉证据契约](https://github.com/malinskibeniamin/skills/b
 撰写或更新正文前，阅读[补充描述指南](https://github.com/malinskibeniamin/skills/blob/main/pr/SUMMARY-VIEWS.md#supporting-description)，了解证据、决策变化和风险。
 对于请求或计划未明确、由代理作出的重要选择，执行[决策差异审计](https://github.com/malinskibeniamin/skills/blob/main/shared/decision-deltas.md)，直接调用 PR 工作流时也适用。
 PR 正文是供操作人员使用的精简摘要；额外总结产物必须由用户明确要求。
+当存在 `BRANCH.md` 时，在 PR 正文中复用其 `Goal`、`Decisions`、`Status`、`Known gaps` 和 `Verify`，且除非明确要求 `--track`，否则不要将 `BRANCH.md` 带入合并差异。
 符合条件的非 UI 契约需要[后端图表](https://github.com/malinskibeniamin/skills/blob/main/excalidraw-diagram/PR-WORKFLOW.md)；UI 录屏仍须遵循 `package-my-work`。
 说明回滚路径，并判断变更是单向门还是双向门。
 列出受影响的用户、调用方、契约及可信故障模式，包括共享消费者。

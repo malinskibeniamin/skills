@@ -84,6 +84,7 @@ Jeśli interakcje, trudno dostępne stany lub alternatywy warto wypróbować, po
 Przed pisaniem lub aktualizacją opisu przeczytaj [wskazówki do opisu](https://github.com/malinskibeniamin/skills/blob/main/pr/SUMMARY-VIEWS.md#supporting-description): dowody, zmiany decyzji i ryzyko.
 W przypadku istotnych wyborów agenta nierozstrzygniętych w żądaniu lub planie zastosuj [audyt nowych decyzji](https://github.com/malinskibeniamin/skills/blob/main/shared/decision-deltas.md), również przy bezpośrednim wywołaniu tworzenia PR.
 Opis PR-a jest zwięzłym podsumowaniem operacyjnym; osobne artefakty podsumowujące wymagają wyraźnego żądania.
+Gdy istnieje `BRANCH.md`, wykorzystaj jego sekcje `Goal`, `Decisions`, `Status`, `Known gaps` i `Verify` w opisie PR-a i nie dołączaj `BRANCH.md` do różnicy scalania, chyba że użyto `--track`.
 Odpowiednie kontrakty poza UI wymagają [diagramów backendowych](https://github.com/malinskibeniamin/skills/blob/main/excalidraw-diagram/PR-WORKFLOW.md); nagrania UI pozostają obowiązkowe według `package-my-work`.
 Wskaż sposób wycofania zmiany oraz określ, czy decyzja jest jedno- czy dwukierunkowa.
 Nazwij dotkniętych użytkowników, wywołujących, kontrakty i wiarygodne awarie, także u współdzielonych odbiorców.

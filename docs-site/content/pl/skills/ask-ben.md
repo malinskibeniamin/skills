@@ -18,7 +18,7 @@ type: skill
 [Otwórz edytowalne źródło Excalidraw](/diagrams/skills/ask-ben.excalidraw)
 
 Repozytorium umiejętności frontend/React/TypeScript/Go; instalowalne interfejsy wtyczki.
-Dwa codzienne punkty wejścia: `/work <cel + punkt końcowy>` dla tworzenia i dostarczania; `/review <gałąź lub PR>` dla oceny bez zmian. Autor sam wybiera dowody, wizualizacje, prezentację PR i pomocnicze mechanizmy dostarczania; użytkownik nie musi łączyć `/work` -> `/go`. Pozostałe komendy to specjalizacje lub zgodne presety. Równoległe zadania: `/implement-spec`, wyłącznie po jawnej zgodzie na delegowanie. Retrospektywa: `/retro`. Otwarte decyzje: `/grilling`; trudne błędy: `/diagnosing-bugs`; wielka, niejasna praca: `/wayfinder` -> `/to-spec` -> `/to-tickets`. [Fazy](https://github.com/malinskibeniamin/skills/blob/main/ask-ben/PHASE-BOUNDARIES.md)
+Dwa codzienne punkty wejścia: `/work <cel + punkt końcowy>` dla tworzenia i dostarczania; `/review <gałąź lub PR>` dla oceny bez zmian. Autor sam wybiera dowody, wizualizacje, prezentację PR i pomocnicze mechanizmy dostarczania; użytkownik nie musi łączyć `/work` -> `/go`. Pozostałe komendy to specjalizacje lub zgodne presety. Równoległe zadania: `/implement-spec`, wyłącznie po jawnej zgodzie na delegowanie. Retrospektywa: `/retro`. Otwarte decyzje: `/grilling` (lub `/branch-brief`, aby zamiast pytań i odpowiedzi skorygować kontrakt `BRANCH.md` oparty na repozytorium); trudne błędy: `/diagnosing-bugs`; wielka, niejasna praca: `/wayfinder` -> `/to-spec` -> `/to-tickets`. [Fazy](https://github.com/malinskibeniamin/skills/blob/main/ask-ben/PHASE-BOUNDARIES.md)
 Na prośbę „naucz mnie” lub „przepytaj mnie” wczytaj [/socratic-tutor](https://github.com/malinskibeniamin/skills/blob/main/socratic-tutor/SKILL.md). Na pojedyncze pytania odpowiadaj wprost. Polecaj `/teach` tylko do tworzenia lekcji i zapisywania postępów w obszarze roboczym.
 Gdy użytkownik pyta „Jak rozwiązują to inne aplikacje?”, wczytaj [/ui-research](https://github.com/malinskibeniamin/skills/blob/main/ui-research/SKILL.md). Aby wypróbować różne projekty, wczytaj [/prototype](https://github.com/malinskibeniamin/skills/blob/main/prototype/SKILL.md).
 W większym zadaniu zastosuj [zasady podejmowania decyzji dotyczących interfejsu](https://github.com/malinskibeniamin/skills/blob/main/shared/change-evidence.md#ui-decisions). Zachowaj ustalony zakres pracy. Użytkownik nie musi wpisywać kolejnego polecenia.
@@ -54,6 +54,7 @@ Na pytanie o stan wątku wczytaj [catch-up](https://github.com/malinskibeniamin/
 | `/blast-radius` | Wykazywanie bezpieczeństwa nielokalnych zmian za pomocą wykonywalnych dowodów. |
 | `/bloat-detector` | Wskazywanie bezpiecznych uproszczeń PR-a, które zachowują wartość i wydajność. |
 | `/brain-dump` | Przekształcanie surowych myśli w praktyczne mapy możliwości. |
+| `/branch-brief` | Przygotowanie i korekta opartego na repozytorium kontraktu BRANCH.md. |
 | `/break-ui` | Testowanie UI na realistycznych danych najgorszego przypadku. |
 | `/ci-fixes` | Przyspieszanie CI i poprawa niezawodności bez osłabiania sygnału testów. |
 | `/codebase-design` | Projektowanie głębszych modułów z przejrzystymi interfejsami. |

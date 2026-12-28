@@ -67,7 +67,17 @@ if [ -f "$vfile" ] && [ -s "$vfile" ]; then
   violation_state="Violations ($total): $summary"
 fi
 
-state_raw="$branch|$dirty|$last_commit|$ahead_behind|$violation_state"
+branch_contract=""
+if [ -f "BRANCH.md" ]; then
+  branch_contract="BRANCH.md"
+else
+  _repo_top=$(git rev-parse --show-toplevel 2>/dev/null || true)
+  if [ -n "$_repo_top" ] && [ -f "$_repo_top/BRANCH.md" ]; then
+    branch_contract="$_repo_top/BRANCH.md"
+  fi
+fi
+
+state_raw="$branch|$dirty|$last_commit|$ahead_behind|$violation_state|$branch_contract"
 state_hash=$(printf '%s' "$state_raw" | cksum | awk '{print $1":"$2}')
 state_file="$_session_dir/last-prompt-state"
 if [ "$_is_first_turn" != "1" ] && [ -f "$state_file" ] \
@@ -81,6 +91,7 @@ context="Branch: $branch"
 [ -n "$ahead_behind" ] && context="$context | $ahead_behind"
 context="$context\nLast commit: $last_commit"
 [ -n "$violation_state" ] && context="$context\n$violation_state"
+[ -n "$branch_contract" ] && context="$context\nBranch contract: $branch_contract -- read invariants, priority order, settled decisions, and dead ends; update Status/Decisions/Dead ends with changes"
 
 # ── Standard+ sections — FIRST TURN ONLY ────────────────────────
 
