@@ -61,7 +61,37 @@ Use local adapters rather than loading sibling snapshot skills as new workflows:
 ## core
 
 [Agent-browser](../agent-browser/SKILL.md) owns ordinary CLI browser operation.
-Load only needed command references. Saved flows follow the stricter
+Load only needed command references.
+
+For Chrome/CDP verification, use `--observe` on supported actions and waits.
+The [wrapper](../scripts/skills-browser.sh) defaults it on. Disable it before sensitive
+flows (`AGENT_BROWSER_OBSERVE=0`) or for one action (`--observe=false`).
+Use authorized WebMCP tools for setup, then exercise the actual control.
+
+- Reuse changes, valid refs and the returned URL (`data.observation.origin`).
+  Check the visible outcome against `data.observation.network`: failures, pending
+  requests and page errors. Both `success` and `settled` can be true when Save
+  returned 500. Isolate the relevant RPC with `network requests --filter <method>`.
+- For unsettled or streaming results, wait for the expected text or URL. If evidence
+  is missing or observation is skipped, failed or unsupported, use targeted reads
+  and a fresh snapshot as needed. Verify state before retrying a write.
+
+Navigation can return a full tree. For known checks after discovery, filter locally
+with `jq`, keeping deltas, errors and matching refs. Adapt the cue; rediscover tools
+before using them on a new page.
+
+```bash
+set -o pipefail
+command -v jq >/dev/null &&
+bash "$harness/scripts/skills-browser.sh" --session "$session" --json click "$ref" |
+  jq -c --arg cue 'heading|alert|Save changes' '
+    del(.data.lifecycle, .data.webmcp)
+    | if .data.observation.snapshot.kind == "full" then
+        .data.observation.snapshot |= {kind, lines: [.tree | split("\n")[] | select(test($cue; "i"))]}
+      else . end'
+```
+
+Saved flows follow the stricter
 [safe-read contract](verification-replay.md#saved-data-flows), not automatic replay
 of every announced flow. HTTP/flow success cannot establish UI behavior.
 For page tools, use the [WebMCP owner](../webmcp/SKILL.md); its trust and authorization

@@ -33,7 +33,8 @@ navigation/actions, visible assertions and console/network inspection after the 
 Honor user/host browser requirements and the project verifier. Use agent-browser by default
 for interactive automation instead of playwright-cli or browser MCP when choice is permitted.
 When agent-browser is selected, load the [browser skill](../agent-browser/SKILL.md)
-for isolated sessions, version-matched commands and task-specific suite routing.
+for isolated sessions and version-matched commands. Default to
+[observed actions](AGENT-BROWSER.md#core) instead of a fresh snapshot after each step.
 For browser exploratory QA, load
 [agent-browser dogfood](../agent-browser-skills/agent-browser-dogfood/SKILL.md);
 reuse the existing dogfood owner's receipt and proportional evidence.
