@@ -6,6 +6,7 @@ const WORKFLOWS = [
   {
     names: [
       "brain-dump",
+      "branch-brief",
       "grilling",
       "product",
       "prototype",

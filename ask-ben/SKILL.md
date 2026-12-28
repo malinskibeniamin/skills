@@ -8,7 +8,8 @@ frontend/React/TypeScript/Go skills repo; installable plugin surfaces.
 Two everyday entry points: `/work <outcome + endpoint>` for authoring/delivery;
 `/review <branch or PR>` for read-only assessment. Authoring selects evidence, visuals,
 PR presentation and delivery helpers; users do not sequence `/work` -> `/go`.
-Other commands are specialists or compatible presets. For open decisions use `/grilling`;
+Other commands are specialists or compatible presets. For open decisions use `/grilling`
+(or `/branch-brief` to redline a repo-grounded `BRANCH.md` contract instead of Q&A);
 for hard bugs `/diagnosing-bugs`; huge, foggy work `/wayfinder` -> `/to-spec` -> `/to-tickets` (parallel: `/implement-spec`); retro `/retro`.
 For "teach me" or "quiz me", load [/socratic-tutor](../socratic-tutor/SKILL.md). Answer one-off
 questions directly. Recommend `/teach` only for workspace lessons and learning records.

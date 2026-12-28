@@ -65,4 +65,4 @@ Keep it self-contained; link or cite sources instead of copying them.
 
 ## 5. Hand off
 
-Continue with `/grilling` for material user decisions and pass every track. Ask only **Unknown** items that could invalidate or prioritize it; challenge **Tentative** items when downside matters; preserve **Settled** answers unless contradicted. Otherwise recommend the next lookup, prototype, spec, plan, or execution skill.
+Continue with `/grilling` for material user decisions and pass every track. Ask only **Unknown** items that could invalidate or prioritize it; challenge **Tentative** items when downside matters; preserve **Settled** answers unless contradicted. When direction is clear enough to redline a repo-grounded contract instead of Q&A, recommend `/branch-brief`; otherwise recommend the next lookup, prototype, spec, plan, or execution skill.

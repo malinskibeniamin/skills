@@ -123,6 +123,6 @@ elementy, które mogą unieważnić ścieżkę lub zmienić jej priorytet; kwest
 **Wstępne** elementy, gdy ryzyko ma znaczenie. Traktuj **Rozstrzygnięte** elementy
 jako już wyjaśnione, chyba że nowe dowody im przeczą.
 
-Jeśli nie pozostała żadna istotna decyzja użytkownika, zakończ po briefie i
+Jeśli kierunek jest już wystarczająco jasny, aby zamiast pytań i odpowiedzi skorygować kontrakt oparty na repozytorium, poleć `/branch-brief`; w przeciwnym razie zakończ po briefie i
 zarekomenduj odpowiednią umiejętność wyszukiwania, prototypowania, specyfikacji,
 planowania lub wykonania zamiast wymyślać pytania do grillowania.

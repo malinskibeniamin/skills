@@ -45,4 +45,17 @@ if [ -f ".context/implementation-notes.md" ]; then
   add "Working notes: .context/implementation-notes.md -- reread its checklist before continuing"
 fi
 
+branch_contract=""
+if [ -f "BRANCH.md" ]; then
+  branch_contract="BRANCH.md"
+else
+  _repo_top=$(git rev-parse --show-toplevel 2>/dev/null || true)
+  if [ -n "$_repo_top" ] && [ -f "$_repo_top/BRANCH.md" ]; then
+    branch_contract="$_repo_top/BRANCH.md"
+  fi
+fi
+if [ -n "$branch_contract" ]; then
+  add "Branch contract: $branch_contract -- reread invariants, priority order, settled decisions, and dead ends before continuing"
+fi
+
 jq -nc --arg ctx "$context" '{hookSpecificOutput: {hookEventName: "SessionStart", additionalContext: $ctx}}'

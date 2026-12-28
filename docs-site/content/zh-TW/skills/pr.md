@@ -82,6 +82,7 @@ UI 變更依照[視覺證據契約](https://github.com/malinskibeniamin/skills/b
 撰寫或更新內文前，閱讀[補充描述指南](https://github.com/malinskibeniamin/skills/blob/main/pr/SUMMARY-VIEWS.md#supporting-description)，了解證據、決策變更及風險。
 對於要求或計畫未明確決定、由代理作出的重要選擇，執行[決策差異稽核](https://github.com/malinskibeniamin/skills/blob/main/shared/decision-deltas.md)，直接呼叫 PR 工作流程時也適用。
 PR 內文是供操作者使用的精簡摘要；額外摘要產物必須由使用者明確要求。
+當存在 `BRANCH.md` 時，在 PR 內文中沿用其 `Goal`、`Decisions`、`Status`、`Known gaps` 與 `Verify`，且除非明確要求 `--track`，否則不要將 `BRANCH.md` 帶入合併差異。
 符合條件的非 UI 契約需要[後端圖表](https://github.com/malinskibeniamin/skills/blob/main/excalidraw-diagram/PR-WORKFLOW.md)；UI 錄影仍須遵循 `package-my-work`。
 說明回復路徑，並判斷變更是單向門還是雙向門。
 列出受影響的使用者、呼叫端、契約及可信故障模式，包括共用消費端。

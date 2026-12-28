@@ -14,7 +14,7 @@ Load skills per [dependency loading](../writing-for-agents/SKILL-MECHANICS.md#lo
 
 Check the repo, tests, docs, environment, filesystem and tools before asking. Name the blind spot. Prototype when behavior beats prose.
 
-`/brain-dump` is optional: retain every opportunity track and its **Answer ledger**. Never re-ask **Settled**; challenge **Tentative** only for material downside; ask **Unknown** only if it could invalidate/prioritize a track.
+`/brain-dump` is optional: keep tracks and **Answer ledger** (preserve **Settled**; challenge **Tentative** for downside; ask **Unknown** if decisive). Prefer redlining a draft? Use `/branch-brief`.
 
 ## 2. Explore mode
 

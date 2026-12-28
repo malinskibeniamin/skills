@@ -1,0 +1,5 @@
+interface:
+  display_name: "Branch Brief"
+  short_description: "Draft and redline a repo-grounded BRANCH.md contract"
+policy:
+  allow_implicit_invocation: false

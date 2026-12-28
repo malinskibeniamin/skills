@@ -33,7 +33,7 @@ W przypadku planów, RFC i odpowiedzi przeczytaj [zasady komunikacji](https://gi
 
 Zanim zapytasz, sprawdź repozytorium, testy, dokumentację, środowisko, system plików i narzędzia. Wskaż lukę w wiedzy. Gdy obserwacja działania daje więcej niż opis, zbuduj prototyp.
 
-`/brain-dump` jest opcjonalny. Zachowaj wszystkie ścieżki możliwości i zacznij od jego **Rejestru odpowiedzi**: nigdy nie pytaj ponownie o wpisy **Rozstrzygnięte**; kwestionuj wpisy **Wstępne** tylko wtedy, gdy ryzyko ma znaczenie; pytaj o **Nieznane** wyłącznie wtedy, gdy mogą unieważnić ścieżkę lub zmienić jej priorytet.
+`/brain-dump` jest opcjonalny. Zachowaj wszystkie ścieżki możliwości i zacznij od jego **Rejestru odpowiedzi**: nigdy nie pytaj ponownie o wpisy **Rozstrzygnięte**; kwestionuj wpisy **Wstępne** tylko wtedy, gdy ryzyko ma znaczenie; pytaj o **Nieznane** wyłącznie wtedy, gdy mogą unieważnić ścieżkę lub zmienić jej priorytet. Wolisz skorygować gotowy szkic oparty na repozytorium? Użyj `/branch-brief`.
 
 ## 2. Tryb eksploracji [#2-explore-mode]
 

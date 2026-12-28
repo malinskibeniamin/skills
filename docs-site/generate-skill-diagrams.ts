@@ -328,6 +328,16 @@ const SKILL_DIAGRAMS: Record<string, DiagramSpec> = {
     ],
     relations: ["captures", "classifies", "hands off"],
   },
+  "branch-brief": {
+    kind: "user-flow",
+    nodes: [
+      "Hints + package recon",
+      "Draft BRANCH.md",
+      "Human yes/no redline",
+      "Lock, execute, and update",
+    ],
+    relations: ["grounds", "redlines", "maintains"],
+  },
   "codebase-design": {
     kind: "architecture",
     nodes: ["Caller", "Small interface", "Deep module", "Adapters"],
