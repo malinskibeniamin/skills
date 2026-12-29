@@ -553,11 +553,21 @@ async function captureThemes() {
 }
 
 async function verifyThemes(page: Page, video: string, files: string[]) {
+  // HyperFrames and Playwright can resolve system-ui to different fonts.
+  // A fallback must not move the crop for these single-line headings.
+  const fallbackTop = await page.locator("#themes").evaluate((panel) => {
+    const original = panel.style.fontFamily;
+    panel.style.fontFamily = "Arial, sans-serif";
+    const top = panel.querySelector("img")?.getBoundingClientRect().top;
+    panel.style.fontFamily = original;
+    return top;
+  });
   // Use the original candidate screenshots as independent oracles. Compare
   // both halves of a decoded final frame, not just the HTML or the file size.
   for (const [index, source] of files.entries()) {
     const box = await page.locator("#themes img").nth(index).boundingBox();
     assert(box);
+    assert.equal(box.y, fallbackTop, "Font substitution moved the theme crop");
     const scale = Math.min(box.width / focus.width, box.height / focus.height);
     const w = Math.round(focus.width * scale);
     const h = Math.round(focus.height * scale);
