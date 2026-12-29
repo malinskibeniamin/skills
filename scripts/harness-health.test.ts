@@ -33,7 +33,7 @@ describe("collectHarnessHealth", () => {
     );
   });
 
-  test("fails visibly when ACP parity regresses in Antigravity hook adapter", () => {
+  test("reports independent Codex size and Antigravity parity regressions", () => {
     const scratch = mkdtempSync(join(tmpdir(), "harness-health-"));
     try {
       for (const rel of [
@@ -61,6 +61,7 @@ describe("collectHarnessHealth", () => {
         hookPath,
         readFileSync(hookPath, "utf8").replace('"NO_TOOL_CALL"', '"broken"'),
       );
+      writeFileSync(join(scratch, "AGENTS.md"), "x".repeat(8000));
 
       const report = collectHarnessHealth(scratch);
       expect(report.ok).toBe(false);
@@ -68,6 +69,12 @@ describe("collectHarnessHealth", () => {
         (c) => c.name === "antigravity-acp-and-ide-schema-parity",
       );
       expect(parity?.ok).toBe(false);
+      expect(report.checks.find((c) => c.name === "agents-md-budget")?.ok).toBe(
+        false,
+      );
+      expect(report.checks.find((c) => c.name === "claude-md-budget")?.ok).toBe(
+        true,
+      );
     } finally {
       rmSync(scratch, { recursive: true, force: true });
     }

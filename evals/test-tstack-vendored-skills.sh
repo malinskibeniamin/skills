@@ -25,3 +25,4 @@ run_content_eval "$REPO_ROOT/full-send/SKILL.md" 'TSTACK.md#full-send' 'full-sen
 run_content_eval "$REPO_ROOT/shared/TSTACK.md" 'A catch-up is read-only' 'catch-up does not authorize delivery or cleanup'
 run_content_eval "$REPO_ROOT/tstack-skills/catch-up/SKILL.md" 'provenance only' 'catch-up does not inherit upstream write authorization'
 run_content_eval "$REPO_ROOT/ask-ben/SKILL.md" 'tstack-skills/catch-up/SKILL.md' 'the skill router loads the catch-up adapter'
+run_content_eval "$REPO_ROOT/commit-push-pr/SKILL.md" 'alternate entry.*not a prerequisite' 'ordinary publication does not recurse into its adapter'

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.27
+
+- Protect active hook sessions and delivery limits, trim repeated context, and give draft and ready PRs captioned walkthroughs or focused diagrams.
+
 ## 4.45.26
 
 - Add /branch-brief draft-and-redline BRANCH.md workflow and conditional session hooks.

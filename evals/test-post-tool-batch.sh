@@ -22,6 +22,10 @@ _run_batch() {
   _batch_stdout=$(cat "$stdout_file")
   _batch_stderr=$(cat "$stderr_file")
   _batch_exit=$exit_code
+  _batch_trace=""
+  if [ -f "/tmp/hook-session-${CLAUDE_SESSION_ID}/structured.jsonl" ]; then
+    _batch_trace=$(<"/tmp/hook-session-${CLAUDE_SESSION_ID}/structured.jsonl")
+  fi
   rm -f "$stdout_file" "$stderr_file"
   rm -rf "/tmp/hook-session-${CLAUDE_SESSION_ID}" 2>/dev/null || true
   unset CLAUDE_SESSION_ID
@@ -90,6 +94,36 @@ printf 'export const v: any = 1;\nexport const w = 2;\n' > "$_pers_file"
 _pers_json=$(jq -n --arg f "$_pers_file" '{hook_event_name:"PostToolBatch",tool_calls:[{tool_name:"Edit",tool_input:{file_path:$f,old_string:"export const v: number = 1;",new_string:"export const v: any = 1;"},tool_use_id:"first",tool_response:"{}"},{tool_name:"Edit",tool_input:{file_path:$f,old_string:"export const w = 1;",new_string:"export const w = 2;"},tool_use_id:"second",tool_response:"{}"}]}')
 _run_batch "$_pers_json"
 _assert_batch "duplicate-file batch catches persistent violation from earlier call" 0 ": any" ""
+
+# Real edit path: one diff for all checks, including an edit above common
+# per-argument limits. Quoted paths must not corrupt the per-check JSONL.
+_probe_file="$(git -C "$_batch_tmp" rev-parse --show-toplevel)"'/large "input".ts'
+printf 'export const value: any = 1;\n' > "$_probe_file"
+_probe_payload=$(jq -nc --arg f "$_probe_file" --rawfile content "$_probe_file" '
+  {tool_calls:[{tool_name:"Edit",tool_input:{file_path:$f,old_string:("x" * 300000),new_string:$content}}]}')
+mkdir -p "$_batch_tmp/probe"
+cat > "$_batch_tmp/probe/diff" <<'DIFF_PROBE'
+#!/bin/sh
+echo called >> "$DIFF_LOG"
+exec "$DIFF_BIN" "$@"
+DIFF_PROBE
+chmod +x "$_batch_tmp/probe/diff"
+DIFF_BIN="$(command -v diff)" DIFF_LOG="$_batch_tmp/diffs" PATH="$_batch_tmp/probe:$PATH" _run_batch "$_probe_payload"
+_assert_batch "large edits retain actual diagnostics without argv limits" 0 ": any"
+if [ -f "$_batch_tmp/diffs" ] && [ "$(<"$_batch_tmp/diffs")" = called ] \
+  && jq -se --arg file "${_probe_file##*/}" '
+    map(select(.decision == "run")) |
+    (map(.hook) | index("ts-no-escape-hatches-check") != null) and
+    (length == (map(.hook) | unique | length)) and
+    all(.[]; .file == $file and (.ms | type) == "number" and .ms >= 0 and .ts > 0)
+  ' <<< "$_batch_trace" >/dev/null; then
+  echo "  PASS  batch computes one payload diff and records every check once"
+  PASS=$((PASS + 1))
+else
+  echo "  FAIL  batch repeated the diff or lost measured checks"
+  FAIL=$((FAIL + 1)); ERRORS="$ERRORS\n  FAIL: batch diff reuse and check telemetry"
+fi
+unset _probe_file _probe_payload _batch_trace
 
 # (c) All-clean batch is silent and exit 0.
 _clean_batch=$(jq -n --arg f "$_clean_file" '{hook_event_name:"PostToolBatch",tool_calls:[{tool_name:"Edit",tool_input:{file_path:$f,old_string:"export function clean(x: string) { return x; }",new_string:"export function clean(x: number) { return x; }"},tool_use_id:"clean",tool_response:"{}"}]}')

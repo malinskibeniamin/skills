@@ -1,22 +1,32 @@
 <!doctype html>
 <html lang="en">
   <meta charset="utf-8" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Recording canary</title>
   <style>
-    body { margin: 0; background: #e2e8f0; color: #0f172a; font: 24px monospace; }
-    header { background: #2563eb; color: white; padding: 28px 48px; }
-    main { margin: 44px auto; padding: 32px; width: 840px; background: white; border: 4px solid #64748b; }
-    h1 { margin-top: 0; }
-    label { display: block; margin: 24px 0 12px; }
-    input[type=text] { padding: 14px; width: 500px; font: inherit; border: 2px solid #64748b; }
-    input[type=checkbox] { width: 24px; height: 24px; }
-    button { padding: 14px 28px; background: #0f172a; color: white; font: inherit; border: 0; cursor: pointer; }
-    :focus-visible { outline: 4px solid #2563eb; }
-    [role=status] { color: #166534; }
-    [role=alert] { color: #b91c1c; }
+    :root {
+      color-scheme: light dark;
+      --ink: light-dark(#152233, #f1f5f9);
+      --surface: light-dark(#fff, #192537);
+      --action: light-dark(#1853bd, #9dc6ff);
+      --edge: light-dark(#8291a5, #899db7);
+      accent-color: var(--action);
+    }
+    body { margin: 0; background: light-dark(#e9eff7, #0d1726); color: var(--ink); font: 24px/1.3 system-ui, sans-serif; }
+    header { height: 84px; display: flex; align-items: center; padding: 0 48px; background: var(--surface); font-weight: 600; }
+    main { box-sizing: border-box; margin: 44px auto; padding: 32px 46px; width: 912px; height: 392px; background: var(--surface); }
+    h1 { margin: 0 0 20px; font-size: 40px; letter-spacing: -1px; }
+    label { display: block; margin: 16px 0 10px; }
+    input[type=text] { padding: 14px; width: 570px; font: inherit; border: 2px solid var(--edge); color: var(--ink); background: var(--surface); border-radius: 10px; }
+    input[type=checkbox] { width: 24px; height: 24px; margin: 0 8px 0 0; vertical-align: middle; }
+    button { padding: 16px 28px; margin-left: 12px; background: var(--action); color: light-dark(white, #0d1726); font: inherit; font-weight: 600; border: 0; border-radius: 10px; cursor: pointer; }
+    :focus-visible { outline: 4px solid var(--action); outline-offset: 2px; }
+    p { margin: 24px 0 0; font-weight: 600; }
+    [role=status] { color: light-dark(#086144, #7ce2bb); }
+    [role=alert] { color: light-dark(#a42516, #ffada6); }
   </style>
-  <header>Browser recording fixture · No product data</header>
+  <header>Test workspace · Sample data</header>
   <main>
     <h1>Save a demo task</h1>
     <form>

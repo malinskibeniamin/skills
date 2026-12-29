@@ -1,5 +1,18 @@
 import type { On, RenderPropsOf } from "claude-code";
 
+// Current SDKs require isCollapsed; the pinned host also accepts this fixture.
+export const bandProps: RenderPropsOf["AbovePrompt"] & {
+  isCollapsed: boolean;
+} = {
+  isCollapsed: false,
+  hasSurvey: false,
+  isWorking: false,
+  maxRows: 10,
+  bodyColumns: 120,
+  scroll: { offset: 0, bodyRows: 10 },
+  view: {},
+};
+
 export const paneProps: RenderPropsOf["Pane"] = {
   title: "Harness",
   isFocused: true,

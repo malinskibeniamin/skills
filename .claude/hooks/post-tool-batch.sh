@@ -1,7 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
-_lib="$(dirname "$0")/_hook-lib.sh"
+_pb_dir=$(dirname "$0")
+_lib="$_pb_dir/_hook-lib.sh"
 if [ -f "$_lib" ]; then
   source "$_lib"
 else
@@ -71,7 +72,7 @@ _check_funcs=(
 
 for _label in "${_check_labels[@]}"; do
   # shellcheck source=/dev/null
-  source "$(dirname "$0")/checks/${_label}.lib.sh"
+  source "$_pb_dir/checks/${_label}.lib.sh"
 done
 
 tmp_dir=$(mktemp -d)
@@ -87,8 +88,8 @@ seen_file="$tmp_dir/seen"
 # Canonical Codex apply_patch calls carry targets inside the patch body, not
 # tool_input.file_path. Expand each into one synthetic per-target call (patch
 # body preserved so the lib extracts added lines) BEFORE the dedup reduce.
-_pb_root=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
-_input=$(printf '%s' "$_input" | jq -c --arg root "$_pb_root" '
+_pb_root=$(git rev-parse --show-toplevel 2>/dev/null || true)
+_input=$(printf '%s' "$_input" | jq -c --arg root "${_pb_root:-$PWD}" '
   .tool_calls = ([ (.tool_calls // [])[] |
     if (.tool_name == "apply_patch") then
       ( (if (.tool_input.command|type) == "array" then .tool_input.command[1:] | join("\n")
@@ -122,15 +123,15 @@ printf '%s' "$_input" | jq -c '
   | .order[] as $fp
   | $acc.by[$fp]
   | if ($acc.count[$fp] > 1) then .tool_input |= del(.old_string, .new_string, .content) else . end
+  | {tool_name, tool_input}
 ' > "$calls_file" 2>/dev/null || true
 
 [ -s "$calls_file" ] || exit 0
 
 _display_path() {
-  local target="$1" root=""
-  root=$(git rev-parse --show-toplevel 2>/dev/null || true)
-  if [ -n "$root" ]; then
-    printf '%s' "${target#"$root"/}"
+  local target="$1"
+  if [ -n "$_pb_root" ]; then
+    printf '%s' "${target#"$_pb_root"/}"
   else
     printf '%s' "$target"
   fi
@@ -140,7 +141,7 @@ _display_path() {
 # node_modules, agent scratch in .context, /tmp outside the worktree, and
 # zz-dogfood-* specs. /tmp is compared physically (macOS /tmp -> /private/tmp).
 _is_scratch_path() {
-  local target="$1" rel root dir
+  local target="$1" rel dir
   rel=$(_display_path "$target")
   case "$rel" in
     node_modules/*|*/node_modules/*|.context/*|*/.context/*) return 0 ;;
@@ -148,9 +149,8 @@ _is_scratch_path() {
   esac
   case "$target" in
     /tmp/*|/private/tmp/*)
-      root=$(git rev-parse --show-toplevel 2>/dev/null || true)
       dir=$(cd "$(dirname "$target")" 2>/dev/null && pwd -P) || return 0
-      [ -n "$root" ] && case "$dir/" in "$root"/*) return 1 ;; esac
+      [ -n "$_pb_root" ] && case "$dir/" in "$_pb_root"/*) return 1 ;; esac
       return 0
       ;;
   esac
@@ -179,19 +179,24 @@ _add_collected_line() {
   echo "$item" >> "$sink"
 }
 
+# Bash 3.2 has no EPOCHREALTIME. Use its built-in timer for individual checks
+# and anchor the integer timestamps once, not via Python, Git and date per rule.
+TIMEFORMAT='%3R'
+_pb_epoch=$(date +%s)
+_pb_start=$SECONDS
 while IFS= read -r call; do
   [ -z "$call" ] && continue
   tool_name=$(printf '%s' "$call" | jq -r '.tool_name // empty' 2>/dev/null || true)
-  tool_input=$(printf '%s' "$call" | jq -c '.tool_input // {}' 2>/dev/null || echo '{}')
-  file_path=$(printf '%s' "$tool_input" | jq -r '.file_path // empty' 2>/dev/null || true)
+  file_path=$(printf '%s' "$call" | jq -r '.tool_input.file_path // empty' 2>/dev/null || true)
   [ -n "$file_path" ] || continue
   # Deleted apply_patch targets no longer exist on disk but path-based guards
   # (vendor-file-check) must still see them.
-  _pb_deleted=$(printf '%s' "$tool_input" | jq -r '.deleted // false' 2>/dev/null || echo false)
+  _pb_deleted=$(printf '%s' "$call" | jq -r '.tool_input.deleted // false' 2>/dev/null || echo false)
   [ -f "$file_path" ] || [ "$_pb_deleted" = "true" ] || continue
   _is_scratch_path "$file_path" && continue
 
-  _hook_input=$(jq -nc --arg tool_name "$tool_name" --argjson tool_input "$tool_input" '{tool_name:$tool_name,tool_input:$tool_input}')
+  # The projected call is already JSON. Do not put the edit in argv (ARG_MAX).
+  _hook_input=$call
   _hook_tool_name="$tool_name"
   file_content=$(cat "$file_path" 2>/dev/null || true)
 
@@ -202,20 +207,24 @@ while IFS= read -r call; do
   fi
 
   export HOOK_COLLECT=1
-  collect_file="$tmp_dir/collect-$(printf '%s' "$file_path" | sed 's#[^A-Za-z0-9_.-]#_#g')"
+  collect_file="$tmp_dir/collect"
   : > "$collect_file"
   HOOK_COLLECT_FILE="$collect_file"
 
-  added_lines=""
-  hook_get_added_lines || true
+  hook_snapshot_edit
 
   _i=0
   while [ "$_i" -lt "${#_check_funcs[@]}" ]; do
     _hook_current_check="${_check_labels[$_i]}"
-    _check_start_ms=$(_hook_now_ms)
-    ( "${_check_funcs[$_i]}" ) || true
-    _check_end_ms=$(_hook_now_ms)
-    _hook_log_entry "run" "$_hook_current_check" "$_hook_current_check" "$((_check_end_ms - _check_start_ms))"
+    # Keep check stderr on the original stream, separate from the timer.
+    { time ( "${_check_funcs[$_i]}" 2>&3 ); } 3>&2 2>"$tmp_dir/elapsed" || true
+    _check_ms=""
+    if IFS='.,' read -r _sec _frac < "$tmp_dir/elapsed" \
+      && [[ "$_sec" =~ ^[0-9]+$ && "$_frac" =~ ^[0-9]{3}$ ]]; then
+      _check_ms=$((10#$_sec * 1000 + 10#$_frac))
+    fi
+    _hook_log_entry "run" "$_hook_current_check" "$_hook_current_check" "$_check_ms" \
+      "${_pb_root:-$PWD}" "$((_pb_epoch + SECONDS - _pb_start))"
     _i=$((_i + 1))
   done
   unset _hook_current_check
@@ -229,8 +238,8 @@ done < "$calls_file"
 
 unset HOOK_COLLECT HOOK_COLLECT_FILE
 
+[ -s "$blocks_file" ] || [ -s "$review_file" ] || exit 0
 _findings_total=$(( $(wc -l < "$blocks_file" | tr -d '[:space:]') + $(wc -l < "$review_file" | tr -d '[:space:]') ))
-[ "$_findings_total" -gt 0 ] || exit 0
 
 context_file="$tmp_dir/context"
 cat > "$context_file" <<'EOF'

@@ -63,7 +63,7 @@ else
   ERRORS="$ERRORS\n  FAIL: diverged lifecycle push recovery"
 fi
 rm -rf "$_diverged_repo" "$_diverged_remote" "$_diverged_session" "$_diverged_out" "$_diverged_err"
-run_content_eval "$HOOKS_DIR/lifecycle-stop.sh" "Create one NOW" "lifecycle-stop prescribes PR creation"
+run_content_eval "$HOOKS_DIR/lifecycle-stop.sh" "Create the requested draft or ready PR" "lifecycle-stop preserves draft intent and evidence on confirmed absence"
 if grep -q "consider: gh pr edit" "$HOOKS_DIR/lifecycle-stop.sh"; then
   echo "  FAIL  lifecycle-stop adds unrequested reviewer work"
   FAIL=$((FAIL + 1))

@@ -96,6 +96,7 @@ readiness. Keep a requested draft in draft after fixes.
 
 ## file-pr
 
+This adapter enters the existing author loop once; do not reload it from publication.
 Use the host's [one-sentence PR opening](communication.md#match-the-artifact); add
 upstream's problem/solution context only when it adds meaning. Keep verified model/harness
 attribution and the host's evidence, risk and rollback sections. Publication stays with

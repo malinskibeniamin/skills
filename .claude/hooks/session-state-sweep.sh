@@ -1,23 +1,36 @@
 #!/bin/bash
 set -eo pipefail
 
-# Remove only session directories with neither a recently modified directory
-# nor a recently modified top-level state file. One find replaces thousands
-# of per-directory processes on machines with substantial hook history.
-session_root="${HOOK_SESSION_ROOT:-/tmp}"
+# A glob follows a symlinked /tmp; find without -H does not. Never infer
+# staleness from absence in a second listing. One process, no shell path parsing.
+[ "${HOOK_SESSION_SWEEP_DISABLED:-0}" != "1" ] || exit 0
+command -v python3 >/dev/null 2>&1 || exit 0
+python3 -I - "${HOOK_SESSION_ROOT:-/tmp}" <<'PY'
+import os, shutil, sys, time
 
-while IFS= read -r stale_dir; do
-  [ -d "$stale_dir" ] || continue
-  rm -r "$stale_dir" 2>/dev/null || true
-done < <(
-  comm -23 \
-    <(printf '%s\n' "$session_root"/hook-session-* | sort -u) \
-    <(
-      find "$session_root" -maxdepth 2 -path "$session_root/hook-session-*" \
-        -mmin -1440 -print 2>/dev/null \
-        | sed -E "s#^(${session_root}/hook-session-[^/]+).*#\\1#" \
-        | sort -u
-    )
-)
+cutoff = time.time() - 86400
+try:
+    root = os.scandir(sys.argv[1])
+except OSError:
+    sys.exit(0)
 
-exit 0
+with root:
+    for session in root:
+        if not session.name.startswith("hook-session-"):
+            continue
+        try:
+            if not session.is_dir(follow_symlinks=False):
+                continue
+            before = session.stat(follow_symlinks=False)
+            if before.st_uid != os.getuid() or before.st_mtime >= cutoff:
+                continue
+            with os.scandir(session.path) as items:
+                if any(f.stat(follow_symlinks=False).st_mtime >= cutoff for f in items):
+                    continue
+            # A concurrent rename, new state file or failed read is not permission.
+            now = os.stat(session.path, follow_symlinks=False)
+            if os.path.samestat(before, now) and now.st_mtime < cutoff:
+                shutil.rmtree(session.path)
+        except OSError:
+            continue
+PY

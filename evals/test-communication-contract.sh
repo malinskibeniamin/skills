@@ -89,11 +89,14 @@ assert (
     < github.index("One line: what changes and why")
     < github.index("| Before | After |")
 )
+assert github.index("Draft or ready") < github.index("| Before | After |")
 def validate(prompt):
     visible = re.sub(r"<!--.*?-->", "", prompt, flags=re.S)
     assert visible.count("<details>") == visible.count("</details>") == 1
     before, detail = visible.split("<details>", 1)
     assert "| Before | After |" in before
+    if "human-authored line" in before:
+        assert before.index("human-authored line") < before.index("![](<hosted-recording-url>)") < before.index("| Before | After |")
     assert "<summary>Agent-generated description</summary>" in detail
     assert "UI packaging:" in visible
     assert 1 <= sum(line.startswith("- ") for line in detail.splitlines()) <= 3
@@ -107,6 +110,7 @@ for prompt in (body, github):
 for bad in (
     body.replace("<details>", "<details>\n| Before | After |", 1).replace("| Before | After |", "", 1),
     body.replace("UI packaging:", "Missing packaging:", 1),
+    body.replace("![](<hosted-recording-url>)", "", 1),
     body.replace("<details>", "- escaped receipt\n\n<details>", 1),
     body + "\n<details>duplicate receipt</details>",
 ):

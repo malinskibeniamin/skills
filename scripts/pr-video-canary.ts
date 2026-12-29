@@ -75,8 +75,10 @@ try {
   await verifyIdleRejection();
   await verifyDemoMedia(root, out, browser);
   const shortTakePacing = await verifyShortTakePacing();
+  const themes = await captureThemes();
   for (const side of ["before", "after"]) {
     const context = await browser.newContext({
+      colorScheme: "light",
       viewport: { width: 1280, height: 720 },
       recordVideo: { dir: out, size: { width: 1280, height: 720 } },
     });
@@ -126,7 +128,7 @@ try {
       } else {
         await page.getByLabel("Simulate unavailable service").check();
         await page.getByRole("button", { name: "Save task" }).click();
-        await clickSample("error", "Save fails; the draft stays intact.");
+        await clickSample("error", "Save fails. The draft stays.");
         await expect(page.getByRole("alert")).toHaveText(
           "Service unavailable. Try again.",
         );
@@ -134,7 +136,7 @@ try {
         await capture("error");
         await page.getByLabel("Simulate unavailable service").uncheck();
         await page.getByRole("button", { name: "Save task" }).click();
-        await clickSample("recovery", "Retry saves the task.");
+        await clickSample("recovery", "Retry saves without retyping.");
         await expect(page.getByRole("status")).toHaveText("Saved: Review demo");
         await capture("recovery");
       }
@@ -144,7 +146,7 @@ try {
       await video.saveAs(join(out, `${side}.webm`));
       await video.delete();
       const resolved: Sample[] = [];
-      const steps = [{ at: 0, caption: "We enter a task name." }];
+      const steps = [{ at: 0, caption: "Enter a task name." }];
       const stable = new Map<Checkpoint, { at: number; similarity: number }>();
       for (const checkpoint of states) {
         if (!checkpoint.pulse)
@@ -174,16 +176,15 @@ try {
         );
         resolved.push({ ...checkpoint, ...frame });
         if (checkpoint.caption)
-          // The comparison template fades captions in over 0.25s. Start the
-          // narration before the sampled click, not exactly on its zero-opacity frame.
+          // Cue the caption just before the recorded click, not on host time.
           steps.push({
-            at: Math.max(0, frame.at - 0.3),
+            at: Math.max(0, frame.at - 0.1),
             caption: checkpoint.caption,
           });
       }
       await Bun.write(
         join(out, `${side}.webm.steps.json`),
-        JSON.stringify({ title: "Save, fail, and recover", steps }),
+        JSON.stringify({ title: "A failed save keeps your draft", steps }),
       );
       samples[side] = resolved;
     } finally {
@@ -199,12 +200,14 @@ try {
       join(out, "before.webm"),
       join(out, "after.webm"),
       out,
+      "--themes",
+      ...themes,
     ],
     {
       PR_VIDEO_RENDERER: "hyperframes",
-      PR_VIDEO_TITLE: "Render canary: save vs failure and recovery",
-      PR_VIDEO_BEFORE_LABEL: "Success path (fixture): saved task",
-      PR_VIDEO_AFTER_LABEL: "Recovery path (fixture): error then retry",
+      PR_VIDEO_TITLE: "Save a task, with and without a service interruption",
+      PR_VIDEO_BEFORE_LABEL: "Test case 1: Save succeeds",
+      PR_VIDEO_AFTER_LABEL: "Test case 2: Retry after an error",
       PR_VIDEO_FOCUS: `${focus.x}:${focus.y}:${focus.width}:${focus.height}`,
     },
   );
@@ -239,20 +242,18 @@ try {
     ),
   );
   assert(
-    Math.abs(Number(metadata.format.duration) - Math.max(5, ...durations)) <
+    Math.abs(Number(metadata.format.duration) - Math.max(5, ...durations) - 4) <
       0.15,
-    "Rendered duration must be at least 5 seconds and preserve longer recordings",
+    "Preserve both recordings, then hold the theme comparison for four seconds",
   );
 
   const page = await browser.newPage();
-  const demo = await verifyDemo(page);
+  const demo = await verifyDemo(page, themes);
   // Exercise the allowed 60-character labels against the real output layout.
   await page.setContent(
-    readFileSync(join(out, "hyperframes/index.html"), "utf8").replace(
-      /<script[\s\S]*?<\/script>/g,
-      "",
-    ),
+    readFileSync(join(out, "hyperframes/index.html"), "utf8"),
   );
+  await verifyThemes(page, join(out, "before-after.mp4"), themes);
   for (const [id, text] of [
     ["before-chip", `Previous: ${"W".repeat(50)}`],
     ["after-chip", `New: ${"W".repeat(55)}`],
@@ -382,7 +383,7 @@ try {
     ),
   );
   console.log(
-    `PASS: ${metrics.length} decoded-frame checks (focused UI, title, labels, captions, cursor, action target); typing/success/error/recovery; short-take MP4/GIF timing and motion; idle/crop rejection; single-take subtitles and execution model; ${out}`,
+    `PASS: ${metrics.length} decoded-frame checks (focused UI, title, labels, captions, cursor, action target); typing/success/error/recovery; short-take MP4/GIF timing and motion; idle/crop rejection; single-take subtitles and execution model; light/dark endings on both renders; ${out}`,
   );
 } finally {
   try {
@@ -527,7 +528,68 @@ async function verifyIdleRejection() {
   }
 }
 
-async function verifyDemo(page: Page) {
+async function captureThemes() {
+  // Do not flash alternate themes through the actual recording.
+  const page = await browser.newPage({
+    viewport: { width: 1280, height: 720 },
+  });
+  const files = [];
+  try {
+    await page.goto(server.url.href);
+    await page.getByLabel("Task name").fill("Review demo");
+    await page.getByRole("button", { name: "Save task" }).click();
+    for (const colorScheme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme });
+      await expect(page.getByRole("status")).toHaveText("Saved: Review demo");
+      await expect(page.getByLabel("Task name")).toHaveValue("Review demo");
+      const path = join(out, `${colorScheme}.png`);
+      await page.screenshot({ path, clip: focus });
+      files.push(path);
+    }
+    return files;
+  } finally {
+    await page.close();
+  }
+}
+
+async function verifyThemes(page: Page, video: string, files: string[]) {
+  // Use the original candidate screenshots as independent oracles. Compare
+  // both halves of a decoded final frame, not just the HTML or the file size.
+  for (const [index, source] of files.entries()) {
+    const box = await page.locator("#themes img").nth(index).boundingBox();
+    assert(box);
+    const scale = Math.min(box.width / focus.width, box.height / focus.height);
+    const w = Math.round(focus.width * scale);
+    const h = Math.round(focus.height * scale);
+    const x = Math.round(box.x + (box.width - w) / 2);
+    const y = Math.round(box.y + (box.height - h) / 2);
+    const stats = await command([
+      "ffmpeg",
+      "-v",
+      "error",
+      "-sseof",
+      "-2",
+      "-i",
+      video,
+      "-i",
+      source,
+      "-filter_complex",
+      `[0:v]crop=${w}:${h}:${x}:${y}:exact=1,scale=456:196[v];[1:v]scale=456:196[s];[v][s]ssim=stats_file=-:shortest=1`,
+      "-frames:v",
+      "1",
+      "-f",
+      "null",
+      "-",
+    ]);
+    const similarity = Number(stats.match(/All:([\d.]+)/)?.[1]);
+    assert(
+      similarity > 0.92,
+      `${video} lost or reversed ${source} (${similarity})`,
+    );
+  }
+}
+
+async function verifyDemo(page: Page, themes: string[]) {
   const directory = join(out, "single-take");
   const input = join(directory, "flow.webm");
   mkdirSync(directory, { recursive: true });
@@ -564,10 +626,13 @@ async function verifyDemo(page: Page) {
     "demo",
     input,
     directory,
+    "--themes",
+    ...themes,
   ]);
   await page.setContent(
     readFileSync(join(directory, "hyperframes/index.html"), "utf8"),
   );
+  await verifyThemes(page, join(directory, "demo.mp4"), themes);
   const checks = [];
   for (const [i, step] of sidecar.steps.entries()) {
     const frame = join(directory, `step-${i}.png`);
@@ -913,7 +978,8 @@ async function compare(
         }
       }
       context.clearRect(0, 0, 1920, 880);
-      context.fillStyle = "white";
+      // Contain the original pixels on the same dark matte for either theme.
+      context.fillStyle = "#0b0f14";
       context.fillRect(left, 190, 900, 506);
       const width = focus.width * scale;
       const height = focus.height * scale;

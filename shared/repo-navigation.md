@@ -23,6 +23,11 @@ Use when orienting in unfamiliar code, choosing commands, or reconciling stale g
 - Discover tools with a bounded capability/name query; return matching names and
   short descriptions, then inspect the selected candidates' schemas. Widen for a
   named missing capability rather than dumping the entire tool catalog.
+- Start with file names, counts or a diff stat. Expand relevant hunks and failing
+  checks, not every log. Preserve the real exit status and full private output for
+  drill-down. Never treat a truncated excerpt as complete coverage. Load one owner
+  per decision, not every adjacent skill. Reuse unchanged instructions in context;
+  after compaction recover the task, stop and pending checks before reloading detail.
 - Use the TraceDecay graph before broad shell search or whole-file reads. Ask a
   scoped context question for unfamiliar behavior; use narrow path/symbol lookup
   otherwise. Reuse unchanged excerpts within the task; re-read after relevant edits,
