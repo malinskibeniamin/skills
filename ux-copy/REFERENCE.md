@@ -1,10 +1,57 @@
 # UX copy reference
 
-Use for product UI, not prose documentation or chat responses. Start with the whole view:
-what task is happening, what each element contributes, and what the product actually does.
-Choose each element's job: name, fact, instruction, result, or warning.
-Prefer precise facts over brevity that hides a consequence. Local product requirements and
-verified behavior outrank illustrative examples below.
+Use for product UI, not prose documentation or chat responses. Local product requirements
+and verified behavior outrank every example below.
+
+## Predict what happens next
+
+Someone who reads only the title, current values, and controls should know what each
+control will do. A shorter version that changes their prediction fails.
+
+1. Read the handler, its state changes, nearby controls, and existing strings. A screenshot
+   does not establish behavior. If the copy and the code disagree, describe what the code
+   does and report the mismatch, because the code may be the bug.
+2. Write the controls first. Name the immediate action and its target with the verb that
+   separates the choices. Requesting is not joining, moving to trash is not deleting,
+   opening a picker is not running the command, and closing is not declining. If the
+   menu item or button that opens this screen already names the action, keep that term and
+   explain the difference in the body. A label with a count needs a singular form too.
+3. Cover the body. Restore only the facts someone could still get wrong, next to the choice
+   they affect and before the user commits. Omit a text slot that adds nothing.
+4. Check every actor, restriction, amount, time, and recovery path against the source.
+   Keep every variable and plural form when shortening a string. Then remove duplicates.
+   Leave copy that already works unchanged.
+
+If a missing fact would change the decision, ask one focused question or flag the gap
+outside the UI. When asked for copy alone, return one version in screen order, without
+commentary or empty slots.
+
+### One fact changes the copy
+
+Each pair starts from the same screen. Only the verified behavior differs.
+
+| Verified behavior | Control | Body |
+|---|---|---|
+| Archives the 2 checked invoices | Archive 2 invoices | None |
+| Archives all 64 overdue invoices, whatever is checked | Archive all 64 overdue invoices | Includes overdue invoices you didn't select. |
+| Signing in again restores the account | Deactivate account | Sign in again to reactivate it. |
+| Erases the account | Delete account | Your account and its files are permanently deleted. |
+| Applies the discount now | Apply discount | None |
+| Asks a manager to approve the discount | Request discount | A manager must approve it before the price changes. |
+
+## Facts that change the decision
+
+Use only the checks relevant to the screen. Verify each fact before writing it.
+
+| Check | Keep |
+|---|---|
+| Scope | The affected object, account, or count. Separate selected rows, the current page, all matches, and the whole workspace. For exports, keep the format, unexpected fields, recipient, delivery method, and link expiry. |
+| Access | Who gains which rights, what stays restricted, and when access starts. Separate role, seat cost, and sign-in status. Keep a qualifying noun when dropping it would broaden access. Combine time periods only when the rule is the same. |
+| Commitment | When access ends, whether renewal stops, what is refunded, and what is still due, with known dates and amounts. "Cancel" answers none of these. |
+| Loss | Whether the item is removed, moved to trash, or permanently deleted, what depends on it, and who can recover it until when. |
+| State | Whether it is pending, sent, or delivered. After a failure, what failed and what survived. How long a real undo window lasts. |
+
+State what an action includes. "Ignores the 4 selected rows" can read as leaving them out.
 
 ## Sentence-level concision
 
@@ -30,9 +77,10 @@ After: "Audit logs are retained for 30 days."
 - Name the object when "it", "this", or "they" could refer to multiple things. Expand
   dense noun strings into relationships: "backup deletion permission" becomes
   "permission to delete backups".
-- Make grouped requirements explicit. If every exporter needs a role and a permission,
-  say so; do not imply that one role bypasses the permission. Distinguish inclusive
-  alternatives from exactly one choice using the verified behavior.
+- Make grouped requirements explicit. When people need both a role and a
+  permission, one sentence is enough: "Publishing requires the Editor role and the
+  pages.write permission." Do not add a second sentence denying exceptions. Distinguish
+  inclusive alternatives from exactly one choice using the verified behavior.
 - Keep articles, prepositions, and repeated nouns when they prevent a second reading.
   Compact labels may omit words that help text needs. Rephrase awkward copy instead of
   enforcing a grammar rule that makes it harder to understand.
@@ -107,7 +155,8 @@ Never delete its scope or interval just to shorten the card.
 
 - Sentence case everywhere, including side-pane navigation. Preserve proper names and
   approved acronyms: API, ID, TLS, mTLS. Match the project glossary and API spelling.
-- Descriptions state third-person facts about the object. Avoid "we", "our", and "let's".
+- Descriptions state third-person facts about the object. Avoid "we", "our", and "let's":
+  "You'll get a download link by email", not "We'll email you a link".
   Instructions, confirmation dialogs, and actionable errors may use "you" or "your".
   Titles/menu names omit possessives: "Settings", not "My settings".
 - Use American English unless the project specifies otherwise. Present tense, active
@@ -136,8 +185,8 @@ security, billing, destructive actions, and recovery.
 
 Name the action, not the component event: "Save changes", "Create topic", "Export report".
 Use "Delete cluster", not "Yes"; "Cancel", not an ambiguous "No". Avoid generic
-"Submit", "OK", and "Done" when a specific action fits. Omit unnecessary articles and
-trailing ellipses.
+"Submit", "OK", and "Done" when a specific action fits. Omit unnecessary articles.
+Omit trailing ellipses unless the product uses them to show that another choice follows.
 Toggle/checkbox labels are the noun-label exception: "Require TLS", "Enable audit logging".
 Do not rename controls without checking the action they actually trigger.
 
@@ -149,7 +198,8 @@ placeholder or hover-only tooltip. Keep validation rules and their errors near t
 Tooltips contain no links, buttons, or other interactive elements and do not repeat labels.
 
 In UI instructions, give conditions and warnings before the action they guard. Use one
-action per sentence. Number steps when order matters; use bullets for independent choices.
+action per sentence: "Copy the key. Then close the window.", not "Copy the key, then close
+the window." Number steps when order matters; use bullets for independent choices.
 Describe settings as facts instead of turning them into a walkthrough.
 
 An input placeholder shows realistic format, without "Example" or "e.g.". For template
@@ -185,10 +235,11 @@ only when supported and safe; a retried non-idempotent action may duplicate work
 ## Confirmations and destructive language
 
 Use explicit verbs for irreversible loss: "Delete", "Revoke", not euphemistic "Clear".
-Name the target, scope, permanent effect, dependencies, and recovery limit when established.
-Keep critical facts even if that exceeds normal length budgets. "Delete cluster" is not
-a substitute for explaining permanent loss of its data. Do not claim deletion is reversible
-or permanent without checking. A factual safety distinction is not a rhetorical violation.
+Keep every [loss and scope fact](#facts-that-change-the-decision) even if that exceeds normal
+length budgets. "Delete cluster" is not a substitute for explaining permanent loss of its
+data. Losing the data and being unable to restore the item are separate facts; keep both.
+Do not claim deletion is reversible or permanent without checking. A factual safety
+distinction is not a rhetorical violation.
 
 ## Toast messages
 
@@ -196,7 +247,8 @@ Completed tasks: subject + past-tense verb. Include the differentiating object n
 helpful: "Client payments-etl deleted". Prefer "Topic created" to "Topic has been created".
 Remove "has been" and "successfully".
 Long-running tasks: actual progress, such as "Creating cluster". Accepted/queued does not
-mean completed. Do not emit completion copy for an operation still running or a failed call.
+mean completed. Say what a pending result is waiting for: "Refund sent for approval", not
+"Refund requested". Do not emit completion copy for a running or failed operation.
 
 ## Numbers, measurements, dates, and times
 
@@ -270,3 +322,7 @@ Adapted for UI from [Cursor's technical-writing skill](https://github.com/cursor
 plain wording, task/concept distinctions, instruction order, and unambiguous syntax.
 Its documentation modes, formatting conventions, and `unslop` dependency do not apply to
 this skill. Product copy keeps the scope, terminology, and safety rules above.
+
+The prediction method and decision checks are adapted from Riley Hennigh's
+[better-microcopy](https://github.com/rileycx/better-microcopy/blob/f9b2acd00367720aee73ebc77cc2619f1fd75f0e/skills/better-microcopy/SKILL.md)
+(0BSD). Its published benchmark scores describe the upstream skill, not this adaptation.

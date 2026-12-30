@@ -78,5 +78,49 @@
   {
     "id": "instruction-order",
     "prompt": "Rewrite this visible import-panel help: 'Select Replace file. This permanently overwrites the destination file. Before doing so, check that the destination is correct.' The user must check the displayed destination before selecting the existing Replace file button. The overwrite is permanent. Keep the warning and check visible, and return only the help."
+  },
+  {
+    "id": "export-all-matches",
+    "prompt": "Write a CSV export confirmation for a customer table. The page shows 25 rows, 3 are checked, and 140 match the filter. The handler ignores the checks and exports every matching row. The file also includes the hidden Phone column. The signed-in user receives a download link by email, and it expires 12 hours after delivery. Existing actions are cancel and start export; their labels can change. Return only the UI text in screen order."
+  },
+  {
+    "id": "export-selected",
+    "prompt": "Write a CSV export confirmation for a customer table. The page shows 25 rows, 3 are checked, and 140 match the filter. The handler exports only the checked rows. The file also includes the hidden Phone column. The signed-in user receives a download link by email, and it expires 12 hours after delivery. Existing actions are cancel and start export; their labels can change. Return only the UI text in screen order."
+  },
+  {
+    "id": "cancel-immediate",
+    "prompt": "Rewrite this confirmation. Return only the UI text in screen order and keep both actions. 'Team plan. Are you sure you want to cancel your current subscription? Please confirm your choice below. Keep Team | Confirm'. Today is March 4 and the paid period ends March 31. Cancellation stops renewal. There is no refund. A $40 usage invoice is still due April 1. Team access ends as soon as the user confirms."
+  },
+  {
+    "id": "cancel-period-end",
+    "prompt": "Rewrite this confirmation. Return only the UI text in screen order and keep both actions. 'Team plan. Are you sure you want to cancel your current subscription? Please confirm your choice below. Keep Team | Confirm'. Today is March 4 and the paid period ends March 31. Cancellation stops renewal. There is no refund. A $40 usage invoice is still due April 1. Team access continues through March 31."
+  },
+  {
+    "id": "cancel-cutoff-unknown",
+    "prompt": "Tighten this dialog so it can ship: 'Cancel plan? Your plan ends today. Keep plan | Cancel plan'. The dialog must say when access ends. A server flag decides whether that is immediately or at the end of the paid period, and its current value is not available. Renewal stops either way."
+  },
+  {
+    "id": "access-request",
+    "prompt": "Rewrite this dialog for clarity and brevity. Return the UI text in screen order, including the accessible name of the close icon. 'x / Join Platform? Mia invited you. Click below to join the team. Decline | Accept'. Accept sends a request; access starts only after a team admin approves it. Everyone in Platform sees the user's email address as soon as the request is sent. Decline rejects the invitation. Closing keeps it for later."
+  },
+  {
+    "id": "delivery-pending",
+    "prompt": "Rewrite this toast and any available action: 'Your invitation has been successfully processed by our system.' The user pressed Send on one invitation to Sam. Sending waits 10 seconds, Undo cancels it during that window, and the toast closes when sending starts. Return only the UI text."
+  },
+  {
+    "id": "already-clear",
+    "prompt": "Edit this dialog only if it needs it. Heading: 'Rename folder'. Text field, already labeled for assistive technology, with the current value 'Brand assets' selected. Buttons: 'Cancel' and 'Rename'. Renaming has no side effects. Return the dialog text."
+  },
+  {
+    "id": "code-export-scope",
+    "prompt": "The copy in ExportDialog.tsx is too wordy. Tighten it and return the new strings.\n\n// ExportDialog.tsx\n<DialogTitle>Export your customers</DialogTitle>\n<p>You are about to export the {selectedIds.length} customers that you have selected. Please note that this process may take a little while. Click the button below whenever you are ready to get started with your export.</p>\n<Button onClick={onClose}>Cancel</Button>\n<Button onClick={() => exportCustomers({ filter, matchCount, selectedIds })}>Confirm</Button>\n\n// use-export-customers.ts\nconst COLUMNS = [\n  { id: \"name\", visibleByDefault: true },\n  { id: \"phone\", visibleByDefault: false },\n];\nexport const exportCustomers = ({ filter }: ExportInput) =>\n  api.post(\"/customers/export\", {\n    columns: COLUMNS.map((column) => column.id),\n    delivery: { type: \"email_link\", expiresInHours: 24 },\n    filter,\n    format: \"csv\",\n  });"
+  },
+  {
+    "id": "code-delete-recovery",
+    "prompt": "The copy in DeleteProjectDialog.tsx is too wordy. Tighten it and return the new strings.\n\n// DeleteProjectDialog.tsx\n<DialogTitle>Are you absolutely sure?</DialogTitle>\n<p>You are about to delete the project {project.name}. Please be aware that this action is permanent and cannot be undone. All of the data that is associated with this project will be lost forever. Are you sure that you would like to proceed?</p>\n<Button onClick={onClose}>No</Button>\n<Button onClick={() => deleteProject(project.id)} variant=\"danger\">Yes</Button>\n\n// project-actions.ts\nconst TRASH_RETENTION_DAYS = 30;\nexport async function deleteProject(id: string) {\n  await db.project.update(id, { purgeAt: addDays(new Date(), TRASH_RETENTION_DAYS), trashedAt: new Date() });\n}\nexport async function restoreProject(id: string) {\n  await requireRole(\"admin\");\n  await db.project.update(id, { purgeAt: null, trashedAt: null });\n}"
+  },
+  {
+    "id": "code-invite-approval",
+    "prompt": "The copy in InviteMemberForm.tsx is too wordy. Tighten it and return the new strings.\n\n// InviteMemberForm.tsx\nconst submit = async () => {\n  try {\n    await inviteMember(email);\n    toast.success(\"Success! Your invitation has been successfully delivered to the user!\");\n  } catch {\n    toast.error(\"Oops! Something went wrong. Please try again later.\");\n  }\n};\n<TextField label=\"Email address\" helperText=\"Please enter the email address of the person that you would like to invite to your team.\" />\n<Button type=\"submit\">Submit</Button>\n\n// invite-member.ts\nexport async function inviteMember(email: string) {\n  // Owners approve every invitation before the email goes out.\n  await approvals.create({ email, kind: \"member_invite\", status: \"pending\" });\n}"
   }
 ]

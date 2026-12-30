@@ -589,6 +589,20 @@ run_content_eval "$SCRIPT" "empty state" "hook checks dead-end empty states"
 
 # ── REFERENCE content ───────────────────────────────────────────
 
+run_content_eval "$SKILL_DIR/SKILL.md" "REFERENCE.md#facts-that-change-the-decision" "SKILL.md routes to the decision facts"
+run_content_eval "$SKILL_DIR/REFERENCE.md" "^## Facts that change the decision$" "REFERENCE defines the decision facts anchor"
+run_content_eval "$SKILL_DIR/REFERENCE.md" "^## Predict what happens next$" "REFERENCE has the prediction method"
+_ux_ungraded=$(jq -r '.[].id' "$SKILL_DIR/evals/cases.json" | while IFS= read -r _ux_case; do
+  grep -qF "| $_ux_case |" "$SKILL_DIR/evals/RUBRIC.md" || echo "$_ux_case"
+done)
+if [ -z "$_ux_ungraded" ]; then
+  echo "  PASS  every tone case has rubric criteria"
+  PASS=$((PASS + 1))
+else
+  echo "  FAIL  tone cases without rubric criteria: $_ux_ungraded"
+  FAIL=$((FAIL + 1))
+  ERRORS="$ERRORS\n  FAIL: tone cases without rubric criteria"
+fi
 run_content_eval "$SKILL_DIR/REFERENCE.md" "sentence" "REFERENCE has capitalization rules"
 run_content_eval "$SKILL_DIR/REFERENCE.md" "Toast" "REFERENCE has toast message rules"
 run_content_eval "$SKILL_DIR/REFERENCE.md" "Error" "REFERENCE has error message rules"
