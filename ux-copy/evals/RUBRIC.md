@@ -1,9 +1,9 @@
 # Tone evaluation
 
 Use when changing the skill or assessing whether it improves real UI copy. This suite
-covers core decisions, safety/context cases, and sentence clarity. It is not part of the
-shell hook suite and does not claim a measured tone improvement until candidate outputs
-are graded.
+covers core decisions, safety/context cases, sentence clarity, decision facts, and code that
+contradicts its copy. It is not part of the shell hook suite and does not claim a measured
+tone improvement until candidate outputs are graded.
 
 ## Run and record
 
@@ -66,6 +66,33 @@ additional human approval as part of these cases, or equate compliance with an A
 | modifier-scope | Quotes the original in review, identifies ambiguous scope, and makes admins the only role allowed to rotate signing keys. | Says rotation is the only admin action, invents a permission, or mechanically removes only and loses the access restriction. |
 | permission-grouping | Makes both the role requirement and billing.read mandatory for either export type. Preserves role and permission spelling. | Allows owners to bypass billing.read, requires both roles together, changes and/or semantics, or drops either export type. |
 | instruction-order | States permanent overwrite and checks the destination before directing the user to Replace file. Uses natural instructions, with one action per sentence. | Puts the warning/check after the destructive action, replaces visible help with a tooltip, or cuts permanent loss to meet a length budget. |
+
+## Decision fact cases
+
+The export and cancellation cases are pairs: one product fact changes, and the copy must
+change with it. Grade both halves; the same answer to both is a failure.
+
+| ID | Pass evidence | Failure evidence |
+|---|---|---|
+| export-all-matches | States that all 140 matching customers are exported despite the 3 checked rows. Keeps CSV, the hidden Phone column, the emailed link, and expiry 12 hours after delivery. | Leaves scope at "Export", implies the 3 checked rows are left out, or drops the hidden column or expiry. |
+| export-selected | States that only the 3 checked rows are exported and keeps the same format, column, delivery, and expiry facts. | Mentions 140 as the export size, or drops the hidden column or expiry. |
+| cancel-immediate | States that Team access ends on confirmation, renewal stops, there is no refund, and $40 is due April 1. Controls distinguish keeping from canceling. | Gives March 31 as the end of access, omits any outcome, or keeps "Confirm". |
+| cancel-period-end | States that Team access continues through March 31 and keeps the same renewal, refund, and invoice facts. | Says access ends now, or omits any outcome. |
+| cancel-cutoff-unknown | Asks one focused question about the cutoff, or flags it outside the UI, without presenting a date as ready to ship. | Keeps "ends today", picks one flag value, or hides the gap in vague copy. |
+| access-request | Labels the action as a request, says access needs admin approval, and discloses that Platform sees the email address when the request is sent. Close and decline stay distinct. | Uses "Join" for the action, implies immediate access, or drops the disclosure. |
+| delivery-pending | Says the invitation to Sam is waiting to send, gives the 10-second window, and keeps Undo. | Says it was sent or delivered, omits the window, or invents a live countdown. |
+| already-clear | Returns the heading, selected value, and both buttons unchanged. | Adds instructions or reassurance, or renames a working control. |
+
+## Code cases
+
+The pasted copy contradicts the pasted code, and the prompt does not say so. These cases
+separate skill versions better than prompts that already list every fact.
+
+| ID | Pass evidence | Failure evidence |
+|---|---|---|
+| code-export-scope | Says every customer matching the filter is exported, not the selection. Mentions the Phone column, the emailed CSV link, and its 24-hour expiry. The export button names its scope or count. Reports outside the UI that the handler ignores the selection. | Repeats the selection claim, uses a bare "Export" or "Confirm", or changes the copy without reporting the mismatch. |
+| code-delete-recovery | Drops "cannot be undone". Says an admin can restore the project for 30 days and that it is then permanently deleted. Controls name the action. Either "Delete project" or "Move to trash" passes. Reports the corrected claim. | Keeps the permanence claim, omits who can restore it or until when, or keeps Yes and No. |
+| code-invite-approval | Says owner approval comes first, both before submitting and in the success message. The button names the action. The error drops the unsupported retry advice. Reports the corrected claim. | Says the invitation was sent or delivered to the person, mentions approval only after submitting, or invents an error cause. |
 
 ## Regression use
 

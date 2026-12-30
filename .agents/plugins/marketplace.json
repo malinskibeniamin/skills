@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "frontend-skills",
-      "version": "4.45.27",
+      "version": "4.45.28",
       "description": "React/TypeScript + Go enforcement harness. Hooks enforce accessibility, React/TypeScript correctness, styling, env/data rules, warning-free tests and CI, security, PR feedback completeness, worktree safety, and lockfile parity. Skills cover planning, TDD, review, dependency upgrades, resilience, PR reviewability, visual planning, status summaries, CI-green shipping, and handoff. Includes Builder.io and Cursor Team Kit workflows. POSIX-friendly.",
       "source": {
         "source": "local",
@@ -17,7 +17,7 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Development",
-      "x-updatedAt": "2026-12-29",
+      "x-updatedAt": "2026-12-30",
       "x-includes": {
         "instructions": ["CLAUDE.md", "AGENTS.md"],
         "settings": "settings.json"
@@ -95,7 +95,8 @@
         "4.45.24": "Add Jane Street's Socratic tutor for in-chat practice and live /teach exercises. Keep lesson topics and saved progress separate from delivery requests.",
         "4.45.25": "Show failed requests and page changes together by default when verifying browser actions with skills-browser.sh.",
         "4.45.26": "Add /branch-brief draft-and-redline BRANCH.md workflow and conditional session hooks.",
-        "4.45.27": "Protect active hook sessions and delivery limits, trim repeated context, and give draft and ready PRs captioned walkthroughs or focused diagrams."
+        "4.45.27": "Protect active hook sessions and delivery limits, trim repeated context, and give draft and ready PRs captioned walkthroughs or focused diagrams.",
+        "4.45.28": "Teach /ux-copy to write controls first, verify what each action does, and keep the scope, access, billing and recovery facts people need to decide."
       }
     }
   ]

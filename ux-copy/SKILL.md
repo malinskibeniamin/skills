@@ -1,39 +1,39 @@
 ---
 name: ux-copy
-description: Write or review product UI copy. Use when changing headings, labels, buttons, help, messages, navigation, i18n strings, or product terminology.
+description: Write or review product UI copy. Use when changing buttons, labels, headings, dialogs, errors, empty states, toasts, help, i18n or terminology.
 ---
 
-For prose, read [Poteto](../shared/POTETO-NATIVE.md#writing).
-
-Read [REFERENCE.md](REFERENCE.md) for tone, capitalization, budgets, and examples.
-One point per sentence; no filler/repetition.
-Preserve safety, limits, uncertainty, and accessible labels.
-Use project glossary and canonical product names; [GLOSSARY.md](GLOSSARY.md) is product-specific.
+Good UI copy lets someone predict what each control will do. A shorter version that
+changes their prediction is worse.
 
 ## Write
 
-For vocabulary, whole-message localization, empty states and destructive
-flows, load [better-writing](../jakubkrehel-skills/better-writing/SKILL.md).
-Keep this skill's glossary, endpoint and factual-copy requirements.
+1. Read the handler. If copy and code disagree, describe what the code does and report
+   the mismatch; the code may be the bug.
+2. Write controls first. Each label names what will happen: "Request access", not
+   "Join", when an admin must approve.
+3. Add body text only for what someone could still get wrong, using the
+   [decision facts](REFERENCE.md#facts-that-change-the-decision). Leave good copy alone.
 
-Draft minimal accurate strings; check the whole view.
-Make only requested changes. Flag unverified facts; never invent behavior,
-permissions, causes, or recovery. Do not imply human approval.
+Read [REFERENCE.md](REFERENCE.md) for wording, capitalization, length and examples.
+Use the project glossary and canonical product names; [GLOSSARY.md](GLOSSARY.md) is
+product-specific. For localization and vocabulary, load
+[better-writing](../jakubkrehel-skills/better-writing/SKILL.md); this skill's rules win.
+
+Never invent behavior, permissions, causes, or recovery; flag gaps outside the UI.
+Make only requested changes. Do not imply human approval.
 
 ## Review
 
-Read changed strings in context. Give location, exact quote, named pattern, rewrite/removal.
-Relocate useful facts. A clean review names files read and distinct UI strings checked.
-Report missing context; do not claim visual checks from source. Review does not edit.
+Read changed strings in context. Give location, exact quote, named pattern, and rewrite
+or removal. A clean review names files read and distinct UI strings checked.
+Do not claim visual checks from source. Review does not edit.
 
 ## Scope and checks
 
-Scope: TSX/JSX, navigation, i18n and chat UI; exclude docs,
-generated reference descriptions and replies. Project rules win.
+Covers TSX/JSX, i18n and chat UI, not docs or replies. For prose, read [Poteto](../shared/POTETO-NATIVE.md#writing).
 
-Install executable PostToolUse `Edit|Write` hooks from `scripts/`: `ux-copy-check.sh`,
-`prose-style-check.sh`, `_hook-lib.sh`. Preserve host configuration. UX checks warn on
-selected TS/TSX patterns only; JSX/i18n need review. Verify host activation.
-Escapes need reasons: `// allow: ux-copy [reason]`, `<!-- allow: prose-style [reason] -->`.
-
-Tone evals: [evals/RUBRIC.md](evals/RUBRIC.md). Hook passes do not prove tone.
+Hooks: install `ux-copy-check.sh`, `prose-style-check.sh` and `_hook-lib.sh` from `scripts/`
+on PostToolUse `Edit|Write`; verify activation. Escapes need reasons:
+`// allow: ux-copy [reason]`, `<!-- allow: prose-style [reason] -->`.
+[Tone evals](evals/RUBRIC.md).

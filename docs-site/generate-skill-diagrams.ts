@@ -1082,10 +1082,10 @@ const SKILL_DIAGRAMS: Record<string, DiagramSpec> = {
   "ux-copy": {
     kind: "transformation-map",
     nodes: [
-      "Ambiguous copy",
-      "User intent",
-      "Clear sentence-case copy",
-      "Accessible outcome",
+      "Wordy or vague copy",
+      "What the code does",
+      "Predictable controls",
+      "Facts people decide on",
     ],
   },
   "ux-performance": {

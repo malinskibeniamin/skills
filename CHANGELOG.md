@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 4.45.28
+
+- Teach /ux-copy to write controls first, verify what each action does, and keep the scope, access, billing and recovery facts people need to decide.
+
 ## 4.45.27
 
 - Protect active hook sessions and delivery limits, trim repeated context, and give draft and ready PRs captioned walkthroughs or focused diagrams.
