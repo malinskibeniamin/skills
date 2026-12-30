@@ -4,7 +4,7 @@ import type {
   PromptSubmitInput,
 } from "claude-code";
 import { describe, expect, test } from "claude-code/testing";
-import { deskFixture, paneProps } from "./fixtures/desk";
+import { bandProps, deskFixture, paneProps } from "./fixtures/desk";
 
 function command(
   args: string,
@@ -85,14 +85,7 @@ describe("workflow brief", () => {
         plugin: "frontend-skills-mods",
         surface,
         component: "AbovePrompt",
-        props: {
-          hasSurvey: false,
-          isWorking: false,
-          maxRows: 10,
-          bodyColumns: 80,
-          scroll: { offset: 0, bodyRows: 10 },
-          view: {},
-        },
+        props: { ...bandProps, bodyColumns: 80 },
       });
       expect(
         await ui.find({ type: "Text", text: /Workflow brief: disabled/ }),

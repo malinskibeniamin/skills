@@ -13,19 +13,20 @@
       .with-diagram video { width: 1160px; }
       .step { position: absolute; inset: 0; }
       .caption { position: absolute; left: 192px; top: 900px; width: 1536px; height: 100px; display: flex; align-items: center; justify-content: center; font-size: 36px; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
-      aside { position: absolute; left: 1300px; top: 160px; width: 524px; height: 720px; box-sizing: border-box; padding: 24px; border-radius: 16px; background: #111827; }
-      h2 { margin: 0 0 8px; font-size: 30px; }
-      p { margin: 0 0 24px; color: #cbd5e1; font-size: 22px; }
-      .node { padding: 8px 12px; border: 2px solid #475569; border-radius: 10px; font-family: monospace; font-size: 22px; line-height: 1.2; overflow-wrap: anywhere; }
+      aside { position: absolute; left: 1288px; top: 160px; width: 576px; height: 720px; box-sizing: border-box; padding: 18px; border-radius: 16px; background: #111827; }
+      h2 { margin: 0 0 4px; font-size: 32px; }
+      p { margin: 0 0 16px; color: #cbd5e1; font-size: 28px; }
+      .node { padding: 6px 10px; border: 2px solid #475569; border-radius: 10px; font: 28px/1.12 monospace; overflow-wrap: anywhere; }
       .active { border-color: #60a5fa; background: #1e3a5f; }
-      .arrow { height: 20px; line-height: 20px; text-align: center; color: #94a3b8; font-size: 24px; }
+      .arrow { height: 18px; line-height: 18px; text-align: center; color: #94a3b8; font-size: 24px; }
     </style>
   </head>
   <body>
-    <div id="root" class="__LAYOUT__" data-composition-id="main" data-no-timeline data-start="0" data-width="1920" data-height="1080" data-duration="__DURATION__">
-      <h1>__TITLE__</h1>
+    <div id="root" class="__LAYOUT__" data-composition-id="main" data-no-timeline data-start="0" data-width="1920" data-height="1080" data-duration="__TOTAL__">
+      <h1 id="title" class="clip" data-start="0" data-duration="__DURATION__">__TITLE__</h1>
       <video id="recording" class="clip" src="assets/recording.mp4" data-start="0" data-duration="__DURATION__" muted playsinline></video>
       <!-- __STEPS__ -->
+      <!-- __THEMES__ -->
     </div>
   </body>
 </html>

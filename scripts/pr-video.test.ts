@@ -192,6 +192,7 @@ function composeFixture(version: string) {
     "pr-video.sh",
     "pr-video-frame.html",
     "pr-video-demo.html",
+    "pr-video-themes.html",
   ]) {
     copyFileSync(new URL(name, import.meta.url), join(scripts, name));
   }
@@ -219,7 +220,9 @@ import { createHash } from "node:crypto";
 import { basename } from "node:path";
 const tool = basename(process.argv[1]);
 const args = process.argv.slice(2);
-if (tool === "ffprobe") console.log(args.at(-1).endsWith("before.webm") ? process.env.BEFORE_DURATION : process.env.AFTER_DURATION);
+if (tool === "ffprobe" && args.at(-1).endsWith(".png"))
+  console.log(args.at(-1).endsWith("dark.png") && process.env.DARK_FORMAT || "png,912,392");
+else if (tool === "ffprobe") console.log(args.at(-1).endsWith("before.webm") ? process.env.BEFORE_DURATION : process.env.AFTER_DURATION);
 else if (tool === "ffmpeg") {
   if (args.includes("hash")) console.log("SHA256=" + createHash("sha256").update(readFileSync(args[args.indexOf("-i") + 1])).digest("hex"));
   else if (args.some((arg) => arg.includes("freezedetect"))) console.error(process.env.FREEZE_LOG || "");
@@ -240,6 +243,7 @@ else if (tool === "ffmpeg") {
     failRender = false,
     overrides: Record<string, string> = {},
     demo = false,
+    args: string[] = [],
   ) =>
     Bun.spawnSync(
       [
@@ -248,6 +252,7 @@ else if (tool === "ffmpeg") {
         ...(demo ? ["demo"] : ["compose", join(root, "before.webm")]),
         join(root, "after.webm"),
         join(root, "out"),
+        ...args,
       ],
       {
         env: {
@@ -280,6 +285,10 @@ function recordFixture(flowText: string) {
     join(root, "agent-browser"),
     `#!${process.execPath}
 import { appendFileSync } from "node:fs";
+if (process.argv[2] === "--help") {
+  console.log(process.env.LEGACY_RECORDER ? "--session" : "--session --init-script");
+  process.exit(0);
+}
 appendFileSync(process.env.CALLS, JSON.stringify(process.argv.slice(2)) + "\\n");
 `,
     { mode: 0o755 },
@@ -363,6 +372,40 @@ test("silent narration preserves authored text and gets enough reading time", ()
   ]);
 });
 
+test("record detects a shadowed legacy CLI before opening the app", () => {
+  const { run, commands } = recordFixture(
+    '# Save\n## Save the task.\nclick "#save"\n',
+  );
+  const result = run("", { LEGACY_RECORDER: "1" });
+  expect(result.exitCode).not.toBe(0);
+  expect(result.stderr.toString()).toContain("--init-script");
+  expect(commands()).toEqual([]);
+});
+
+test("record passes quoted user text literally without shell expansion", () => {
+  const { run, commands } = recordFixture(
+    '# Pricing\n## Type the literal plan label.\ntype "#name" "Plan $HOME *"\n',
+  );
+  const result = run();
+  expect(result.exitCode, result.stderr.toString()).toBe(0);
+  expect(commands().map((args) => args.slice(2))).toContainEqual([
+    "type",
+    "#name",
+    "Plan $HOME *",
+  ]);
+});
+
+test("malformed flow quoting fails without echoing private form values", () => {
+  const { run, commands } = recordFixture(
+    '# Pricing\n## Type a plan label.\ntype "#name" "private-fixture\n',
+  );
+  const result = run();
+  expect(result.exitCode).not.toBe(0);
+  expect(result.stderr.toString()).toContain("flow step failed");
+  expect(result.stderr.toString()).not.toContain("private-fixture");
+  expect(commands().some((args) => args[2] === "type")).toBe(false);
+});
+
 test.each([
   'type "#name" "Ada"\n## We save the task.\nclick "#save"\n',
   '##   \ntype "#name" "Ada"\n## We save the task.\nclick "#save"\n',
@@ -388,27 +431,42 @@ test.each([
     before: "1",
     after: "2",
     duration: 5,
-    beforeCaption: [4, 1],
+    beforeCaption: [2.5, 2.5],
     afterCaption: [2, 3],
   },
   {
     before: "6",
     after: "8",
     duration: 8,
-    beforeCaption: [0.8, 7.2],
-    afterCaption: [0.8, 7.2],
+    beforeCaption: [3, 5],
+    afterCaption: [4, 4],
   },
   {
     before: "35",
     after: "39",
     duration: 39,
-    beforeCaption: [0.8, 38.2],
-    afterCaption: [0.8, 38.2],
+    beforeCaption: [17.5, 21.5],
+    afterCaption: [19.5, 19.5],
   },
 ])(
   "compose keeps readable duration and synchronized captions: $before/$after seconds",
   ({ before, after, duration, beforeCaption, afterCaption }) => {
     const { root, run } = composeFixture("0.8.123");
+    for (const [side, seconds] of [
+      ["before", before],
+      ["after", after],
+    ]) {
+      if (seconds === "2") continue;
+      writeFileSync(
+        join(root, `${side}.webm.steps.json`),
+        JSON.stringify({
+          steps: [
+            { at: 0, caption: "Type" },
+            { at: Number(seconds) / 2, caption: "Save" },
+          ],
+        }),
+      );
+    }
     const result = run(false, {
       BEFORE_DURATION: before,
       AFTER_DURATION: after,
@@ -448,6 +506,9 @@ test("compose uses the manifest pin and delivery quality, returning MP4 first", 
   const { root, run, calls } = composeFixture("0.8.123");
   const result = run();
   expect(result.exitCode).toBe(0);
+  const html = readFileSync(join(root, "out/hyperframes/index.html"), "utf8");
+  expect(html).not.toContain("https://");
+  expect(html).not.toContain("assets/light.png");
   expect(
     readFileSync(calls, "utf8")
       .trim()
@@ -471,6 +532,93 @@ test("compose uses the manifest pin and delivery quality, returning MP4 first", 
     join(root, "out/before-after.gif"),
   ]);
 });
+
+test.each([
+  { at: 0.5, caption: "Late start" },
+  { at: 0, caption: "This many words cannot fit in two seconds", next: 0.8 },
+  { at: 0, caption: "Too quick", next: 0.3 },
+  { at: 0, caption: "Last caption too quick", next: 1.5 },
+  { at: 0, caption: "X".repeat(81) },
+  { at: 0, caption: "No caption on padded footage", next: 2 },
+])("comparison rejects unreadable captions: %j", ({ at, caption, next }) => {
+  const { root, run, calls } = composeFixture("0.8.123");
+  writeFileSync(
+    join(root, "before.webm.steps.json"),
+    JSON.stringify({
+      steps: [
+        { at, caption },
+        ...(next ? [{ at: next, caption: "Save" }] : []),
+      ],
+    }),
+  );
+  // The other side has room for the last caption, but this take does not.
+  const result = run();
+  expect(result.exitCode).not.toBe(0);
+  expect(result.stderr.toString()).toContain("before.webm.steps.json");
+  expect(existsSync(calls)).toBe(false);
+});
+
+test.each([false, true])(
+  "ends with the matched theme pair, without padding footage (demo=%s)",
+  (demo) => {
+    const { root, run } = demo ? demoFixture() : composeFixture("0.8.123");
+    const files = ["light", "dark"].map((mode) => {
+      const path = join(root, `screen ${mode}.png`);
+      writeFileSync(path, mode);
+      return path;
+    });
+    const duration = demo ? 6 : 5;
+    const result = run(false, demo ? { AFTER_DURATION: "6" } : {}, demo, [
+      "--themes",
+      ...files,
+    ]);
+    expect(result.exitCode, result.stderr.toString()).toBe(0);
+    const project = join(root, "out/hyperframes");
+    const html = readFileSync(join(project, "index.html"), "utf8");
+    expect(html).toMatch(
+      new RegExp(
+        `data-composition-id="main"[^>]+data-duration="${duration + 4}"`,
+      ),
+    );
+    expect(html).toMatch(new RegExp(`<video[^>]+data-duration="${duration}"`));
+    expect(html).toContain(`data-start="${duration}" data-duration="4"`);
+    for (const mode of ["light", "dark"]) {
+      expect(html).toContain(`src="assets/${mode}.png"`);
+      expect(readFileSync(join(project, `assets/${mode}.png`), "utf8")).toBe(
+        mode,
+      );
+    }
+  },
+);
+
+test.each(["missing", "same", "wrong size", "not PNG", "diagnostic"])(
+  "never render an invalid theme comparison: %s",
+  (problem) => {
+    const { root, run, calls } = composeFixture("0.8.123");
+    const light = join(root, "light.png");
+    const dark = join(root, "dark.png");
+    writeFileSync(light, "light");
+    if (problem !== "missing")
+      writeFileSync(dark, problem === "same" ? "light" : "dark");
+    const result = run(
+      false,
+      {
+        DARK_FORMAT:
+          problem === "wrong size"
+            ? "png,111,222"
+            : problem === "not PNG"
+              ? "mjpeg,912,392"
+              : "",
+        PR_VIDEO_RENDERER: problem === "diagnostic" ? "ffmpeg" : "auto",
+      },
+      false,
+      ["--themes", light, dark],
+    );
+    expect(result.exitCode).not.toBe(0);
+    expect(result.stderr.toString()).toContain("--themes");
+    expect(existsSync(calls)).toBe(false);
+  },
+);
 
 test("rejects duplicate recordings instead of presenting them as a change", () => {
   const { root, run } = composeFixture("0.8.123");
@@ -753,7 +901,28 @@ test("record gives a verified result one reading hold, without stacking idle pau
     commands()
       .filter((args) => args[2] === "wait")
       .map((args) => args.slice(3)),
-  ).toEqual([["1500"], ["2000"], ["--text", "Saved"], ["2000"]]);
+  ).toEqual([["1500"], ["--text", "Saved"], ["2000"]]);
+});
+
+test("the result stays readable before the next interaction, even after multiple readiness checks", () => {
+  const { run, commands } = recordFixture(
+    '# Sync\n## Save and wait for confirmation.\nclick "#save"\nwait "#result"\nwait --text "Saved"\n## Retry.\nclick "#retry"\n',
+  );
+  const result = run();
+  expect(result.exitCode, result.stderr.toString()).toBe(0);
+  expect(
+    commands()
+      .filter((args) => args[2] === "wait" || args[2] === "click")
+      .map((args) => args.slice(2)),
+  ).toEqual([
+    ["wait", "1500"],
+    ["click", "#save"],
+    ["wait", "#result"],
+    ["wait", "--text", "Saved"],
+    ["wait", "2500"],
+    ["click", "#retry"],
+    ["wait", "2000"],
+  ]);
 });
 
 test.each([

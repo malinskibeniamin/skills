@@ -7,28 +7,29 @@ run_executable_eval "$HOOK" "bash-verbose-guard.sh executable"
 run_content_eval "$REPO_ROOT/.claude/hooks/pre-bash.sh" "bash-verbose-guard.sh" \
   "manifest registers bash-verbose-guard"
 
-# Nudge paths
-_run_bash() {
-  local cmd="$1"
-  local err; err=$(mktemp); local ec=0
-  echo "{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"$cmd\"}}" \
-    | bash "$HOOK" 2>"$err" >/dev/null || ec=$?
-  _last_stderr=$(cat "$err"); _last_exit=$ec
-  rm -f "$err"
-}
-
-# NOTE: nudge-find, nudge-git-log, nudge-grep-root were removed in 19b8577
-# (cost-tune effort, trim duplicate nudges) since CLAUDE.md Bash Discipline
-# already documents the patterns and the nudges duplicated guidance every
-# turn for low marginal value.
-
-# Clean command: no nudge
-_run_bash "ls"
-if [ -z "$_last_stderr" ]; then
-  echo "  PASS  ls clean (no nudge)"; PASS=$((PASS + 1))
+# Check the actual model-facing output, not just stderr. A repeated command
+# isn't redundant evidence: live state and test results can change.
+if (
+  set -e
+  export CLAUDE_SESSION_ID="bash-budget-$$" HOOK_METRICS_DISABLED=0
+  HOOK_METRICS_DIR=$(mktemp -d)
+  export HOOK_METRICS_DIR
+  trap 'rm -rf "$HOOK_METRICS_DIR" "/tmp/hook-session-$CLAUDE_SESSION_ID"' EXIT
+  run() {
+    jq -nc --arg command "$1" '{tool_name:"Bash",tool_input:{command:$command}}' | bash "$HOOK" 2>&1
+  }
+  test -z "$(run ls)" || exit 1
+  for i in 1 2; do
+    test -z "$(run 'bun run test --filter changed-after-the-first-failure')" || exit 1
+    test -z "$(run 'gh pr view 12 --json statusCheckRollup --jq .statusCheckRollup')" || exit 1
+  done
+  run 'gh pr view sensitive-fixture --json body,comments' | jq -e '.hookSpecificOutput.additionalContext | contains("jq")' >/dev/null || exit 1
+  jq -se 'length == 1 and .[0].drain_type == "nudge-gh-jq" and (tostring | contains("sensitive-fixture") | not)' "$HOOK_METRICS_DIR/bash-drains.jsonl" >/dev/null
+); then
+  echo "  PASS  fresh verification stays quiet; large queries warn without logging arguments"; PASS=$((PASS + 1))
 else
-  echo "  FAIL  ls unexpectedly nudged: $_last_stderr"; FAIL=$((FAIL + 1))
-  ERRORS="$ERRORS\n  FAIL: ls false pos"
+  echo "  FAIL  Bash context or telemetry regression"; FAIL=$((FAIL + 1))
+  ERRORS="$ERRORS\n  FAIL: Bash context or telemetry regression"
 fi
 
 # Bash discipline is machine-enforced, not documented in CLAUDE.md (lean contract).

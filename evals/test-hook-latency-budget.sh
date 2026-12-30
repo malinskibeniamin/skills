@@ -1,6 +1,6 @@
-# Latency budget for the per-batch hook dispatcher (2026-07-08 benchmark:
-# 1-edit median 2182ms on this branch vs 11134ms on main). Budget frozen at
-# 5000ms so a regression toward per-call-era latency fails a check.
+# This /tmp fixture is deliberately outside the worktree. The 5000ms budget
+# covers dispatch and scratch filtering, not the cost of a real edit. See
+# test-post-tool-batch.sh for diff reuse and per-check timing on real inputs.
 
 _lb_tmp=$(mktemp -d /tmp/latency-budget-XXXXXX)
 printf 'export const ok = 1;\n' > "$_lb_tmp/clean.ts"

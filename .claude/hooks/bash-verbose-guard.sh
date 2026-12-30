@@ -18,7 +18,7 @@ _fire() {
   local dtype="$1" text="$2"
   nudge="$nudge | $text"
   if command -v _hook_log_bash_drain >/dev/null 2>&1; then
-    _hook_log_bash_drain "$dtype" "$command" 0
+    _hook_log_bash_drain "$dtype"
   fi
 }
 
@@ -38,7 +38,7 @@ if echo "$command" | grep -qE '\bgit +commit\b' && \
   _repo_root=$(git rev-parse --show-toplevel 2>/dev/null || echo "")
   if [ -n "$_repo_root" ] && \
      { [ -f "$_repo_root/lefthook.yml" ] || [ -f "$_repo_root/lefthook.yaml" ] || [ -d "$_repo_root/.husky" ]; }; then
-    _fire "nudge-git-commit" "git commit without --quiet in a lefthook/husky repo: pre-commit output spams tokens. Add --quiet (keeps hooks running, hides their logs)."
+    _fire "nudge-git-commit" "Prefer git commit --quiet; keep hooks enabled and inspect failures."
   fi
 fi
 
@@ -48,32 +48,10 @@ fi
 if echo "$command" | grep -qE '\bgh +(pr +view|api|pr +list|issue +view|run +view|repo +view)\b' && \
    echo "$command" | grep -qE '\-\-json\b' && \
    ! echo "$command" | grep -qE '(\-\-jq\b|\| *jq\b|\| *head\b|\| *wc\b|\| *tail\b)'; then
-  _fire "nudge-gh-jq" "gh --json without --jq/pipe: returns full blob (often >10k chars). Add --jq '.field' or pipe to jq/head."
+  _fire "nudge-gh-jq" "Select needed fields with --jq instead of the full response."
 fi
 
-# Repeat-command detection: same command run twice in a session = wasted tokens.
-# Measured: same gh api fired 4x in one session, same README fetch 3x.
-# Uses md5 of the raw command string; session-scoped state.
-if [ -n "${_hook_session_dir:-}" ] && [ -d "$_hook_session_dir" ]; then
-  _seen_file="$_hook_session_dir/bash-cmd-seen"
-  # Hash the command. md5 (macOS) or md5sum (linux). Silent fallback.
-  _cmd_hash=""
-  if command -v md5 >/dev/null 2>&1; then
-    _cmd_hash=$(printf '%s' "$command" | md5 2>/dev/null | cut -c1-16)
-  elif command -v md5sum >/dev/null 2>&1; then
-    _cmd_hash=$(printf '%s' "$command" | md5sum 2>/dev/null | cut -c1-16)
-  fi
-  # Only flag commands that are worth caching — skip trivial ones.
-  # Heuristic: commands with `gh api`, `gh pr view`, `curl`, `fetch`, longer than 40 chars.
-  if [ -n "$_cmd_hash" ] && [ ${#command} -gt 40 ] && \
-     echo "$command" | grep -qE '(\bgh +(api|pr +view|issue +view|run +view)\b|\bcurl\b|\bwget\b|\btaskw\b|\bbun +run\b)'; then
-    if [ -f "$_seen_file" ] && grep -q "^${_cmd_hash}\$" "$_seen_file" 2>/dev/null; then
-      _fire "nudge-repeat-cmd" "Command already ran in this session — output still available via /tmp/claude-bash-logs/ or earlier tool_result. Consider re-using instead of re-fetching."
-    fi
-    echo "$_cmd_hash" >> "$_seen_file" 2>/dev/null || true
-  fi
-fi
-
+# Repeating live reads or checks after changes is valid verification.
 [ -z "$nudge" ] && exit 0
 
 echo "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"additionalContext\":\"[bash-verbose]$nudge\"}}"

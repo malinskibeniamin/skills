@@ -1,18 +1,7 @@
-import type {
-  RenderPropsOf,
-  ToolCallInput,
-  TurnCompleteInput,
-} from "claude-code";
+import type { ToolCallInput, TurnCompleteInput } from "claude-code";
 import { describe, expect, test } from "claude-code/testing";
+import { bandProps } from "./fixtures/desk";
 
-const bandProps: RenderPropsOf["AbovePrompt"] = {
-  hasSurvey: false,
-  isWorking: false,
-  maxRows: 10,
-  bodyColumns: 120,
-  scroll: { offset: 0, bodyRows: 10 },
-  view: {},
-};
 const completed: TurnCompleteInput = {
   reason: "answer",
   answer: "ok",
@@ -209,9 +198,14 @@ describe("harness lens", () => {
         component: "AbovePrompt",
         props,
       });
-      expect(await ui.drawn()).toEqual({
+      // The newer host tags the unchanged node with its owning plugin.
+      const drawn = await ui.drawn();
+      expect(drawn).toEqual({
         type: "Text",
         children: ["Host band"],
+        ...(drawn && typeof drawn === "object" && "part" in drawn
+          ? { part: { plugin: "test" } }
+          : {}),
       });
       await ui.unmount();
     }

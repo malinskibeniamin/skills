@@ -11,9 +11,12 @@ Skip docs-only, formatting, mechanical or implementation-only edits only when be
 and relationships stay unchanged; record a concrete reason under the [visual-evidence contract](../commit-push-pr/REFERENCE.md#frontendcustomer-facing-detection--screenshot-table-phase-5).
 File extensions alone do not decide eligibility.
 
-Invoke `excalidraw-diagram`; it owns creation, export, and visual inspection. A diagram is not a test
-or proof that the system works. Keep execution evidence beside the explanation; retain existing
-frontend screenshot/video requirements when both kinds of change apply.
+Start with inline Mermaid for a simple PR-only sequence, dependency or flow. Show only
+the changed path, its old/new outcome and important failure branch. Use an accessible
+caption and check rendering in the target when available. No export or upload needed;
+skip the scene-specific steps below. For maintained scenes, spatial comparisons or
+requested editable drawings, use [excalidraw-diagram](SKILL.md). A diagram is not a test:
+keep execution evidence beside it and retain required frontend captures.
 
 ## Show the difference
 
