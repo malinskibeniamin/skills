@@ -122,22 +122,26 @@ describe("docs version command", () => {
   });
 
   test("keeps archived skill links pinned to their release tags", async () => {
-    const mutableLinks: string[] = [];
-    const archiveFiles = new Bun.Glob("v*/**/*.{md,mdx}").scan({
-      absolute: true,
-      cwd: fileURLToPath(new URL("./content", import.meta.url)),
-    });
+    const archiveFiles = await Array.fromAsync(
+      new Bun.Glob("v*/**/*.{md,mdx}").scan({
+        absolute: true,
+        cwd: fileURLToPath(new URL("./content", import.meta.url)),
+      }),
+    );
+    // Every release adds pages, so sequential reads can exceed the test timeout.
+    const mutableLinks = (
+      await Promise.all(
+        archiveFiles.map(async (archiveFile) =>
+          (
+            await readFile(archiveFile, "utf8")
+          ).includes("github.com/malinskibeniamin/skills/blob/main/")
+            ? [archiveFile]
+            : [],
+        ),
+      )
+    ).flat();
 
-    for await (const archiveFile of archiveFiles) {
-      if (
-        (await readFile(archiveFile, "utf8")).includes(
-          "github.com/malinskibeniamin/skills/blob/main/",
-        )
-      ) {
-        mutableLinks.push(archiveFile);
-      }
-    }
-
+    expect(archiveFiles.length).toBeGreaterThan(0);
     expect(mutableLinks).toEqual([]);
   });
 });
